@@ -47,8 +47,10 @@ function wordTotal(latest){
 const fixKey = f => "f:" + f.id;
 const isFix = f => skills.some(([group]) => f.group === group);
 const digitPacks = new Map(seed.packs.map(p => [p.id, p]));
+const writingTargets = new Map(writingAll.items.map((t,index)=>[t.id,{...t,index,full:true}]));
 function promptFor(key) {
   const [kind, id, , i] = key.split(":");
+  if (kind === "u") return writingTargets.get(+id);
   if (kind === "v") return writing.cues[id];
   if (kind === "j") return judgement[id];
   if (kind === "r" && writing.cards[id]) return {a: writing.cards[id].right, cn: "写作", writing:true};
@@ -59,6 +61,7 @@ function accepted(item, value) {
   const s = value.trim().replace(/\s+/g, " ").toLowerCase();
   if (!s) return false;
   if (item.topic) return s===item.a.toLowerCase();
+  if (item.full) return normalWriting(s) === normalWriting(item.a);
   if (item.writing) {
     const norm = t => t.trim().toLowerCase().replace(/[‘’]/g,"'").replace(/[‐‑–]/g,"-").replace(/\s+/g," ").replace(/[.!?]+$/,"");
     return norm(s) === norm(item.a);
@@ -86,11 +89,11 @@ function validateStudy(list) {
       Array.isArray(s.entries) && s.entries.length > 0 && s.entries.length <= 827, tr("练习记录无效或重复。"));
     ids.add(s.id);
     const entries = s.entries.map(({key, value, note = ""}) => {
-      check(typeof key === "string" && typeof value === "string" && value.length <= 80 &&
+      check(typeof key === "string" && typeof value === "string" && value.length <= (key.startsWith("u:") ? 240 : 80) &&
         typeof note === "string" && note.length <= 12000, tr("作答或笔记长度有误。"));
       const day = /^p:([1-9]|[12]\d|30)$/.test(key);
       const self = day || (/^l:\d{1,2}$/.test(key) && translation[key.slice(2)]) || (/^t:\d{1,2}:\d$/.test(key) && teacher.stems[key.split(":")[1]] && teacher.tasks[key.split(":")[2]]) || (/^g:[1-9]\d{0,3}$/.test(key) && locationsBank.clues[key.slice(2)-1]) || (/^c:[1-9]\d?$/.test(key) && locationsBank.cases[key.slice(2)-1]) || (/^b:[1-9]\d{0,3}$/.test(key) && reading[key.slice(2)-1]) || (/^x:\d{1,2}$/.test(key) && writing.tasks[key.slice(2)]) || questionByKey.has(key) || (key.startsWith("f:") && feedbackById.has(key.slice(2)));
-      const typed = /^(?:d:set[01]:[a-z0-9-]{5,50}:(?:0|[1-9]\d?)|w:[1-9]\d{0,2}|[rvj]:\d{1,3})$/.test(key);
+      const typed = /^(?:d:set[01]:[a-z0-9-]{5,50}:(?:0|[1-9]\d?)|w:[1-9]\d{0,2}|u:[1-9]\d{0,2}|[rvj]:\d{1,3})$/.test(key);
       check(self ? ["ok", "again"].includes(value) : typed && promptFor(key), tr("不存在的练习题或自评结果。"));
       return { key, value, note };
     });

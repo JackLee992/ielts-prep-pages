@@ -1,0 +1,292 @@
+"use strict";
+// Imported tracks, notes, recordings and ASR results stay outside the account's practice database.
+const Shadow=(()=>{
+  let pack,cleanup=()=>{},trackId=0,index=-1,filter="all",url="",loadedTrack;
+  const esc=s=>String(s).replace(/[<>&"']/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"}[c]));
+  const time=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(Math.floor(n%60)).padStart(2,"0");
+  const small="zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
+  const digits=n=>Array.from(String(n),c=>small[c]).join(" ");
+  function number(n){
+    if(n<20)return small[n];
+    if(n<100)return ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"][Math.floor(n/10)]+(n%10?" "+small[n%10]:"");
+    return number(Math.floor(n/100))+" hundred"+(n%100?" and "+number(n%100):"");
+  }
+  function words(s){
+    return s.toLowerCase().replace(/[’‘]/g,"'").replace(/\b\d{5,}\b|\b0\d+(?:\s+\d+)+\b/g,n=>digits(n.replace(/\s/g,"")))
+      .replace(/\b(?:gw|dp)\s*\d+\s*\d*\s*(?:h[a8j]|8a)\b/g,n=>n.replace(/\s/g,"").split("").join(" "))
+      .replace(/\b(?:gw|dp)\b/g,n=>n.split("").join(" ")).replace(/\b([ap])\.?\s?m\.?\b/g,"$1 m")
+      .replace(/\b1975\b/g,"nineteen seventy five").replace(/\b25th\b/g,"twenty fifth")
+      .replace(/\b14th\b/g,"fourteenth").replace(/\b15th\b/g,"fifteenth")
+      .replace(/\b316\b/g,"three one six")
+      .replace(/([£$])(\d+)|\d+/g,(n,c,d)=>c?number(+d)+" "+(c==="£"?"pounds":"dollars"):n.length>3?digits(n):number(+n))
+      .replace(/\b(alright|post code|racecar|ok|licence|colour)\b/g,w=>({alright:"all right","post code":"postcode",racecar:"race car",ok:"okay",licence:"license",colour:"color"}[w]))
+      .replace(/\b(?:um|uh|ah|erm)\b/g," ").match(/[a-z]+(?:'[a-z]+)*/g)?.slice(0,220)||[];
+  }
+  function compare(reference,heard){
+    const a=words(reference),b=words(heard),m=a.length,n=b.length;
+    const dp=Array.from({length:m+1},()=>new Uint16Array(n+1));
+    for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)
+      dp[i][j]=a[i]===b[j]?1+dp[i+1][j+1]:Math.max(dp[i+1][j],dp[i][j+1]);
+    const map=Array(m).fill(-1),extra=[];
+    let i=0,j=0;
+    while(i<m||j<n){
+      if(i<m&&j<n&&a[i]===b[j]){map[i++]=j++;continue;}
+      if(i<m&&(j===n||dp[i+1][j]>=dp[i][j+1]))i++;
+      else extra.push(b[j++]);
+    }
+    return {a,b,map,extra,hits:dp[0][0],miss:a.filter((w,k)=>map[k]<0)};
+  }
+  // Compare only shared whole words, ignoring unaligned proper names and partial ASR tokens.
+  function timings(ref,heard){
+    if(!ref?.length||!heard?.length)return [];
+    const tokens=x=>x.flatMap(([s,t])=>words(s).map(w=>[w,t]));
+    const a=tokens(ref),b=tokens(heard);
+    const aligned=compare(a.map(x=>x[0]).join(" "),b.map(x=>x[0]).join(" "));
+    if(aligned.a.length!==a.length||aligned.b.length!==b.length)return [];
+    const pairs=aligned.map.map((k,i)=>k===-1?null:{w:a[i][0],s:a[i][1],lag:b[k][1]-a[i][1]}).filter(Boolean);
+    const base=pairs.slice(0,4).map(v=>v.lag).sort((x,y)=>x-y)[1]??0;
+    return pairs.filter(({lag},i)=>i>=2&&lag>Math.max(1.1,base+.75)&&pairs[i-1].lag>base+.45)
+      .sort((x,y)=>y.lag-x.lag).slice(0,3).sort((x,y)=>x.s-y.s);
+  }
+  function validate(p){
+    const line=x=>typeof x==="string"&&x.length<2000;
+    if(p?.format!=="IELTS-local-1"||!Array.isArray(p.tracks)||!p.tracks.length||p.tracks.length>12||!p.tracks.every(t=>
+      /^[a-f0-9]{16}$/.test(t.id)&&line(t.name)&&Number.isFinite(t.duration)&&typeof t.audio==="string"&&t.audio.length>200&&
+      !/[^a-zA-Z0-9+/=]/.test(t.audio)&&Array.isArray(t.clips)&&t.clips.length>0&&t.clips.length<=200&&
+      t.clips.every(c=>Number.isFinite(c.s)&&Number.isFinite(c.e)&&c.s>=0&&c.e>c.s&&c.e<=t.duration+.1&&c.e-c.s<=90&&line(c.ref)&&line(c.q)&&
+      Array.isArray(c.tip)&&c.tip.length===2&&c.tip.every(line)&&Array.isArray(c.focus)&&c.focus.length===3&&c.focus.every(line)&&
+      (!c.timing||Array.isArray(c.timing)&&c.timing.length<=300&&c.timing.every(x=>Array.isArray(x)&&line(x[0])&&Number.isFinite(x[1]))))))throw Error("format");
+    return p;
+  }
+  function loadAudio(t){
+    if(loadedTrack!==t){
+      const raw=Uint8Array.from(atob(t.audio),c=>c.charCodeAt(0));
+      if(url)URL.revokeObjectURL(url);
+      url=URL.createObjectURL(new Blob([raw],{type:"audio/mpeg"}));loadedTrack=t;
+    }
+    return url;
+  }
+  function dispose(){cleanup();cleanup=()=>{};}
+  function mount(root,en=false,local=null){
+    dispose();
+    const l=(zh,eng)=>en?eng:zh;
+    const self=!!local&&location.hostname==="127.0.0.1"&&location.protocol==="http:";
+    if(local&&!pack)pack=validate(local);
+    const $=id=>root.querySelector("#sh-"+id);
+    const labels=[l("形容词","Adjectives"),l("数字与字母","Numbers & letters"),l("名词","Nouns")];
+    const button=(id,name,cl="outline")=>`<button type="button" class="${cl}" id="sh-${id}">${name}</button>`;
+    const file=`<label class="sh-import">${l("导入本机练习包","Load a local pack")}<input id="sh-import" type="file" accept=".json,application/json"></label>`;
+    function loader(){
+      if(!$("import"))return;
+      $("import").onchange=async event=>{
+        const f=event.target.files[0];if(!f)return;
+        try{
+          if(f.size>64*1024*1024)throw Error("size");
+          const next=validate(JSON.parse(await f.text()));
+          if(!root.isConnected)return;
+          pack=next;trackId=0;index=-1;filter="all";mount(root,en);
+        }catch{$("notice").textContent=l("请选择配套的练习包 JSON 文件。","Choose a compatible practice JSON file.");event.target.value="";}
+      };
+    }
+    const privacy=l("原音、录音和复盘只在本机处理。","Audio, recordings and reviews stay on this device.");
+    const note=`<p class="fine" role="status" id="sh-notice">${privacy}</p>`;
+    root.className="shadow-lab";
+    if(!pack){
+      root.innerHTML=`<section class="panel sh-empty"><div class="sh-cap">IELTS　/　SHADOWING</div>
+        <h2>${l("先听，再跟，最后核对","Listen, shadow, then check")}</h2>
+        <p>${l("选择「三篇原速听力-网站导入.json」。三篇录音共 36 段，每篇有 3 个重点片段。","Select the supplied JSON practice pack to open 36 excerpts from three recordings, including nine focus clips.")}</p>
+        ${file}${note}<p class="fine">${l("在线版可录音、回放，并粘贴文字稿比对。Mac 本机版支持离线自动转写。","On the web, record, replay and paste a transcript. The Mac local edition also transcribes offline.")}</p></section>`;
+      loader();return;
+    }
+    const track=pack.tracks[trackId], clips=track.clips;
+    const key=i=>"ielts.shadow.v1."+track.id+"."+i;
+    const read=i=>{try{return JSON.parse(localStorage.getItem(key(i)))||{};}catch{return {};}};
+    const options=[["all",l("全部","All")],["star",l("重点复听","Focus")],...labels.map((s,i)=>[String(i),s])];
+    const available=()=>clips.map((c,i)=>filter==="all"||(filter==="star"?c.star:c.focus[Number(filter)])?i:-1).filter(i=>i>=0);
+    if(!available().length)filter="all";
+    if(!available().includes(index))index=available().find(i=>clips[i].star)??available()[0];
+    const c=clips[index], saved=read(index), nums=available();
+    const seq=n=>String(n+1).padStart(2,"0");
+    const count=n=>String(n).padStart(2,"0");
+    const opts=(arr,v)=>arr.map(([x,s])=>`<option value="${x}" ${String(v)===String(x)?"selected":""}>${esc(s)}</option>`).join("");
+    const letgo=l("重听本段","Play clip");
+    const startRec=l("跟读并录音","Record shadowing");
+    const columns=labels.map((label,k)=>`<label>${label}<input id="sh-note${k}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="220" value="${esc(saved.notes?.[k]||"")}"></label>`).join("");
+    root.innerHTML=`<section class="panel sh-desk">
+      <div class="sh-toolbar">
+        <select aria-label="${l("选择篇目","Recording")}" id="sh-title">${opts(pack.tracks.map((t,i)=>[i,seq(i)+"　"+t.name]),trackId)}</select>
+        <select aria-label="${l("筛选片段","Filter clips")}" id="sh-filter">${opts(options,filter)}</select>
+        ${local?"":file}
+      </div>
+      <div class="sh-screen">
+        <div><div class="sh-cap">${c.star?"★　":""}${l("片段","CLIP")} ${seq(index)} / ${count(clips.length)}　 ${esc(c.q)}</div>
+          <div class="sh-time">${time(c.s)} – ${time(c.e)}</div>
+          <div class="sh-sub">1.0×　·　${l("原速","Original speed")}　·　${(c.e-c.s).toFixed(1)} s</div></div>
+        <div class="sh-buttons">${button("play","▶　"+letgo,"primary") + button("loop",l("循环","Loop")) + button("rec",startRec,"outline")}</div>
+        <progress id="sh-progress" value="0" max="1"></progress>
+      </div>
+      <div class="sh-strip">${button("prev","‹","outline")}<div class="sh-numbers">${nums.map(i=>`<button type="button" data-clip="${i}" class="${index===i?"primary":"outline"}" aria-pressed="${i===index}">${clips[i].star?"★ ":""}${seq(i)}${read(i).history?.length?" ✓":""}</button>`).join("")}</div>${button("next","›","outline")}</div>
+      <div class="sh-whole"><b>${l("整篇原音","Full recording")}</b><audio id="sh-audio" preload="metadata" controls></audio><a id="sh-src" download="${esc(track.name)}.mp3">${l("保存 MP3","Save MP3")}</a></div>
+      <p class="fine" id="sh-status" role="status">${l("戴耳机，先点听记词。跟读时只听原音，落后半拍，录音会在片段结束约 1.5 秒后停止。","Use headphones. Note keywords first. Shadow half a beat behind. Recording stops 1.5 seconds after the clip.")}</p>
+      <div class="sh-grid">${columns}</div>
+      <div id="sh-take" hidden><div class="sh-whole"><b>${l("我的跟读","My recording")}</b><audio controls id="sh-mine"></audio><a id="sh-save">${l("保存录音","Save take")}</a></div></div>
+      <div id="sh-work">
+      <label class="sh-transcript">${l("我的跟读文字稿","My transcript")}<textarea rows="3" id="sh-text" spellcheck="false" maxlength="1500" placeholder="${self?l("录完后在本机自动转写，可手动修订","Transcribed locally after recording. Edit as needed."):l("在此粘贴或输入你的跟读文字稿","Paste or type what you said")}">${esc(saved.text||"")}</textarea></label>
+      <div class="sh-buttons">${button("check",l("核对跟读","Check shadowing"),"primary") + button("reveal",l("查看参考与点听重点","Reveal transcript and cues"))+button("log",l("导出复盘","Export review"),"link")}</div>
+      <div id="sh-review" hidden></div>
+      <div id="sh-history" class="fine"></div>
+      ${note}<p class="fine">${self?l("使用本机 Whisper。时间为近似值，专名、字母、数字请用原音复核。","Local Whisper. Timings are estimates. Verify names, letters and numbers against the source."):l("录音只保留到下一次录制或离开本段，请及时保存。Mac 本机版支持自动转写。","Download your take before recording again or leaving. Automatic transcription is available in the Mac local edition.")}</p>
+      </div></section>`;
+    loader();
+    const player=$("audio"),mine=$("mine");
+    player.src=$("src").href=loadAudio(track);
+    const status=s=>$("status").textContent=s;
+    const showHistory=()=>{$("history").textContent=saved.history?.length?l("最近跟读 · 词序匹配率　","Recent word matches　")+saved.history.slice(-8).map(h=>h.pct+"%").join("  →  "):"";};
+    showHistory();
+    function persist(){
+      saved.notes=labels.map((_,k)=>$("note"+k).value);
+      saved.text=$("text").value;
+      try{localStorage.setItem(key(index),JSON.stringify(saved));}catch{$("notice").textContent=l("此浏览器未能保存，请导出复盘。","Local save unavailable. Export your review.");}
+    }
+    root.querySelectorAll('input[type="text"],.sh-grid input,textarea').forEach(x=>x.oninput=persist);
+    function select(i){persist();index=i;mount(root,en,local);}
+    $("title").onchange=e=>{persist();trackId=Number(e.target.value);index=-1;mount(root,en,local);};
+    $("filter").onchange=e=>{filter=e.target.value;select(index);};
+    root.querySelectorAll("[data-clip]").forEach(b=>b.onclick=()=>select(Number(b.dataset.clip)));
+    $("prev").onclick=()=>select(nums[(nums.indexOf(index)+nums.length-1)%nums.length]);
+    $("next").onclick=()=>select(nums[(nums.indexOf(index)+1)%nums.length]);
+    $("prev").ariaLabel=l("上一段","Previous clip");$("next").ariaLabel=l("下一段","Next clip");
+
+    let loop=false,clipped=false,stopAt=0,tickId,tail,stream,rec,blobUrl="",active=true,busy=false,asr=null,serial=0;
+    function setLoop(on){loop=on;$("loop").setAttribute("aria-pressed",String(on));$("loop").textContent=on?l("关闭循环","Stop loop"):l("循环","Loop");}
+    function stopMic(){stream?.getTracks().forEach(t=>t.stop());stream=null;}
+    function endRecording(){
+      clearTimeout(tail);
+      if(rec?.state==="recording")rec.stop();
+      stopMic();
+    }
+    function halt(){
+      clearInterval(tickId);clearTimeout(tail);clipped=false;player.pause();mine.pause();setLoop(false);
+      $("play").textContent="▶　"+letgo;
+    }
+    function finish(){
+      if(!clipped)return;
+      if(loop){player.currentTime=c.s;player.play().catch(failed);return;}
+      halt();$("progress").value=1;
+      if(rec?.state==="recording")tail=setTimeout(endRecording,1500);
+    }
+    function failed(){halt();endRecording();status(l("无法播放，请先点整篇播放器载入音轨，再试一次。","Press play on the full track to load the audio, then retry."));}
+    function play(){
+      mine.pause();clearInterval(tickId);player.playbackRate=1;
+      player.currentTime=c.s;clipped=true;$("play").textContent=l("停止播放","Stop clip");
+      player.play().catch(failed);
+      tickId=setInterval(()=>{
+        if(player.seeking||!clipped)return;
+        $("progress").value=Math.max(0,Math.min(1,(player.currentTime-c.s)/(c.e-c.s)));
+        if(player.currentTime>=c.e||player.ended)finish();
+      },20);
+    }
+    player.onended=finish;
+    player.onpause=()=>{if(clipped&&!player.ended&&!player.seeking){halt();endRecording();}};
+    $("play").onclick=()=>{if(clipped)halt();else play();};
+    $("loop").onclick=()=>{setLoop(!loop);if(loop&&!clipped)play();};
+    mine.onplay=()=>haltOriginal();
+    function haltOriginal(){clearInterval(tickId);clipped=false;player.pause();setLoop(false);$("play").textContent="▶　"+letgo;}
+    player.onplay=()=>mine.pause();
+    function lock(on){
+      busy=on;
+      root.querySelectorAll("select,button,input[type=file]").forEach(el=>{if(el!==$("rec"))el.disabled=on;});
+      $("work").hidden=on;$("take").hidden=on||!blobUrl;player.controls=!on;
+      $("rec").classList.toggle("sh-recording",on);
+      $("rec").textContent=on?l("停止录音","Stop recording"):startRec;
+    }
+    function review(score=false){
+      const text=$("text").value.trim();
+      $("review").hidden=false;
+      let html="";
+      if(score&&text){
+        const r=compare(c.ref,text);
+        const pct=Math.round(100*r.hits/Math.max(1,r.a.length));
+        const lag=text===asr?.text?.trim()?timings(c.timing,asr.timing):[];
+        const missed=r.miss.join(" · ");
+        html=`<h3>${l("词序匹配","Words matched in order")}　${r.hits} / ${r.a.length}　·　${pct}%</h3>
+          <p>${r.a.map((w,i)=>r.map[i]<0?"<mark>"+esc(w)+"</mark>":esc(w)).join(" ")}</p>
+          <p><b>${l("可能漏读或读错","Possible gaps")}</b>　${esc(missed||"—")}</p>
+          <p><b>${l("多读或替换","Extra or different words")}</b>　${esc(r.extra.join(" · ")||"—")}</p>`;
+        if(lag.length)html+=`<p><b>${l("可能开始落后","Possible timing gaps")}</b>　${lag.map(v=>esc(v.w)+" · "+time(c.s+v.s)+" (+"+v.lag.toFixed(1)+" s)").join("　")}</p>`;
+        html+=`<p class="fine">${l("黄色标记表示未按顺序匹配。先回听确认，再跟读前后两三个词。匹配率只用于自己的前后对比。","Yellow marks words not matched in sequence. Check the recording, then repeat the surrounding phrase. Use this for personal comparison only.")}</p>`;
+        const log={id:saved.take||0,pct,missed,extra:r.extra.join(" · "),text,lag:lag.map(v=>v.w+" "+time(c.s+v.s)),at:new Date().toLocaleString()};
+        const h=saved.history??=[];
+        if(h.length&&h[h.length-1].id===log.id&&h[h.length-1].text===text)h[h.length-1]=log;
+        else h.push(log);
+        saved.history=h.slice(-30);persist();showHistory();
+      }
+      html+=`<p class="sh-quote">${esc(c.ref)}</p><div class="sh-grid">${c.focus.map((f,k)=>`<div><b>${labels[k]}</b><p>${esc(f||"—")}</p></div>`).join("")}</div><p>${esc(c.tip[en?1:0])}</p>`;
+      $("review").innerHTML=html;
+    }
+    $("check").onclick=()=>{if(!$("text").value.trim()){status(l("请先录音转写或输入跟读稿。","Record and transcribe, or enter a transcript first."));$("text").focus();return;}review(true);};
+    $("reveal").onclick=()=>{if($("review").hidden)review();else $("review").hidden=true;};
+    async function process(blob,token){
+      if(!active||!blob.size||token!==serial)return;
+      if(blobUrl)URL.revokeObjectURL(blobUrl);
+      mine.src=blobUrl=URL.createObjectURL(blob);
+      $("take").hidden=false;
+      $("save").href=blobUrl;$("save").download="shadow-"+track.id+"-"+seq(index)+"-"+Date.now()+(blob.type.includes("mp4")?".m4a":blob.type.includes("ogg")?".ogg":".webm");
+      if(!self){status(l("可回放和保存。换段前请下载录音，输入或粘贴跟读稿后可核对。","Listen back and save before moving on. Enter a transcript to compare."));return;}
+      status(l("本机正在转写，请稍候…","Transcribing on this Mac…"));
+      try{
+        const response=await fetch("/transcribe",{method:"POST",headers:{"X-Practice":"shadow-v1"},body:blob,credentials:"omit"});
+        if(!response.ok)throw Error("asr");
+        const data=await response.json();
+        if(!active||token!==serial)return;
+        if(!data.text?.trim())throw Error("empty");
+        asr=data;
+        if(!$("text").value.trim()){
+          $("text").value=data.text;review(true);
+          status(l("转写完成。可修正识别错误后重新核对。换段前请保存录音。","Transcribed. Edit misheard words and check again. Save the take before moving on."));
+        }else status(l("已保留你输入的文字稿。","Your manually entered transcript has been retained."));
+      }catch{if(active&&token===serial)status(l("未获得有效的转写。可保存录音、手动输入或重新录制。","No transcript was available. Save the take, type it in or try again."));}
+    }
+    $("rec").onclick=async()=>{
+      if(busy){halt();endRecording();return;}
+      if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status(l("此环境不支持录音，请使用本机启动器或 HTTPS 浏览器。","Use the local launcher or an HTTPS browser to record."));return;}
+      halt();$("rec").disabled=true;status(l("等待麦克风许可…","Waiting for microphone access…"));
+      try{
+        const mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+        if(!active){mic.getTracks().forEach(t=>t.stop());return;}
+        stream=mic;
+        const chunks=[],token=++serial;
+        rec=new MediaRecorder(stream);
+        const mime=rec.mimeType;
+        rec.ondataavailable=ev=>{if(ev.data.size)chunks.push(ev.data);};
+        rec.onstop=()=>{
+          if(!active||token!==serial)return;
+          stopMic();halt();lock(false);
+          if(!chunks.length){status(l("未录到声音，请重试。","No audio captured. Try again."));return;}
+          process(new Blob(chunks,{type:mime||chunks[0].type}),token);
+        };
+        rec.onerror=()=>{halt();endRecording();lock(false);};
+        rec.start();asr=null;saved.take=Date.now();$("text").value="";persist();
+        $("review").hidden=true;lock(true);status(l("录音中 · 跟着原声说","Recording · Follow the original"));
+        play();
+        tail=setTimeout(()=>{if(active&&serial===token&&busy){halt();endRecording();}},(c.e-c.s+5)*1000);
+      }catch{stopMic();lock(false);status(l("未能使用麦克风。请检查浏览器的录音权限。","Microphone unavailable. Check the browser permission."));}
+      finally{if(active)$("rec").disabled=false;}
+    };
+    $("log").onclick=()=>{
+      const lines=[];
+      clips.forEach((clip,i)=>{
+        const row=read(i);
+        lines.push(seq(i)+"   "+time(clip.s)+"   "+clip.q,clip.ref,clip.tip[en?1:0]);
+        labels.forEach((v,k)=>lines.push(v+"    "+(row.notes?.[k]||"—")+"    →    "+(clip.focus[k]||"—")));
+        for(const h of row.history||[])lines.push(h.at+"   "+h.pct+"%",h.text,l("可能漏读","Possible omissions")+"    "+h.missed,l("节奏","Timing")+"    "+h.lag.join(" / "));
+        lines.push("");
+      });
+      const a=document.createElement("a");a.download=track.name+"-review.txt";a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+    };
+    const leave=()=>{if(busy){halt();endRecording();}};
+    window.addEventListener("pagehide",leave);
+    cleanup=()=>{active=false;window.removeEventListener("pagehide",leave);halt();endRecording();if(blobUrl)URL.revokeObjectURL(blobUrl);};
+  }
+  return {mount,dispose,compare,timings,validate};
+})();

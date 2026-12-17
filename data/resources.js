@@ -17,5 +17,6 @@ const resourceFiles = {
   "15": "12月17日听写-101项两遍对照.txt",
   "16": "12月17日听写-827项更新总表.txt",
   "17": "12月17日听写-11项顽固错词-答案.txt",
-  "18": "Speaking - English class notes.txt"
+  "18": "Speaking - English class notes.txt",
+  "19": "写作听写-321项-答案与原错法.txt"
 };

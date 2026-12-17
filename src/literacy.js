@@ -110,16 +110,18 @@ let practiceTopic=0;
 function writingPage(){
   const mode=modes.writing;
   let h=intro(tr("写作训练"),tr("44 篇作文 · 342 张订正卡 · 40 道专项练习"),archiveLink("write",tr("原稿、批注与范文")))+
-  setMode([["cards",tr("写作纠错")],["audio",tr("英中听写")],["teacher",tr("老师的思路")],["stems",tr("软模板")],["tasks",tr("专项改写")],["plan",tr("20 天计划")]],mode);
+  setMode([["cards",tr("写作纠错")],["audio",localise("完整听写 · 321","All 321")],["quick",tr("精选 50 项")],["teacher",tr("老师的思路")],["stems",tr("软模板")],["tasks",tr("专项改写")],["plan",tr("20 天计划")]],mode);
   if(mode==="cards"){
     h+=box(tr("从原句里纠错"),`<p>${tr("243 张拼写、88 张语法与搭配、11 张易混词。先写出改法，再看原句。改写按参考形式对照，其他合理说法可在专项改写中自评。")}</p>`+
-      sideLinks(offer(tr("高频拼写"),writing.cues.slice(0,33).map((_,i)=>"v:"+i),tr("听写高频拼写"))+action("view",tr("练 38 个软模板"),"stems")+action("view",tr("练审题与论证"),"tasks")),"","target");
+      sideLinks(action("fullWriting",localise("去听写全部 321 项","Open all 321 items"))+offer(tr("高频拼写"),writing.cues.slice(0,33).map((_,i)=>"v:"+i),tr("听写高频拼写"))+action("view",tr("练 38 个软模板"),"stems")+action("view",tr("练审题与论证"),"tasks")),"","target");
     h+=library(writing.cards.map((r,i)=>{
       const key="r:"+i;
       return {key,type:r.type,n:r.n,status:statusOf(key),search:[r.n,r.wrong,r.right,r.context,r.tip].join(" "),
         draw:()=>rowItem(key,tr(r.n)+" · "+tr(r.type),safe(tr(r.wrong)),safe(r.context),archiveLink("write#"+r.n,tr("原稿")))};
     }),{type:[tr("全部错因"),uniqOpts(writing.cards.map(r=>r.type))],n:[tr("全部作文"),uniqOpts(writing.cards.map(r=>r.n).sort())],status:statusChoices},tr("搜索错拼、正确表达或上下文"));
   }else if(mode==="audio"){
+    h+=writingAudioPage();
+  }else if(mode==="quick"){
     h+=box(tr("写作拼写与搭配听写"),playerPanel(writingPack,tr("英音男声 · 英文一遍，随后读中文"))+
       `<p>${tr("33 个拼写目标在原卡库中各出现至少两次，in spite 扩成 in spite of。另选 17 组重点搭配和句型。重复按纠错卡统计，同篇不同错拼可能分别计数。11 月专项包单列，不重复加入频次。")}</p>`+
       sideLinks(resource(9,tr("听写答案"))+offer(tr("写作听写"),writingPack.items.map(t=>"v:"+t.id),tr("按音频顺序听写全部"),"link",50,true)),
@@ -148,7 +150,7 @@ function writingPage(){
     h+=box(tr("从任意一天开始 · 写作 20 天"),`<p>${tr("沿用原学习包里的任务顺序。日期按练习日显示，原考前安排可下载查看。")}</p>`+
       writing.daily.map((d,i)=>`<div class="dayLine"><b>Day ${two(i+1)}</b><div><b>${safe(tr(d.theme))}</b><p>${safe(tr(d.task))}</p></div>${action("view",tr("专项练习"),"tasks")}</div>`).join(""));
   }
-  return h+sideLinks(resource(8,tr("完整写作学习包 · 模拟题、答案与素材"))+resource(9,tr("听写文本"))+archiveLink("write",tr("44 篇作文复盘")));
+  return h+sideLinks(resource(8,tr("完整写作学习包 · 模拟题、答案与素材"))+resource(mode==="quick"?9:19,tr("听写文本")+(mode==="quick"?" · 50":" · 321"))+archiveLink("write",tr("44 篇作文复盘")));
 }
 function readingGuidance(relation){
   if(["辨析对照","纠错＋辨析对照","题文相反","反向表达"].includes(relation))return "Find the change in meaning. Check negation, limits and the direction of the comparison.";

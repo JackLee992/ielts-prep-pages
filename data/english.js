@@ -41,6 +41,9 @@ const taskGuidance = [
   "Explain each step between the proposed action and the intended change."
 ];
 const englishText = {
+  "精选短语": "Extra phrases",
+  "写作全量听写": "Full writing dictation",
+  "精选 50 项": "Selected 50",
   "首页": "Home",
   "听力": "Listening",
   "阅读": "Reading",

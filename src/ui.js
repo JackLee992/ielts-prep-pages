@@ -122,6 +122,7 @@ function refresh() {
   );
 }
 function render(reset = false) {
+  Shadow.dispose();
   refresh();
   $("#tip").hidden = true;
   $("#nav").innerHTML =
@@ -133,8 +134,8 @@ function render(reset = false) {
         btn(
           "tab",
           tr(t),
-          k === (["errors","words"].includes(tab) ? "home" : tab) ? "sel" : "",
-          'data-tab="' + k + '"' + (k === (["errors","words"].includes(tab) ? "home" : tab) ? ' aria-current="page"' : ""),
+          k === (["errors","words","shadow"].includes(tab) ? "home" : tab) ? "sel" : "",
+          'data-tab="' + k + '"' + (k === (["errors","words","shadow"].includes(tab) ? "home" : tab) ? ' aria-current="page"' : ""),
         ),
       )
       .join("") +
@@ -143,6 +144,12 @@ function render(reset = false) {
     btn("newEntry", icon("plus", 20) + tr("记录练习"), "primary") +
     "</div>";
   updateStudy();
+  if (tab==="shadow") {
+    $("#main").innerHTML=intro(localise("点听与影子跟读","Listening and shadowing"),localise("第一遍只听原音，第二遍跟读，最后核对漏词。","Listen first. Shadow on the second pass, then check the gaps."))+digitLinks()+'<div id="shadow"></div>';
+    Shadow.mount($("#shadow"),english);
+    if(reset)window.scrollTo({top:0,behavior:"instant"});
+    return;
+  }
   if (["start", "words", "oral", "writing", "reading"].includes(tab)) {
     $("#main").innerHTML = tab === "start" ? overview() : tab === "words" ? wordPage() : tab === "writing" ? writingPage() : tab === "reading" ? readingPage() : oralPage();
     updatePlayButtons();

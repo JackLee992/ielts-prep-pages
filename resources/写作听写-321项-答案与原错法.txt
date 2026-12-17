@@ -1,0 +1,646 @@
+写作纠错听写  /  321 项
+英文一遍，紧接中文。时间向下取整到秒。原错法只出现在对照表中。
+W01–W44 对应写作原卡，A/B 为 11 月专项，精选为原 50 项中的补充短语。
+
+001   00:00   glad    高兴的
+                 W30 gald
+002   00:02   my travel plans fell through    我的旅行计划泡汤了
+                 W24 my trip was entirely vanished
+003   00:08   veterans    退伍军人，复数
+                 W14 veterains
+004   00:11   They may not be able to remember much after their trip    旅行结束后，他们可能记不住多少东西
+                 A4 They may not able to remeber anything after their trip
+005   00:20   will come back to their hometown    将回到他们的家乡
+                 W26 will comeback to their hometown
+006   00:26   unpleasant    令人不快的
+                 W24 unplesant
+007   00:29   they should be aware    他们应该意识到
+                 W21 they should aware
+008   00:33   examination    考试
+                 W01 examnation
+009   00:35   eager    渴望的
+                 W44 eagger
+010   00:38   consider allowing me    考虑允许我
+                 A1 consider to allow me
+011   00:42   activities    活动，复数
+                 W33 activies  /  W36 activites
+012   00:45   make our work more efficient    提高我们的工作效率
+                 W32 make our work more efficiency
+013   00:50   worst    最差的
+                 W42 most bad
+014   00:53   opening    开幕，开业
+                 W40 openning
+015   00:56   painstakingly    煞费苦心地
+                 W17 paintakingly
+016   00:59   street    街道
+                 W40 streat
+017   01:02   beginning    开始，开端
+                 W06 begining
+018   01:05   for you to carry    供你携带
+                 W15 for you carry
+019   01:08   participated in much of the work    参与了其中大部分工作
+                 W13 participated lots of work
+020   01:14   customers    顾客，复数
+                 W11 cusmters  /  W40 custmers
+021   01:17   we met last time    我们上一次见面
+                 W36 we meet last time
+022   01:21   a lot of trouble    许多麻烦
+                 W42 a lot trouble
+023   01:25   generally    通常来说
+                 W04 generaly
+024   01:28   moment    时刻
+                 W42 monment
+025   01:30   advertisement    广告，单数
+                 W44 advertisment
+026   01:33   changing    正在变化
+                 W41 chaning
+027   01:36   cooperate with each other much more closely    彼此更加紧密地合作
+                 W27 cooperate with each other much closely
+028   01:43   on the left    在左边
+                 W34 on left sides
+029   01:47   useful    有用的
+                 W41 usefull
+030   01:49   they can buy fewer unnecessary clothes    他们可以少买一些不必要的衣服
+                 A20 they can have less necessary clothes
+031   01:57   I would be capable of organising English training within our department    我能够在我们部门内组织英语培训
+                 A2 I would be capable to organize English learning insdie our department.
+032   02:07   Chinese    中文，中国的
+                 W22 Chinse
+033   02:11   totally    完全地
+                 W15 tatally
+034   02:13   Japan has few public rubbish bins    日本的公共垃圾桶很少
+                 W34 Japan have rare public grabige bins
+035   02:19   recently    最近
+                 W28 rently
+036   02:22   I believe this is a positive development    我认为这是一个积极的变化
+                 W02 I believe this a positive development
+037   02:29   all of my furniture was moved    我的所有家具都被搬走了
+                 W18 all of my furniture were moved  /  A8 all of my furniture were moved
+038   02:36   similar    相似的
+                 W14 similiar  /  W24 similiar
+039   02:38   learned to play the piano    学过弹钢琴
+                 W37 learned playing piano
+040   02:43   extreme    极端的
+                 W26 extrem
+041   02:46   luckily    幸运的是
+                 W34 Luckly
+042   02:49   fulfilled    已经实现或履行
+                 W17 fulfiled  /  B10 fulfiled
+043   02:52   company    公司，单数
+                 W43 comany
+044   02:55   occasions    场合，复数
+                 W31 occations
+045   02:58   reduce the number of clothes they buy    减少他们购买的衣服数量
+                 W19 reduce their the count of clothes purchasing  /  A19 reduce their the count of clothes purchasing
+046   03:05   Local products have improved in quality    本地产品的质量已经提高
+                 W10 Local products has improved the quality
+047   03:13   extremely    极其
+                 W09 extremelly  /  W10 extremelly  /  B1 extremelly
+048   03:15   repetitive    重复的，单调的
+                 W32 repetative
+049   03:18   nothing was damaged    没有任何东西受损
+                 W43 nothing get harmed
+050   03:23   fantasized    曾经幻想
+                 W12 fatasized
+051   03:26   private    私人的
+                 W39 privay
+052   03:29   worldview    世界观
+                 W20 wordview
+053   03:31   controlled    受到控制的
+                 W38 controled
+054   03:34   undoubtedly    毫无疑问
+                 W08 undoubtely  /  W40 undoubtly
+055   03:37   beautiful    美丽的
+                 W39 beautful
+056   03:40   losing    正在失去或减掉
+                 W02 lossing
+057   03:43   accommodation    住宿
+                 W03 accomendation
+058   03:46   whisper    低声说
+                 W44 wisper
+059   03:48   I was told that    有人告诉我
+                 W24 I was told me that
+060   03:52   solve    解决
+                 W35 slove
+061   03:55   benefits    好处，复数
+                 W27 benifits
+062   03:58   celebrities    名人，复数
+                 W42 celeberties
+063   04:01   hidden    隐藏的
+                 W35 hiden  /  W44 hiden
+064   04:03   it doesn't mean    这并不意味着
+                 W31 it doesn't means
+065   04:07   careful    小心的，仔细的
+                 W05 carefull
+066   04:10   There are various reasons    有各种各样的原因
+                 W29 There are various reason
+067   04:15   popular    受欢迎的
+                 W30 polular
+068   04:18   patient    有耐心的
+                 W43 pacient
+069   04:20   for me to work only    让我只工作
+                 W32 for me to only working
+070   04:25   there are so many reasons    原因有很多
+                 W33 there are so much reasons
+071   04:30   holiday    假期
+                 W26 holidy
+072   04:32   tourism    旅游业
+                 W33 tourisum  /  W35 touriom
+073   04:35   monthly    每月的
+                 W38 monly
+074   04:37   maximum    最大值
+                 W35 maxium
+075   04:40   family    家庭
+                 W35 familiy  /  W38 familiy
+076   04:42   province    省份
+                 W10 provience  /  W14 provence
+077   04:45   delivery    配送
+                 W23 delievery
+078   04:48   gorgeous    非常漂亮的
+                 W04 gogerous
+079   04:51   appearance    外貌，出现
+                 W14 apperance  /  B5 apperance
+080   04:54   If you had checked the weather forecast in advance, the damage could have been prevented with proper preparation    如果你提前查过天气预报，做好准备本可以避免损失
+                 A18 If you were to check weather forecast in advance, it could be prevented with well preparation.
+081   05:08   certain    某些，特定的
+                 W02 ceraint
+082   05:11   Osaka    大阪
+                 W34 Osaca
+083   05:13   at a lower price than comparable foreign models    价格低于同类外国型号
+                 W10 with a lower price comparing to foreign brands
+084   05:21   efficiently    高效地
+                 W10 effeciently  /  B3 effeciently
+085   05:24   celebration gala on TV    电视上的庆典晚会
+                 W26 celibration gaza on TV
+086   05:28   children    孩子们
+                 W37 childern
+087   05:31   If they spent the whole trip taking pictures, they would not be able to enjoy it fully    如果他们整个旅程都在拍照，就无法充分享受旅行
+                 A3 If they were to taking pictures all the time, they could not purely enjoy their trip.
+088   05:43   pay attention to    注意
+                 精选 36
+089   05:46   focusing    正在专注于
+                 W12 foucing
+090   05:50   an unavoidable setback    一次无法避免的挫折
+                 W35 a unresistant missery
+091   05:54   furthermore    此外，而且
+                 W20 Futuremore
+092   05:58   a celebration    一场庆祝活动
+                 W16 an celebration event
+093   06:01   corporations    企业，复数
+                 W27 coperations  /  W27 corperations
+094   06:05   preparing    正在准备
+                 W28 prepariing
+095   06:07   with    和，带有
+                 W06 wtih
+096   06:10   vinegar    醋
+                 W30 vinger
+097   06:12   to make them look younger    为了让他们看起来更年轻
+                 W14 to makes them looks younger
+098   06:19   you can get used to it    你可以习惯它
+                 W05 you can used to it
+099   06:24   consideration    考虑
+                 W35 conderation
+100   06:26   themselves    他们自己
+                 W31 themsleves
+101   06:29   acupuncture    针灸
+                 W34 acuponcture
+102   06:32   known    已知的，知名的
+                 W33 kown
+103   06:35   energetic    精力充沛的
+                 W14 energic
+104   06:38   pursuit    追求
+                 W14 pursuite
+105   06:41   they can get very little information    他们能获得的信息很少
+                 W04 there is only very few information can they get
+106   06:47   as a software engineer    作为一名软件工程师
+                 W20 as an software engineer
+107   06:52   people to hire others    人们雇用他人
+                 W31 people to hiring others
+108   06:56   guidance    指导
+                 W07 gudiance
+109   06:59   pandemic    大流行病
+                 W06 pandamic  /  W35 pandamic
+110   07:01   an orderly person    一个有条理的人
+                 W09 a orderly person
+111   07:06   without looking for    没有去寻找
+                 W09 without seeking for
+112   07:10   excellent    出色的
+                 W01 excerlent
+113   07:12   when you arrive in Japan    当你抵达日本时
+                 A14 when you arrived Japan
+114   07:17   despite the various reasons    尽管有各种原因
+                 A6 despite of the various reason
+115   07:22   privacy    隐私
+                 W21 pravicy
+116   07:25   There are also some aspects that should be improved    还有一些方面应该改进
+                 A12 there are also some aspects should be improved
+117   07:33   delivered    已送达
+                 W10 delievered  /  B2 delievered
+118   07:36   compulsion    强迫，强烈冲动
+                 W25 complusion
+119   07:39   from the government    来自政府
+                 W15 from government
+120   07:43   postpone    推迟
+                 W28 poststone
+121   07:46   calligraphy    书法
+                 W22 caligaphy
+122   07:48   secondly    其次
+                 W08 Seconly  /  W23 Seconly
+123   07:51   some of my books    我的一些书
+                 A9 some my books
+124   07:54   this kind of business    这种企业
+                 W35 these kind of business
+125   07:58   drawbacks    弊端，复数
+                 W35 drabacks
+126   08:01   institution    机构
+                 W06 instidution
+127   08:04   apartment    公寓
+                 W09 apartent
+128   08:07   possibility    可能性
+                 W06 posibility  /  W35 possibibility
+129   08:10   functional    功能性的
+                 W42 functiona
+130   08:13   corporation    公司，企业
+                 W35 corperation
+131   08:16   also    也，同样
+                 W14 alos
+132   08:18   everyone is glad    每个人都很高兴
+                 W41 everyone are glad
+133   08:23   their phone numbers    他们的电话号码
+                 W36 there phone numbers
+134   08:27   disadvantages    缺点，复数
+                 W35 disdavants
+135   08:30   headquarters    总部
+                 W03 headquater
+136   08:33   domestically    在国内
+                 W39 domesticly
+137   08:35   underneath    在下方
+                 W23 undernieze
+138   08:38   these phenomena    这些现象
+                 W21 these phenomenon
+139   08:41   department    部门
+                 W20 deparment
+140   08:44   book a flight    预订航班
+                 W01 book a fight
+141   08:47   beginners    初学者，复数
+                 W07 beginers
+142   08:51   cannot be replaced    无法被取代
+                 W08 can not to replaced
+143   08:54   changeable    多变的
+                 W23 changable
+144   08:57   During these two years    在这两年期间
+                 W20 During this two years
+145   09:01   are not capable of using them    没有能力使用它们
+                 W08 are not capable to use them
+146   09:07   which is surrounded by restaurants and other entertainment venues    周围有餐馆和其他娱乐场所
+                 A11 which surounds by lots of other entertainment activities
+147   09:16   several    几个
+                 W23 serveral
+148   09:18   broaden    拓宽
+                 W05 broden
+149   09:21   allow me to stay for an extra month    允许我多住一个月
+                 W28 allow me to an extra month
+150   09:27   misery    痛苦，悲惨
+                 W35 missery
+151   09:30   convenience    便利
+                 W31 convience
+152   09:32   public    公众，公共的
+                 W42 pulic
+153   09:35   superintelligence    超级智能
+                 W23 supper intelligence
+154   09:39   private coaches    私人教练，复数
+                 W02 private couches
+155   09:43   because they do not pay attention to the places they visit    因为他们没有留意自己去过的地方
+                 A5 because they not pay attention on their visiting
+156   09:51   potential    潜力，潜在的
+                 W02 protential
+157   09:55   diehard    铁杆的，忠实的
+                 W40 deadhard
+158   09:59   tremendous    巨大的，惊人的
+                 W17 tromandous
+159   10:02   when people take buses    当人们乘坐公交车时
+                 W44 when people taking buses
+160   10:07   surrounds    环绕，第三人称单数
+                 W13 surounds
+161   10:11   pedestrian    行人
+                 W13 pedestrain
+162   10:13   which is surrounded by    它被周围的事物环绕
+                 W13 which surounds by
+163   10:18   garbage    垃圾
+                 W15 grabage  /  W34 grabige
+164   10:21   an efficient way    一种高效的方法
+                 W25 a efficient way
+165   10:25   traffic rule    交通规则，单数
+                 W05 traffic role
+166   10:29   take up a musical instrument as a hobby    把学一种乐器当作爱好
+                 W17 take playing instrument as a hobby
+167   10:36   it has given    它已经给予
+                 W39 it have given
+168   10:39   opportunities    机会，复数
+                 W37 opportunites
+169   10:42   invaluable    极宝贵的
+                 W28 invaluale
+170   10:45   acknowledge    承认，确认
+                 W34 acknowlege
+171   10:48   paying more attention to taking selfies    把更多注意力放在自拍上
+                 W12 paying more attention on taking selfies
+172   10:55   courses    课程，复数
+                 W03 cources
+173   10:58   because    因为
+                 W05 beacase  /  W06 beacuse  /  W06 beacues  /  W10 beacuse
+174   11:00   tickets    票，复数
+                 W26 tickts
+175   11:03   be capable of    有能力
+                 精选 37
+176   11:06   Your appearance would attract many of your fans    你的出席会吸引许多粉丝
+                 A16 your show up will definitely attract a great deal of die-hard fans
+177   11:13   economy    经济
+                 W29 enonomy  /  W39 econmony
+178   11:16   industry    行业
+                 W23 industy
+179   11:18   although some hobbies require a great deal of time and money    虽然有些爱好需要大量的时间和金钱
+                 A7 despite lots of money and time should be invested
+180   11:29   quick    迅速的
+                 W04 qucik
+181   11:31   easier    更容易的
+                 W34 eaiser
+182   11:34   getting    正在获得，正在变得
+                 W23 geting
+183   11:37   definitely    肯定地
+                 W10 definetelly  /  W31 definitally  /  W32 definitelly  /  W43 definitelly  /  B4 definetelly
+184   11:39   having a hobby needs    拥有一项爱好需要
+                 W17 having a hobby need
+185   11:44   I have not been in touch with some of our friends in recent years    近年来我没有和我们的一些朋友保持联系
+                 A13 I have not be in touch with some of our friends recent years
+186   11:54   quite efficient    相当高效
+                 W04 quiet efficient
+187   11:57   already    已经
+                 W28 alread
+188   12:00   This dish uses fresh local fish    这道菜使用本地的新鲜鱼肉
+                 W30 This use local fresh fishes
+189   12:07   English    英语
+                 W11 Enlgish
+190   12:10   don't hesitate    不要犹豫
+                 W26 don't be hesitate
+191   12:13   requirement    要求，单数
+                 W33 requirment
+192   12:16   recommend    推荐
+                 W07 recommond  /  W28 remmend
+193   12:19   reduce my working hours    减少我的工时
+                 W11 deduce my working hours
+194   12:23   which is considered    它被认为是
+                 W22 which is considers
+195   12:27   in spite of    尽管
+                 W04 Inspite  /  W17 inspite
+196   12:30   it even leads to    它甚至导致
+                 W25 it even lead to
+197   12:33   general    一般的，普遍的
+                 W04 genral
+198   12:37   travelling    旅行，动名词
+                 W33 travaling
+199   12:40   my    我的
+                 W10 imy
+200   12:42   software    软件
+                 W20 softeware
+201   12:45   example    例子
+                 W35 exaple
+202   12:47   products which are produced domestically    在国内生产的产品
+                 W39 products which produced domesticly
+203   12:53   transportation    交通运输
+                 W29 transportion
+204   12:57   workers can gain    工人们能够获得
+                 W27 workers can gains
+205   13:01   an English language course    一门英语课程
+                 W11 a English learning bootcamp
+206   13:06   train    训练，火车
+                 W24 trian
+207   13:09   remember    记得
+                 W12 remeber
+208   13:11   consider allowing    考虑允许
+                 W11 consider to allow
+209   13:15   countries    国家，复数
+                 W35 countires
+210   13:18   dramatically    急剧地
+                 W39 dramaticly
+211   13:20   occurred    发生了
+                 W43 occured
+212   13:23   consider booking    考虑预订
+                 W18 consider to book
+213   13:26   fields    领域，复数
+                 W21 fileds
+214   13:30   schedule    日程安排
+                 W05 shcedule
+215   13:32   pictures    照片，复数
+                 W12 picutures
+216   13:36   circle    圈子，圆圈
+                 W29 cirle
+217   13:38   inconvenience    不便
+                 W11 unconvience  /  B7 unconvience
+218   13:42   wasting their time    浪费他们的时间
+                 W12 wasting there time  /  W12 wasting there time
+219   13:46   disappointed    感到失望的
+                 W24 dispointed
+220   13:49   consist only of    仅由某些部分组成
+                 W06 are only consist of
+221   13:54   alternative    替代方案
+                 W23 althernative
+222   13:57   especially    尤其
+                 W07 Especailly  /  W40 expecially
+223   14:00   a ten-year reunion    一次十周年聚会
+                 W16 a 10 years celebration
+224   14:03   institutions    机构，复数
+                 W27 instidutions
+225   14:07   exist    存在，动词原形
+                 W39 exsit
+226   14:11   commercial    商业的
+                 W44 comercial
+227   14:14   places    地点，复数
+                 W33 palces
+228   14:16   firstly    首先
+                 W17 Fisrtly  /  W24 Fisrtly  /  W32 Fisrtly
+229   14:19   make ends meet    维持收支平衡
+                 W23 make their ends meet
+230   14:23   a six-month contract    一份为期六个月的合同
+                 W28 a contract six month
+231   14:28   matter    事情，要紧
+                 W26 mather
+232   14:31   sufficient    充足的
+                 W25 surficient
+233   14:34   positive    积极的
+                 W33 positve
+234   14:36   Those who train by themselves    那些独自训练的人
+                 W02 Those who training by themselves
+235   14:42   capital    资金，资本
+                 W35 captial
+236   14:45   I appreciate the guidance you have given me    我很感谢你给我的指导
+                 W41 I appreciate that the instructions you have given me
+237   14:51   to its members    向它的成员
+                 W06 to it members
+238   14:54   a full refund    全额退款
+                 W24 a full refound
+239   14:58   one of his best friends    他最好的朋友之一
+                 W01 one of the best friends of him
+240   15:03   exercise    锻炼
+                 W02 excercise  /  W02 excerise  /  W02 excerse  /  W27 excercise
+241   15:06   celebration    庆祝
+                 W26 celibration
+242   15:09   may not be able to    可能无法
+                 精选 39
+243   15:13   suggest that you learn    建议你学习
+                 W07 suggest you to learn
+244   15:17   algorithm    算法
+                 W20 algorithom
+245   15:20   express my willingness to attend    表明我愿意出席
+                 W30 express my willing to attend
+246   15:25   more than one job    不止一份工作
+                 W23 more than one jobs
+247   15:29   contributed    作出了贡献
+                 W37 contrituted
+248   15:32   issues    问题，复数
+                 W31 isssues
+249   15:35   giant    巨大的，巨人
+                 W35 gaint
+250   15:39   theatre    剧院
+                 W40 theartre
+251   15:41   profound    深刻的
+                 W04 profund
+252   15:44   some training courses in management    一些管理培训课程
+                 W03 some training cources of management
+253   15:50   annually    每年
+                 W26 annuelly
+254   15:52   rather    相当，宁愿
+                 W27 ranther
+255   15:56   inside    在里面
+                 W11 insdie
+256   15:58   karaoke    伴奏唱歌，卡拉OK
+                 W36 Karaoka
+257   16:02   it suddenly started to rain    突然开始下雨了
+                 W43 there was a suddenly rain occured
+258   16:07   have a successful business    拥有一家成功的企业
+                 W40 have a success business
+259   16:12   buy a bunch of clothes    买一大堆衣服
+                 W19 buy bunch of clothes
+260   16:17   excessive    过度的
+                 W38 essisive  /  W42 exssive
+261   16:20   locally produced goods    本地生产的商品
+                 W29 local producted goods
+262   16:24   college graduation    大学毕业
+                 W36 colleague graduation
+263   16:28   existed    曾经存在
+                 W39 exsited
+264   16:31   are interested in or even addicted to playing    对玩某样东西感兴趣，甚至上瘾
+                 W22 are interest or even addicted in playing
+265   16:40   ingredients    食材，复数
+                 W30 ingredents
+266   16:43   sincerely    真诚地
+                 W32 Sciencerely  /  W41 scincerely
+267   16:46   thousand    一千
+                 W17 thounsand  /  W29 thound  /  B8 thounsand
+268   16:48   enemies    敌人，复数
+                 W35 enermies
+269   16:51   appearances    外貌，复数
+                 W04 apperances
+270   16:54   safety    安全
+                 W42 safy
+271   16:57   all walks of life    各行各业
+                 W37 all walks fo people
+272   17:00   improve    改善
+                 W32 imrove
+273   17:03   these posts attract    这些帖子吸引
+                 W33 these posts attracts
+274   17:07   first    第一
+                 W04 fisrt
+275   17:10   authorization    授权，许可
+                 W39 autherization
+276   17:13   I need your assistance    我需要你的帮助
+                 A17 I need your assistant
+277   17:17   possibilities    可能性，复数
+                 W27 possibilites
+278   17:20   companies    公司，复数
+                 W06 comanies  /  W35 compaies
+279   17:23   combined    结合起来的
+                 W38 conbined
+280   17:26   style    风格，方式
+                 W02 sytle
+281   17:29   believe    相信
+                 W32 belive
+282   17:32   result    结果
+                 W25 reuslt
+283   17:34   reduce the number of    减少数量
+                 精选 40
+284   17:38   platform    平台
+                 W41 plantfom
+285   17:40   which is about to open    即将开业的
+                 W40 which going to open
+286   17:45   influential    有影响力的
+                 W21 influencial
+287   17:48   one of the most important reasons    最重要的原因之一
+                 W44 one of the most important reason
+288   17:54   possible    可能的
+                 W08 possiable  /  W16 possiable  /  W23 possiable  /  B9 possiable
+289   17:56   could lead to    可能导致
+                 A15 could led to
+290   18:00   although    虽然
+                 W21 Althought  /  W39 Altough
+291   18:02   violence    暴力
+                 W42 violiance
+292   18:04   how to breathe    如何呼吸
+                 W07 how to breath
+293   18:08   fridge    冰箱
+                 W28 frige
+294   18:10   looking younger enables people to appear more energetic    看起来更年轻能让人显得更有活力
+                 W14 looking younger enable people looks more energic  /  A10 looking younger enable people looks more energic
+295   18:19   immediately    立刻
+                 W15 imediately  /  B6 imediately
+296   18:21   huge    巨大的
+                 W21 hugh  /  W42 hugh
+297   18:24   being    存在，处于某种状态
+                 W22 beeing
+298   18:28   always liked getting everyone together    一直喜欢把大家聚到一起
+                 W01 was always like to gather together
+299   18:34   relatively    相对地
+                 W35 realatively
+300   18:37   duties    职责，复数
+                 W31 dutis
+301   18:40   hospital    医院
+                 W09 hostipal
+302   18:42   surveillance    监控
+                 W21 survilliance  /  W42 servaliance
+303   18:45   As society develops    随着社会发展
+                 W38 As the society development
+304   18:49   triple    三倍的
+                 W23 tripple
+305   18:52   crowds of people    成群的人
+                 W40 horse of people
+306   18:55   our lives    我们的生活
+                 W38 our lifes
+307   18:59   responsibilities    责任，复数
+                 W31 responsibiliies
+308   19:02   advertisements    广告，复数
+                 W38 adversiments
+309   19:05   restaurants    餐馆，复数
+                 W30 resturants
+310   19:08   rubbish    垃圾
+                 W05 garbages
+311   19:11   favourite    最喜欢的
+                 W04 favorate
+312   19:14   privilege    特权，荣幸
+                 W27 previllege
+313   19:17   I would appreciate it if I could    如果我能这样做，我将不胜感激
+                 W03 I would appreciate if I can
+314   19:24   youngsters    年轻人，复数
+                 W14 yougsters  /  W22 younsters
+315   19:28   deserves    值得，第三人称单数
+                 W30 deseves
+316   19:32   reasonable    合理的
+                 W24 resonable  /  W29 reasonal
+317   19:34   may contain    可能包含
+                 W04 may contains
+318   19:38   people    人们
+                 W31 peple  /  W33 peple
+319   19:40   higher    更高的
+                 W27 higer
+320   19:42   appreciate    感激，欣赏
+                 W43 apreciate
+321   19:46   bankrupt    破产的
+                 W06 bankroupt
