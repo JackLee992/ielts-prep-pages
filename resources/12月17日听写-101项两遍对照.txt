@@ -1,0 +1,149 @@
+2026 年 12 月 17 日｜101 项乱序复练 · 两遍对照
+
+827 项总表
+首轮全卷 726/827，87.8%。
+沿用未重测的 726 项，首次复练后为 810/827（97.9%），第二次复练后为 808/827（97.7%），较首轮增加 82 项，即 9.9 个百分点。
+严格按题号，第二次复练后为 804/827（97.2%）。合并结果仅反映各词最近一次作答，未对 827 项整套重新测验。
+两次复练至少一次写对 90 项，对应累计覆盖 816/827（98.7%）。含 8 项回错，不代表目前的正确率。
+
+101 项同卷复练
+第一遍 84/101（83.2%），有 3 项推定未写。第二遍 101 项全部作答，对齐换序后 82/101（81.2%）。
+原顺序得分 78/101（77.2%）。第 11、12 项 irrigation / position 及第 89、90 项 opening / bike 交换了顺序，4 个词拼写正确。neighbour 是 neighbor 的正确英式拼法。
+保持正确 76 项，改对 6 项，连续错漏 11 项，回错 8 项。
+第一遍未写的 seal 与 lunch 已写对，machinery 本次写成 machineary。
+两次写成相同错误的 5 项为 square、bonus、planning、lecturer、prize。
+
+连续错漏　第一遍 → 第二遍 → 正确拼写
+002   00:03   machanique → machniom → mechanism　机制　保留 mech、an、ism，按 mech-an-ism 分段写。
+010   00:28   cacet → castle → cassette　盒式磁带　听清 cassette 的末尾 /et/。castle 是城堡，这里是盒式磁带，双 s 双 t。
+016   00:46   squire → squire → square　广场　广场写 square。squire 是另一个词，注意 qua。
+031   01:32   comisson → conmission → commission　佣金　佣金分成 co + mm + i + ss + ion，两处双写。
+042   02:03   bouns → bouns → bonus　奖金　按 bo + nus 顺序写，n 在 u 前面。
+051   02:31   — → machineary → machinery　机械设备　machine 去掉 e 再加 -ery，写成 machinery。
+052   02:35   solder → solider → soldier　士兵　sold + ier。先写 d，再写 i。
+069   03:27   planing → planing → planning　规划，计划　plan + n + ing，双写 n。planing 指用刨子刨平等。
+087   04:22   lecture → lecture → lecturer　讲师　lecture 是讲座，lecturer 才是讲师。留意最后一个 r。
+091   04:33   settllite → settilete → satellite　卫星　sat + ell + ite，一个 t，双写 l。
+093   04:39   price → price → prize　奖品　prize /z/ 是奖品，price /s/ 是价格。
+
+回错　第一遍 → 第二遍 → 正确拼写
+009   00:25   mountain → mountoin → mountain　高山　词尾是 -tain，mount + ain。
+024   01:09   contaminant → contanimate → contaminant　污染物　污染物以 -ant 结尾。contaminate 是动词，contaminant 是名词。
+034   01:41   objective → objected → objective　目标　objective 这里是名词「目标」。objected 是动词过去式。
+040   01:58   swimming → swiming → swimming　游泳　swim 加 -ing，末尾 m 要双写。
+046   02:16   maintenance → maintance → maintenance　维护，保养　main + ten + ance，别漏掉中间的 en。
+068   03:23   relaxation → relaxiation → relaxation　放松　relax + ation，x 和 a 之间没有 i。
+073   03:39   learner → learning → learner　学习者　learner 以 -er 表示人，learning 表示学习。
+098   04:55   workshop → worlshop → workshop　工作坊　work + shop，第一段落笔检查 k。
+
+改对　第一遍 → 第二遍 → 正确拼写
+020   00:59   — → seal → seal　海豹　
+035   01:44   — → lunch → lunch　午餐　
+036   01:46   cost → coast → coast　海岸　
+037   01:49   flour → floor → floor　楼层　
+054   02:41   psycho → psychology → psychology　心理学　
+055   02:44   package → packaging → packaging　包装　
+
+逐项核对
+复练号	原题号	原卷作答	复练第一遍	复练第二遍原顺序	第二遍对齐后	标准拼写	释义	变化
+1	341	tallent	talent	talent	talent	talent	天赋	保持正确
+2	252	mechnisam	machanique	machniom	machniom	mechanism	机制	连续错漏
+3	415	invironment	environment	environment	environment	environment	环境	保持正确
+4	238	—	booklet	booklet	booklet	booklet	小册子	保持正确
+5	171	dispaly	display	display	display	display	展示	保持正确
+6	583	—	security	security	security	security	安全，安保	保持正确
+7	224	carcle	castle	castle	castle	castle	城堡	保持正确
+8	262	transport	transportation	transportation	transportation	transportation	运输	保持正确
+9	136	mountatin	mountain	mountoin	mountoin	mountain	高山	回错
+10	478	cacet	cacet	castle	castle	cassette	盒式磁带	连续错漏
+11	766	irragation	irrigation	position	irrigation	irrigation	灌溉	保持正确（换序）
+12	303	postion	position	irrigation	position	position	位置，职位	保持正确（换序）
+13	156	cloth	clothes	clothes	clothes	clothes	衣服	保持正确
+14	213	truk	truck	truck	truck	truck	卡车	保持正确
+15	417	—	wood	wood	wood	wood	木材	保持正确
+16	155	squre	squire	squire	squire	square	广场	连续错漏
+17	335	—	qualification	qualification	qualification	qualification	资格	保持正确
+18	332	villege	village	village	village	village	村庄	保持正确
+19	579	polution	pollution	pollution	pollution	pollution	污染	保持正确
+20	233	—	—	seal	seal	seal	海豹	改对
+21	263	—	knee	knee	knee	knee	膝盖	保持正确
+22	94	cilver	silver	silver	silver	silver	白银	保持正确
+23	397	fluding	flooding	flooding	flooding	flooding	洪水	保持正确
+24	732	contaminat	contaminant	contanimate	contanimate	contaminant	污染物	回错
+25	685	fower	flower	flower	flower	flower	花朵	保持正确
+26	643	—	passport	passport	passport	passport	护照	保持正确
+27	723	—	diet	diet	diet	diet	日常饮食	保持正确
+28	324	miearal	mineral	mineral	mineral	mineral	矿物质	保持正确
+29	217	laundary	laundry	laundry	laundry	laundry	洗衣，待洗的衣物	保持正确
+30	429	asssement	assessment	assessment	assessment	assessment	评估	保持正确
+31	297	commision	comisson	conmission	conmission	commission	佣金	连续错漏
+32	157	—	cinema	cinema	cinema	cinema	电影院	保持正确
+33	634	chocolote	chocolate	chocolate	chocolate	chocolate	巧克力	保持正确
+34	169	objectivie	objective	objected	objected	objective	目标	回错
+35	187	lanch	—	lunch	lunch	lunch	午餐	改对
+36	204	cost	cost	coast	coast	coast	海岸	改对
+37	737	flow	flour	floor	floor	floor	楼层	改对
+38	79	potention	attention	attention	attention	attention	注意力	保持正确
+39	333	—	contact	contact	contact	contact	联系	保持正确
+40	538	swiming	swimming	swiming	swiming	swimming	游泳	回错
+41	724	dese	disease	disease	disease	disease	疾病	保持正确
+42	597	bounus	bouns	bouns	bouns	bonus	奖金	连续错漏
+43	423	restaruant	restaurant	restaurant	restaurant	restaurant	餐厅	保持正确
+44	776	vocation	vacation	vacation	vacation	vacation	假期	保持正确
+45	392	mathematic	mathematics	mathematics	mathematics	mathematics	数学	保持正确
+46	648	mantainace	maintenance	maintance	maintance	maintenance	维护，保养	回错
+47	582	palacy	palace	palace	palace	palace	宫殿	保持正确
+48	814	empolyer	employer	employer	employer	employer	雇主	保持正确
+49	391	letreature	literature	literature	literature	literature	文学	保持正确
+50	247	evident	evidence	evidence	evidence	evidence	证据	保持正确
+51	216	machinary	—	machineary	machineary	machinery	机械设备	连续错漏
+52	231	sodor	solder	solider	solider	soldier	士兵	连续错漏
+53	774	flow	current	current	current	current	水流	保持正确
+54	647	psycology	psycho	psychology	psychology	psychology	心理学	改对
+55	431	packging	package	packaging	packaging	packaging	包装	改对
+56	772	cabban	cabin	cabin	cabin	cabin	小木屋	保持正确
+57	64	televesion	television	television	television	television	电视	保持正确
+58	405	nursy	nursery	nursery	nursery	nursery	托儿所	保持正确
+59	170	raninfal	rainfall	rainfall	rainfall	rainfall	降雨量	保持正确
+60	733	—	shade	shade	shade	shade	阴凉处	保持正确
+61	260	—	employee	employee	employee	employee	雇员	保持正确
+62	725	stoach	stomach	stomach	stomach	stomach	胃，腹部	保持正确
+63	668	suburt	suburb	suburb	suburb	suburb	郊区	保持正确
+64	738	—	account	account	account	account	账户	保持正确
+65	95	discreption	description	description	description	description	描述	保持正确
+66	488	neibor	neighbour	neighbour	neighbour	neighbor	邻居	保持正确
+67	642	petro	petrol	petrol	petrol	petrol	汽油	保持正确
+68	496	relaxabiton	relaxation	relaxiation	relaxiation	relaxation	放松	回错
+69	573	planing	planing	planing	planing	planning	规划，计划	连续错漏
+70	722	—	cable	cable	cable	cable	电缆	保持正确
+71	355	indredient	ingredient	ingredient	ingredient	ingredient	原料	保持正确
+72	286	huting	hunting	hunting	hunting	hunting	狩猎	保持正确
+73	745	learning	learner	learning	learning	learner	学习者	回错
+74	222	intertainment	entertainment	entertainment	entertainment	entertainment	娱乐	保持正确
+75	466	deline	decline	decline	decline	decline	下降，拒绝	保持正确
+76	719	conpetition	competition	competition	competition	competition	比赛，竞争	保持正确
+77	203	achievemtn	achievement	achievement	achievement	achievement	成就	保持正确
+78	572	—	road	road	road	road	道路	保持正确
+79	172	—	cook	cook	cook	cook	厨师	保持正确
+80	86	resposibility	responsibility	responsibility	responsibility	responsibility	责任，职责	保持正确
+81	718	shoper	shopper	shopper	shopper	shopper	购物者	保持正确
+82	481	salate	salad	salad	salad	salad	沙拉	保持正确
+83	594	—	map	map	map	map	地图	保持正确
+84	498	—	catering	catering	catering	catering	餐饮服务	保持正确
+85	756	sider	spider	spider	spider	spider	蜘蛛	保持正确
+86	165	galsses	glasses	glasses	glasses	glasses	眼镜	保持正确
+87	692	lecture	lecture	lecture	lecture	lecturer	讲师	连续错漏
+88	514	bareer	barrier	barrier	barrier	barrier	障碍	保持正确
+89	368	openning	opening	bike	opening	opening	开幕	保持正确（换序）
+90	403	bick	bike	opening	bike	bike	自行车	保持正确（换序）
+91	571	suttlite	settllite	settilete	settilete	satellite	卫星	连续错漏
+92	495	fog	frog	frog	frog	frog	青蛙	保持正确
+93	278	price	price	price	price	prize	奖品	连续错漏
+94	614	sport	sports	sports	sports	sports	体育运动	保持正确
+95	110	machnie	machine	machine	machine	machine	机器	保持正确
+96	162	sandwinch	sandwich	sandwich	sandwich	sandwich	三明治	保持正确
+97	302	marketting	marketing	marketing	marketing	marketing	市场营销	保持正确
+98	254	—	workshop	worlshop	worlshop	workshop	工作坊	回错
+99	611	summery	summary	summary	summary	summary	摘要，总结	保持正确
+100	763	sing	song	song	song	song	歌曲	保持正确
+101	491	flexbility	flexibility	flexibility	flexibility	flexibility	灵活性	保持正确

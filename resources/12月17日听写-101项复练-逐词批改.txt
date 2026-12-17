@@ -1,0 +1,129 @@
+2026 年 12 月 17 日｜101 项复练批改
+写对 84 项（83.2%），其余 17 项中有 8 项拼写、6 项辨词与词形、3 项推定未写。
+收到 98 项。按前后文对齐，第 20、35、51 项推定未写，neighbour 作为正确英式拼法。
+首轮 827 项里写对 726 项。本次仅复练错漏的 101 项，两次正确率不能直接比较。
+按首轮错因看，拼写改对 55/67，辨词与词形改对 11/15，未写补对 18/19。
+和第一次写成同一错词的 5 项为 cassette、coast、planning、lecturer、prize。
+
+复练号　时间　首轮原答 → 本轮作答 → 正确拼写　中文与提示
+002  00:03   mechnisam → machanique → mechanism　机制　按 mechan + ism 分段，结尾是 -ism。
+010  00:28   cacet → cacet → cassette　盒式磁带　记 ca + ss + e + tt + e，两处双写。
+016  00:46   squre → squire → square　广场　广场是 square，保留 qua，squire 是另一个词。
+020  00:59   — → — → seal　海豹　pollution 和 knee 中间是 seal，听到海豹就补上 ea。
+031  01:32   commision → comisson → commission　佣金　记 co + mm + i + ss + ion，双 m、双 s。
+035  01:44   lanch → — → lunch　午餐　objective 之后是 lunch，元音字母用 u。
+036  01:46   cost → cost → coast　海岸　coast 海岸有 oa，cost 表示费用。
+037  01:49   flow → flour → floor　楼层　floor 楼层有双 o，flour 是面粉。
+042  02:03   bounus → bouns → bonus　奖金　按 bo + nus 写，先 n 后 u。
+051  02:31   machinary → — → machinery　机械设备　evidence 后面是 machinery，尾部是 -ery。
+052  02:35   sodor → solder → soldier　士兵　士兵是 soldier，d 后有 i。solder 是焊料。
+054  02:41   psycology → psycho → psychology　心理学　把词写完整，psycho 后面还要接 logy。
+055  02:44   packging → package → packaging　包装　这里指包装材料，用 packaging，去掉 package 末尾的 e 再加 -ing。
+069  03:27   planing → planing → planning　规划，计划　plan 的最后一个 n 要双写，再加 -ing。planing 是另一个词。
+087  04:22   lecture → lecture → lecturer　讲师　lecture 是讲座，lecturer 才是讲师。
+091  04:33   suttlite → settllite → satellite　卫星　记 sat + ell + ite，一个 t 接双 l，末尾是 -ite。
+093  04:39   price → price → prize　奖品　prize 的尾音是 /z/，指奖品，price 的尾音是 /s/，指价格。
+
+逐项核对
+复练号	原题号	首轮作答	本轮作答	答案	释义	本轮结果
+1	341	tallent	talent	talent	天赋	正确
+2	252	mechnisam	machanique	mechanism	机制	拼写
+3	415	invironment	environment	environment	环境	正确
+4	238	—	booklet	booklet	小册子	正确
+5	171	dispaly	display	display	展示	正确
+6	583	—	security	security	安全，安保	正确
+7	224	carcle	castle	castle	城堡	正确
+8	262	transport	transportation	transportation	运输	正确
+9	136	mountatin	mountain	mountain	高山	正确
+10	478	cacet	cacet	cassette	盒式磁带	拼写
+11	766	irragation	irrigation	irrigation	灌溉	正确
+12	303	postion	position	position	位置，职位	正确
+13	156	cloth	clothes	clothes	衣服	正确
+14	213	truk	truck	truck	卡车	正确
+15	417	—	wood	wood	木材	正确
+16	155	squre	squire	square	广场	拼写
+17	335	—	qualification	qualification	资格	正确
+18	332	villege	village	village	村庄	正确
+19	579	polution	pollution	pollution	污染	正确
+20	233	—	—	seal	海豹	未写
+21	263	—	knee	knee	膝盖	正确
+22	94	cilver	silver	silver	白银	正确
+23	397	fluding	flooding	flooding	洪水	正确
+24	732	contaminat	contaminant	contaminant	污染物	正确
+25	685	fower	flower	flower	花朵	正确
+26	643	—	passport	passport	护照	正确
+27	723	—	diet	diet	日常饮食	正确
+28	324	miearal	mineral	mineral	矿物质	正确
+29	217	laundary	laundry	laundry	洗衣，待洗的衣物	正确
+30	429	asssement	assessment	assessment	评估	正确
+31	297	commision	comisson	commission	佣金	拼写
+32	157	—	cinema	cinema	电影院	正确
+33	634	chocolote	chocolate	chocolate	巧克力	正确
+34	169	objectivie	objective	objective	目标	正确
+35	187	lanch	—	lunch	午餐	未写
+36	204	cost	cost	coast	海岸	辨词／词形
+37	737	flow	flour	floor	楼层	辨词／词形
+38	79	potention	attention	attention	注意力	正确
+39	333	—	contact	contact	联系	正确
+40	538	swiming	swimming	swimming	游泳	正确
+41	724	dese	disease	disease	疾病	正确
+42	597	bounus	bouns	bonus	奖金	拼写
+43	423	restaruant	restaurant	restaurant	餐厅	正确
+44	776	vocation	vacation	vacation	假期	正确
+45	392	mathematic	mathematics	mathematics	数学	正确
+46	648	mantainace	maintenance	maintenance	维护，保养	正确
+47	582	palacy	palace	palace	宫殿	正确
+48	814	empolyer	employer	employer	雇主	正确
+49	391	letreature	literature	literature	文学	正确
+50	247	evident	evidence	evidence	证据	正确
+51	216	machinary	—	machinery	机械设备	未写
+52	231	sodor	solder	soldier	士兵	拼写
+53	774	flow	current	current	水流	正确
+54	647	psycology	psycho	psychology	心理学	辨词／词形
+55	431	packging	package	packaging	包装	辨词／词形
+56	772	cabban	cabin	cabin	小木屋	正确
+57	64	televesion	television	television	电视	正确
+58	405	nursy	nursery	nursery	托儿所	正确
+59	170	raninfal	rainfall	rainfall	降雨量	正确
+60	733	—	shade	shade	阴凉处	正确
+61	260	—	employee	employee	雇员	正确
+62	725	stoach	stomach	stomach	胃，腹部	正确
+63	668	suburt	suburb	suburb	郊区	正确
+64	738	—	account	account	账户	正确
+65	95	discreption	description	description	描述	正确
+66	488	neibor	neighbour	neighbor	邻居	正确
+67	642	petro	petrol	petrol	汽油	正确
+68	496	relaxabiton	relaxation	relaxation	放松	正确
+69	573	planing	planing	planning	规划，计划	拼写
+70	722	—	cable	cable	电缆	正确
+71	355	indredient	ingredient	ingredient	原料	正确
+72	286	huting	hunting	hunting	狩猎	正确
+73	745	learning	learner	learner	学习者	正确
+74	222	intertainment	entertainment	entertainment	娱乐	正确
+75	466	deline	decline	decline	下降，拒绝	正确
+76	719	conpetition	competition	competition	比赛，竞争	正确
+77	203	achievemtn	achievement	achievement	成就	正确
+78	572	—	road	road	道路	正确
+79	172	—	cook	cook	厨师	正确
+80	86	resposibility	responsibility	responsibility	责任，职责	正确
+81	718	shoper	shopper	shopper	购物者	正确
+82	481	salate	salad	salad	沙拉	正确
+83	594	—	map	map	地图	正确
+84	498	—	catering	catering	餐饮服务	正确
+85	756	sider	spider	spider	蜘蛛	正确
+86	165	galsses	glasses	glasses	眼镜	正确
+87	692	lecture	lecture	lecturer	讲师	辨词／词形
+88	514	bareer	barrier	barrier	障碍	正确
+89	368	openning	opening	opening	开幕	正确
+90	403	bick	bike	bike	自行车	正确
+91	571	suttlite	settllite	satellite	卫星	拼写
+92	495	fog	frog	frog	青蛙	正确
+93	278	price	price	prize	奖品	辨词／词形
+94	614	sport	sports	sports	体育运动	正确
+95	110	machnie	machine	machine	机器	正确
+96	162	sandwinch	sandwich	sandwich	三明治	正确
+97	302	marketting	marketing	marketing	市场营销	正确
+98	254	—	workshop	workshop	工作坊	正确
+99	611	summery	summary	summary	摘要，总结	正确
+100	763	sing	song	song	歌曲	正确
+101	491	flexbility	flexibility	flexibility	灵活性	正确

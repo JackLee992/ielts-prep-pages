@@ -1,0 +1,831 @@
+2026 年 12 月 17 日｜827 项机经名词 · 合并复练的总表
+原卷 726 / 827，最新逐词合并 808 / 827（97.7%）。首轮写对的 726 项未重测。复练中的两对相邻换序按单词对齐，原顺序见同卷对照表。
+
+原题号	答案	释义	首轮作答	复练一	复练二（对齐）	最新判断	数据来源
+001	style	风格，款式	style			正确	沿用首轮
+002	potato	土豆	potato			正确	沿用首轮
+003	vegetarian	素食者	vegetarian			正确	沿用首轮
+004	administrator	管理员，行政人员	administrator			正确	沿用首轮
+005	artist	艺术家	artist			正确	沿用首轮
+006	meat	肉类	meat			正确	沿用首轮
+007	table	桌子，表格	table			正确	沿用首轮
+008	clothing	服装	clothing			正确	沿用首轮
+009	snack	零食	snack			正确	沿用首轮
+010	dishwasher	洗碗机	dishwasher			正确	沿用首轮
+011	fruit	水果	fruit			正确	沿用首轮
+012	professional	专业的，专业人士	professional			正确	沿用首轮
+013	background	背景	background			正确	沿用首轮
+014	cash	现金	cash			正确	沿用首轮
+015	depth	深度	depth			正确	沿用首轮
+016	butterfly	蝴蝶	butterfly			正确	沿用首轮
+017	priority	优先事项	priority			正确	沿用首轮
+018	toilet	厕所	toilet			正确	沿用首轮
+019	branch	分支	branch			正确	沿用首轮
+020	software	软件	software			正确	沿用首轮
+021	conference	大会	conference			正确	沿用首轮
+022	oil	石油	oil			正确	沿用首轮
+023	disability	残障	disability			正确	沿用首轮
+024	address	地址	address			正确	沿用首轮
+025	washing	洗涤	washing			正确	沿用首轮
+026	refund	退款	refund			正确	沿用首轮
+027	distribution	分布	distribution			正确	沿用首轮
+028	location	地点	location			正确	沿用首轮
+029	hair	头发	hair			正确	沿用首轮
+030	department	部门	department			正确	沿用首轮
+031	representative	代表	representative			正确	沿用首轮
+032	powder	粉末	powder			正确	沿用首轮
+033	breakfast	早餐	breakfast			正确	沿用首轮
+034	teamwork	团队合作	teamwork			正确	沿用首轮
+035	product	产品	product			正确	沿用首轮
+036	analysis	分析	analysis			正确	沿用首轮
+037	offer	提供，提议	offer			正确	沿用首轮
+038	structure	结构	structure			正确	沿用首轮
+039	rock	岩石	rock			正确	沿用首轮
+040	increase	增长	increase			正确	沿用首轮
+041	booking	预订	booking			正确	沿用首轮
+042	newspaper	报纸	newspaper			正确	沿用首轮
+043	car	汽车	car			正确	沿用首轮
+044	speed	速度	speed			正确	沿用首轮
+045	children	孩子们	children			正确	沿用首轮
+046	property	房产	property			正确	沿用首轮
+047	tree	树木	tree			正确	沿用首轮
+048	gap	间隔	gap			正确	沿用首轮
+049	climbing	攀登，攀岩	climbing			正确	沿用首轮
+050	outline	提纲	outline			正确	沿用首轮
+051	knowledge	知识	knowledge			正确	沿用首轮
+052	traffic	交通	traffic			正确	沿用首轮
+053	conservation	自然保护，节约	conservation			正确	沿用首轮
+054	heating	供暖	heating			正确	沿用首轮
+055	cattle	牛群	cattle			正确	沿用首轮
+056	lawyer	律师	lawyer			正确	沿用首轮
+057	doctor	医生	doctor			正确	沿用首轮
+058	smell	气味	smell			正确	沿用首轮
+059	shelf	架子	shelf			正确	沿用首轮
+060	watch	手表，观看	watch			正确	沿用首轮
+061	essay	短文，论文	essay			正确	沿用首轮
+062	participation	参与	participation			正确	沿用首轮
+063	resource	资源	resource			正确	沿用首轮
+064	television	电视	televesion	television	television	正确	复练第 57 项 · 保持正确
+065	refreshment	茶点	refreshment			正确	沿用首轮
+066	industry	工业，行业	industry			正确	沿用首轮
+067	shape	形状	shape			正确	沿用首轮
+068	disposal	处理，处置	disposal			正确	沿用首轮
+069	helicopter	直升机	helicopter			正确	沿用首轮
+070	agency	代理机构	agency			正确	沿用首轮
+071	tent	帐篷	tent			正确	沿用首轮
+072	selection	选择，选拔	selection			正确	沿用首轮
+073	forest	森林	forest			正确	沿用首轮
+074	magic	魔法	magic			正确	沿用首轮
+075	credit	学分	credit			正确	沿用首轮
+076	text	文本	text			正确	沿用首轮
+077	lane	小巷	lane			正确	沿用首轮
+078	fluid	流体	fluid			正确	沿用首轮
+079	attention	注意力	potention	attention	attention	正确	复练第 38 项 · 保持正确
+080	cycling	骑自行车	cycling			正确	沿用首轮
+081	commuter	通勤者	commuter			正确	沿用首轮
+082	university	大学	university			正确	沿用首轮
+083	festival	节日	festival			正确	沿用首轮
+084	heater	加热器	heater			正确	沿用首轮
+085	rubbish	垃圾	rubbish			正确	沿用首轮
+086	responsibility	责任，职责	resposibility	responsibility	responsibility	正确	复练第 80 项 · 保持正确
+087	appearance	外表	appearance			正确	沿用首轮
+088	campsite	露营地	camp site			正确	沿用首轮
+089	poverty	贫困	poverty			正确	沿用首轮
+090	law	法律	law			正确	沿用首轮
+091	heart	心脏	heart			正确	沿用首轮
+092	computer	电脑	computer			正确	沿用首轮
+093	coin	硬币	coin			正确	沿用首轮
+094	silver	白银	cilver	silver	silver	正确	复练第 22 项 · 保持正确
+095	description	描述	discreption	description	description	正确	复练第 65 项 · 保持正确
+096	activity	活动	activity			正确	沿用首轮
+097	problem	问题	problem			正确	沿用首轮
+098	garage	车库	garage			正确	沿用首轮
+099	license	许可证	licence			正确	沿用首轮
+100	shuttle	班车	shuttle			正确	沿用首轮
+101	experience	经验	experience			正确	沿用首轮
+102	bird	鸟	bird			正确	沿用首轮
+103	sheet	纸张	sheet			正确	沿用首轮
+104	level	水平	level			正确	沿用首轮
+105	cake	蛋糕	cake			正确	沿用首轮
+106	humor	幽默	humor			正确	沿用首轮
+107	technology	技术	technology			正确	沿用首轮
+108	dentist	牙医	dentist			正确	沿用首轮
+109	desert	沙漠	desert			正确	沿用首轮
+110	machine	机器	machnie	machine	machine	正确	复练第 95 项 · 保持正确
+111	liquid	液体	liquid			正确	沿用首轮
+112	job	工作	job			正确	沿用首轮
+113	ocean	海洋	ocean			正确	沿用首轮
+114	million	百万	million			正确	沿用首轮
+115	copy	副本	copy			正确	沿用首轮
+116	weekend	周末	weekend			正确	沿用首轮
+117	painkiller	止痛药	painkiller			正确	沿用首轮
+118	ability	能力	ability			正确	沿用首轮
+119	individual	个人，个体	individual			正确	沿用首轮
+120	event	事件	event			正确	沿用首轮
+121	money	钱	money			正确	沿用首轮
+122	microscope	显微镜	microscope			正确	沿用首轮
+123	journal	期刊，日记	journal			正确	沿用首轮
+124	seat	座位	seat			正确	沿用首轮
+125	notes	笔记	notes			正确	沿用首轮
+126	medication	药物	medication			正确	沿用首轮
+127	fashion	时尚	fashion			正确	沿用首轮
+128	bill	账单	bill			正确	沿用首轮
+129	therapy	治疗，疗法	therapy			正确	沿用首轮
+130	concentration	注意力	concentration			正确	沿用首轮
+131	postgraduate	研究生	postgraduate			正确	沿用首轮
+132	ground	地面	ground			正确	沿用首轮
+133	cooker	炉灶	cooker			正确	沿用首轮
+134	price	价格	price			正确	沿用首轮
+135	recording	录音	recording			正确	沿用首轮
+136	mountain	高山	mountatin	mountain	mountoin	待复习	复练第 9 项 · 回错
+137	family	家庭	family			正确	沿用首轮
+138	exhibition	展览	exhibition			正确	沿用首轮
+139	taxi	出租车	taxi			正确	沿用首轮
+140	hospital	医院	hospital			正确	沿用首轮
+141	biology	生物学	biology			正确	沿用首轮
+142	term	学期，术语	term			正确	沿用首轮
+143	supervision	监督，指导	supervision			正确	沿用首轮
+144	campus	校园	campus			正确	沿用首轮
+145	permit	许可证	permit			正确	沿用首轮
+146	wildlife	野生动植物	wildlife			正确	沿用首轮
+147	walking	步行	walking			正确	沿用首轮
+148	goal	目标	goal			正确	沿用首轮
+149	milk	牛奶	milk			正确	沿用首轮
+150	board	木板	board			正确	沿用首轮
+151	sailing	帆船运动	sailing			正确	沿用首轮
+152	project	项目	project			正确	沿用首轮
+153	yoga	瑜伽	yoga			正确	沿用首轮
+154	ear	耳朵	ear			正确	沿用首轮
+155	square	广场	squre	squire	squire	待复习	复练第 16 项 · 连续错漏
+156	clothes	衣服	cloth	clothes	clothes	正确	复练第 13 项 · 保持正确
+157	cinema	电影院	—	cinema	cinema	正确	复练第 32 项 · 保持正确
+158	effort	努力	effort			正确	沿用首轮
+159	fax	传真	fax			正确	沿用首轮
+160	company	公司	company			正确	沿用首轮
+161	magazine	杂志	magazine			正确	沿用首轮
+162	sandwich	三明治	sandwinch	sandwich	sandwich	正确	复练第 96 项 · 保持正确
+163	stone	石头	stone			正确	沿用首轮
+164	visa	签证	visa			正确	沿用首轮
+165	glasses	眼镜	galsses	glasses	glasses	正确	复练第 86 项 · 保持正确
+166	studio	工作室	studio			正确	沿用首轮
+167	rose	玫瑰	rose			正确	沿用首轮
+168	court	法庭	court			正确	沿用首轮
+169	objective	目标	objectivie	objective	objected	待复习	复练第 34 项 · 回错
+170	rainfall	降雨量	raninfal	rainfall	rainfall	正确	复练第 59 项 · 保持正确
+171	display	展示	dispaly	display	display	正确	复练第 5 项 · 保持正确
+172	cook	厨师	—	cook	cook	正确	复练第 79 项 · 保持正确
+173	note-taking	记笔记	note taking			正确	沿用首轮
+174	observation	观察	observation			正确	沿用首轮
+175	sea	海洋	sea			正确	沿用首轮
+176	show	演出	show			正确	沿用首轮
+177	library	图书馆	library			正确	沿用首轮
+178	seminar	研讨会	seminar			正确	沿用首轮
+179	learning	学习	learning			正确	沿用首轮
+180	banana	香蕉	banana			正确	沿用首轮
+181	air	空气	air			正确	沿用首轮
+182	loan	贷款	loan			正确	沿用首轮
+183	heat	热量	heat			正确	沿用首轮
+184	concert	音乐会	concert			正确	沿用首轮
+185	camp	营地	camp			正确	沿用首轮
+186	education	教育	education			正确	沿用首轮
+187	lunch	午餐	lanch	—	lunch	正确	复练第 35 项 · 改对
+188	link	联系	link			正确	沿用首轮
+189	angle	角度	angle			正确	沿用首轮
+190	firework	烟花	firework			正确	沿用首轮
+191	train	火车	train			正确	沿用首轮
+192	expense	开支	expense			正确	沿用首轮
+193	college	学院	college			正确	沿用首轮
+194	feeding	喂养	feeding			正确	沿用首轮
+195	brother	兄弟	brother			正确	沿用首轮
+196	awareness	意识	awareness			正确	沿用首轮
+197	cell	细胞	cell			正确	沿用首轮
+198	cliff	悬崖	cliff			正确	沿用首轮
+199	garden	花园	garden			正确	沿用首轮
+200	diary	日记，日程本	diary			正确	沿用首轮
+201	production	生产	production			正确	沿用首轮
+202	standard	标准	standard			正确	沿用首轮
+203	achievement	成就	achievemtn	achievement	achievement	正确	复练第 77 项 · 保持正确
+204	coast	海岸	cost	cost	coast	正确	复练第 36 项 · 改对
+205	window	窗户	window			正确	沿用首轮
+206	nature	大自然	nature			正确	沿用首轮
+207	ticket	票	ticket			正确	沿用首轮
+208	talk	讲座	talk			正确	沿用首轮
+209	class	班级，课程	class			正确	沿用首轮
+210	attitude	态度	attitude			正确	沿用首轮
+211	adviser	顾问	adviser			正确	沿用首轮
+212	poster	海报	poster			正确	沿用首轮
+213	truck	卡车	truk	truck	truck	正确	复练第 14 项 · 保持正确
+214	distance	距离	distance			正确	沿用首轮
+215	chair	椅子	chair			正确	沿用首轮
+216	machinery	机械设备	machinary	—	machineary	待复习	复练第 51 项 · 连续错漏
+217	laundry	洗衣，待洗的衣物	laundary	laundry	laundry	正确	复练第 29 项 · 保持正确
+218	statement	声明，陈述	statement			正确	沿用首轮
+219	waiter	男服务员	waiter			正确	沿用首轮
+220	airport	机场	airport			正确	沿用首轮
+221	slide	幻灯片	slide			正确	沿用首轮
+222	entertainment	娱乐	intertainment	entertainment	entertainment	正确	复练第 74 项 · 保持正确
+223	movement	运动	movement			正确	沿用首轮
+224	castle	城堡	carcle	castle	castle	正确	复练第 7 项 · 保持正确
+225	list	清单	list			正确	沿用首轮
+226	king	国王	king			正确	沿用首轮
+227	action	行动	action			正确	沿用首轮
+228	climate	气候	climate			正确	沿用首轮
+229	rate	比率	rate			正确	沿用首轮
+230	accident	事故	accident			正确	沿用首轮
+231	soldier	士兵	sodor	solder	solider	待复习	复练第 52 项 · 连续错漏
+232	water	水	water			正确	沿用首轮
+233	seal	海豹	—	—	seal	正确	复练第 20 项 · 改对
+234	hotel	酒店	hotel			正确	沿用首轮
+235	textile	纺织品	textile			正确	沿用首轮
+236	skill	技能	skill			正确	沿用首轮
+237	donation	捐赠	donation			正确	沿用首轮
+238	booklet	小册子	—	booklet	booklet	正确	复练第 4 项 · 保持正确
+239	parent	家长	parent			正确	沿用首轮
+240	picture	图片	picture			正确	沿用首轮
+241	certificate	证书，证明	certificate			正确	沿用首轮
+242	result	结果	result			正确	沿用首轮
+243	balcony	阳台	balcony			正确	沿用首轮
+244	chain	链条	chain			正确	沿用首轮
+245	tennis	网球	tennis			正确	沿用首轮
+246	uniform	制服	uniform			正确	沿用首轮
+247	evidence	证据	evident	evidence	evidence	正确	复练第 50 项 · 保持正确
+248	administration	行政管理	administration			正确	沿用首轮
+249	ship	轮船	ship			正确	沿用首轮
+250	prison	监狱	prison			正确	沿用首轮
+251	sugar	糖	sugar			正确	沿用首轮
+252	mechanism	机制	mechnisam	machanique	machniom	待复习	复练第 2 项 · 连续错漏
+253	surfing	冲浪	surfing			正确	沿用首轮
+254	workshop	工作坊	—	workshop	worlshop	待复习	复练第 98 项 · 回错
+255	carbon dioxide	二氧化碳	carbon dioxide			正确	沿用首轮
+256	lamp	灯具	lamp			正确	沿用首轮
+257	leader	领导者	leader			正确	沿用首轮
+258	microwave	微波炉	microwave			正确	沿用首轮
+259	guitar	吉他	guitar			正确	沿用首轮
+260	employee	雇员	—	employee	employee	正确	复练第 61 项 · 保持正确
+261	trade	贸易	trade			正确	沿用首轮
+262	transportation	运输	transport	transportation	transportation	正确	复练第 8 项 · 保持正确
+263	knee	膝盖	—	knee	knee	正确	复练第 21 项 · 保持正确
+264	space	空间	space			正确	沿用首轮
+265	habit	习惯	habit			正确	沿用首轮
+266	sleeping	睡觉，睡着的	sleeping			正确	沿用首轮
+267	century	世纪	century			正确	沿用首轮
+268	avenue	大道，林荫道	avenue			正确	沿用首轮
+269	warming	变暖	warming			正确	沿用首轮
+270	carbon	碳	carbon			正确	沿用首轮
+271	music	音乐	music			正确	沿用首轮
+272	gas	燃气	gas			正确	沿用首轮
+273	deadline	截止日期	deadline			正确	沿用首轮
+274	trip	旅行	trip			正确	沿用首轮
+275	spoon	勺子	spoon			正确	沿用首轮
+276	light	光线	light			正确	沿用首轮
+277	string	细绳	string			正确	沿用首轮
+278	prize	奖品	price	price	price	待复习	复练第 93 项 · 连续错漏
+279	value	价值	value			正确	沿用首轮
+280	parking	停车	parking			正确	沿用首轮
+281	baseball	棒球	baseball			正确	沿用首轮
+282	smoking	吸烟	smoking			正确	沿用首轮
+283	entrance	入口	entrance			正确	沿用首轮
+284	media	媒体	media			正确	沿用首轮
+285	secretary	秘书	secretary			正确	沿用首轮
+286	hunting	狩猎	huting	hunting	hunting	正确	复练第 72 项 · 保持正确
+287	tape	磁带	tape			正确	沿用首轮
+288	government	政府	government			正确	沿用首轮
+289	medicine	药物	medicine			正确	沿用首轮
+290	interview	面试	interview			正确	沿用首轮
+291	sun	太阳	sun			正确	沿用首轮
+292	approach	方法	approach			正确	沿用首轮
+293	speaker	演讲者	speaker			正确	沿用首轮
+294	facility	设施	facility			正确	沿用首轮
+295	Japanese	日语，日本人	Japanese			正确	沿用首轮
+296	fish	鱼	fish			正确	沿用首轮
+297	commission	佣金	commision	comisson	conmission	待复习	复练第 31 项 · 连续错漏
+298	confidence	信心	confidence			正确	沿用首轮
+299	direction	方向，指示	direction			正确	沿用首轮
+300	waterfall	瀑布	waterfall			正确	沿用首轮
+301	driving	驾驶	driving			正确	沿用首轮
+302	marketing	市场营销	marketting	marketing	marketing	正确	复练第 97 项 · 保持正确
+303	position	位置，职位	postion	position	position	正确	复练第 12 项 · 保持正确
+304	health	健康	health			正确	沿用首轮
+305	future	未来	future			正确	沿用首轮
+306	workforce	劳动力	workforce			正确	沿用首轮
+307	data	数据	data			正确	沿用首轮
+308	robot	机器人	robot			正确	沿用首轮
+309	document	文件	document			正确	沿用首轮
+310	shell	贝壳	shell			正确	沿用首轮
+311	finance	金融，财务	finance			正确	沿用首轮
+312	classical	古典的，经典的	classical			正确	沿用首轮
+313	letter	信件	letter			正确	沿用首轮
+314	camel	骆驼	camel			正确	沿用首轮
+315	market	市场	market			正确	沿用首轮
+316	bicycle	自行车	bicycle			正确	沿用首轮
+317	meal	一顿饭	meal			正确	沿用首轮
+318	officer	官员，警官	officer			正确	沿用首轮
+319	homework	家庭作业	homework			正确	沿用首轮
+320	gate	大门，登机口	gate			正确	沿用首轮
+321	application	申请	application			正确	沿用首轮
+322	discount	折扣	discount			正确	沿用首轮
+323	identity	身份	identity			正确	沿用首轮
+324	mineral	矿物质	miearal	mineral	mineral	正确	复练第 28 项 · 保持正确
+325	report	报告	report			正确	沿用首轮
+326	risk	风险	risk			正确	沿用首轮
+327	relationship	关系	relationship			正确	沿用首轮
+328	exam	考试	exam			正确	沿用首轮
+329	playground	操场	playground			正确	沿用首轮
+330	decoration	装饰	decoration			正确	沿用首轮
+331	carpet	地毯	carpet			正确	沿用首轮
+332	village	村庄	villege	village	village	正确	复练第 18 项 · 保持正确
+333	contact	联系	—	contact	contact	正确	复练第 39 项 · 保持正确
+334	tool	工具	tool			正确	沿用首轮
+335	qualification	资格	—	qualification	qualification	正确	复练第 17 项 · 保持正确
+336	painting	绘画	painting			正确	沿用首轮
+337	container	容器	container			正确	沿用首轮
+338	practice	练习，实践	practice			正确	沿用首轮
+339	director	主管	director			正确	沿用首轮
+340	lesson	一节课	lesson			正确	沿用首轮
+341	talent	天赋	tallent	talent	talent	正确	复练第 1 项 · 保持正确
+342	grade	成绩	grade			正确	沿用首轮
+343	film	电影	film			正确	沿用首轮
+344	snake	蛇	snake			正确	沿用首轮
+345	farming	农耕	farming			正确	沿用首轮
+346	field	领域	field			正确	沿用首轮
+347	zoo	动物园	zoo			正确	沿用首轮
+348	tutor	辅导老师	tutor			正确	沿用首轮
+349	boots	靴子	boots			正确	沿用首轮
+350	seafood	海鲜	seafood			正确	沿用首轮
+351	interest	兴趣，利息	interest			正确	沿用首轮
+352	comparison	比较，对比	comparison			正确	沿用首轮
+353	candle	蜡烛	candle			正确	沿用首轮
+354	vision	视力，愿景	vision			正确	沿用首轮
+355	ingredient	原料	indredient	ingredient	ingredient	正确	复练第 71 项 · 保持正确
+356	apple	苹果	apple			正确	沿用首轮
+357	park	公园	park			正确	沿用首轮
+358	post	邮寄，职位	post			正确	沿用首轮
+359	river	河流	river			正确	沿用首轮
+360	manager	经理	manager			正确	沿用首轮
+361	challenge	挑战	challenge			正确	沿用首轮
+362	video	视频	video			正确	沿用首轮
+363	orange	橙子	orange			正确	沿用首轮
+364	visitor	访客	visitor			正确	沿用首轮
+365	length	长度	length			正确	沿用首轮
+366	economy	经济	economy			正确	沿用首轮
+367	personality	性格，个性	personality			正确	沿用首轮
+368	opening	开幕	openning	opening	opening	正确	复练第 89 项 · 保持正确
+369	story	故事	story			正确	沿用首轮
+370	survey	调查	survey			正确	沿用首轮
+371	waste	浪费，废弃物	waste			正确	沿用首轮
+372	pack	一包	pack			正确	沿用首轮
+373	golf	高尔夫球	golf			正确	沿用首轮
+374	world	世界	world			正确	沿用首轮
+375	pizza	披萨	pizza			正确	沿用首轮
+376	behavior	行为	behavior			正确	沿用首轮
+377	cup	杯子	cup			正确	沿用首轮
+378	record	记录	record			正确	沿用首轮
+379	rain	雨水	rain			正确	沿用首轮
+380	program	节目	program			正确	沿用首轮
+381	adult	成年人	adult			正确	沿用首轮
+382	swan	天鹅	swan			正确	沿用首轮
+383	label	标签	label			正确	沿用首轮
+384	farmer	农民	farmer			正确	沿用首轮
+385	theater	剧院	theatre			正确	沿用首轮
+386	street	街道	street			正确	沿用首轮
+387	passenger	乘客	passenger			正确	沿用首轮
+388	habitat	栖息地	habitat			正确	沿用首轮
+389	rival	竞争对手	rival			正确	沿用首轮
+390	afternoon	下午	afternoon			正确	沿用首轮
+391	literature	文学	letreature	literature	literature	正确	复练第 49 项 · 保持正确
+392	mathematics	数学	mathematic	mathematics	mathematics	正确	复练第 45 项 · 保持正确
+393	dancing	跳舞	dancing			正确	沿用首轮
+394	finding	研究发现	finding			正确	沿用首轮
+395	coffee	咖啡	coffee			正确	沿用首轮
+396	range	范围	range			正确	沿用首轮
+397	flooding	洪水	fluding	flooding	flooding	正确	复练第 23 项 · 保持正确
+398	box	箱子	box			正确	沿用首轮
+399	stage	阶段	stage			正确	沿用首轮
+400	subject	学科	subject			正确	沿用首轮
+401	juice	果汁	juice			正确	沿用首轮
+402	listening	听力	listening			正确	沿用首轮
+403	bike	自行车	bick	bike	bike	正确	复练第 90 项 · 保持正确
+404	keyboard	键盘	keyboard			正确	沿用首轮
+405	nursery	托儿所	nursy	nursery	nursery	正确	复练第 58 项 · 保持正确
+406	shark	鲨鱼	shark			正确	沿用首轮
+407	orientation	方向，入学指导	orientation			正确	沿用首轮
+408	salt	食盐	salt			正确	沿用首轮
+409	body	身体	body			正确	沿用首轮
+410	form	表格，形式	form			正确	沿用首轮
+411	building	建筑物	building			正确	沿用首轮
+412	jacket	夹克	jacket			正确	沿用首轮
+413	wedding	婚礼	wedding			正确	沿用首轮
+414	fire	火灾	fire			正确	沿用首轮
+415	environment	环境	invironment	environment	environment	正确	复练第 3 项 · 保持正确
+416	wallet	钱包	wallet			正确	沿用首轮
+417	wood	木材	—	wood	wood	正确	复练第 15 项 · 保持正确
+418	trash	垃圾	trash			正确	沿用首轮
+419	human	人类	human			正确	沿用首轮
+420	birthday	生日	birthday			正确	沿用首轮
+421	lift	电梯	lift			正确	沿用首轮
+422	crowd	人群	crowd			正确	沿用首轮
+423	restaurant	餐厅	restaruant	restaurant	restaurant	正确	复练第 43 项 · 保持正确
+424	dance	舞蹈	dance			正确	沿用首轮
+425	statistics	统计数据	statistics			正确	沿用首轮
+426	image	图像，形象	image			正确	沿用首轮
+427	engine	发动机	engine			正确	沿用首轮
+428	crop	农作物	crop			正确	沿用首轮
+429	assessment	评估	asssement	assessment	assessment	正确	复练第 30 项 · 保持正确
+430	horse	马匹	horse			正确	沿用首轮
+431	packaging	包装	packging	package	packaging	正确	复练第 55 项 · 改对
+432	grass	草	grass			正确	沿用首轮
+433	beginning	开始，开端	beginning			正确	沿用首轮
+434	source	来源	source			正确	沿用首轮
+435	outcome	结果	outcome			正确	沿用首轮
+436	shop	商店	shop			正确	沿用首轮
+437	stairs	楼梯	stairs			正确	沿用首轮
+438	room	房间	room			正确	沿用首轮
+439	color	颜色	color			正确	沿用首轮
+440	diving	潜水	diving			正确	沿用首轮
+441	judo	柔道	judo			正确	沿用首轮
+442	population	人口	population			正确	沿用首轮
+443	customer	顾客	customer			正确	沿用首轮
+444	hat	帽子	hat			正确	沿用首轮
+445	lifestyle	生活方式	lifestyle			正确	沿用首轮
+446	food	食物	food			正确	沿用首轮
+447	stimulation	刺激	stimulation			正确	沿用首轮
+448	holiday	假期	holiday			正确	沿用首轮
+449	shower	淋浴，阵雨	shower			正确	沿用首轮
+450	equipment	设备	equipment			正确	沿用首轮
+451	salary	薪水	salary			正确	沿用首轮
+452	radio	收音机	radio			正确	沿用首轮
+453	degree	学位	degree			正确	沿用首轮
+454	procedure	程序	procedure			正确	沿用首轮
+455	communication	交流	communication			正确	沿用首轮
+456	fee	费用	fee			正确	沿用首轮
+457	note	笔记	note			正确	沿用首轮
+458	electricity	电力	electricity			正确	沿用首轮
+459	evaluation	评价	evaluation			正确	沿用首轮
+460	draft	草稿	draft			正确	沿用首轮
+461	safety	安全	safety			正确	沿用首轮
+462	damage	损坏，损害	damage			正确	沿用首轮
+463	noise	噪音	noise			正确	沿用首轮
+464	accommodation	住宿，住处	accommodation			正确	沿用首轮
+465	multimedia	多媒体	multimedia			正确	沿用首轮
+466	decline	下降，拒绝	deline	decline	decline	正确	复练第 75 项 · 保持正确
+467	concrete	混凝土	concrete			正确	沿用首轮
+468	helmet	头盔	helmet			正确	沿用首轮
+469	purpose	目的	purpose			正确	沿用首轮
+470	pattern	模式	pattern			正确	沿用首轮
+471	breed	品种	breed			正确	沿用首轮
+472	career	职业生涯	career			正确	沿用首轮
+473	towel	毛巾	towel			正确	沿用首轮
+474	process	过程，流程	process			正确	沿用首轮
+475	dress	连衣裙	dress			正确	沿用首轮
+476	top	顶部	top			正确	沿用首轮
+477	railway	铁路	railway			正确	沿用首轮
+478	cassette	盒式磁带	cacet	cacet	castle	待复习	复练第 10 项 · 连续错漏
+479	planet	行星	planet			正确	沿用首轮
+480	route	路线	route			正确	沿用首轮
+481	salad	沙拉	salate	salad	salad	正确	复练第 82 项 · 保持正确
+482	motivation	动力	motivation			正确	沿用首轮
+483	pottery	陶器，制陶	pottery			正确	沿用首轮
+484	migration	迁徙	migration			正确	沿用首轮
+485	view	景色	view			正确	沿用首轮
+486	shirt	衬衫	shirt			正确	沿用首轮
+487	tutorial	辅导课，教程	tutorial			正确	沿用首轮
+488	neighbor	邻居	neibor	neighbour	neighbour	正确	复练第 66 项 · 保持正确
+489	mine	矿井	mine			正确	沿用首轮
+490	fridge	冰箱	fridge			正确	沿用首轮
+491	flexibility	灵活性	flexbility	flexibility	flexibility	正确	复练第 101 项 · 保持正确
+492	appointment	预约	appointment			正确	沿用首轮
+493	waitress	女服务员	waitress			正确	沿用首轮
+494	corn	玉米	corn			正确	沿用首轮
+495	frog	青蛙	fog	frog	frog	正确	复练第 92 项 · 保持正确
+496	relaxation	放松	relaxabiton	relaxation	relaxiation	待复习	复练第 68 项 · 回错
+497	training	培训	training			正确	沿用首轮
+498	catering	餐饮服务	—	catering	catering	正确	复练第 84 项 · 保持正确
+499	course	课程	course			正确	沿用首轮
+500	team	团队	team			正确	沿用首轮
+501	outside	外部	outside			正确	沿用首轮
+502	taste	味道	taste			正确	沿用首轮
+503	teenager	青少年	teenager			正确	沿用首轮
+504	questionnaire	调查问卷	questionnaire			正确	沿用首轮
+505	plastic	塑料	plastic			正确	沿用首轮
+506	reception	接待处	reception			正确	沿用首轮
+507	cloth	布料	cloth			正确	沿用首轮
+508	partner	搭档	partner			正确	沿用首轮
+509	income	收入	income			正确	沿用首轮
+510	bank	银行	bank			正确	沿用首轮
+511	art	艺术	art			正确	沿用首轮
+512	community	社区	community			正确	沿用首轮
+513	rice	大米	rice			正确	沿用首轮
+514	barrier	障碍	bareer	barrier	barrier	正确	复练第 88 项 · 保持正确
+515	rat	老鼠	rat			正确	沿用首轮
+516	service	服务	service			正确	沿用首轮
+517	storm	暴风雨	storm			正确	沿用首轮
+518	band	乐队	band			正确	沿用首轮
+519	cafe	咖啡馆	cafe			正确	沿用首轮
+520	paper	纸，论文	paper			正确	沿用首轮
+521	overhead	经常性开支	overhead			正确	沿用首轮
+522	exercise	锻炼，练习	exercise			正确	沿用首轮
+523	case	情况，案例	case			正确	沿用首轮
+524	type	类型	type			正确	沿用首轮
+525	frequency	频率	frequency			正确	沿用首轮
+526	teaching	教学	teaching			正确	沿用首轮
+527	test	测验	test			正确	沿用首轮
+528	boat	小船	boat			正确	沿用首轮
+529	skin	皮肤	skin			正确	沿用首轮
+530	fitness	健身，健康	fitness			正确	沿用首轮
+531	picnic	野餐	picnic			正确	沿用首轮
+532	collection	收藏，收集	collection			正确	沿用首轮
+533	housing	住房	housing			正确	沿用首轮
+534	title	标题，头衔	title			正确	沿用首轮
+535	method	方法	method			正确	沿用首轮
+536	pay	支付，薪酬	pay			正确	沿用首轮
+537	sample	样本	sample			正确	沿用首轮
+538	swimming	游泳	swiming	swimming	swiming	待复习	复练第 40 项 · 回错
+539	award	奖项	award			正确	沿用首轮
+540	benefit	好处	benefit			正确	沿用首轮
+541	store	商店	store			正确	沿用首轮
+542	design	设计	design			正确	沿用首轮
+543	museum	博物馆	museum			正确	沿用首轮
+544	control	控制	control			正确	沿用首轮
+545	innovation	创新	innovation			正确	沿用首轮
+546	decision	决定	decision			正确	沿用首轮
+547	rule	规则	rule			正确	沿用首轮
+548	share	份额	share			正确	沿用首轮
+549	culture	文化	culture			正确	沿用首轮
+550	scale	规模，比例尺	scale			正确	沿用首轮
+551	weight	重量	weight			正确	沿用首轮
+552	wheel	车轮	wheel			正确	沿用首轮
+553	pleasure	乐趣	pleasure			正确	沿用首轮
+554	voice	嗓音	voice			正确	沿用首轮
+555	master	大师	master			正确	沿用首轮
+556	winter	冬天	winter			正确	沿用首轮
+557	face	脸，面对	face			正确	沿用首轮
+558	beginner	初学者	beginner			正确	沿用首轮
+559	tank	水箱	tank			正确	沿用首轮
+560	sunset	日落	sunset			正确	沿用首轮
+561	station	车站	station			正确	沿用首轮
+562	budget	预算	budget			正确	沿用首轮
+563	gallery	美术馆，画廊	gallery			正确	沿用首轮
+564	code	代码，密码	code			正确	沿用首轮
+565	workload	工作量	workload			正确	沿用首轮
+566	cooking	烹饪	cooking			正确	沿用首轮
+567	ride	乘车	ride			正确	沿用首轮
+568	cooperation	合作	cooperation			正确	沿用首轮
+569	guest	客人	guest			正确	沿用首轮
+570	factory	工厂	factory			正确	沿用首轮
+571	satellite	卫星	suttlite	settllite	settilete	待复习	复练第 91 项 · 连续错漏
+572	road	道路	—	road	road	正确	复练第 78 项 · 保持正确
+573	planning	规划，计划	planing	planing	planing	待复习	复练第 69 项 · 连续错漏
+574	mining	采矿	mining			正确	沿用首轮
+575	organization	组织，机构	organization			正确	沿用首轮
+576	freedom	自由	freedom			正确	沿用首轮
+577	password	密码	password			正确	沿用首轮
+578	furniture	家具	furniture			正确	沿用首轮
+579	pollution	污染	polution	pollution	pollution	正确	复练第 19 项 · 保持正确
+580	telephone	电话	telephone			正确	沿用首轮
+581	steel	钢铁	steel			正确	沿用首轮
+582	palace	宫殿	palacy	palace	palace	正确	复练第 47 项 · 保持正确
+583	security	安全，安保	—	security	security	正确	复练第 6 项 · 保持正确
+584	engineer	工程师	engineer			正确	沿用首轮
+585	contract	合同	contract			正确	沿用首轮
+586	metal	金属	metal			正确	沿用首轮
+587	sound	声音	sound			正确	沿用首轮
+588	accountant	会计师	accountant			正确	沿用首轮
+589	school	学校	school			正确	沿用首轮
+590	timetable	时间表	timetable			正确	沿用首轮
+591	temple	寺庙	temple			正确	沿用首轮
+592	focus	焦点，集中注意力	focus			正确	沿用首轮
+593	perfume	香水	perfume			正确	沿用首轮
+594	map	地图	—	map	map	正确	复练第 83 项 · 保持正确
+595	designer	设计师	designer			正确	沿用首轮
+596	feet	双脚	feet			正确	沿用首轮
+597	bonus	奖金	bounus	bouns	bouns	待复习	复练第 42 项 · 连续错漏
+598	politics	政治	politics			正确	沿用首轮
+599	demonstration	示范	demonstration			正确	沿用首轮
+600	comedy	喜剧	comedy			正确	沿用首轮
+601	printing	印刷	printing			正确	沿用首轮
+602	photocopy	复印件	photocopy			正确	沿用首轮
+603	dinner	晚餐	dinner			正确	沿用首轮
+604	movie	电影	movie			正确	沿用首轮
+605	management	管理	management			正确	沿用首轮
+606	study	学习	study			正确	沿用首轮
+607	sand	沙子	sand			正确	沿用首轮
+608	leadership	领导力	leadership			正确	沿用首轮
+609	nurse	护士	nurse			正确	沿用首轮
+610	science	科学	science			正确	沿用首轮
+611	summary	摘要，总结	summery	summary	summary	正确	复练第 99 项 · 保持正确
+612	monitor	显示器	monitor			正确	沿用首轮
+613	transport	交通运输	transport			正确	沿用首轮
+614	sports	体育运动	sport	sports	sports	正确	复练第 94 项 · 保持正确
+615	subway	地铁	subway			正确	沿用首轮
+616	fishing	钓鱼	fishing			正确	沿用首轮
+617	index	索引	index			正确	沿用首轮
+618	alarm	警报	alarm			正确	沿用首轮
+619	side	一侧，方面	side			正确	沿用首轮
+620	language	语言	language			正确	沿用首轮
+621	regulation	规章	regulation			正确	沿用首轮
+622	massage	按摩	massage			正确	沿用首轮
+623	weather	天气	weather			正确	沿用首轮
+624	cream	奶油	cream			正确	沿用首轮
+625	wind	风	wind			正确	沿用首轮
+626	business	商业	business			正确	沿用首轮
+627	island	岛屿	island			正确	沿用首轮
+628	surface	表面	surface			正确	沿用首轮
+629	height	高度	height			正确	沿用首轮
+630	promotion	晋升	promotion			正确	沿用首轮
+631	professor	教授	professor			正确	沿用首轮
+632	flow	流动	flow			正确	沿用首轮
+633	classroom	教室	classroom			正确	沿用首轮
+634	chocolate	巧克力	chocolote	chocolate	chocolate	正确	复练第 33 项 · 保持正确
+635	packing	打包	packing			正确	沿用首轮
+636	material	材料	material			正确	沿用首轮
+637	supermarket	超市	supermarket			正确	沿用首轮
+638	singing	唱歌	singing			正确	沿用首轮
+639	access	使用权	access			正确	沿用首轮
+640	worksheet	练习表	worksheet			正确	沿用首轮
+641	animal	动物	animal			正确	沿用首轮
+642	petrol	汽油	petro	petrol	petrol	正确	复练第 67 项 · 保持正确
+643	passport	护照	—	passport	passport	正确	复练第 26 项 · 保持正确
+644	lake	湖泊	lake			正确	沿用首轮
+645	drink	饮料	drink			正确	沿用首轮
+646	bridge	桥梁	bridge			正确	沿用首轮
+647	psychology	心理学	psycology	psycho	psychology	正确	复练第 54 项 · 改对
+648	maintenance	维护，保养	mantainace	maintenance	maintance	待复习	复练第 46 项 · 回错
+649	camera	相机	camera			正确	沿用首轮
+650	handle	把手	handle			正确	沿用首轮
+651	block	街区	block			正确	沿用首轮
+652	memory	记忆	memory			正确	沿用首轮
+653	morality	道德	morality			正确	沿用首轮
+654	order	订单，顺序	order			正确	沿用首轮
+655	bathroom	浴室，卫生间	bathroom			正确	沿用首轮
+656	deposit	押金，存款	deposit			正确	沿用首轮
+657	worm	蠕虫	worm			正确	沿用首轮
+658	experiment	实验	experiment			正确	沿用首轮
+659	solution	解决办法	solution			正确	沿用首轮
+660	grain	谷物	grain			正确	沿用首轮
+661	file	文件	file			正确	沿用首轮
+662	information	信息	information			正确	沿用首轮
+663	fight	打架，争斗	fight			正确	沿用首轮
+664	system	系统	system			正确	沿用首轮
+665	blanket	毯子	blanket			正确	沿用首轮
+666	toy	玩具	toy			正确	沿用首轮
+667	sign	标志	sign			正确	沿用首轮
+668	suburb	郊区	suburt	suburb	suburb	正确	复练第 63 项 · 保持正确
+669	leaves	树叶	leaves			正确	沿用首轮
+670	group	小组	group			正确	沿用首轮
+671	internet	互联网	internet			正确	沿用首轮
+672	blood	血液	blood			正确	沿用首轮
+673	flight	航班	flight			正确	沿用首轮
+674	triangle	三角形	triangle			正确	沿用首轮
+675	apartment	公寓	apartment			正确	沿用首轮
+676	gift	礼物	gift			正确	沿用首轮
+677	meeting	会议	meeting			正确	沿用首轮
+678	aid	援助	aid			正确	沿用首轮
+679	cashier	收银员	cashier			正确	沿用首轮
+680	leaflet	宣传单	leaflet			正确	沿用首轮
+681	pain	疼痛	pain			正确	沿用首轮
+682	tourism	旅游业	tourism			正确	沿用首轮
+683	basement	地下室	basement			正确	沿用首轮
+684	soil	土壤	soil			正确	沿用首轮
+685	flower	花朵	fower	flower	flower	正确	复练第 25 项 · 保持正确
+686	printer	打印机	printer			正确	沿用首轮
+687	land	土地	land			正确	沿用首轮
+688	pet	宠物	pet			正确	沿用首轮
+689	object	物体	object			正确	沿用首轮
+690	scientist	科学家	scientist			正确	沿用首轮
+691	progress	进展	progress			正确	沿用首轮
+692	lecturer	讲师	lecture	lecture	lecture	待复习	复练第 87 项 · 连续错漏
+693	chapter	章节	chapter			正确	沿用首轮
+694	mirror	镜子	mirror			正确	沿用首轮
+695	tomato	西红柿	tomato			正确	沿用首轮
+696	temperature	温度，气温	temperature			正确	沿用首轮
+697	clay	黏土	clay			正确	沿用首轮
+698	protection	保护	protection			正确	沿用首轮
+699	insurance	保险	insurance			正确	沿用首轮
+700	crime	犯罪	crime			正确	沿用首轮
+701	oven	烤箱	oven			正确	沿用首轮
+702	friend	朋友	friend			正确	沿用首轮
+703	bus	公共汽车	bus			正确	沿用首轮
+704	manufacture	制造	manufacture			正确	沿用首轮
+705	gold	黄金	gold			正确	沿用首轮
+706	guide	指南，导游	guide			正确	沿用首轮
+707	Scotland	苏格兰	Scotland			正确	沿用首轮
+708	academic	学者	academic			正确	沿用首轮
+709	travelling	旅行	traveling			正确	沿用首轮
+710	eye	眼睛	eye			正确	沿用首轮
+711	energy	能源	energy			正确	沿用首轮
+712	advertisement	广告	advertisement			正确	沿用首轮
+713	tunnel	隧道	tunnel			正确	沿用首轮
+714	receptionist	前台接待员	receptionist			正确	沿用首轮
+715	agriculture	农业	agriculture			正确	沿用首轮
+716	summer	夏天	summer			正确	沿用首轮
+717	resident	居民	resident			正确	沿用首轮
+718	shopper	购物者	shoper	shopper	shopper	正确	复练第 81 项 · 保持正确
+719	competition	比赛，竞争	conpetition	competition	competition	正确	复练第 76 项 · 保持正确
+720	laboratory	实验室	laboratory			正确	沿用首轮
+721	recycling	回收利用	recycling			正确	沿用首轮
+722	cable	电缆	—	cable	cable	正确	复练第 70 项 · 保持正确
+723	diet	日常饮食	—	diet	diet	正确	复练第 27 项 · 保持正确
+724	disease	疾病	dese	disease	disease	正确	复练第 41 项 · 保持正确
+725	stomach	胃，腹部	stoach	stomach	stomach	正确	复练第 62 项 · 保持正确
+726	roof	屋顶	roof			正确	沿用首轮
+727	living	生活，生计	living			正确	沿用首轮
+728	president	总统	president			正确	沿用首轮
+729	drum	鼓	drum			正确	沿用首轮
+730	chemical	化学品	chemical			正确	沿用首轮
+731	tour	游览	tour			正确	沿用首轮
+732	contaminant	污染物	contaminat	contaminant	contanimate	待复习	复练第 24 项 · 回错
+733	shade	阴凉处	—	shade	shade	正确	复练第 60 项 · 保持正确
+734	public	公众	public			正确	沿用首轮
+735	brick	砖块	brick			正确	沿用首轮
+736	flat	公寓	flat			正确	沿用首轮
+737	floor	楼层	flow	flour	floor	正确	复练第 37 项 · 改对
+738	account	账户	—	account	account	正确	复练第 64 项 · 保持正确
+739	kitchen	厨房	kitchen			正确	沿用首轮
+740	topic	话题	topic			正确	沿用首轮
+741	gender	性别	gender			正确	沿用首轮
+742	coach	教练	coach			正确	沿用首轮
+743	quality	质量，品质	quality			正确	沿用首轮
+744	advertising	广告宣传	advertising			正确	沿用首轮
+745	learner	学习者	learning	learner	learning	待复习	复练第 73 项 · 回错
+746	commercial	商业的，商业广告	commercial			正确	沿用首轮
+747	crocodile	鳄鱼	crocodile			正确	沿用首轮
+748	age	年龄	age			正确	沿用首轮
+749	bookshop	书店	bookshop			正确	沿用首轮
+750	bath	洗澡	bath			正确	沿用首轮
+751	worker	工人	worker			正确	沿用首轮
+752	bottle	瓶子	bottle			正确	沿用首轮
+753	dish	菜肴	dish			正确	沿用首轮
+754	website	网站	website			正确	沿用首轮
+755	size	尺寸	size			正确	沿用首轮
+756	spider	蜘蛛	sider	spider	spider	正确	复练第 85 项 · 保持正确
+757	engineering	工程学	engineering			正确	沿用首轮
+758	delivery	配送	delivery			正确	沿用首轮
+759	detail	细节	detail			正确	沿用首轮
+760	farm	农场	farm			正确	沿用首轮
+761	landlady	女房东	landlady			正确	沿用首轮
+762	tax	税款	tax			正确	沿用首轮
+763	song	歌曲	sing	song	song	正确	复练第 100 项 · 保持正确
+764	network	网络	network			正确	沿用首轮
+765	race	比赛	race			正确	沿用首轮
+766	irrigation	灌溉	irragation	irrigation	irrigation	正确	复练第 11 项 · 保持正确
+767	outdoors	户外	outdoors			正确	沿用首轮
+768	plane	飞机	plane			正确	沿用首轮
+769	lecture	讲座	lecture			正确	沿用首轮
+770	sales	销售，销售额	sales			正确	沿用首轮
+771	photo	照片	photo			正确	沿用首轮
+772	cabin	小木屋	cabban	cabin	cabin	正确	复练第 56 项 · 保持正确
+773	sunlight	阳光	sunlight			正确	沿用首轮
+774	current	水流	flow	current	current	正确	复练第 53 项 · 保持正确
+775	condition	条件	condition			正确	沿用首轮
+776	vacation	假期	vocation	vacation	vacation	正确	复练第 44 项 · 保持正确
+777	bone	骨头	bone			正确	沿用首轮
+778	advice	建议	advice			正确	沿用首轮
+779	shopping	购物	shopping			正确	沿用首轮
+780	power	电力	power			正确	沿用首轮
+781	earth	地球	earth			正确	沿用首轮
+782	spring	春天	spring			正确	沿用首轮
+783	club	俱乐部	club			正确	沿用首轮
+784	item	物品	item			正确	沿用首轮
+785	research	研究	research			正确	沿用首轮
+786	airplane	飞机	airplane			正确	沿用首轮
+787	eyesight	视力	eyesight			正确	沿用首轮
+788	plant	植物	plant			正确	沿用首轮
+789	oxygen	氧气	oxygen			正确	沿用首轮
+790	impact	影响	impact			正确	沿用首轮
+791	reference	参考资料	reference			正确	沿用首轮
+792	circle	圆圈	circle			正确	沿用首轮
+793	opportunity	机会	opportunity			正确	沿用首轮
+794	drama	戏剧	drama			正确	沿用首轮
+795	pond	池塘	pond			正确	沿用首轮
+796	beach	海滩	beach			正确	沿用首轮
+797	variation	变化	variation			正确	沿用首轮
+798	performance	表现，演出	performance			正确	沿用首轮
+799	male	男性	male			正确	沿用首轮
+800	plan	计划	plan			正确	沿用首轮
+801	check	检查，核对	check			正确	沿用首轮
+802	support	支持	support			正确	沿用首轮
+803	history	历史	history			正确	沿用首轮
+804	presentation	口头报告	presentation			正确	沿用首轮
+805	recorder	录音机	recorder			正确	沿用首轮
+806	ecosystem	生态系统	ecosystem			正确	沿用首轮
+807	message	消息	message			正确	沿用首轮
+808	card	卡片	card			正确	沿用首轮
+809	pool	游泳池	pool			正确	沿用首轮
+810	wheelchair	轮椅	wheelchair			正确	沿用首轮
+811	trousers	裤子	trousers			正确	沿用首轮
+812	reserve	保护区	reserve			正确	沿用首轮
+813	quiz	小测验	quiz			正确	沿用首轮
+814	employer	雇主	empolyer	employer	employer	正确	复练第 48 项 · 保持正确
+815	season	季节	season			正确	沿用首轮
+816	chart	图表	chart			正确	沿用首轮
+817	article	文章	article			正确	沿用首轮
+818	funding	资金	funding			正确	沿用首轮
+819	print	印刷品	print			正确	沿用首轮
+820	email	电子邮件	email			正确	沿用首轮
+821	insect	昆虫	insect			正确	沿用首轮
+822	sharing	分享	sharing			正确	沿用首轮
+823	discussion	讨论	discussion			正确	沿用首轮
+824	staff	员工，全体职员	staff			正确	沿用首轮
+825	feedback	反馈	feedback			正确	沿用首轮
+826	technique	技巧	technique			正确	沿用首轮
+827	interaction	互动	interaction			正确	沿用首轮
