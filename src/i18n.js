@@ -90,6 +90,7 @@ function openLesson(){
   if(Object.hasOwn(pages,dest)||dest==="words"||dest==="errors"||dest==="shadow"){
     tab=dest;
     if(lessonTabs[dest]?.includes(view))modes[dest]=view;
+    if(dest==="shadow")ShadowReview.open(url.searchParams);
   }
   render();
   const question=url.searchParams.get("question");

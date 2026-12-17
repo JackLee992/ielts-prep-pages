@@ -76,6 +76,10 @@ function accepted(item, value) {
 }
 function passed(entry) {
   if (!entry) return false;
+  if (entry.key.startsWith("h:")) {
+    const result = ShadowProgress.decode(entry);
+    return result && result.hits === result.total && result.code !== false;
+  }
   const item = promptFor(entry.key);
   return item ? accepted(item, entry.value) : entry.value === "ok";
 }
@@ -91,6 +95,10 @@ function validateStudy(list) {
     const entries = s.entries.map(({key, value, note = ""}) => {
       check(typeof key === "string" && typeof value === "string" && value.length <= (key.startsWith("u:") ? 240 : 80) &&
         typeof note === "string" && note.length <= 12000, tr("作答或笔记长度有误。"));
+      if (key.startsWith("h:")) {
+        check(s.entries.length === 1 && ShadowProgress.decode({ key, value, note }), tr("练习记录无效或重复。"));
+        return { key, value, note };
+      }
       const day = /^p:([1-9]|[12]\d|30)$/.test(key);
       const self = day || (/^l:\d{1,2}$/.test(key) && translation[key.slice(2)]) || (/^t:\d{1,2}:\d$/.test(key) && teacher.stems[key.split(":")[1]] && teacher.tasks[key.split(":")[2]]) || (/^g:[1-9]\d{0,3}$/.test(key) && locationsBank.clues[key.slice(2)-1]) || (/^c:[1-9]\d?$/.test(key) && locationsBank.cases[key.slice(2)-1]) || (/^b:[1-9]\d{0,3}$/.test(key) && reading[key.slice(2)-1]) || (/^x:\d{1,2}$/.test(key) && writing.tasks[key.slice(2)]) || questionByKey.has(key) || (key.startsWith("f:") && feedbackById.has(key.slice(2)));
       const typed = /^(?:d:set[01]:[a-z0-9-]{5,50}:(?:0|[1-9]\d?)|w:[1-9]\d{0,2}|u:[1-9]\d{0,2}|[rvj]:\d{1,3})$/.test(key);

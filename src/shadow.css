@@ -46,3 +46,65 @@
 .sh-toolbar select:first-child{flex-basis:100%;font-size:15px}.sh-toolbar{justify-content:space-between}
 .sh-buttons button#sh-rec{flex-basis:100%}.sh-screen .sh-buttons{width:100%}
 }
+.shr-tabs {margin: 18px 0 14px}
+.shr-tabs button {min-height: 44px; text-align: start}
+.shr-panel {
+  padding: clamp(16px, 3vw, 28px);
+  margin: 14px 0;
+  border: 1px solid #d8e1ee;
+  border-radius: 18px;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+.shr-panel h2 {font-size: clamp(20px, 3vw, 25px); margin: 0}
+.shr-panel h3 {margin: 0 0 3px; font-size: 1.13rem}
+.shr-panel label {display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: .9rem}
+.shr-panel select {
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid #bfcde3;
+  border-radius: 9px;
+  background: #fff;
+  color: #182d54;
+  font: inherit;
+  font-size: 1rem;
+  padding: 7px 9px;
+}
+.shr-line {display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 14px; row-gap: 6px}
+.shr-archive-title {margin-top: 22px; align-items: end}
+.shr-archive-title div span,.shr-counts {color: #4b5c76; font-size: .93rem}
+.shr-rate {font-size: clamp(28px, 5vw, 42px); font-weight: 720; color: #204ac9; line-height: 1}
+.shr-takes {display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px}
+.shr-takes button {min-width: 0; padding: 7px 3px; text-align: center; flex-direction: column; gap: 2px}
+.shr-takes button span,.shr-takes button strong {display: block}
+.shr-takes button span {font-size: .82rem}
+.shr-takes button strong {font-variant-numeric: tabular-nums}
+.shr-priority {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 20px 0 16px}
+.shr-priority div {background: #f0f5fd; border-radius: 12px; padding: 12px}
+.shr-priority p {margin: 6px 0; font-size: .94rem}
+.shr-panel summary,.shr-panel button.link {min-height: 44px}
+.shr-panel summary {padding: 10px 0; cursor: pointer}
+.shr-segment {border-top: 1px solid #dfe8f5; padding: 10px 0}
+.shr-segment p {margin: 7px 0}
+.shr-segment time,.shr-record time {color: #4b5c76; font-variant-numeric: tabular-nums}
+.shr-missed {background: #ffe4de; color: #912d20}
+.shr-unsure {background: #fff0b9; color: #63450b}
+.shr-missed,.shr-unsure {border-radius: 3px; padding: 0 2px}
+.shr-tokens {color: #344b68; line-height: 1.78}
+.shr-record {border-top: 1px solid #dfe8f5}
+.shr-record summary span {margin-right: 10px}
+.shr-record summary strong {color: #204ac9; white-space: nowrap}
+.shr-record p {margin: 6px 0}
+.shr-gaps {list-style: none; padding: 0; margin: 8px 0}
+.shr-gaps li {display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; padding: 8px 0; border-bottom: 1px solid #dfe8f5}
+.shr-gaps li div {flex: 1 1 160px; min-width: 0}
+.shr-gaps li small {color: #4b5c76; display: block; font-size: .84rem}
+.shr-gaps li span {color: #912d20; font-size: .88rem}
+.shr-sr {position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%)}
+.sh-notes {margin: 10px 0}
+.sh-notes summary {padding: 9px 0; cursor: pointer}
+@media (max-width: 560px) {
+  .shr-takes {grid-template-columns: repeat(4, minmax(0, 1fr))}
+  .shr-priority {grid-template-columns: minmax(0, 1fr)}
+  .sh-numbers button {min-height: 44px; min-width: 44px}
+}

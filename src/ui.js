@@ -146,7 +146,7 @@ function render(reset = false) {
   updateStudy();
   if (tab==="shadow") {
     $("#main").innerHTML=intro(localise("点听与影子跟读","Listening and shadowing"),localise("第一遍只听原音，第二遍跟读，最后核对漏词。","Listen first. Shadow on the second pass, then check the gaps."))+digitLinks()+'<div id="shadow"></div>';
-    Shadow.mount($("#shadow"),english);
+    ShadowReview.mount($("#shadow"));
     if(reset)window.scrollTo({top:0,behavior:"instant"});
     return;
   }

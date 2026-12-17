@@ -2130,6 +2130,68 @@ html:lang(en) .timer{flex-wrap:wrap}
 .sh-toolbar select:first-child{flex-basis:100%;font-size:15px}.sh-toolbar{justify-content:space-between}
 .sh-buttons button#sh-rec{flex-basis:100%}.sh-screen .sh-buttons{width:100%}
 }
+.shr-tabs {margin: 18px 0 14px}
+.shr-tabs button {min-height: 44px; text-align: start}
+.shr-panel {
+  padding: clamp(16px, 3vw, 28px);
+  margin: 14px 0;
+  border: 1px solid #d8e1ee;
+  border-radius: 18px;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+.shr-panel h2 {font-size: clamp(20px, 3vw, 25px); margin: 0}
+.shr-panel h3 {margin: 0 0 3px; font-size: 1.13rem}
+.shr-panel label {display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: .9rem}
+.shr-panel select {
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid #bfcde3;
+  border-radius: 9px;
+  background: #fff;
+  color: #182d54;
+  font: inherit;
+  font-size: 1rem;
+  padding: 7px 9px;
+}
+.shr-line {display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 14px; row-gap: 6px}
+.shr-archive-title {margin-top: 22px; align-items: end}
+.shr-archive-title div span,.shr-counts {color: #4b5c76; font-size: .93rem}
+.shr-rate {font-size: clamp(28px, 5vw, 42px); font-weight: 720; color: #204ac9; line-height: 1}
+.shr-takes {display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px}
+.shr-takes button {min-width: 0; padding: 7px 3px; text-align: center; flex-direction: column; gap: 2px}
+.shr-takes button span,.shr-takes button strong {display: block}
+.shr-takes button span {font-size: .82rem}
+.shr-takes button strong {font-variant-numeric: tabular-nums}
+.shr-priority {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 20px 0 16px}
+.shr-priority div {background: #f0f5fd; border-radius: 12px; padding: 12px}
+.shr-priority p {margin: 6px 0; font-size: .94rem}
+.shr-panel summary,.shr-panel button.link {min-height: 44px}
+.shr-panel summary {padding: 10px 0; cursor: pointer}
+.shr-segment {border-top: 1px solid #dfe8f5; padding: 10px 0}
+.shr-segment p {margin: 7px 0}
+.shr-segment time,.shr-record time {color: #4b5c76; font-variant-numeric: tabular-nums}
+.shr-missed {background: #ffe4de; color: #912d20}
+.shr-unsure {background: #fff0b9; color: #63450b}
+.shr-missed,.shr-unsure {border-radius: 3px; padding: 0 2px}
+.shr-tokens {color: #344b68; line-height: 1.78}
+.shr-record {border-top: 1px solid #dfe8f5}
+.shr-record summary span {margin-right: 10px}
+.shr-record summary strong {color: #204ac9; white-space: nowrap}
+.shr-record p {margin: 6px 0}
+.shr-gaps {list-style: none; padding: 0; margin: 8px 0}
+.shr-gaps li {display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; padding: 8px 0; border-bottom: 1px solid #dfe8f5}
+.shr-gaps li div {flex: 1 1 160px; min-width: 0}
+.shr-gaps li small {color: #4b5c76; display: block; font-size: .84rem}
+.shr-gaps li span {color: #912d20; font-size: .88rem}
+.shr-sr {position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%)}
+.sh-notes {margin: 10px 0}
+.sh-notes summary {padding: 9px 0; cursor: pointer}
+@media (max-width: 560px) {
+  .shr-takes {grid-template-columns: repeat(4, minmax(0, 1fr))}
+  .shr-priority {grid-template-columns: minmax(0, 1fr)}
+  .sh-numbers button {min-height: 44px; min-width: 44px}
+}
 
 </style>
 </head>
@@ -6894,6 +6956,7 @@ function openLesson(){
   if(Object.hasOwn(pages,dest)||dest==="words"||dest==="errors"||dest==="shadow"){
     tab=dest;
     if(lessonTabs[dest]?.includes(view))modes[dest]=view;
+    if(dest==="shadow")ShadowReview.open(url.searchParams);
   }
   render();
   const question=url.searchParams.get("question");
@@ -7294,6 +7357,1684 @@ async function openOriginal(target) {
 
 </script>
 <script>
+const shadowLibrary = {
+  "track": {
+    "id": "66914f170595d7d8",
+    "name": "Western train incident report",
+    "title": [
+      "火车失物报案",
+      "Western train incident report"
+    ],
+    "mp3": "shadow-2026-12-17-9-clips.mp3",
+    "duration": 112.312,
+    "clips": [
+      {
+        "s": 0,
+        "e": 2.169,
+        "source": 175.26,
+        "title": [
+          "邮编",
+          "Postcode"
+        ],
+        "q": "邮编",
+        "review": [
+          31
+        ],
+        "ref": "GW4 32HA",
+        "focus": [
+          "",
+          "G W four three two H A",
+          "postcode"
+        ],
+        "tip": [
+          "按 GW4 | 32HA 来听，two 后立刻接 H。",
+          "Listen in two groups, GW4 | 32HA. Go straight from two to H."
+        ],
+        "star": true,
+        "code": "GW432HA"
+      },
+      {
+        "s": 6.169,
+        "e": 9.172,
+        "source": 177.407,
+        "title": [
+          "电话",
+          "Phone number"
+        ],
+        "q": "电话",
+        "review": [
+          31
+        ],
+        "ref": "Phone number. Three two one double eight nine two.",
+        "focus": [
+          "",
+          "three two one | double eight | nine two",
+          "phone number"
+        ],
+        "tip": [
+          "按 321 | double eight | 92 分组，结尾是 nine two。",
+          "Group it as 321 | double eight | 92. Finish with nine two."
+        ],
+        "star": true,
+        "code": "3218892"
+      },
+      {
+        "s": 13.172,
+        "e": 17.872,
+        "source": 75.42,
+        "title": [
+          "颜色、图案和方位",
+          "Colour, design and position"
+        ],
+        "q": "颜色、图案和方位",
+        "review": [
+          13
+        ],
+        "ref": "It is a brown one with a small blue carton race car image at the bottom in the left hand corner.",
+        "focus": [
+          "brown · small · blue",
+          "",
+          "race car image · left-hand corner"
+        ],
+        "tip": [
+          "从句尾倒练 in the left-hand corner，往前加 at the bottom 和 race car image。",
+          "Start with “in the left-hand corner” and build backwards through “at the bottom” to “race car image”."
+        ],
+        "star": true
+      },
+      {
+        "s": 23.472,
+        "e": 30.392,
+        "source": 84.56,
+        "title": [
+          "辨识特征和包型",
+          "Features and bag types"
+        ],
+        "q": "辨识特征和包型",
+        "review": [
+          15
+        ],
+        "ref": "What kind of distinctive features does it have? Like, is it a box type or a soft one? Does it contain any pockets?",
+        "focus": [
+          "distinctive · soft",
+          "",
+          "features · box type · pockets"
+        ],
+        "tip": [
+          "反复听 distinctive features 和 a box type or a soft one。",
+          "Repeat “distinctive features” and “a box type or a soft one”."
+        ],
+        "star": true
+      },
+      {
+        "s": 38.212,
+        "e": 45.502,
+        "source": 91.47,
+        "title": [
+          "行李架、口袋和背带",
+          "Rack, pockets and straps"
+        ],
+        "q": "行李架、口袋和背带",
+        "review": [
+          16
+        ],
+        "ref": "Well, it's a soft one on the rack. What's more, there are two pockets at the front. They have long straps and are made by nylon.",
+        "focus": [
+          "soft · long",
+          "two pockets",
+          "rack · straps · nylon"
+        ],
+        "tip": [
+          "先抓 two pockets 和 long straps，再补 at the front、and are made。",
+          "Catch “two pockets” and “long straps”, then add “at the front” and “and are made”."
+        ],
+        "star": true
+      },
+      {
+        "s": 53.692,
+        "e": 57.852,
+        "source": 102.98,
+        "title": [
+          "皮夹克和笔记本",
+          "Leather jacket and notebook"
+        ],
+        "q": "皮夹克和笔记本",
+        "review": [
+          18
+        ],
+        "ref": "Uh, my jacket, which is made up of leather, and my notebook were in it.",
+        "focus": [
+          "",
+          "",
+          "jacket · leather · notebook"
+        ],
+        "tip": [
+          "听出 notebook 以后把 were in it 接完。",
+          "After “notebook”, finish the phrase with “were in it”."
+        ],
+        "star": true
+      },
+      {
+        "s": 62.912,
+        "e": 67.252,
+        "source": 107.15,
+        "title": [
+          "追问放在哪里",
+          "Asking where the items were put"
+        ],
+        "q": "追问放在哪里",
+        "review": [
+          19
+        ],
+        "ref": "I am sorry to hear it. Do you remember where did you exactly put them?",
+        "focus": [
+          "",
+          "",
+          ""
+        ],
+        "tip": [
+          "第 7 份在表达歉意后停住，漏了整个 9 词问题。练完歉意紧跟问句，不停顿。",
+          "Take 7 missed the nine-word follow-up. Practise continuing straight from the apology into the question."
+        ],
+        "star": true
+      },
+      {
+        "s": 72.492,
+        "e": 85.262,
+        "source": 127.88,
+        "title": [
+          "两笔金额和笔记本的价值",
+          "Two amounts and the notebook’s value"
+        ],
+        "q": "两笔金额和笔记本的价值",
+        "review": [
+          23,
+          24
+        ],
+        "ref": "Well, my travel bag was about 100 pounds, but the leather jacket cost me 345 pounds. And the notebook, it is not worth much itself, but it contains all the contact I need. It's so frustrating.",
+        "focus": [
+          "worth much",
+          "one hundred pounds · three hundred forty-five pounds",
+          "leather jacket · notebook"
+        ],
+        "tip": [
+          "两笔金额都带 pounds，接着把 not worth much itself 说完。",
+          "Say “pounds” after both amounts, then finish “not worth much itself”."
+        ],
+        "star": true
+      },
+      {
+        "s": 98.932,
+        "e": 105.172,
+        "source": 180.31,
+        "title": [
+          "回电承诺",
+          "Promise to call"
+        ],
+        "q": "回电承诺",
+        "review": [
+          32
+        ],
+        "ref": "Okay. I think that's all we need at the moment. We'll contact you as soon as we have any information on them.",
+        "focus": [
+          "",
+          "",
+          "information"
+        ],
+        "tip": [
+          "跟住 as soon as we have any information on them，避免顺口补 possible。",
+          "Continue “as soon as we have any information on them” and listen for the full condition."
+        ],
+        "star": true
+      }
+    ]
+  },
+  "reports": [
+    {
+      "date": "2026-12-17",
+      "track": "66914f170595d7d8",
+      "rows": [
+        {
+          "id": 1,
+          "name": [
+            "开场与求助",
+            "Opening"
+          ],
+          "source": 0.0,
+          "ref": "Good morning, madam. I lost my travel bag on the train. I was wondering if you could help me.",
+          "words": [
+            "good",
+            "morning",
+            "madam",
+            "i",
+            "lost",
+            "my",
+            "travel",
+            "bag",
+            "on",
+            "the",
+            "train",
+            "i",
+            "was",
+            "wondering",
+            "if",
+            "you",
+            "could",
+            "help",
+            "me"
+          ],
+          "marks": [
+            "2222222222222222222",
+            "2222222222202222222",
+            "2222222222222222222",
+            "2222222222222222022",
+            "2222222222222222222",
+            "2222222222222222222",
+            "2222222222222222222"
+          ]
+        },
+        {
+          "id": 2,
+          "name": [
+            "寒暄与询问姓名",
+            "Asking for a name"
+          ],
+          "source": 6.37,
+          "ref": "Of course. Sit down, please. Thank you very much. First, let me take some details. What's your name, please?",
+          "words": [
+            "of",
+            "course",
+            "sit",
+            "down",
+            "please",
+            "thank",
+            "you",
+            "very",
+            "much",
+            "first",
+            "let",
+            "me",
+            "take",
+            "some",
+            "details",
+            "what",
+            "is",
+            "your",
+            "name",
+            "please"
+          ],
+          "marks": [
+            "22222222222222122222",
+            "22222222222222222222",
+            "22222222222222222222",
+            "22222222222222222222",
+            "22222222222222222222",
+            "22222222222222222222",
+            "22222222222222222222"
+          ]
+        },
+        {
+          "id": 3,
+          "name": [
+            "姓名与逐字母拼读",
+            "Name and letter spelling"
+          ],
+          "source": 12.19,
+          "ref": "My name is Paul Smithers. Smithers. Could you please spell it? Paul Smithers. S-M-I-T-H-E-R-S.",
+          "words": [
+            "my",
+            "name",
+            "is",
+            "paul",
+            "smithers",
+            "smithers",
+            "could",
+            "you",
+            "please",
+            "spell",
+            "it",
+            "paul",
+            "smithers",
+            "s",
+            "m",
+            "i",
+            "t",
+            "h",
+            "e",
+            "r",
+            "s"
+          ],
+          "marks": [
+            "110200212000000000202",
+            "222212222222202220222",
+            "222222222221222222222",
+            "222222222222222222222",
+            "222222222222222222222",
+            "222222222222222222222",
+            "222222222222222222222"
+          ],
+          "tip": [
+            "留意 H 和 E 紧接，按 S-M-I-T-H-E-R-S 拼读。",
+            "Listen for H flowing into E. Spell S-M-I-T-H-E-R-S."
+          ]
+        },
+        {
+          "id": 4,
+          "name": [
+            "何时发现失物",
+            "When the bag was lost"
+          ],
+          "source": 18.68,
+          "ref": "All right. And when did you find you lost your travel bag?",
+          "words": [
+            "all",
+            "right",
+            "and",
+            "when",
+            "did",
+            "you",
+            "find",
+            "you",
+            "lost",
+            "your",
+            "travel",
+            "bag"
+          ],
+          "marks": [
+            "222222212022",
+            "000222222202",
+            "222222222222",
+            "222222222222",
+            "222222222222",
+            "222222212222",
+            "222222222122"
+          ]
+        },
+        {
+          "id": 5,
+          "name": [
+            "前一晚的经历",
+            "The evening before"
+          ],
+          "source": 21.84,
+          "ref": "Yesterday evening. I just finished a whole day's paperwork and took the train to return home. I was completely exhausted.",
+          "words": [
+            "yesterday",
+            "evening",
+            "i",
+            "just",
+            "finished",
+            "a",
+            "whole",
+            "days",
+            "paperwork",
+            "and",
+            "took",
+            "the",
+            "train",
+            "to",
+            "return",
+            "home",
+            "i",
+            "was",
+            "completely",
+            "exhausted"
+          ],
+          "marks": [
+            "22222200221210020002",
+            "22222020222222222222",
+            "22222020222222220222",
+            "22122020222222220222",
+            "22222022222222022222",
+            "22222022222222221222",
+            "22122022222222220222"
+          ],
+          "tip": [
+            "听准 I was completely exhausted 的主语。",
+            "Keep the subject in “I was completely exhausted”."
+          ]
+        },
+        {
+          "id": 6,
+          "name": [
+            "日期倒推",
+            "Working out the date"
+          ],
+          "source": 28.52,
+          "ref": "Yesterday. Today is the 15th of July, so it's the 14th.",
+          "words": [
+            "yesterday",
+            "today",
+            "is",
+            "the",
+            "fifteenth",
+            "of",
+            "july",
+            "so",
+            "it",
+            "is",
+            "the",
+            "fourteenth"
+          ],
+          "marks": [
+            "222222222222",
+            "222222222022",
+            "222222222222",
+            "022222222222",
+            "222222222222",
+            "222222222222",
+            "222222222222"
+          ]
+        },
+        {
+          "id": 7,
+          "name": [
+            "追问车厢",
+            "Asking which coach"
+          ],
+          "source": 33.8,
+          "ref": "You said you were on the train when you lost your bag. Do you remember the number of the coach? Which coach were you in? What do you mean?",
+          "words": [
+            "you",
+            "said",
+            "you",
+            "were",
+            "on",
+            "the",
+            "train",
+            "when",
+            "you",
+            "lost",
+            "your",
+            "bag",
+            "do",
+            "you",
+            "remember",
+            "the",
+            "number",
+            "of",
+            "the",
+            "coach",
+            "which",
+            "coach",
+            "were",
+            "you",
+            "in",
+            "what",
+            "do",
+            "you",
+            "mean"
+          ],
+          "marks": [
+            "22212222222222202222222122222",
+            "22222222222222222222222222222",
+            "22222222222222222222222222222",
+            "22222222222221222222222122222",
+            "22222222222221222222222222222",
+            "22222222222221222222222222222",
+            "22222222222221212222222222222"
+          ]
+        },
+        {
+          "id": 8,
+          "name": [
+            "字母和用途",
+            "Coach letters and functions"
+          ],
+          "source": 41.94,
+          "ref": "Each coach has different letters represented its unique functions.",
+          "words": [
+            "each",
+            "coach",
+            "has",
+            "different",
+            "letters",
+            "represented",
+            "its",
+            "unique",
+            "functions"
+          ],
+          "marks": [
+            "220220022",
+            "222222222",
+            "222222122",
+            "212222122",
+            "222222022",
+            "222222212",
+            "202222012"
+          ],
+          "tip": [
+            "把 its unique functions 连成一组。",
+            "Say “its unique functions” as one phrase."
+          ]
+        },
+        {
+          "id": 9,
+          "name": [
+            "吸烟与禁烟车厢",
+            "Smoking and non-smoking"
+          ],
+          "source": 46.41,
+          "ref": "For example, Coach A is for smoking passengers, while Coach B is for non-smoking passengers. So do you still remember the number of the coach?",
+          "words": [
+            "for",
+            "example",
+            "coach",
+            "a",
+            "is",
+            "for",
+            "smoking",
+            "passengers",
+            "while",
+            "coach",
+            "b",
+            "is",
+            "for",
+            "non",
+            "smoking",
+            "passengers",
+            "so",
+            "do",
+            "you",
+            "still",
+            "remember",
+            "the",
+            "number",
+            "of",
+            "the",
+            "coach"
+          ],
+          "marks": [
+            "22222222222222122222222222",
+            "22222222222222122222222221",
+            "22222222222222222222222222",
+            "22222222222222222222222222",
+            "22222222222222122222222222",
+            "22222222222222222222222222",
+            "22222222222222122222222222"
+          ]
+        },
+        {
+          "id": 10,
+          "name": [
+            "回忆当时在做什么",
+            "Remembering what happened"
+          ],
+          "source": 57.94,
+          "ref": "I don't remember the exact letter, but I do recall that I was trying to relax my brain with a cup of coffee.",
+          "words": [
+            "i",
+            "do",
+            "not",
+            "remember",
+            "the",
+            "exact",
+            "letter",
+            "but",
+            "i",
+            "do",
+            "recall",
+            "that",
+            "i",
+            "was",
+            "trying",
+            "to",
+            "relax",
+            "my",
+            "brain",
+            "with",
+            "a",
+            "cup",
+            "of",
+            "coffee"
+          ],
+          "marks": [
+            "222222220210222200000221",
+            "222102220210222222222222",
+            "222222222200222222200000",
+            "222222221200222222202222",
+            "222222222210222100002222",
+            "222222120210222222200222",
+            "222222221220122222202221"
+          ],
+          "tip": [
+            "跟住 I do recall that，再接下一句。",
+            "Keep “I do recall that” and continue into the next clause."
+          ]
+        },
+        {
+          "id": 11,
+          "name": [
+            "餐车和车厢字母",
+            "Buffet car and coach letter"
+          ],
+          "source": 63.45,
+          "ref": "So it must be the buffet car. Wait a minute. I'll check it up for you. You mean the buffet car? That's the Coach E.",
+          "words": [
+            "so",
+            "it",
+            "must",
+            "be",
+            "the",
+            "buffet",
+            "car",
+            "wait",
+            "a",
+            "minute",
+            "i",
+            "will",
+            "check",
+            "it",
+            "up",
+            "for",
+            "you",
+            "you",
+            "mean",
+            "the",
+            "buffet",
+            "car",
+            "that",
+            "is",
+            "the",
+            "coach",
+            "e"
+          ],
+          "marks": [
+            "202220200011210020222222020",
+            "222222222122200222222222022",
+            "222222222211200222222222021",
+            "122222212222200222222222022",
+            "222222222221200222222222021",
+            "222222222222200222222222221",
+            "222222222200200222222222020"
+          ],
+          "tip": [
+            "抓住 buffet car 和 Coach E，留意字母 E 的长元音。",
+            "Catch “buffet car” and “Coach E”. Hold the vowel in E."
+          ]
+        },
+        {
+          "id": 12,
+          "name": [
+            "话题转向行李",
+            "Asking about the bag"
+          ],
+          "source": 70.78,
+          "ref": "Oh, yes. That's it then. All right. Now, tell me something about the bag. What's the colour?",
+          "words": [
+            "oh",
+            "yes",
+            "that",
+            "is",
+            "it",
+            "then",
+            "all",
+            "right",
+            "now",
+            "tell",
+            "me",
+            "something",
+            "about",
+            "the",
+            "bag",
+            "what",
+            "is",
+            "the",
+            "colour"
+          ],
+          "marks": [
+            "2222222222200002222",
+            "2222222222222222222",
+            "2222222202222222222",
+            "2222222202222222222",
+            "2222222202222022222",
+            "2222222222222222222",
+            "2222222222222222212"
+          ]
+        },
+        {
+          "id": 13,
+          "name": [
+            "颜色、图案和方位",
+            "Colour, design and position"
+          ],
+          "source": 75.52,
+          "ref": "It is a brown one with a small blue carton race car image at the bottom in the left hand corner.",
+          "words": [
+            "it",
+            "is",
+            "a",
+            "brown",
+            "one",
+            "with",
+            "a",
+            "small",
+            "blue",
+            "carton",
+            "race",
+            "car",
+            "image",
+            "at",
+            "the",
+            "bottom",
+            "in",
+            "the",
+            "left",
+            "hand",
+            "corner"
+          ],
+          "marks": [
+            "222222002011000000002",
+            "222222222000000022222",
+            "222222220100000202202",
+            "222222222011002202222",
+            "222222222000012212202",
+            "222222222200010212222",
+            "222222222112200000200"
+          ],
+          "tip": [
+            "从句尾倒练 in the left-hand corner，往前加 at the bottom 和 race car image。",
+            "Start with “in the left-hand corner” and build backwards through “at the bottom” to “race car image”."
+          ]
+        },
+        {
+          "id": 14,
+          "name": [
+            "询问款式",
+            "Asking about the style"
+          ],
+          "source": 80.14,
+          "ref": "Okay. I know. And what does it look like? What's the style? What do you mean?",
+          "words": [
+            "okay",
+            "i",
+            "know",
+            "and",
+            "what",
+            "does",
+            "it",
+            "look",
+            "like",
+            "what",
+            "is",
+            "the",
+            "style",
+            "what",
+            "do",
+            "you",
+            "mean"
+          ],
+          "marks": [
+            "22202222022222222",
+            "22202222222222222",
+            "22202222222222222",
+            "22222222222222222",
+            "22202222222222222",
+            "22222022222222222",
+            "00022222222222222"
+          ]
+        },
+        {
+          "id": 15,
+          "name": [
+            "辨识特征和包型",
+            "Features and bag types"
+          ],
+          "source": 84.65,
+          "ref": "What kind of distinctive features does it have? Like, is it a box type or a soft one? Does it contain any pockets?",
+          "words": [
+            "what",
+            "kind",
+            "of",
+            "distinctive",
+            "features",
+            "does",
+            "it",
+            "have",
+            "like",
+            "is",
+            "it",
+            "a",
+            "box",
+            "type",
+            "or",
+            "a",
+            "soft",
+            "one",
+            "does",
+            "it",
+            "contain",
+            "any",
+            "pockets"
+          ],
+          "marks": [
+            "22202222200020020222212",
+            "22202122000020022222222",
+            "22212222200010002222222",
+            "22212222200200002222222",
+            "22202222200022112222222",
+            "22202222000022002222222",
+            "22202222000212022222222"
+          ],
+          "tip": [
+            "反复听 distinctive features 和 a box type or a soft one。",
+            "Repeat “distinctive features” and “a box type or a soft one”."
+          ]
+        },
+        {
+          "id": 16,
+          "name": [
+            "行李架、口袋和背带",
+            "Rack, pockets and straps"
+          ],
+          "source": 91.56,
+          "ref": "Well, it's a soft one on the rack. What's more, there are two pockets at the front. They have long straps and are made by nylon.",
+          "words": [
+            "well",
+            "it",
+            "is",
+            "a",
+            "soft",
+            "one",
+            "on",
+            "the",
+            "rack",
+            "what",
+            "is",
+            "more",
+            "there",
+            "are",
+            "two",
+            "pockets",
+            "at",
+            "the",
+            "front",
+            "they",
+            "have",
+            "long",
+            "straps",
+            "and",
+            "are",
+            "made",
+            "by",
+            "nylon"
+          ],
+          "marks": [
+            "2222221222222220022222000002",
+            "2222222222222222022222210222",
+            "2222222222222222022122220222",
+            "2220221222222222022222220222",
+            "2222222222222222022222220222",
+            "2220222222222222022222220222",
+            "2220222222222222022222220222"
+          ],
+          "tip": [
+            "先抓 two pockets 和 long straps，再补 at the front、and are made。",
+            "Catch “two pockets” and “long straps”, then add “at the front” and “and are made”."
+          ]
+        },
+        {
+          "id": 17,
+          "name": [
+            "追问其他遗失物",
+            "Other items"
+          ],
+          "source": 98.74,
+          "ref": "Right. Got that. Did you lose any other things besides your bag?",
+          "words": [
+            "right",
+            "got",
+            "that",
+            "did",
+            "you",
+            "lose",
+            "any",
+            "other",
+            "things",
+            "besides",
+            "your",
+            "bag"
+          ],
+          "marks": [
+            "222022222002",
+            "222222222222",
+            "222022022222",
+            "222012122222",
+            "222222222222",
+            "122222122122",
+            "222221021222"
+          ]
+        },
+        {
+          "id": 18,
+          "name": [
+            "皮夹克和笔记本",
+            "Leather jacket and notebook"
+          ],
+          "source": 103.06,
+          "ref": "Uh, my jacket, which is made up of leather, and my notebook were in it.",
+          "words": [
+            "my",
+            "jacket",
+            "which",
+            "is",
+            "made",
+            "up",
+            "of",
+            "leather",
+            "and",
+            "my",
+            "notebook",
+            "were",
+            "in",
+            "it"
+          ],
+          "marks": [
+            "22202022000000",
+            "22202022000022",
+            "22222022222022",
+            "22222022222022",
+            "22202022222022",
+            "22222022222022",
+            "22222022222022"
+          ],
+          "tip": [
+            "听出 notebook 以后把 were in it 接完。",
+            "After “notebook”, finish the phrase with “were in it”."
+          ]
+        },
+        {
+          "id": 19,
+          "name": [
+            "追问放在哪里",
+            "Asking where the items were put"
+          ],
+          "source": 107.18,
+          "ref": "I am sorry to hear it. Do you remember where did you exactly put them?",
+          "words": [
+            "i",
+            "am",
+            "sorry",
+            "to",
+            "hear",
+            "it",
+            "do",
+            "you",
+            "remember",
+            "where",
+            "did",
+            "you",
+            "exactly",
+            "put",
+            "them"
+          ],
+          "marks": [
+            "222222222202222",
+            "000000222202222",
+            "222222212200222",
+            "222222212200222",
+            "222222222202222",
+            "222200212200200",
+            "222222000000000"
+          ],
+          "tip": [
+            "第 7 份在表达歉意后停住，漏了整个 9 词问题。练完歉意紧跟问句，不停顿。",
+            "Take 7 missed the nine-word follow-up. Practise continuing straight from the apology into the question."
+          ]
+        },
+        {
+          "id": 20,
+          "name": [
+            "上车、坐下、点咖啡",
+            "Boarding, sitting and ordering"
+          ],
+          "source": 111.53,
+          "ref": "Well, I walked in the coach, sat down beside my table, ordered my coffee then, uh...",
+          "words": [
+            "well",
+            "i",
+            "walked",
+            "in",
+            "the",
+            "coach",
+            "sat",
+            "down",
+            "beside",
+            "my",
+            "table",
+            "ordered",
+            "my",
+            "coffee",
+            "then"
+          ],
+          "marks": [
+            "220222100222222",
+            "221122221221122",
+            "221222200002222",
+            "220022222222222",
+            "222022221222222",
+            "021022200222220",
+            "222222222222222"
+          ]
+        },
+        {
+          "id": 21,
+          "name": [
+            "空间不足和下车遗忘",
+            "Running out of space"
+          ],
+          "source": 117.45,
+          "ref": "Yeah, I found there was not enough space to put my stuff, so I put them by the door, and I forgot to take them when I leave.",
+          "words": [
+            "yeah",
+            "i",
+            "found",
+            "there",
+            "was",
+            "not",
+            "enough",
+            "space",
+            "to",
+            "put",
+            "my",
+            "stuff",
+            "so",
+            "i",
+            "put",
+            "them",
+            "by",
+            "the",
+            "door",
+            "and",
+            "i",
+            "forgot",
+            "to",
+            "take",
+            "them",
+            "when",
+            "i",
+            "leave"
+          ],
+          "marks": [
+            "2220200000022222222022222222",
+            "2220222220002222222222222212",
+            "2222200200200220222222200000",
+            "0220222222202222222022220222",
+            "2220222222222222222222222222",
+            "2222222222212222222022002222",
+            "0220222222222222222222222222"
+          ],
+          "tip": [
+            "留意 not enough space 的否定，再接 by the door。",
+            "Keep the negative in “not enough space”, then catch “by the door”."
+          ]
+        },
+        {
+          "id": 22,
+          "name": [
+            "询问价格",
+            "Asking the price"
+          ],
+          "source": 124.4,
+          "ref": "Okay. I know. So how much do you think the lost item cost?",
+          "words": [
+            "okay",
+            "i",
+            "know",
+            "so",
+            "how",
+            "much",
+            "do",
+            "you",
+            "think",
+            "the",
+            "lost",
+            "item",
+            "cost"
+          ],
+          "marks": [
+            "2000000000000",
+            "2222222220222",
+            "0001222220222",
+            "2222222222222",
+            "2222222222222",
+            "0000000000000",
+            "2002222222222"
+          ]
+        },
+        {
+          "id": 23,
+          "name": [
+            "两笔金额",
+            "Two amounts"
+          ],
+          "source": 127.96,
+          "ref": "Well, my travel bag was about 100 pounds, but the leather jacket cost me 345 pounds.",
+          "words": [
+            "well",
+            "my",
+            "travel",
+            "bag",
+            "was",
+            "about",
+            "one",
+            "hundred",
+            "pounds",
+            "but",
+            "the",
+            "leather",
+            "jacket",
+            "cost",
+            "me",
+            "three",
+            "hundred",
+            "forty",
+            "five",
+            "pounds"
+          ],
+          "marks": [
+            "22222222222000222000",
+            "22222222222202222222",
+            "22222222202202222222",
+            "22222222202202222220",
+            "22222222202202222222",
+            "22222222222222222222",
+            "22222222222222222222"
+          ],
+          "tip": [
+            "金额要带单位 pounds。第 7 份两处金额和单位均正确。",
+            "Keep “pounds” after both amounts. Take 7 matched both numbers and their units."
+          ]
+        },
+        {
+          "id": 24,
+          "name": [
+            "笔记本的价值和转折",
+            "Value of the notebook"
+          ],
+          "source": 134.1,
+          "ref": "And the notebook, it is not worth much itself, but it contains all the contact I need. It's so frustrating.",
+          "words": [
+            "and",
+            "the",
+            "notebook",
+            "it",
+            "is",
+            "not",
+            "worth",
+            "much",
+            "itself",
+            "but",
+            "it",
+            "contains",
+            "all",
+            "the",
+            "contact",
+            "i",
+            "need",
+            "it",
+            "is",
+            "so",
+            "frustrating"
+          ],
+          "marks": [
+            "000000000222220222222",
+            "102000000222222222222",
+            "000200000222222222222",
+            "000202020222222222022",
+            "222202100222222222222",
+            "022202100222220220000",
+            "022202120222222222222"
+          ],
+          "tip": [
+            "练 not worth much itself 后紧跟 but it contains。",
+            "Follow “not worth much itself” straight into “but it contains”."
+          ]
+        },
+        {
+          "id": 25,
+          "name": [
+            "个人信息与住址提问",
+            "Personal details"
+          ],
+          "source": 140.7,
+          "ref": "We also need your personal information. No problem. Please. Where do you live?",
+          "words": [
+            "we",
+            "also",
+            "need",
+            "your",
+            "personal",
+            "information",
+            "no",
+            "problem",
+            "please",
+            "where",
+            "do",
+            "you",
+            "live"
+          ],
+          "marks": [
+            "0000220002122",
+            "2220222222122",
+            "2022222200000",
+            "2022222220222",
+            "2220220000000",
+            "1222222222122",
+            "2022222222222"
+          ]
+        },
+        {
+          "id": 26,
+          "name": [
+            "门牌、街名和拼读",
+            "House number and spelling"
+          ],
+          "source": 145.45,
+          "ref": "21 Kierke Street. K-I-E-R-K-E Street, Canterbury.",
+          "words": [
+            "twenty",
+            "one",
+            "kierke",
+            "street",
+            "k",
+            "i",
+            "e",
+            "r",
+            "k",
+            "e",
+            "street",
+            "canterbury"
+          ],
+          "marks": [
+            "221222222222",
+            "221222222222",
+            "221222222222",
+            "221222222222",
+            "221222222222",
+            "221222222222",
+            "221222222222"
+          ],
+          "tip": [
+            "街名单独读时有含混，7 份都跟出了 K-I-E-R-K-E 的拼读。",
+            "The street name was unclear in running speech. All seven takes included K-I-E-R-K-E when spelled out."
+          ]
+        },
+        {
+          "id": 27,
+          "name": [
+            "亲属与街道描述",
+            "Relatives and the street"
+          ],
+          "source": 150.25,
+          "ref": "Kierke Street. My cousin also lives there, and I went there sometimes. A quiet street, isn't it?",
+          "words": [
+            "kierke",
+            "street",
+            "my",
+            "cousin",
+            "also",
+            "lives",
+            "there",
+            "and",
+            "i",
+            "went",
+            "there",
+            "sometimes",
+            "a",
+            "quiet",
+            "street",
+            "is",
+            "not",
+            "it"
+          ],
+          "marks": [
+            "122222222222222222",
+            "122222222222222222",
+            "122222222222222222",
+            "122222222222222222",
+            "122222222222222222",
+            "122222222222222222",
+            "122222222222212222"
+          ]
+        },
+        {
+          "id": 28,
+          "name": [
+            "公园与方位",
+            "Where the park is"
+          ],
+          "source": 157.45,
+          "ref": "Yes, indeed. Have you ever been to the park at the corner of the street end?",
+          "words": [
+            "yes",
+            "indeed",
+            "have",
+            "you",
+            "ever",
+            "been",
+            "to",
+            "the",
+            "park",
+            "at",
+            "the",
+            "corner",
+            "of",
+            "the",
+            "street",
+            "end"
+          ],
+          "marks": [
+            "2222222000222222",
+            "2222222220222222",
+            "2222222220222222",
+            "2222222220222222",
+            "2222222220222222",
+            "2222222220222222",
+            "2222222220222222"
+          ],
+          "tip": [
+            "听清 park at the corner 中的 at。",
+            "Listen for “at” in “park at the corner”."
+          ]
+        },
+        {
+          "id": 29,
+          "name": [
+            "公园与每周活动",
+            "Park and weekly visits"
+          ],
+          "source": 162.26,
+          "ref": "It's very quiet and beautiful. My aunt and uncle like there so much that they go there almost every week.",
+          "words": [
+            "it",
+            "is",
+            "very",
+            "quiet",
+            "and",
+            "beautiful",
+            "my",
+            "aunt",
+            "and",
+            "uncle",
+            "like",
+            "there",
+            "so",
+            "much",
+            "that",
+            "they",
+            "go",
+            "there",
+            "almost",
+            "every",
+            "week"
+          ],
+          "marks": [
+            "222220200222200000022",
+            "222222222222220222222",
+            "222222222202000000222",
+            "222222222222220222222",
+            "222222222222000222022",
+            "222222221222222222222",
+            "102222221222222222222"
+          ],
+          "tip": [
+            "接住 so much that they go there 中的 that。",
+            "Keep “that” in “so much that they go there”."
+          ]
+        },
+        {
+          "id": 30,
+          "name": [
+            "从闲聊转回邮编",
+            "Returning to the postcode"
+          ],
+          "source": 167.7,
+          "ref": "Not yet, but I'll certainly try there sometime. Uh, let me see. Where were we? Oh, yes, your postcode.",
+          "words": [
+            "not",
+            "yet",
+            "but",
+            "i",
+            "will",
+            "certainly",
+            "try",
+            "there",
+            "sometime",
+            "let",
+            "me",
+            "see",
+            "where",
+            "were",
+            "we",
+            "oh",
+            "yes",
+            "your",
+            "postcode"
+          ],
+          "marks": [
+            "2211112222222222222",
+            "2221112200000000022",
+            "2222022222222220022",
+            "2222202222222222222",
+            "0000000002222222222",
+            "2222112202222222221",
+            "2222222222222222222"
+          ]
+        },
+        {
+          "id": 31,
+          "name": [
+            "邮编、电话和读法",
+            "Postcode and phone number"
+          ],
+          "source": 175.37,
+          "ref": "GW432HA. Phone number. 3218892.",
+          "words": [
+            "g",
+            "w",
+            "four",
+            "three",
+            "two",
+            "h",
+            "a",
+            "phone",
+            "number",
+            "three",
+            "two",
+            "one",
+            "eight",
+            "eight",
+            "nine",
+            "two"
+          ],
+          "marks": [
+            "2222222002220022",
+            "2222222002221122",
+            "2222222002220022",
+            "2222222220000000",
+            "2222222222221102",
+            "2222222222221122",
+            "2222222222221102"
+          ],
+          "tip": [
+            "7 份邮编在 two 后都多带了一个 three。电话按 321 | double eight | 92 分组。",
+            "All seven takes added another three after two in the postcode. Group the phone number as 321 | double eight | 92."
+          ]
+        },
+        {
+          "id": 32,
+          "name": [
+            "回电承诺",
+            "Promise to call"
+          ],
+          "source": 180.4,
+          "ref": "Okay. I think that's all we need at the moment. We'll contact you as soon as we have any information on them.",
+          "words": [
+            "okay",
+            "i",
+            "think",
+            "that",
+            "is",
+            "all",
+            "we",
+            "need",
+            "at",
+            "the",
+            "moment",
+            "we",
+            "will",
+            "contact",
+            "you",
+            "as",
+            "soon",
+            "as",
+            "we",
+            "have",
+            "any",
+            "information",
+            "on",
+            "them"
+          ],
+          "marks": [
+            "222222000002000000020022",
+            "222222222220000000000000",
+            "222222222020000000000000",
+            "222222222222222000000000",
+            "222222222222222000222202",
+            "222222022022222222222200",
+            "222222222222222222220222"
+          ],
+          "tip": [
+            "跟住 as soon as we have any information on them，避免顺口补 possible。",
+            "Continue “as soon as we have any information on them” and listen for the full condition."
+          ]
+        },
+        {
+          "id": 33,
+          "name": [
+            "致谢和告别",
+            "Goodbyes"
+          ],
+          "source": 186.5,
+          "ref": "Thank you very much. You're welcome. Bye. Bye.",
+          "words": [
+            "thank",
+            "you",
+            "very",
+            "much",
+            "you",
+            "are",
+            "welcome",
+            "bye",
+            "bye"
+          ],
+          "marks": [
+            "222222222",
+            "222222202",
+            "222222222",
+            "020002220",
+            "020002222",
+            "220000022",
+            "222222202"
+          ]
+        }
+      ],
+      "codes": {
+        "postcode": {
+          "answer": "GW4 32HA",
+          "misses": 7
+        },
+        "phone": {
+          "answer": "3218892",
+          "last": "one two"
+        }
+      }
+    }
+  ]
+};
+
+</script>
+<script type="application/octet-stream" id="sound-shadow"></script>
+<script>
+"use strict";
+
+const ShadowProgress = (() => {
+  const keyPattern = /^h:([a-f0-9]{16}):(0|[1-9]\d{0,2})$/;
+
+  function decode(entry) {
+    const match = keyPattern.exec(entry?.key);
+    if (!match || +match[2] >= 200 || typeof entry.note !== "string" || entry.note.length > 5500) return null;
+    let note;
+    try { note = JSON.parse(entry.note); } catch { return null; }
+    if (!note || typeof note.title !== "string" || note.title.length > 100 ||
+        !Number.isSafeInteger(note.at) || note.at <= 0 || note.at > 8640000000000000 ||
+        typeof note.ref !== "string" || !/^[a-z]+(?:'[a-z]+)?(?: [a-z]+(?:'[a-z]+)?)*$/.test(note.ref) ||
+        typeof note.marks !== "string" || !/^[02]{1,220}$/.test(note.marks) ||
+        (note.code !== null && typeof note.code !== "boolean")) return null;
+    const words = note.ref.split(" ");
+    const hits = count(note.marks, "2");
+    if (words.length !== note.marks.length || entry.value !== `${hits}/${words.length}`) return null;
+    return { track: match[1], clip: +match[2], title: note.title, at: note.at,
+      words, marks: note.marks, code: note.code, hits, total: words.length };
+  }
+
+  function encode(track, clip, title, comparison, code, at) {
+    return {
+      key: `h:${track}:${clip}`,
+      value: `${comparison.hits}/${comparison.a.length}`,
+      note: JSON.stringify({ at, title: title.slice(0, 100), ref: comparison.a.join(" "),
+        marks: comparison.map.map(index => index < 0 ? "0" : "2").join(""), code })
+    };
+  }
+
+  function count(marks, match) {
+    return Array.from(marks).filter(mark => mark === match).length;
+  }
+
+  function spans(words, test) {
+    const lines = [];
+    let start = -1;
+    for (let i = 0; i <= words.length; i++) {
+      if (i < words.length && test(i)) {
+        if (start < 0) start = i;
+      } else if (start >= 0) {
+        lines.push({ index: start, end: i, text: words.slice(start, i).join(" ") });
+        start = -1;
+      }
+    }
+    return lines;
+  }
+
+  // Each occurrence is tied to a position in a particular excerpt.
+  function repeated(samples) {
+    const scopes = new Map();
+    for (const sample of samples) {
+      const key = sample.key + "\n" + sample.words.join(" ");
+      if (!scopes.has(key)) scopes.set(key, { sample, total: 0, misses: sample.words.map(() => 0) });
+      const group = scopes.get(key);
+      group.total++;
+      for (let i = 0; i < sample.marks.length; i++) {
+        if (sample.marks[i] === "0") group.misses[i]++;
+      }
+    }
+    const items = [];
+    for (const { sample, total, misses } of scopes.values()) {
+      for (const n of new Set(misses.filter(count => count >= 2))) {
+        for (const span of spans(sample.words, i => misses[i] === n)) {
+          items.push({ ...span, count: n, total, sample });
+        }
+      }
+    }
+    return items.sort((a, b) => b.count - a.count || b.count / b.total - a.count / a.total ||
+      b.end - b.index - (a.end - a.index));
+  }
+
+  return { decode, encode, count, spans, repeated };
+})();
+
+</script>
+<script>
 "use strict";
 // Keep the recorded answers immutable. Only subsequent attempts affect the review queue.
 const words = wordData.items;
@@ -7372,6 +9113,10 @@ function accepted(item, value) {
 }
 function passed(entry) {
   if (!entry) return false;
+  if (entry.key.startsWith("h:")) {
+    const result = ShadowProgress.decode(entry);
+    return result && result.hits === result.total && result.code !== false;
+  }
   const item = promptFor(entry.key);
   return item ? accepted(item, entry.value) : entry.value === "ok";
 }
@@ -7387,6 +9132,10 @@ function validateStudy(list) {
     const entries = s.entries.map(({key, value, note = ""}) => {
       check(typeof key === "string" && typeof value === "string" && value.length <= (key.startsWith("u:") ? 240 : 80) &&
         typeof note === "string" && note.length <= 12000, tr("作答或笔记长度有误。"));
+      if (key.startsWith("h:")) {
+        check(s.entries.length === 1 && ShadowProgress.decode({ key, value, note }), tr("练习记录无效或重复。"));
+        return { key, value, note };
+      }
       const day = /^p:([1-9]|[12]\d|30)$/.test(key);
       const self = day || (/^l:\d{1,2}$/.test(key) && translation[key.slice(2)]) || (/^t:\d{1,2}:\d$/.test(key) && teacher.stems[key.split(":")[1]] && teacher.tasks[key.split(":")[2]]) || (/^g:[1-9]\d{0,3}$/.test(key) && locationsBank.clues[key.slice(2)-1]) || (/^c:[1-9]\d?$/.test(key) && locationsBank.cases[key.slice(2)-1]) || (/^b:[1-9]\d{0,3}$/.test(key) && reading[key.slice(2)-1]) || (/^x:\d{1,2}$/.test(key) && writing.tasks[key.slice(2)]) || questionByKey.has(key) || (key.startsWith("f:") && feedbackById.has(key.slice(2)));
       const typed = /^(?:d:set[01]:[a-z0-9-]{5,50}:(?:0|[1-9]\d?)|w:[1-9]\d{0,2}|u:[1-9]\d{0,2}|[rvj]:\d{1,3})$/.test(key);
@@ -7494,7 +9243,7 @@ function overview(){
   const rate60=a.byVoice["60"];
   const priority = speaking.routes[target.route];
   const g = locationsBank.clues, readings=reading.filter(t=>t.relation_label==="同义改写").map(t=>"b:"+t.id);
-  const marked = [...last].filter(([k,v])=>!passed(v) && !k.startsWith("p:")).map(([k])=>k);
+  const marked = [...last].filter(([k,v])=>!k.startsWith("p:") && !k.startsWith("h:") && !passed(v)).map(([k])=>k);
   const rKeys = g.filter(t=>["信息未给","题文相反","反向表达"].includes(t.relation)).map(t=>"g:"+t.id);
   const result = (summary,msg)=>`<div class="weakText"><b>${summary}</b><p>${msg}</p></div>`;
   const allCards = writingAll.items.map(t=>"u:"+t.id);
@@ -7516,7 +9265,7 @@ function overview(){
       sideLinks(action("startFix",tr("先改一句，再练两题 ")+icon("next",16),target.id)+action("oralPlan",localise("第 ","Day ")+day[0]+tr(" 天计划"))),tabLink("oral",tr("查看全部 ")+icon("next",16)),"wave")+
     box(tr("听力 · 数字和单词"),
       result(rate60.m?`${tr("60 组合漏写 ")}${rate60.m} / ${rate60.n}${tr(" 次")}`:safe(a.name),`${safe(a.name)}${localise("，",", ")}${a.items.length-a.correct}${tr(" 题未写对。101 项复练有 11 项连续错漏、8 项回错。")}`)+
-      showRows(drows)+sideLinks(offer(tr("数字错题"),pools[0],tr("数字错题复练"))+offer(tr("错词巩固"),pools[1],tr("错词听写"))+tabLink("words",tr("11 项音频"))+tabLink("shadow",localise("原速跟读","Shadowing"))+archiveLink("listen",tr("套题复盘"))),tabLink("words",tr("逐词批改 ")+icon("next",16)),"phones")+
+      showRows(drows)+sideLinks(offer(tr("数字错题"),pools[0],tr("数字错题复练"))+offer(tr("错词巩固"),pools[1],tr("错词听写"))+tabLink("words",tr("11 项音频"))+tabLink("shadow",localise("影子跟读复盘 · 9 段原速","Shadowing reviews · Nine clips"))+archiveLink("listen",tr("套题复盘"))),tabLink("words",tr("逐词批改 ")+icon("next",16)),"phones")+
     box(tr("写作 · 拼写和搭配"),
       result(tr("44 篇原稿 · 33 个反复拼错的目标"),tr("exercise、because、definitely 各有 4 张纠错卡。"))+
       showRows(write)+sideLinks(action("fullWriting",localise("321 项完整听写","All 321 items"))+offer(tr("写作全量听写"),allCards,tr("听写 10 项"))+action("writingMethod",tr("老师的软模板"))+archiveLink("write",tr("原稿与范文"))),tabLink("writing",tr("写作训练 ")+icon("next",16)),"list")+
@@ -7556,6 +9305,10 @@ function studyHistory(short=false){
   const sessions=withReview(db.study).reverse();
   const s=short?sessions.slice(0,4):sessions;
   const rows=s.map(r=>{
+    if(ShadowReview.isSession(r)){
+      const attempt=ShadowProgress.decode(r.entries[0]);
+      return action("session",`<small>${safe(r.date)}</small><span>${safe(r.label)} · ${localise("跟读","Shadowing")}</span><b>${ShadowReview.rate(attempt.hits,attempt.total)}</b>${icon("next",16)}`,r.id,"resultRow");
+    }
     const self=r.entries.some(e=>!promptFor(e.key));
     return action("session",`<small>${safe(r.date)}</small><span>${safe(displayLabel(r.label))}</span><b>${self?tr("完成"):tr("答对")} ${r.entries.filter(passed).length} / ${r.entries.length}</b>${icon("next",16)}`,r.id,"resultRow");
   }).join("");
@@ -7575,6 +9328,13 @@ function displayNote(e){
   return e.note;
 }
 function entryText(e){
+  if(e.key.startsWith("h:")){
+    const attempt=ShadowProgress.decode(e);
+    const gaps=ShadowProgress.spans(attempt.words,i=>attempt.marks[i]==="0").map(span=>span.text);
+    return [attempt.title,localise("覆盖率","Coverage")+" "+ShadowReview.rate(attempt.hits,attempt.total)+
+      ` (${e.value})`,localise("未匹配","Unmatched")+"　"+(gaps.join(" / ")||"—"),
+      attempt.code===null?"":localise("整串核对","Exact code match")+"　"+(attempt.code?localise("正确","Correct"):localise("待复练","Practise again"))].filter(Boolean).join("\n");
+  }
   const [kind,id,i]=e.key.split(":"), q=questionByKey.get(e.key);
   const topic = (kind==="j"?judgement[id].claim+" → "+judgement[id].a:promptFor(e.key)?.a) ?? q?.q ?? ({
     l:translation[id]?.[2],f:feedbackById.get(id)?.raw,b:reading[id-1]?.a,g:locationsBank.clues[id-1]?.cue,c:locationsBank.cases[id-1]?.cue,
@@ -7585,8 +9345,10 @@ function entryText(e){
 }
 function showSession(id){
   const r=withReview(db.study).find(t=>t.id===id), keys=r.entries.map(e=>e.key).filter(k=>!k.startsWith("p:"));
+  const shadow=ShadowReview.isSession(r);
   popup(safe(displayLabel(r.label)),`<p>${r.date}</p>`+r.entries.map(e=>`<p class="entry ${passed(e)?"":"retry"}">${safe(entryText(e))}</p>`).join(""),
-    ([wordReview,wordRetest].includes(r)?tabLink("words",tr("逐词对照")):action("eraseSession",tr("删除记录"),id,"link bad"))+(keys.length?offer(tr("再次练习"),keys,tr("再练这一组"),"primary"):""),"wide");
+    ([wordReview,wordRetest].includes(r)?tabLink("words",tr("逐词对照")):action("eraseSession",tr("删除记录"),id,"link bad"))+
+    (shadow?tabLink("shadow",localise("继续跟读","Continue shadowing"),"primary"):keys.length?offer(tr("再次练习"),keys,tr("再练这一组"),"primary"):""),"wide");
 }
 function library(items,filters={},placeholder=tr("搜索题目或关键词"),tools=""){
   const key=tab+"-"+(modes[tab]||"main");
@@ -8421,7 +10183,7 @@ function queueSync(ms){
 }
 function syncRefresh(){
   if(!cloud.needRender)return;
-  if(modal.open||$("main input:focus, main textarea:focus, main select:focus")||
+  if(modal.open||Shadow.isBusy()||$("main input:focus, main textarea:focus, main select:focus")||
       $$("main audio").some(a=>!a.paused)||!audio.paused)return;
   cloud.needRender=false;
   render();
@@ -8526,9 +10288,10 @@ function syncExplanation(){
 </script>
 <script>
 "use strict";
-// Imported tracks, notes, recordings and ASR results stay outside the account's practice database.
+// Keep draft transcripts, recordings and imported audio in the browser.
 const Shadow=(()=>{
-  let pack,cleanup=()=>{},trackId=0,index=-1,filter="all",url="",loadedTrack;
+  let pack,cleanup=()=>{},isBusy=()=>false,url="",loadedTrack;
+  const imported={trackId:0,index:-1,filter:"all"};
   const esc=s=>String(s).replace(/[<>&"']/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"}[c]));
   const time=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(Math.floor(n%60)).padStart(2,"0");
   const small="zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
@@ -8547,6 +10310,12 @@ const Shadow=(()=>{
       .replace(/\b316\b/g,"three one six")
       .replace(/([£$])(\d+)|\d+/g,(n,c,d)=>c?number(+d)+" "+(c==="£"?"pounds":"dollars"):n.length>3?digits(n):number(+n))
       .replace(/\b(alright|post code|racecar|ok|licence|colour)\b/g,w=>({alright:"all right","post code":"postcode",racecar:"race car",ok:"okay",licence:"license",colour:"color"}[w]))
+      .replace(/\b(i|you|we|they|he|she|it|what|that|here|there|where|how|who)'(m|ll|re|ve|s)\b/g,
+        (form,subject,end)=>end==="s"&&["i","you","we","they"].includes(subject)?form:
+          subject+" "+({m:"am",ll:"will",re:"are",ve:"have",s:"is"}[end]))
+      .replace(/\b([a-z]+)n't\b/g,(_,verb)=>({ca:"can",wo:"will",sha:"shall"}[verb]||verb)+" not")
+      .replace(/\bhundred and (?=(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b)/g,"hundred ")
+      .replace(/\b(double|triple) (zero|one|two|three|four|five|six|seven|eight|nine)\b/g,(_,amount,digit)=>Array(amount==="double"?2:3).fill(digit).join(" "))
       .replace(/\b(?:um|uh|ah|erm)\b/g," ").match(/[a-z]+(?:'[a-z]+)*/g)?.slice(0,220)||[];
   }
   function compare(reference,heard){
@@ -8562,6 +10331,10 @@ const Shadow=(()=>{
       else extra.push(b[j++]);
     }
     return {a,b,map,extra,hits:dp[0][0],miss:a.filter((w,k)=>map[k]<0)};
+  }
+  function exactCode(code, heard) {
+    const readCode = tokens => tokens.filter(word => /^[a-z]$/.test(word) || small.slice(0,10).includes(word)).join(" ");
+    return readCode(words(code)) === readCode(heard);
   }
   // Compare only shared whole words, ignoring unaligned proper names and partial ASR tokens.
   function timings(ref,heard){
@@ -8586,19 +10359,26 @@ const Shadow=(()=>{
     return p;
   }
   function loadAudio(t){
+    const embedded=t.mp3?document.getElementById("sound-shadow")?.textContent.trim():"";
+    if(t.mp3&&!embedded)return "audio/"+t.mp3;
     if(loadedTrack!==t){
-      const raw=Uint8Array.from(atob(t.audio),c=>c.charCodeAt(0));
+      const raw=Uint8Array.from(atob(t.audio||embedded),c=>c.charCodeAt(0));
       if(url)URL.revokeObjectURL(url);
       url=URL.createObjectURL(new Blob([raw],{type:"audio/mpeg"}));loadedTrack=t;
     }
     return url;
   }
-  function dispose(){cleanup();cleanup=()=>{};}
-  function mount(root,en=false,local=null){
+  function dispose(){cleanup();cleanup=()=>{};isBusy=()=>false;}
+  function mount(root,en=false,local=null,options={}){
     dispose();
     const l=(zh,eng)=>en?eng:zh;
     const self=!!local&&location.hostname==="127.0.0.1"&&location.protocol==="http:";
     if(local&&!pack)pack=validate(local);
+    const sourcePack=options.pack||pack, nav=options.nav||imported;
+    const builtin=!!options.pack;
+    const {trackId}=nav;
+    let {index,filter}=nav;
+    const remount=()=>mount(root,en,local,options);
     const $=id=>root.querySelector("#sh-"+id);
     const labels=[l("形容词","Adjectives"),l("数字与字母","Numbers & letters"),l("名词","Nouns")];
     const button=(id,name,cl="outline")=>`<button type="button" class="${cl}" id="sh-${id}">${name}</button>`;
@@ -8611,51 +10391,55 @@ const Shadow=(()=>{
           if(f.size>64*1024*1024)throw Error("size");
           const next=validate(JSON.parse(await f.text()));
           if(!root.isConnected)return;
-          pack=next;trackId=0;index=-1;filter="all";mount(root,en);
+          pack=next;Object.assign(imported,{trackId:0,index:-1,filter:"all"});remount();
         }catch{$("notice").textContent=l("请选择配套的练习包 JSON 文件。","Choose a compatible practice JSON file.");event.target.value="";}
       };
     }
-    const privacy=l("原音、录音和复盘只在本机处理。","Audio, recordings and reviews stay on this device.");
+    const privacy=options.onAttempt?
+      l("录音和输入的文字稿留在本机。日期、覆盖率和漏跟词句计入练习记录。","Recordings and typed transcripts stay on this device. Dates, coverage and gaps go into the practice log."):
+      l("原音、录音和复盘只在本机处理。","Audio, recordings and reviews stay on this device.");
     const note=`<p class="fine" role="status" id="sh-notice">${privacy}</p>`;
     root.className="shadow-lab";
-    if(!pack){
+    if(!sourcePack){
       root.innerHTML=`<section class="panel sh-empty"><div class="sh-cap">IELTS　/　SHADOWING</div>
         <h2>${l("先听，再跟，最后核对","Listen, shadow, then check")}</h2>
         <p>${l("选择「三篇原速听力-网站导入.json」。三篇录音共 36 段，每篇有 3 个重点片段。","Select the supplied JSON practice pack to open 36 excerpts from three recordings, including nine focus clips.")}</p>
         ${file}${note}<p class="fine">${l("在线版可录音、回放，并粘贴文字稿比对。Mac 本机版支持离线自动转写。","On the web, record, replay and paste a transcript. The Mac local edition also transcribes offline.")}</p></section>`;
       loader();return;
     }
-    const track=pack.tracks[trackId], clips=track.clips;
+    const track=sourcePack.tracks[trackId], clips=track.clips;
     const key=i=>"ielts.shadow.v1."+track.id+"."+i;
     const read=i=>{try{return JSON.parse(localStorage.getItem(key(i)))||{};}catch{return {};}};
-    const options=[["all",l("全部","All")],["star",l("重点复听","Focus")],...labels.map((s,i)=>[String(i),s])];
+    const filters=[["all",l("全部","All")],...(!builtin?[["star",l("重点复听","Focus")]]:[]),...labels.map((s,i)=>[String(i),s])];
     const available=()=>clips.map((c,i)=>filter==="all"||(filter==="star"?c.star:c.focus[Number(filter)])?i:-1).filter(i=>i>=0);
     if(!available().length)filter="all";
     if(!available().includes(index))index=available().find(i=>clips[i].star)??available()[0];
+    Object.assign(nav,{index,filter});
     const c=clips[index], saved=read(index), nums=available();
     const seq=n=>String(n+1).padStart(2,"0");
     const count=n=>String(n).padStart(2,"0");
     const opts=(arr,v)=>arr.map(([x,s])=>`<option value="${x}" ${String(v)===String(x)?"selected":""}>${esc(s)}</option>`).join("");
     const letgo=l("重听本段","Play clip");
     const startRec=l("跟读并录音","Record shadowing");
+    const clipName=c.title?.[en?1:0]||c.q;
     const columns=labels.map((label,k)=>`<label>${label}<input id="sh-note${k}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="220" value="${esc(saved.notes?.[k]||"")}"></label>`).join("");
     root.innerHTML=`<section class="panel sh-desk">
       <div class="sh-toolbar">
-        <select aria-label="${l("选择篇目","Recording")}" id="sh-title">${opts(pack.tracks.map((t,i)=>[i,seq(i)+"　"+t.name]),trackId)}</select>
-        <select aria-label="${l("筛选片段","Filter clips")}" id="sh-filter">${opts(options,filter)}</select>
-        ${local?"":file}
+        ${builtin?`<strong>${esc(track.title[en?1:0])}</strong>`:`<select aria-label="${l("选择篇目","Recording")}" id="sh-title">${opts(sourcePack.tracks.map((t,i)=>[i,seq(i)+"　"+t.name]),trackId)}</select>`}
+        <select aria-label="${l("筛选片段","Filter clips")}" id="sh-filter">${opts(filters,filter)}</select>
+        ${local||builtin?"":file}
       </div>
       <div class="sh-screen">
-        <div><div class="sh-cap">${c.star?"★　":""}${l("片段","CLIP")} ${seq(index)} / ${count(clips.length)}　 ${esc(c.q)}</div>
-          <div class="sh-time">${time(c.s)} – ${time(c.e)}</div>
+        <div><div class="sh-cap">${c.star&&!builtin?"★　":""}${l("片段","CLIP")} ${seq(index)} / ${count(clips.length)}　 ${esc(clipName)}</div>
+          <div class="sh-time">${builtin?time(c.source)+" "+l("原音","in source"):time(c.s)+" – "+time(c.e)}</div>
           <div class="sh-sub">1.0×　·　${l("原速","Original speed")}　·　${(c.e-c.s).toFixed(1)} s</div></div>
         <div class="sh-buttons">${button("play","▶　"+letgo,"primary") + button("loop",l("循环","Loop")) + button("rec",startRec,"outline")}</div>
         <progress id="sh-progress" value="0" max="1"></progress>
       </div>
-      <div class="sh-strip">${button("prev","‹","outline")}<div class="sh-numbers">${nums.map(i=>`<button type="button" data-clip="${i}" class="${index===i?"primary":"outline"}" aria-pressed="${i===index}">${clips[i].star?"★ ":""}${seq(i)}${read(i).history?.length?" ✓":""}</button>`).join("")}</div>${button("next","›","outline")}</div>
-      <div class="sh-whole"><b>${l("整篇原音","Full recording")}</b><audio id="sh-audio" preload="metadata" controls></audio><a id="sh-src" download="${esc(track.name)}.mp3">${l("保存 MP3","Save MP3")}</a></div>
+      <div class="sh-strip">${button("prev","‹","outline")}<div class="sh-numbers">${nums.map(i=>`<button type="button" data-clip="${i}" class="${index===i?"primary":"outline"}" aria-pressed="${i===index}" ${builtin?'aria-label="'+esc(seq(i)+" "+clips[i].title[en?1:0])+'"':""}>${clips[i].star&&!builtin?"★ ":""}${seq(i)}${read(i).history?.length?" ✓":""}</button>`).join("")}</div>${button("next","›","outline")}</div>
+      <div class="sh-whole">${builtin?button("playall",l("从头连播 9 段","Play all nine"),"link"):`<b>${l("整篇原音","Full recording")}</b>`}<audio id="sh-audio" preload="none" controls></audio><a id="sh-src" download="${esc(track.mp3||track.name+".mp3")}">${l("保存 MP3","Save MP3")}</a></div>
       <p class="fine" id="sh-status" role="status">${l("戴耳机，先点听记词。跟读时只听原音，落后半拍，录音会在片段结束约 1.5 秒后停止。","Use headphones. Note keywords first. Shadow half a beat behind. Recording stops 1.5 seconds after the clip.")}</p>
-      <div class="sh-grid">${columns}</div>
+      ${builtin?`<details class="sh-notes"><summary>${l("点听分类笔记","Keyword notes")}</summary><div class="sh-grid">${columns}</div></details>`:`<div class="sh-grid">${columns}</div>`}
       <div id="sh-take" hidden><div class="sh-whole"><b>${l("我的跟读","My recording")}</b><audio controls id="sh-mine"></audio><a id="sh-save">${l("保存录音","Save take")}</a></div></div>
       <div id="sh-work">
       <label class="sh-transcript">${l("我的跟读文字稿","My transcript")}<textarea rows="3" id="sh-text" spellcheck="false" maxlength="1500" placeholder="${self?l("录完后在本机自动转写，可手动修订","Transcribed locally after recording. Edit as needed."):l("在此粘贴或输入你的跟读文字稿","Paste or type what you said")}">${esc(saved.text||"")}</textarea></label>
@@ -8676,9 +10460,9 @@ const Shadow=(()=>{
       try{localStorage.setItem(key(index),JSON.stringify(saved));}catch{$("notice").textContent=l("此浏览器未能保存，请导出复盘。","Local save unavailable. Export your review.");}
     }
     root.querySelectorAll('input[type="text"],.sh-grid input,textarea').forEach(x=>x.oninput=persist);
-    function select(i){persist();index=i;mount(root,en,local);}
-    $("title").onchange=e=>{persist();trackId=Number(e.target.value);index=-1;mount(root,en,local);};
-    $("filter").onchange=e=>{filter=e.target.value;select(index);};
+    function select(i){persist();nav.index=i;remount();}
+    if($("title"))$("title").onchange=e=>{persist();nav.trackId=Number(e.target.value);nav.index=-1;remount();};
+    $("filter").onchange=e=>{nav.filter=e.target.value;select(index);};
     root.querySelectorAll("[data-clip]").forEach(b=>b.onclick=()=>select(Number(b.dataset.clip)));
     $("prev").onclick=()=>select(nums[(nums.indexOf(index)+nums.length-1)%nums.length]);
     $("next").onclick=()=>select(nums[(nums.indexOf(index)+1)%nums.length]);
@@ -8717,6 +10501,12 @@ const Shadow=(()=>{
     player.onpause=()=>{if(clipped&&!player.ended&&!player.seeking){halt();endRecording();}};
     $("play").onclick=()=>{if(clipped)halt();else play();};
     $("loop").onclick=()=>{setLoop(!loop);if(loop&&!clipped)play();};
+    if($("playall"))$("playall").onclick=()=>{
+      halt();
+      player.currentTime=0;
+      player.playbackRate=1;
+      player.play().catch(failed);
+    };
     mine.onplay=()=>haltOriginal();
     function haltOriginal(){clearInterval(tickId);clipped=false;player.pause();setLoop(false);$("play").textContent="▶　"+letgo;}
     player.onplay=()=>mine.pause();
@@ -8732,14 +10522,22 @@ const Shadow=(()=>{
       $("review").hidden=false;
       let html="";
       if(score&&text){
-        const r=compare(c.ref,text);
+        const spoken=c.code&&/^\d+$/.test(c.code)?text.replace(/\b\d(?:[\s-]*\d){4,}\b/g,n=>n.replace(/[\s-]/g,"")):text;
+        const r=compare(c.ref,spoken);
+        if(!r.a.length||!r.b.length){
+          $("review").hidden=true;
+          status(l("请用英文输入跟读稿，也可以直接输入数字。","Enter an English transcript. Digits are supported."));
+          return;
+        }
         const pct=Math.round(100*r.hits/Math.max(1,r.a.length));
+        const code=c.code?exactCode(c.code,r.b):null;
         const lag=text===asr?.text?.trim()?timings(c.timing,asr.timing):[];
         const missed=r.miss.join(" · ");
         html=`<h3>${l("词序匹配","Words matched in order")}　${r.hits} / ${r.a.length}　·　${pct}%</h3>
           <p>${r.a.map((w,i)=>r.map[i]<0?"<mark>"+esc(w)+"</mark>":esc(w)).join(" ")}</p>
           <p><b>${l("可能漏读或读错","Possible gaps")}</b>　${esc(missed||"—")}</p>
           <p><b>${l("多读或替换","Extra or different words")}</b>　${esc(r.extra.join(" · ")||"—")}</p>`;
+        if(code!==null)html+=`<p><b>${l("整串核对","Exact code match")}</b>　${code?l("正确","Correct"):l("有漏、替换或多读","A letter or digit is missing, different or extra")}</p>`;
         if(lag.length)html+=`<p><b>${l("可能开始落后","Possible timing gaps")}</b>　${lag.map(v=>esc(v.w)+" · "+time(c.s+v.s)+" (+"+v.lag.toFixed(1)+" s)").join("　")}</p>`;
         html+=`<p class="fine">${l("黄色标记表示未按顺序匹配。先回听确认，再跟读前后两三个词。匹配率只用于自己的前后对比。","Yellow marks words not matched in sequence. Check the recording, then repeat the surrounding phrase. Use this for personal comparison only.")}</p>`;
         const log={id:saved.take||0,pct,missed,extra:r.extra.join(" · "),text,lag:lag.map(v=>v.w+" "+time(c.s+v.s)),at:new Date().toLocaleString()};
@@ -8747,6 +10545,10 @@ const Shadow=(()=>{
         if(h.length&&h[h.length-1].id===log.id&&h[h.length-1].text===text)h[h.length-1]=log;
         else h.push(log);
         saved.history=h.slice(-30);persist();showHistory();
+        const activeButton=root.querySelector('[data-clip="'+index+'"]');
+        if(!activeButton.textContent.endsWith(" ✓"))activeButton.textContent+=" ✓";
+        if(options.onAttempt&&options.onAttempt(track,index,c,r,code))
+          status(l("本次覆盖率已记录。可在日期复盘中查看。","Coverage saved. Find this attempt in the dated review."));
       }
       html+=`<p class="sh-quote">${esc(c.ref)}</p><div class="sh-grid">${c.focus.map((f,k)=>`<div><b>${labels[k]}</b><p>${esc(f||"—")}</p></div>`).join("")}</div><p>${esc(c.tip[en?1:0])}</p>`;
       $("review").innerHTML=html;
@@ -8814,8 +10616,263 @@ const Shadow=(()=>{
     const leave=()=>{if(busy){halt();endRecording();}};
     window.addEventListener("pagehide",leave);
     cleanup=()=>{active=false;window.removeEventListener("pagehide",leave);halt();endRecording();if(blobUrl)URL.revokeObjectURL(blobUrl);};
+    isBusy=()=>busy||$("rec").disabled;
   }
-  return {mount,dispose,compare,timings,validate};
+  return {mount,dispose,isBusy:()=>isBusy(),compare,exactCode,timings,validate};
+})();
+
+</script>
+<script>
+"use strict";
+
+const ShadowReview = (() => {
+  const { track, reports } = shadowLibrary;
+  const navigation = { trackId: 0, index: 0, filter: "all" };
+  const builtIn = { tracks: [track] };
+  const modeNames = ["review", "practice", "import"];
+  let mode = "review";
+  let selectedDate = "";
+  let selectedTake = -1;
+  let scope = "all";
+  let expanded = false;
+
+  const label = pair => pair[english ? 1 : 0];
+  const clock = seconds => Math.floor(seconds / 60) + ":" + String(Math.floor(seconds % 60)).padStart(2, "0");
+  const rate = (hits, total) => (100 * hits / total).toFixed(1) + "%";
+  const isSession = record => record.entries[0]?.key.startsWith("h:");
+
+  function summaries(report) {
+    return report.rows[0].marks.map((_, index) => {
+      const flags = report.rows.map(row => row.marks[index]).join("");
+      const hits = ShadowProgress.count(flags, "2");
+      const unsure = ShadowProgress.count(flags, "1");
+      return { hits, unsure, total: flags.length, misses: flags.length - hits - unsure };
+    });
+  }
+
+  function attempts() {
+    return db.study.filter(isSession).map(record => ({
+      ...ShadowProgress.decode(record.entries[0]), date: record.date, name: record.label
+    })).sort((a, b) => b.date.localeCompare(a.date) || b.at - a.at);
+  }
+
+  function practiceLinks(indices, text = localise("练这段", "Practise")) {
+    return indices.map(index => `<button type="button" class="link" data-shadow-clip="${index}">${text}${indices.length > 1 ? " " + (index + 1) : ""}</button>`).join("");
+  }
+
+  function clipIndices(row) {
+    return track.clips.flatMap((clip, index) => clip.review.includes(row.id) ? [index] : []);
+  }
+
+  function archiveSamples(report) {
+    return report.rows.flatMap(row => row.marks.map(marks => ({
+      key: report.track + "/source/" + row.id, words: row.words, marks,
+      title: label(row.name), source: row.source, clips: clipIndices(row)
+    })));
+  }
+
+  function practiceSamples(log) {
+    return log.map(item => {
+      const clip = item.track === track.id ? track.clips[item.clip] : null;
+      const row = clip?.review.length === 1 ? reports.find(report => report.track === item.track)?.rows.find(
+        row => row.id === clip.review[0] && row.words.join(" ") === item.words.join(" ")
+      ) : null;
+      if (row) return { key: item.track + "/source/" + row.id, words: row.words, marks: item.marks,
+        title: label(row.name), source: row.source, clips: clipIndices(row) };
+      return { key: item.track + "/clip/" + item.clip, words: item.words, marks: item.marks,
+        title: clip ? label(clip.title) : item.title, source: clip?.source, clips: clip ? [item.clip] : [] };
+    });
+  }
+
+  function recap(report) {
+    const takes = summaries(report);
+    const i = selectedTake < 0 ? takes.length - 1 : Math.min(selectedTake, takes.length - 1);
+    const current = takes[i];
+    const never = report.rows.reduce((count, row) => count + row.words.filter(
+      (_, j) => row.marks.every(marks => marks[j] !== "2")
+    ).length, 0);
+    const mark = (word, flag) => flag === "2" ? safe(word) :
+      `<mark class="${flag === "1" ? "shr-unsure" : "shr-missed"}">${safe(word)}</mark>`;
+    const rows = report.rows.map(row => {
+      const flags = row.marks[i];
+      return `<article class="shr-segment">
+        <div class="shr-line"><strong><time>${clock(row.source)}</time>　${safe(label(row.name))}</strong>
+          <span>${ShadowProgress.count(flags, "2")}/${row.words.length}</span></div>
+        <p lang="en">${safe(row.ref)}</p>
+        <p class="shr-tokens" lang="en">${row.words.map((word, j) => mark(word, flags[j])).join(" ")}</p>
+        ${row.tip ? `<p class="fine">${safe(label(row.tip))}</p>` : ""}
+        ${practiceLinks(clipIndices(row))}
+      </article>`;
+    }).join("");
+
+    return `<div class="shr-line shr-archive-title"><div>
+        <h3>${safe(label(track.title))}</h3>
+        <span>${localise("整篇录音精校 · 33 段", "Reviewed full recordings · 33 segments")}</span>
+      </div><span class="shr-rate">${rate(current.hits, current.total)}</span></div>
+      <p class="shr-counts" aria-live="polite">${localise(
+        `第 ${i + 1} 份 · 确认 ${current.hits}/${current.total} · 存疑 ${current.unsure} · 未匹配 ${current.misses}`,
+        `Take ${i + 1} · ${current.hits}/${current.total} confirmed · ${current.unsure} uncertain · ${current.misses} unmatched`
+      )}</p>
+      <div class="shr-takes" role="group" aria-label="${localise("选择录音份次", "Select a take")}">
+        ${takes.map((take, n) => `<button type="button" class="${n === i ? "primary" : "outline"}" data-shadow-take="${n}" aria-pressed="${n === i}">
+          <span>${localise("第 " + (n + 1) + " 份", "Take " + (n + 1))}</span>
+          <strong>${rate(take.hits, take.total)}</strong>
+        </button>`).join("")}
+      </div>
+      <p class="fine">${localise(
+        `${never} 个词位在 7 份中始终未确认。以文件编号排列。`,
+        `${never} word positions were unconfirmed in all seven files. Takes follow file order.`
+      )}</p>
+      <div class="shr-priority">
+        <div><strong>${localise("邮编和电话", "Postcode and phone number")}</strong>
+          <p><b lang="en">${safe(report.codes.postcode.answer)}</b>　·　<b>${safe(report.codes.phone.answer)}</b></p>
+          <p>${localise("7 份都在 two 后多读了 three。电话原音结尾是 nine two。", "All seven files added a three after two in the postcode. The phone number ends with nine two.")}</p>
+          ${practiceLinks([0, 1])}</div>
+        <div><strong>${localise("图案和方位", "Design and position")}</strong>
+          <p lang="en">at the bottom in the left-hand corner</p>${practiceLinks([2])}</div>
+        <div><strong>${localise("漏跟整句", "Missed follow-up")}</strong>
+          <p>${localise("第 7 份在 1:47 后漏了 9 词追问。", "Take 7 missed the nine-word question after 1:47.")}</p>${practiceLinks([6])}</div>
+      </div>
+      <details id="sh-details" ${expanded ? "open" : ""}><summary>${localise("按原音时间查看 33 段", "Review all 33 segments by source time")}</summary>
+        <p class="fine"><mark class="shr-missed">${localise("未匹配", "Unmatched")}</mark>　<mark class="shr-unsure">${localise("存疑", "Uncertain")}</mark>　${localise("缩写、数字按读法拆成词位。整串号码另核。", "Contractions and numbers are split into spoken units. Codes are checked in full.")}</p>
+        ${rows}
+      </details>`;
+  }
+
+  function practiceLog(log) {
+    const rows = log.map(attempt => {
+      const clip = attempt.track === track.id ? track.clips[attempt.clip] : null;
+      const time = new Date(attempt.at).toLocaleTimeString(english ? "en-GB" : "zh-CN", { hour: "2-digit", minute: "2-digit" });
+      const missing = ShadowProgress.spans(attempt.words, i => attempt.marks[i] === "0");
+      return `<details class="shr-record"><summary>
+        <span><time>${safe(time)}</time>　${safe(clip ? label(clip.title) : attempt.title)}</span>
+        <strong>${rate(attempt.hits, attempt.total)}</strong></summary>
+        <p>${localise("匹配", "Matched")} ${attempt.hits}/${attempt.total} · ${safe(clip ? label(track.title) : attempt.name)}</p>
+        <p>${localise("未匹配词句", "Unmatched phrases")}　<span lang="en">${safe(missing.map(gap => gap.text).join(" / ") || "—")}</span></p>
+        ${attempt.code === null ? "" : `<p>${localise("整串核对", "Exact code match")}　${attempt.code ? localise("正确", "Correct") : localise("待复练", "Practise again")}</p>`}
+        ${clip ? practiceLinks([attempt.clip]) : ""}
+      </details>`;
+    }).join("");
+    return `<section class="panel shr-panel"><h2>${localise("本日分段练习", "Clip attempts on this date")}</h2>
+      <p class="fine">${localise("每次核对跟读后，按练习日期记录词序覆盖率。", "Checking a clip saves its word-order coverage under the practice date.")}</p>
+      ${rows || `<p>${localise("这个日期暂无分段记录。做完一段后点击「核对跟读」即可记入。", "No clip attempts on this date. Practise a clip and select Check shadowing to save a result.")}</p>`}</section>`;
+  }
+
+  function repeatedList(samples) {
+    const items = ShadowProgress.repeated(samples);
+    const row = item => `<li><div><b lang="en">${safe(item.text)}</b>
+      <small>${item.sample.source == null ? "" : clock(item.sample.source) + " · "}${safe(item.sample.title)}</small></div>
+      <span>${localise("未匹配", "Unmatched")} ${item.count}/${item.total}</span>
+      ${practiceLinks(item.sample.clips)}</li>`;
+    return `<section class="panel shr-panel"><div class="shr-line">
+      <h2>${localise("反复漏跟的词句", "Recurring gaps")}</h2>
+      <label><span class="shr-sr">${localise("漏跟统计范围", "Count gaps over")}</span>
+        <select id="sh-scope"><option value="all" ${scope === "all" ? "selected" : ""}>${localise("全部日期", "All dates")}</option>
+        <option value="day" ${scope === "day" ? "selected" : ""}>${localise("所选日期", "Selected date")}</option></select></label></div>
+      <p class="fine">${localise("同一语段的同一词位至少两次未匹配才会列出，存疑项另计。", "The same word position must be unmatched at least twice. Uncertain words are counted separately.")}</p>
+      ${items.length ? `<ul class="shr-gaps">${items.slice(0, 10).map(row).join("")}</ul>` :
+        `<p>${localise("所选范围内还没有反复漏跟的词句。", "No repeated gaps in this range yet.")}</p>`}
+      ${items.length > 10 ? `<details><summary>${localise("展开全部", "Show all")} (${items.length})</summary>
+        <ul class="shr-gaps">${items.slice(10).map(row).join("")}</ul></details>` : ""}</section>`;
+  }
+
+  function reviewView() {
+    const log = attempts();
+    const dates = [...new Set([...reports.map(row => row.date), ...log.map(item => item.date)])].sort().reverse();
+    const date = dates.includes(selectedDate) ? selectedDate : dates[0];
+    const report = reports.find(row => row.date === date);
+    const current = log.filter(item => item.date === date);
+    const samples = scope === "all" ? [...reports.flatMap(archiveSamples), ...practiceSamples(log)] :
+      [...(report ? archiveSamples(report) : []), ...practiceSamples(current)];
+    return `<section class="panel shr-panel">
+      <div class="shr-line"><h2>${localise("日期复盘", "Dated reviews")}</h2>
+      <label for="sh-date">${localise("复盘日期", "Review date")}
+        <select id="sh-date">${dates.map(value => option(value, value, value === date)).join("")}</select></label></div>
+      ${report ? recap(report) : ""}
+    </section>${practiceLog(current)}${repeatedList(samples)}`;
+  }
+
+  function saveAttempt(source, index, clip, comparison, code) {
+    const now = Date.now();
+    const title = clip.title?.[1] || clip.q;
+    const entry = ShadowProgress.encode(source.id, index, title, comparison, code, now);
+    if (!ShadowProgress.decode(entry)) {
+      toast(localise("该段参考稿无法记入练习记录。", "This excerpt could not be added to the practice log."));
+      return false;
+    }
+    selectedDate = today();
+    return addStudy(source.name.slice(0, 80), [entry], uid(), selectedDate);
+  }
+
+  function open(params) {
+    const view = params.get("view");
+    if (modeNames.includes(view)) mode = view;
+    const date = params.get("date");
+    if (date && /^\d{4}-\d\d-\d\d$/.test(date)) selectedDate = date;
+    const clip = Number(params.get("clip"));
+    if (params.has("clip") && Number.isInteger(clip) && clip >= 1 && clip <= track.clips.length)
+      navigation.index = clip - 1;
+  }
+
+  function mount(root) {
+    const opts = [
+      ["review", localise("日期复盘", "Dated reviews")],
+      ["practice", localise("9 段原速练习", "Nine clips at original speed")],
+      ["import", localise("导入其他篇目", "Load another recording")]
+    ];
+
+    function draw() {
+      Shadow.dispose();
+      root.innerHTML = `<nav class="sectionTabs shr-tabs" aria-label="${localise("跟读功能", "Shadowing tools")}">
+        ${opts.map(([id, text]) => `<button type="button" data-shadow-mode="${id}" class="link ${mode === id ? "sel" : ""}" aria-pressed="${mode === id}">${text}</button>`).join("")}
+        </nav><div id="sh-body"></div>`;
+      const body = root.querySelector("#sh-body");
+      if (mode === "review") {
+        body.innerHTML = reviewView();
+        const details = body.querySelector("#sh-details");
+        if (details) details.ontoggle = () => { expanded = details.open; };
+      } else {
+        Shadow.mount(body, english, null, mode === "practice" ?
+          { pack: builtIn, nav: navigation, onAttempt: saveAttempt } : { onAttempt: saveAttempt });
+      }
+    }
+
+    root.onclick = event => {
+      const button = event.target.closest("[data-shadow-mode],[data-shadow-clip],[data-shadow-take]");
+      if (!button || Shadow.isBusy()) return;
+      if (button.dataset.shadowMode) {
+        mode = button.dataset.shadowMode;
+      } else if (button.dataset.shadowClip !== undefined) {
+        mode = "practice";
+        navigation.index = Number(button.dataset.shadowClip);
+        navigation.filter = "all";
+        draw();
+        root.scrollIntoView({ block: "start" });
+        root.querySelector("#sh-play")?.focus({ preventScroll: true });
+        return;
+      } else {
+        selectedTake = Number(button.dataset.shadowTake);
+      }
+      draw();
+      const select = Object.keys(button.dataset).find(key => key.startsWith("shadow"));
+      const buttons = root.querySelectorAll("button[data-shadow-mode],button[data-shadow-take]");
+      [...buttons].find(item => item.dataset[select] === button.dataset[select])?.focus({ preventScroll: true });
+    };
+
+    root.onchange = event => {
+      if (event.target.id === "sh-date") {
+        selectedDate = event.target.value;
+        selectedTake = -1;
+      } else if (event.target.id === "sh-scope") {
+        scope = event.target.value;
+      } else return;
+      draw();
+      root.querySelector("#" + event.target.id)?.focus({ preventScroll: true });
+    };
+    draw();
+  }
+
+  return { open, mount, isSession, summaries, rate };
 })();
 
 </script>
@@ -8968,7 +11025,7 @@ function render(reset = false) {
   updateStudy();
   if (tab==="shadow") {
     $("#main").innerHTML=intro(localise("点听与影子跟读","Listening and shadowing"),localise("第一遍只听原音，第二遍跟读，最后核对漏词。","Listen first. Shadow on the second pass, then check the gaps."))+digitLinks()+'<div id="shadow"></div>';
-    Shadow.mount($("#shadow"),english);
+    ShadowReview.mount($("#shadow"));
     if(reset)window.scrollTo({top:0,behavior:"instant"});
     return;
   }

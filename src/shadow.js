@@ -1,7 +1,8 @@
 "use strict";
-// Imported tracks, notes, recordings and ASR results stay outside the account's practice database.
+// Keep draft transcripts, recordings and imported audio in the browser.
 const Shadow=(()=>{
-  let pack,cleanup=()=>{},trackId=0,index=-1,filter="all",url="",loadedTrack;
+  let pack,cleanup=()=>{},isBusy=()=>false,url="",loadedTrack;
+  const imported={trackId:0,index:-1,filter:"all"};
   const esc=s=>String(s).replace(/[<>&"']/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"}[c]));
   const time=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(Math.floor(n%60)).padStart(2,"0");
   const small="zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
@@ -20,6 +21,12 @@ const Shadow=(()=>{
       .replace(/\b316\b/g,"three one six")
       .replace(/([£$])(\d+)|\d+/g,(n,c,d)=>c?number(+d)+" "+(c==="£"?"pounds":"dollars"):n.length>3?digits(n):number(+n))
       .replace(/\b(alright|post code|racecar|ok|licence|colour)\b/g,w=>({alright:"all right","post code":"postcode",racecar:"race car",ok:"okay",licence:"license",colour:"color"}[w]))
+      .replace(/\b(i|you|we|they|he|she|it|what|that|here|there|where|how|who)'(m|ll|re|ve|s)\b/g,
+        (form,subject,end)=>end==="s"&&["i","you","we","they"].includes(subject)?form:
+          subject+" "+({m:"am",ll:"will",re:"are",ve:"have",s:"is"}[end]))
+      .replace(/\b([a-z]+)n't\b/g,(_,verb)=>({ca:"can",wo:"will",sha:"shall"}[verb]||verb)+" not")
+      .replace(/\bhundred and (?=(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b)/g,"hundred ")
+      .replace(/\b(double|triple) (zero|one|two|three|four|five|six|seven|eight|nine)\b/g,(_,amount,digit)=>Array(amount==="double"?2:3).fill(digit).join(" "))
       .replace(/\b(?:um|uh|ah|erm)\b/g," ").match(/[a-z]+(?:'[a-z]+)*/g)?.slice(0,220)||[];
   }
   function compare(reference,heard){
@@ -35,6 +42,10 @@ const Shadow=(()=>{
       else extra.push(b[j++]);
     }
     return {a,b,map,extra,hits:dp[0][0],miss:a.filter((w,k)=>map[k]<0)};
+  }
+  function exactCode(code, heard) {
+    const readCode = tokens => tokens.filter(word => /^[a-z]$/.test(word) || small.slice(0,10).includes(word)).join(" ");
+    return readCode(words(code)) === readCode(heard);
   }
   // Compare only shared whole words, ignoring unaligned proper names and partial ASR tokens.
   function timings(ref,heard){
@@ -59,19 +70,26 @@ const Shadow=(()=>{
     return p;
   }
   function loadAudio(t){
+    const embedded=t.mp3?document.getElementById("sound-shadow")?.textContent.trim():"";
+    if(t.mp3&&!embedded)return "audio/"+t.mp3;
     if(loadedTrack!==t){
-      const raw=Uint8Array.from(atob(t.audio),c=>c.charCodeAt(0));
+      const raw=Uint8Array.from(atob(t.audio||embedded),c=>c.charCodeAt(0));
       if(url)URL.revokeObjectURL(url);
       url=URL.createObjectURL(new Blob([raw],{type:"audio/mpeg"}));loadedTrack=t;
     }
     return url;
   }
-  function dispose(){cleanup();cleanup=()=>{};}
-  function mount(root,en=false,local=null){
+  function dispose(){cleanup();cleanup=()=>{};isBusy=()=>false;}
+  function mount(root,en=false,local=null,options={}){
     dispose();
     const l=(zh,eng)=>en?eng:zh;
     const self=!!local&&location.hostname==="127.0.0.1"&&location.protocol==="http:";
     if(local&&!pack)pack=validate(local);
+    const sourcePack=options.pack||pack, nav=options.nav||imported;
+    const builtin=!!options.pack;
+    const {trackId}=nav;
+    let {index,filter}=nav;
+    const remount=()=>mount(root,en,local,options);
     const $=id=>root.querySelector("#sh-"+id);
     const labels=[l("形容词","Adjectives"),l("数字与字母","Numbers & letters"),l("名词","Nouns")];
     const button=(id,name,cl="outline")=>`<button type="button" class="${cl}" id="sh-${id}">${name}</button>`;
@@ -84,51 +102,55 @@ const Shadow=(()=>{
           if(f.size>64*1024*1024)throw Error("size");
           const next=validate(JSON.parse(await f.text()));
           if(!root.isConnected)return;
-          pack=next;trackId=0;index=-1;filter="all";mount(root,en);
+          pack=next;Object.assign(imported,{trackId:0,index:-1,filter:"all"});remount();
         }catch{$("notice").textContent=l("请选择配套的练习包 JSON 文件。","Choose a compatible practice JSON file.");event.target.value="";}
       };
     }
-    const privacy=l("原音、录音和复盘只在本机处理。","Audio, recordings and reviews stay on this device.");
+    const privacy=options.onAttempt?
+      l("录音和输入的文字稿留在本机。日期、覆盖率和漏跟词句计入练习记录。","Recordings and typed transcripts stay on this device. Dates, coverage and gaps go into the practice log."):
+      l("原音、录音和复盘只在本机处理。","Audio, recordings and reviews stay on this device.");
     const note=`<p class="fine" role="status" id="sh-notice">${privacy}</p>`;
     root.className="shadow-lab";
-    if(!pack){
+    if(!sourcePack){
       root.innerHTML=`<section class="panel sh-empty"><div class="sh-cap">IELTS　/　SHADOWING</div>
         <h2>${l("先听，再跟，最后核对","Listen, shadow, then check")}</h2>
         <p>${l("选择「三篇原速听力-网站导入.json」。三篇录音共 36 段，每篇有 3 个重点片段。","Select the supplied JSON practice pack to open 36 excerpts from three recordings, including nine focus clips.")}</p>
         ${file}${note}<p class="fine">${l("在线版可录音、回放，并粘贴文字稿比对。Mac 本机版支持离线自动转写。","On the web, record, replay and paste a transcript. The Mac local edition also transcribes offline.")}</p></section>`;
       loader();return;
     }
-    const track=pack.tracks[trackId], clips=track.clips;
+    const track=sourcePack.tracks[trackId], clips=track.clips;
     const key=i=>"ielts.shadow.v1."+track.id+"."+i;
     const read=i=>{try{return JSON.parse(localStorage.getItem(key(i)))||{};}catch{return {};}};
-    const options=[["all",l("全部","All")],["star",l("重点复听","Focus")],...labels.map((s,i)=>[String(i),s])];
+    const filters=[["all",l("全部","All")],...(!builtin?[["star",l("重点复听","Focus")]]:[]),...labels.map((s,i)=>[String(i),s])];
     const available=()=>clips.map((c,i)=>filter==="all"||(filter==="star"?c.star:c.focus[Number(filter)])?i:-1).filter(i=>i>=0);
     if(!available().length)filter="all";
     if(!available().includes(index))index=available().find(i=>clips[i].star)??available()[0];
+    Object.assign(nav,{index,filter});
     const c=clips[index], saved=read(index), nums=available();
     const seq=n=>String(n+1).padStart(2,"0");
     const count=n=>String(n).padStart(2,"0");
     const opts=(arr,v)=>arr.map(([x,s])=>`<option value="${x}" ${String(v)===String(x)?"selected":""}>${esc(s)}</option>`).join("");
     const letgo=l("重听本段","Play clip");
     const startRec=l("跟读并录音","Record shadowing");
+    const clipName=c.title?.[en?1:0]||c.q;
     const columns=labels.map((label,k)=>`<label>${label}<input id="sh-note${k}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="220" value="${esc(saved.notes?.[k]||"")}"></label>`).join("");
     root.innerHTML=`<section class="panel sh-desk">
       <div class="sh-toolbar">
-        <select aria-label="${l("选择篇目","Recording")}" id="sh-title">${opts(pack.tracks.map((t,i)=>[i,seq(i)+"　"+t.name]),trackId)}</select>
-        <select aria-label="${l("筛选片段","Filter clips")}" id="sh-filter">${opts(options,filter)}</select>
-        ${local?"":file}
+        ${builtin?`<strong>${esc(track.title[en?1:0])}</strong>`:`<select aria-label="${l("选择篇目","Recording")}" id="sh-title">${opts(sourcePack.tracks.map((t,i)=>[i,seq(i)+"　"+t.name]),trackId)}</select>`}
+        <select aria-label="${l("筛选片段","Filter clips")}" id="sh-filter">${opts(filters,filter)}</select>
+        ${local||builtin?"":file}
       </div>
       <div class="sh-screen">
-        <div><div class="sh-cap">${c.star?"★　":""}${l("片段","CLIP")} ${seq(index)} / ${count(clips.length)}　 ${esc(c.q)}</div>
-          <div class="sh-time">${time(c.s)} – ${time(c.e)}</div>
+        <div><div class="sh-cap">${c.star&&!builtin?"★　":""}${l("片段","CLIP")} ${seq(index)} / ${count(clips.length)}　 ${esc(clipName)}</div>
+          <div class="sh-time">${builtin?time(c.source)+" "+l("原音","in source"):time(c.s)+" – "+time(c.e)}</div>
           <div class="sh-sub">1.0×　·　${l("原速","Original speed")}　·　${(c.e-c.s).toFixed(1)} s</div></div>
         <div class="sh-buttons">${button("play","▶　"+letgo,"primary") + button("loop",l("循环","Loop")) + button("rec",startRec,"outline")}</div>
         <progress id="sh-progress" value="0" max="1"></progress>
       </div>
-      <div class="sh-strip">${button("prev","‹","outline")}<div class="sh-numbers">${nums.map(i=>`<button type="button" data-clip="${i}" class="${index===i?"primary":"outline"}" aria-pressed="${i===index}">${clips[i].star?"★ ":""}${seq(i)}${read(i).history?.length?" ✓":""}</button>`).join("")}</div>${button("next","›","outline")}</div>
-      <div class="sh-whole"><b>${l("整篇原音","Full recording")}</b><audio id="sh-audio" preload="metadata" controls></audio><a id="sh-src" download="${esc(track.name)}.mp3">${l("保存 MP3","Save MP3")}</a></div>
+      <div class="sh-strip">${button("prev","‹","outline")}<div class="sh-numbers">${nums.map(i=>`<button type="button" data-clip="${i}" class="${index===i?"primary":"outline"}" aria-pressed="${i===index}" ${builtin?'aria-label="'+esc(seq(i)+" "+clips[i].title[en?1:0])+'"':""}>${clips[i].star&&!builtin?"★ ":""}${seq(i)}${read(i).history?.length?" ✓":""}</button>`).join("")}</div>${button("next","›","outline")}</div>
+      <div class="sh-whole">${builtin?button("playall",l("从头连播 9 段","Play all nine"),"link"):`<b>${l("整篇原音","Full recording")}</b>`}<audio id="sh-audio" preload="none" controls></audio><a id="sh-src" download="${esc(track.mp3||track.name+".mp3")}">${l("保存 MP3","Save MP3")}</a></div>
       <p class="fine" id="sh-status" role="status">${l("戴耳机，先点听记词。跟读时只听原音，落后半拍，录音会在片段结束约 1.5 秒后停止。","Use headphones. Note keywords first. Shadow half a beat behind. Recording stops 1.5 seconds after the clip.")}</p>
-      <div class="sh-grid">${columns}</div>
+      ${builtin?`<details class="sh-notes"><summary>${l("点听分类笔记","Keyword notes")}</summary><div class="sh-grid">${columns}</div></details>`:`<div class="sh-grid">${columns}</div>`}
       <div id="sh-take" hidden><div class="sh-whole"><b>${l("我的跟读","My recording")}</b><audio controls id="sh-mine"></audio><a id="sh-save">${l("保存录音","Save take")}</a></div></div>
       <div id="sh-work">
       <label class="sh-transcript">${l("我的跟读文字稿","My transcript")}<textarea rows="3" id="sh-text" spellcheck="false" maxlength="1500" placeholder="${self?l("录完后在本机自动转写，可手动修订","Transcribed locally after recording. Edit as needed."):l("在此粘贴或输入你的跟读文字稿","Paste or type what you said")}">${esc(saved.text||"")}</textarea></label>
@@ -149,9 +171,9 @@ const Shadow=(()=>{
       try{localStorage.setItem(key(index),JSON.stringify(saved));}catch{$("notice").textContent=l("此浏览器未能保存，请导出复盘。","Local save unavailable. Export your review.");}
     }
     root.querySelectorAll('input[type="text"],.sh-grid input,textarea').forEach(x=>x.oninput=persist);
-    function select(i){persist();index=i;mount(root,en,local);}
-    $("title").onchange=e=>{persist();trackId=Number(e.target.value);index=-1;mount(root,en,local);};
-    $("filter").onchange=e=>{filter=e.target.value;select(index);};
+    function select(i){persist();nav.index=i;remount();}
+    if($("title"))$("title").onchange=e=>{persist();nav.trackId=Number(e.target.value);nav.index=-1;remount();};
+    $("filter").onchange=e=>{nav.filter=e.target.value;select(index);};
     root.querySelectorAll("[data-clip]").forEach(b=>b.onclick=()=>select(Number(b.dataset.clip)));
     $("prev").onclick=()=>select(nums[(nums.indexOf(index)+nums.length-1)%nums.length]);
     $("next").onclick=()=>select(nums[(nums.indexOf(index)+1)%nums.length]);
@@ -190,6 +212,12 @@ const Shadow=(()=>{
     player.onpause=()=>{if(clipped&&!player.ended&&!player.seeking){halt();endRecording();}};
     $("play").onclick=()=>{if(clipped)halt();else play();};
     $("loop").onclick=()=>{setLoop(!loop);if(loop&&!clipped)play();};
+    if($("playall"))$("playall").onclick=()=>{
+      halt();
+      player.currentTime=0;
+      player.playbackRate=1;
+      player.play().catch(failed);
+    };
     mine.onplay=()=>haltOriginal();
     function haltOriginal(){clearInterval(tickId);clipped=false;player.pause();setLoop(false);$("play").textContent="▶　"+letgo;}
     player.onplay=()=>mine.pause();
@@ -205,14 +233,22 @@ const Shadow=(()=>{
       $("review").hidden=false;
       let html="";
       if(score&&text){
-        const r=compare(c.ref,text);
+        const spoken=c.code&&/^\d+$/.test(c.code)?text.replace(/\b\d(?:[\s-]*\d){4,}\b/g,n=>n.replace(/[\s-]/g,"")):text;
+        const r=compare(c.ref,spoken);
+        if(!r.a.length||!r.b.length){
+          $("review").hidden=true;
+          status(l("请用英文输入跟读稿，也可以直接输入数字。","Enter an English transcript. Digits are supported."));
+          return;
+        }
         const pct=Math.round(100*r.hits/Math.max(1,r.a.length));
+        const code=c.code?exactCode(c.code,r.b):null;
         const lag=text===asr?.text?.trim()?timings(c.timing,asr.timing):[];
         const missed=r.miss.join(" · ");
         html=`<h3>${l("词序匹配","Words matched in order")}　${r.hits} / ${r.a.length}　·　${pct}%</h3>
           <p>${r.a.map((w,i)=>r.map[i]<0?"<mark>"+esc(w)+"</mark>":esc(w)).join(" ")}</p>
           <p><b>${l("可能漏读或读错","Possible gaps")}</b>　${esc(missed||"—")}</p>
           <p><b>${l("多读或替换","Extra or different words")}</b>　${esc(r.extra.join(" · ")||"—")}</p>`;
+        if(code!==null)html+=`<p><b>${l("整串核对","Exact code match")}</b>　${code?l("正确","Correct"):l("有漏、替换或多读","A letter or digit is missing, different or extra")}</p>`;
         if(lag.length)html+=`<p><b>${l("可能开始落后","Possible timing gaps")}</b>　${lag.map(v=>esc(v.w)+" · "+time(c.s+v.s)+" (+"+v.lag.toFixed(1)+" s)").join("　")}</p>`;
         html+=`<p class="fine">${l("黄色标记表示未按顺序匹配。先回听确认，再跟读前后两三个词。匹配率只用于自己的前后对比。","Yellow marks words not matched in sequence. Check the recording, then repeat the surrounding phrase. Use this for personal comparison only.")}</p>`;
         const log={id:saved.take||0,pct,missed,extra:r.extra.join(" · "),text,lag:lag.map(v=>v.w+" "+time(c.s+v.s)),at:new Date().toLocaleString()};
@@ -220,6 +256,10 @@ const Shadow=(()=>{
         if(h.length&&h[h.length-1].id===log.id&&h[h.length-1].text===text)h[h.length-1]=log;
         else h.push(log);
         saved.history=h.slice(-30);persist();showHistory();
+        const activeButton=root.querySelector('[data-clip="'+index+'"]');
+        if(!activeButton.textContent.endsWith(" ✓"))activeButton.textContent+=" ✓";
+        if(options.onAttempt&&options.onAttempt(track,index,c,r,code))
+          status(l("本次覆盖率已记录。可在日期复盘中查看。","Coverage saved. Find this attempt in the dated review."));
       }
       html+=`<p class="sh-quote">${esc(c.ref)}</p><div class="sh-grid">${c.focus.map((f,k)=>`<div><b>${labels[k]}</b><p>${esc(f||"—")}</p></div>`).join("")}</div><p>${esc(c.tip[en?1:0])}</p>`;
       $("review").innerHTML=html;
@@ -287,6 +327,7 @@ const Shadow=(()=>{
     const leave=()=>{if(busy){halt();endRecording();}};
     window.addEventListener("pagehide",leave);
     cleanup=()=>{active=false;window.removeEventListener("pagehide",leave);halt();endRecording();if(blobUrl)URL.revokeObjectURL(blobUrl);};
+    isBusy=()=>busy||$("rec").disabled;
   }
-  return {mount,dispose,compare,timings,validate};
+  return {mount,dispose,isBusy:()=>isBusy(),compare,exactCode,timings,validate};
 })();
