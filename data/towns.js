@@ -942,6 +942,43 @@ const townData = {
           "stop": 62.049
         }
       }
+    },
+    {
+      "id": "townfocus",
+      "name": "地名易错五题",
+      "mp3": "towns-5.mp3",
+      "items": [
+        {
+          "n": 45,
+          "a": "Teignmouth",
+          "start": 0.35,
+          "stop": 7.178
+        },
+        {
+          "n": 23,
+          "a": "Cirencester",
+          "start": 9.278,
+          "stop": 16.923
+        },
+        {
+          "n": 36,
+          "a": "Falmouth",
+          "start": 19.023,
+          "stop": 25.061
+        },
+        {
+          "n": 18,
+          "a": "Hitchin",
+          "start": 27.161,
+          "stop": 32.594
+        },
+        {
+          "n": 32,
+          "a": "Windermere",
+          "start": 34.694,
+          "stop": 41.59
+        }
+      ]
     }
   ],
   "mixedFirst": [
@@ -969,5 +1006,33 @@ const townData = {
     "ncz",
     "zmn",
     "cnm"
+  ],
+  "retryFirst": [
+    "gloucester",
+    "penzance",
+    "bicester",
+    "berwick",
+    "glastonbury",
+    "keswick",
+    "windernre",
+    "ipswich",
+    "cirenester",
+    "worcester",
+    "warwick",
+    "greenwich",
+    "falnouth",
+    "chichester",
+    "lichfield",
+    "leicester",
+    "alnwick",
+    "chesham",
+    "hitzhin",
+    "teignnouth",
+    "norwich",
+    "leominster",
+    "scarborough",
+    "frome",
+    "towcester",
+    "farnborough"
   ]
 };

@@ -2,8 +2,8 @@
 // A shuffled name always points back to its original question. The three-letter drills
 // use separate keys, so they never change the name or vocabulary scores.
 const Towns=(()=>{
-  const [full,retry,letters,contrast]=townData.tracks;
-  const packs=[contrast,letters,retry,full], l=localise;
+  const [full,retry,letters,contrast,focusPack]=townData.tracks;
+  const packs=[focusPack,retry,full,contrast,letters], l=localise;
   const packFor=kind=>({k:full,y:letters,a:contrast})[kind];
   const history=["first","second"].map((round,i)=>({
     id:"towns-20261221-"+(i+1), date:townData.date, label:i?"地名拼写 · 第二遍":"地名拼写 · 第一遍",
@@ -11,7 +11,9 @@ const Towns=(()=>{
   }));
   const mixedFirst={id:"mixed-20261221-1",date:townData.date,label:"英美字母辨音 · 第一遍",
     entries:townData.mixedFirst.map((value,i)=>({key:"a:"+(i+1),value,note:""}))};
-  history.push(mixedFirst);
+  const retryFirst={id:"townretry-20261221-1",date:townData.date,label:"地名乱序复练 · 第一遍",
+    entries:retry.items.map((r,i)=>({key:"k:"+r.n,value:townData.retryFirst[i],note:""}))};
+  history.push(mixedFirst,retryFirst);
   const prompt=(kind,n)=>{
     const item=packFor(kind)?.items[+n-1];
     if(item)return {...item,spelling:true};
@@ -31,20 +33,45 @@ const Towns=(()=>{
   };
   const counts=Object.fromEntries(["cz","mn","other"].map(k=>[k,full.items.filter(t=>group(t)===k).length]));
   const status=r=>["both","fixed","new","repeat"][Number(r.first.toLowerCase()!==r.a.toLowerCase())+2*Number(r.second.toLowerCase()!==r.a.toLowerCase())];
-  const selected=()=>packs.find(p=>p.id===modes.towns)||contrast;
+  const selected=()=>packs.find(p=>p.id===modes.towns)||focusPack;
+  function recording(kind,n){
+    if(kind==="k"&&tab==="towns"){
+      const p=selected();
+      if(p===focusPack||p===retry){
+        const i=p.items.findIndex(r=>r.n===+n);
+        if(i>=0)return [p.id,i];
+      }
+    }
+    return [packFor(kind).id,+n-1];
+  }
   function score(label,n){
     return `<div><span>${label}</span><b>${n}/${full.items.length}</b><small>${pct(n/full.items.length)}</small></div>`;
+  }
+  function retrySummary(){
+    const misses=retryFirst.entries.map((e,i)=>({e,i})).filter(({e})=>!passed(e));
+    const correct=retry.items.length-misses.length;
+    const report=l("乱序复练","Shuffled retest")+" · "+correct+"/"+retry.items.length+" · "+pct(correct/retry.items.length);
+    const rows=misses.map(({e,i})=>{
+      const r=retry.items[i],id=focusPack.items.findIndex(t=>t.n===r.n);
+      const [a,b]=changes(r.a.toLowerCase(),e.value.toLowerCase());
+      const listen=action("hear",icon("play",15)+"#"+(i+1)+" · "+shortTime(r.start),focusPack.id+":"+id);
+      return `<div>${listen}<span>${b} → <strong>${a}</strong></span>${action("one",l("重练","Retry"),e.key)}</div>`;
+    });
+    return `<div class="retestSummary">${action("session",report,retryFirst.id)}
+      <span>${l("本次改对 21 题，另 24 题沿用第二遍。","21 corrected. The other 24 names were not retested.")}</span></div>
+      <details class="townMisses"><summary>${l("查看 5 个错词，按 26 题录音定位","Review five misses by time in the 26-name recording")}</summary><p class="fine">${l("同一批 26 题里，C 写成 Z 从 21 处降到 1 处，M 写成 N 从 5 处降到 3 处。另漏写 C 和 E 各一次。","Across the same 26 names, C written as Z fell from 21 to 1 and M written as N from 5 to 3. One C and one E were omitted.")}</p>${rows.join("")}</details>`;
   }
   function introCard(){
     const figures=history.slice(0,2).map((h,i)=>score(i?l("第二遍","Second pass"):l("第一遍","First pass"),h.entries.filter(passed).length));
     figures.push(score(l("逐题最近一次","Latest per name"),full.items.length-remaining().length));
     const play=(n,word)=>action("hear",icon("play",18)+"<span>"+word+"</span>","towns:"+(n-1),"link");
-    return `<section class="panel townPanel">
-      <div class="townStats">${figures.join("")}</div>
-      <div class="townNotes">
+    const examples=`<div class="townNotes">
         <div>${play(17,"Pen<strong>z</strong>an<strong>c</strong>e")}<p>${l("这条录音先读 Z（zed），再读 C（see）。第二遍有 "+counts.cz+" 题只把 C 写成 Z。","Z (zed) comes before C (see). In "+counts.cz+" names, the only slip was writing Z for C.")}</p></div>
         <div>${play(45,"Teig<strong>n</strong><strong>m</strong>outh")}<p>${l("先是 N，再是 M，接着是 O U T H。第二遍有 "+counts.mn+" 题只把 M 写成 N。","N is followed by M, then O U T H. In "+counts.mn+" names, the only slip was writing N for M.")}</p></div>
-      </div>
+      </div>`;
+    return `<section class="panel townPanel">
+      <div class="townStats">${figures.join("")}</div>${retrySummary()}
+      ${[letters,contrast].includes(selected())?examples:""}
     </section>`;
   }
   function compareSounds(){
@@ -79,14 +106,15 @@ const Towns=(()=>{
   }
   function training(){
     const p=selected();
-    const labels=[l("英美混合 24 组","Mixed 24"),l("英音 12 组","UK 12"),l("乱序 26 题","Retry 26"),l("原卷 50 题","Full 50")];
-    const desc=p===contrast?l("每组三个字母。1–8 组辨 see 和 zee，9–16 组加入 zed，17–24 组再加入 M 和 N。","Three letters each. Groups 1–8 contrast see and zee. Groups 9–16 add zed. Groups 17–24 also include M and N."):
+    const labels=[l("复听 5 题","Focus 5"),l("乱序 26 题","Retry 26"),l("原卷 50 题","Full 50"),l("英美混合 24 组","Mixed 24"),l("英音 12 组","UK 12")];
+    const desc=p===focusPack?l("重新乱序，原速播放 43 秒。每题先读地名，再逐字母拼读。","Five names in a new order. Listen to each name and its spelling at full speed (43 seconds)."):
+      p===contrast?l("每组三个字母。1–8 组辨 see 和 zee，9–16 组加入 zed，17–24 组再加入 M 和 N。","Three letters each. Groups 1–8 contrast see and zee. Groups 9–16 add zed. Groups 17–24 also include M and N."):
       p===letters?l("每组写三个字母。前四组 C/Z，中间四组 M/N，最后四组混合。","Three letters per group. Groups 1–4 use C/Z, 5–8 use M/N and 9–12 mix all four."):
       p===retry?l("第二遍未写对的 26 题。原声原速，每题一次。","The 26 names missed on the second pass. Each plays once at the original speed."):instruction("k");
     const groupKeys=keys(p),done=groupKeys.filter(k=>passed(last.get(k))).length;
     const recentLetters=p===letters||p===contrast?groupKeys.map(k=>last.get(k)).filter(Boolean):[];
     const byLetter=recentLetters.length?" · "+letterScore(recentLetters):"";
-    const recent=(p===contrast?[mixedFirst,...db.study]:db.study).filter(s=>s.entries.some(e=>groupKeys.includes(e.key))).slice(-3).reverse();
+    const recent=withReview(db.study).filter(s=>s.entries.some(e=>groupKeys.includes(e.key))).slice(-3).reverse();
     const log=recent.map(s=>action("session",`<small>${s.date}</small><span>${safe(displayLabel(s.label))}</span><b>${s.entries.filter(passed).length} / ${s.entries.length}</b>${icon("next",14)}`,s.id,"resultRow")).join("");
     return box(l("原速听写","Dictation at full speed"),
       setMode(packs.map((t,i)=>[t.id,labels[i]]),p.id)+(p===contrast?compareSounds():"")+playerPanel(p,desc)+
@@ -149,5 +177,5 @@ const Towns=(()=>{
     addStudy(p.name,entries,id);
     modes.towns=p.id;render();showSession(id);
   }
-  return {history,link,prompt,packFor,instruction,letterScore,soundReport,page,paste,grade,keys,group,status};
+  return {history,link,prompt,packFor,recording,instruction,letterScore,soundReport,page,paste,grade,keys,group,status};
 })();

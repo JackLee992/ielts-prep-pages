@@ -16,7 +16,7 @@ function displayLabel(label){
   return tr(label);
 }
 function packLabel(pack){
-  return ["set0","set1","retry","nouns","write","writeall","final","recent","stubborn","towns","townretry","alphabet","contrast"].includes(pack.id)?tr(pack.name):pack.name;
+  return ["set0","set1","retry","nouns","write","writeall","final","recent","stubborn","towns","townretry","townfocus","alphabet","contrast"].includes(pack.id)?tr(pack.name):pack.name;
 }
 function initLanguage(){
   let saved;
@@ -84,7 +84,7 @@ function switchLanguage(){
   window.scrollTo({top:mainY,behavior:"instant"});
   $(inDrill?"#modal .languageBtn":"#nav .languageBtn").focus({preventScroll:true});
 }
-const lessonTabs={towns:["contrast","alphabet","townretry","towns"],oral:["fix","place","questions","bank","plan"],writing:["cards","audio","quick","teacher","stems","tasks","plan"],reading:["g","b","l","j","c","index","history"],words:["latest","stubborn","recent","all","retest","second","final","errors","original"]};
+const lessonTabs={towns:["contrast","alphabet","townretry","townfocus","towns"],oral:["fix","place","questions","bank","plan"],writing:["cards","audio","quick","teacher","stems","tasks","plan"],reading:["g","b","l","j","c","index","history"],words:["latest","stubborn","recent","all","retest","second","final","errors","original"]};
 function openLesson(){
   const url=new URL(location.href),dest=url.searchParams.get("tab"),view=url.searchParams.get("view");
   if(Object.hasOwn(pages,dest)||dest==="words"||dest==="towns"||dest==="errors"||dest==="shadow"){

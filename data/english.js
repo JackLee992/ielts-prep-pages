@@ -46,6 +46,8 @@ const englishText = {
   "地名拼写": "Place names",
   "地名原题": "Original place names",
   "地名错题乱序": "Shuffled place names",
+  "地名易错五题": "Five tricky names",
+  "地名乱序复练 · 第一遍": "Shuffled places · First pass",
   "易混字母": "Letter contrasts",
   "地名拼写 · 第一遍": "Place names · First pass",
   "地名拼写 · 第二遍": "Place names · Second pass",

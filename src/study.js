@@ -165,7 +165,7 @@ function library(items,filters={},placeholder=tr("搜索题目或关键词"),too
   return `<section class="panel module library"><div class="filters"><input id="lookup" type="search" aria-label="${placeholder}" placeholder="${placeholder}" value="${safe(state.q)}">${controls}${tools}</div><div id="matches">${listBody()}</div></section>`;
 }
 let activeList;
-const modes={towns:"contrast",oral:"fix",reading:"g",writing:"cards",words:"latest"};
+const modes={towns:"townfocus",oral:"fix",reading:"g",writing:"cards",words:"latest"};
 const textKey=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\s/g,"");
 function listBody(){
   const {state:s,items,filters}=activeList;
@@ -314,7 +314,7 @@ function startQueue(label,keys,limit=10,ordered=false){
 }
 function clipRef(key){
   const [kind,id,,ix]=key.split(":");
-  if(kind==="k"||kind==="y"||kind==="a")return [Towns.packFor(kind).id,+id-1];
+  if(kind==="k"||kind==="y"||kind==="a")return Towns.recording(kind,id);
   if(kind==="w"){
     const w=words[+id-1];
     if(w.persistent)return ["stubborn",w.persistent-1];
