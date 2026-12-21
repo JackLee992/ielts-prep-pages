@@ -943,5 +943,31 @@ const townData = {
         }
       }
     }
+  ],
+  "mixedFirst": [
+    "zcz",
+    "ccz",
+    "zzz",
+    "zcc",
+    "czc",
+    "czz",
+    "zzc",
+    "ccc",
+    "zcz",
+    "czc",
+    "zzc",
+    "czc",
+    "zcc",
+    "ccz",
+    "zcz",
+    "czz",
+    "mcc",
+    "cnm",
+    "nzc",
+    "zmn",
+    "mcz",
+    "ncz",
+    "zmn",
+    "cnm"
   ]
 };

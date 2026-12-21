@@ -42,6 +42,7 @@ const taskGuidance = [
 ];
 const englishText = {
   "英美字母辨音": "Mixed letter names",
+  "英美字母辨音 · 第一遍": "Mixed letter names · First pass",
   "地名拼写": "Place names",
   "地名原题": "Original place names",
   "地名错题乱序": "Shuffled place names",
