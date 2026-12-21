@@ -56,7 +56,7 @@ function promptFor(key) {
   if (kind === "r" && writing.cards[id]) return {a: writing.cards[id].right, cn: "写作", writing:true};
   if (kind === "d") return digitPacks.get(id)?.items[i];
   if (kind === "w") return words[Number(id) - 1];
-  if (kind === "k" || kind === "y") return Towns.prompt(kind,id);
+  if (kind === "k" || kind === "y" || kind === "a") return Towns.prompt(kind,id);
 }
 function accepted(item, value) {
   const s = value.trim().replace(/\s+/g, " ").toLowerCase();
@@ -104,7 +104,7 @@ function validateStudy(list) {
       const place = /^z:(?:place:(?:[1-9]|1[0-5])|lex:(?:[1-9]|[1-8]\d|90))$/.test(key);
       if(place)check(s.entries.length===1,tr("练习记录无效或重复。"));
       const self = day || place || (/^l:\d{1,2}$/.test(key) && translation[key.slice(2)]) || (/^t:\d{1,2}:\d$/.test(key) && teacher.stems[key.split(":")[1]] && teacher.tasks[key.split(":")[2]]) || (/^g:[1-9]\d{0,3}$/.test(key) && locationsBank.clues[key.slice(2)-1]) || (/^c:[1-9]\d?$/.test(key) && locationsBank.cases[key.slice(2)-1]) || (/^b:[1-9]\d{0,3}$/.test(key) && reading[key.slice(2)-1]) || (/^x:\d{1,2}$/.test(key) && writing.tasks[key.slice(2)]) || questionByKey.has(key) || (key.startsWith("f:") && feedbackById.has(key.slice(2)));
-      const typed = /^(?:d:set[01]:[a-z0-9-]{5,50}:(?:0|[1-9]\d?)|[wky]:[1-9]\d{0,2}|u:[1-9]\d{0,2}|[rvj]:\d{1,3})$/.test(key);
+      const typed = /^(?:d:set[01]:[a-z0-9-]{5,50}:(?:0|[1-9]\d?)|[wkya]:[1-9]\d{0,2}|u:[1-9]\d{0,2}|[rvj]:\d{1,3})$/.test(key);
       check(self ? ["ok", "again"].includes(value) : typed && promptFor(key), tr("不存在的练习题或自评结果。"));
       return { key, value, note };
     });

@@ -649,6 +649,299 @@ const townData = {
           "stop": 37.134
         }
       ]
+    },
+    {
+      "id": "contrast",
+      "name": "英美字母辨音",
+      "mp3": "letters-mixed-24.mp3",
+      "items": [
+        {
+          "n": 1,
+          "a": "ZCZ",
+          "start": 0.3,
+          "spoken": [
+            "zee",
+            "see",
+            "zee"
+          ],
+          "stop": 2.42
+        },
+        {
+          "n": 2,
+          "a": "CCZ",
+          "start": 3.98,
+          "spoken": [
+            "see",
+            "see",
+            "zee"
+          ],
+          "stop": 5.99
+        },
+        {
+          "n": 3,
+          "a": "ZZZ",
+          "start": 7.55,
+          "spoken": [
+            "zee",
+            "zee",
+            "zee"
+          ],
+          "stop": 9.57
+        },
+        {
+          "n": 4,
+          "a": "ZCC",
+          "start": 11.13,
+          "spoken": [
+            "zee",
+            "see",
+            "see"
+          ],
+          "stop": 13.01
+        },
+        {
+          "n": 5,
+          "a": "CZC",
+          "start": 14.57,
+          "spoken": [
+            "see",
+            "zee",
+            "see"
+          ],
+          "stop": 16.75
+        },
+        {
+          "n": 6,
+          "a": "CZZ",
+          "start": 18.31,
+          "spoken": [
+            "see",
+            "zee",
+            "zee"
+          ],
+          "stop": 20.14
+        },
+        {
+          "n": 7,
+          "a": "ZZC",
+          "start": 21.7,
+          "spoken": [
+            "zee",
+            "zee",
+            "see"
+          ],
+          "stop": 23.69
+        },
+        {
+          "n": 8,
+          "a": "CCC",
+          "start": 25.25,
+          "spoken": [
+            "see",
+            "see",
+            "see"
+          ],
+          "stop": 27.33
+        },
+        {
+          "n": 9,
+          "a": "ZCZ",
+          "start": 28.89,
+          "spoken": [
+            "zee",
+            "see",
+            "zed"
+          ],
+          "stop": 30.94
+        },
+        {
+          "n": 10,
+          "a": "CZC",
+          "start": 32.5,
+          "spoken": [
+            "see",
+            "zee",
+            "see"
+          ],
+          "stop": 34.36
+        },
+        {
+          "n": 11,
+          "a": "ZZC",
+          "start": 35.92,
+          "spoken": [
+            "zed",
+            "zee",
+            "see"
+          ],
+          "stop": 37.944
+        },
+        {
+          "n": 12,
+          "a": "CZC",
+          "start": 39.504,
+          "spoken": [
+            "see",
+            "zed",
+            "see"
+          ],
+          "stop": 41.574
+        },
+        {
+          "n": 13,
+          "a": "ZCC",
+          "start": 43.134,
+          "spoken": [
+            "zed",
+            "see",
+            "see"
+          ],
+          "stop": 45.018
+        },
+        {
+          "n": 14,
+          "a": "CCZ",
+          "start": 46.578,
+          "spoken": [
+            "see",
+            "see",
+            "zee"
+          ],
+          "stop": 48.768
+        },
+        {
+          "n": 15,
+          "a": "ZCZ",
+          "start": 50.328,
+          "spoken": [
+            "zed",
+            "see",
+            "zee"
+          ],
+          "stop": 52.328
+        },
+        {
+          "n": 16,
+          "a": "CZZ",
+          "start": 53.888,
+          "spoken": [
+            "see",
+            "zee",
+            "zed"
+          ],
+          "stop": 55.872
+        },
+        {
+          "n": 17,
+          "a": "MZC",
+          "start": 57.432,
+          "spoken": [
+            "em",
+            "zee",
+            "see"
+          ],
+          "stop": 59.27
+        },
+        {
+          "n": 18,
+          "a": "CNM",
+          "start": 60.83,
+          "spoken": [
+            "see",
+            "en",
+            "em"
+          ],
+          "stop": 62.818
+        },
+        {
+          "n": 19,
+          "a": "NZC",
+          "start": 64.378,
+          "spoken": [
+            "en",
+            "zed",
+            "see"
+          ],
+          "stop": 66.474
+        },
+        {
+          "n": 20,
+          "a": "ZMN",
+          "start": 68.034,
+          "spoken": [
+            "zee",
+            "em",
+            "en"
+          ],
+          "stop": 69.958
+        },
+        {
+          "n": 21,
+          "a": "MCZ",
+          "start": 71.518,
+          "spoken": [
+            "em",
+            "see",
+            "zed"
+          ],
+          "stop": 73.3
+        },
+        {
+          "n": 22,
+          "a": "NCZ",
+          "start": 74.86,
+          "spoken": [
+            "en",
+            "see",
+            "zee"
+          ],
+          "stop": 76.754
+        },
+        {
+          "n": 23,
+          "a": "ZMN",
+          "start": 78.314,
+          "spoken": [
+            "zed",
+            "em",
+            "en"
+          ],
+          "stop": 80.364
+        },
+        {
+          "n": 24,
+          "a": "CNM",
+          "start": 81.924,
+          "spoken": [
+            "see",
+            "en",
+            "em"
+          ],
+          "stop": 83.838
+        }
+      ],
+      "examples": {
+        "zee": {
+          "start": 0.3,
+          "stop": 0.89
+        },
+        "see": {
+          "start": 1.105,
+          "stop": 1.675
+        },
+        "zed": {
+          "start": 30.3,
+          "stop": 30.94
+        },
+        "em": {
+          "start": 57.432,
+          "stop": 57.85
+        },
+        "en": {
+          "start": 61.615,
+          "stop": 62.049
+        }
+      }
     }
   ]
 };

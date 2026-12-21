@@ -127,9 +127,9 @@ function displayNote(e){
   return e.note;
 }
 function entryText(e){
-  if(/^[ky]:/.test(e.key)){
+  if(/^[kya]:/.test(e.key)){
     const item=promptFor(e.key);
-    return "#"+item.n+"　"+(e.value||tr("未写"))+(passed(e)?" ✓":" → "+item.a);
+    return "#"+item.n+"　"+(e.value||tr("未写"))+(passed(e)?" ✓":" → "+item.a)+(item.spoken?"　"+item.spoken.join(" · "):"");
   }
   if(e.key.startsWith("z:"))return Place.entry(e);
   if(e.key.startsWith("h:")){
@@ -150,10 +150,10 @@ function entryText(e){
 function showSession(id){
   const r=withReview(db.study).find(t=>t.id===id), keys=r.entries.map(e=>e.key).filter(k=>!k.startsWith("p:"));
   const shadow=ShadowReview.isSession(r);
-  const spelling=r.entries.every(e=>/^[ky]:/.test(e.key));
+  const spelling=r.entries.every(e=>/^[kya]:/.test(e.key));
   const score=spelling?" · "+r.entries.filter(passed).length+"/"+r.entries.length+
-    (r.entries.every(e=>e.key.startsWith("y:"))?" · "+Towns.letterScore(r.entries):""):"";
-  popup(safe(displayLabel(r.label)),`<p>${r.date}${score}</p>`+r.entries.map(e=>`<p class="entry ${passed(e)?"":"retry"}">${safe(entryText(e))}</p>`).join(""),
+    (r.entries.every(e=>/^[ay]:/.test(e.key))?" · "+Towns.letterScore(r.entries):""):"";
+  popup(safe(displayLabel(r.label)),`<p>${r.date}${score}</p>`+Towns.soundReport(r.entries)+r.entries.map(e=>`<p class="entry ${passed(e)?"":"retry"}">${safe(entryText(e))}</p>`).join(""),
     (Towns.history.includes(r)?tabLink("towns",tr("地名拼写")):[wordReview,wordRetest].includes(r)?tabLink("words",tr("逐词对照")):action("eraseSession",tr("删除记录"),id,"link bad"))+
     (keys[0]?.startsWith("z:")?action("place",localise("回到这题","Open this exercise"),keys[0],"primary"):shadow?tabLink("shadow",localise("继续跟读","Continue shadowing"),"primary"):keys.length?offer(tr("再次练习"),keys,tr("再练这一组"),"primary"):""),"wide");
 }
@@ -165,7 +165,7 @@ function library(items,filters={},placeholder=tr("搜索题目或关键词"),too
   return `<section class="panel module library"><div class="filters"><input id="lookup" type="search" aria-label="${placeholder}" placeholder="${placeholder}" value="${safe(state.q)}">${controls}${tools}</div><div id="matches">${listBody()}</div></section>`;
 }
 let activeList;
-const modes={towns:"alphabet",oral:"fix",reading:"g",writing:"cards",words:"latest"};
+const modes={towns:"contrast",oral:"fix",reading:"g",writing:"cards",words:"latest"};
 const textKey=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\s/g,"");
 function listBody(){
   const {state:s,items,filters}=activeList;
@@ -287,7 +287,7 @@ function silenceClip(){
   if(soundClip) soundClip.pause();
 }
 function hear(id,index){
-  const pack=mediaPack(id), t=pack.items[index];
+  const pack=mediaPack(id), t=pack.items[index]??pack.examples?.[index];
   silenceClip();stop();
   $$("audio").forEach(el=>el.pause());
   if(!soundClip || soundClip.dataset.source!==id){
@@ -314,7 +314,7 @@ function startQueue(label,keys,limit=10,ordered=false){
 }
 function clipRef(key){
   const [kind,id,,ix]=key.split(":");
-  if(kind==="k"||kind==="y")return [kind==="k"?"towns":"alphabet",+id-1];
+  if(kind==="k"||kind==="y"||kind==="a")return [Towns.packFor(kind).id,+id-1];
   if(kind==="w"){
     const w=words[+id-1];
     if(w.persistent)return ["stubborn",w.persistent-1];
@@ -368,7 +368,7 @@ function gradeItem(skip){
   const ok=passed(entry),[right,mine]=ok?[safe(item.a),""]:item.spelling?changes(item.a.toUpperCase(),val.toUpperCase()):changes(item.a,val);
   field.disabled=true;
   const card=kind==="r"?writing.cards[id]:null;
-  const hint=item.spelling?item.a.toUpperCase().split("").join(" · "):kind==="u"?fullHint(item):card?(english?card.context.replace(card.wrong,card.right):card.tip):
+  const hint=item.spoken?item.spoken.join(" · "):item.spelling?item.a.toUpperCase().split("").join(" · "):kind==="u"?fullHint(item):card?(english?card.context.replace(card.wrong,card.right):card.tip):
     kind==="d"?item.groups.flat().join(" "):english&&kind==="w"?tr(spellingTips[id]||""):tr(item.cn);
   $("#checkAnswer").innerHTML=`<div class="feedback"><b class="${ok?"good":"bad"}">${ok?tr("写对了"):kind==="r"?tr("与参考改写不同"):tr("再练一次")}</b><p>${ok?"":mine+" → "}<strong>${right}</strong></p><p>${safe(hint)}</p>${item.latestTip||item.tip?`<p>${safe(tr(item.latestTip||item.tip))}</p>`:""}</div>`;
   $(".modalactions").innerHTML=action("advance",drill.index+1===drill.keys.length?tr("查看结果"):tr("下一题"),"","primary");
@@ -432,7 +432,7 @@ function clickStudy(a,v){
   }
 }
 function labelFor(k){
-  return ({k:tr("地名拼写"),y:tr("易混字母"),f:tr("口语纠错"),s:tr("口语题库"),d:tr("数字复练"),w:tr("单词听写"),v:tr("写作听写"),u:tr("写作全量听写"),r:tr("写作订正"),t:tr("软模板练习"),x:tr("写作专项"),g:tr("阅读定位"),b:tr("整句改写"),c:tr("出题思路"),l:tr("固定翻法"),j:tr("阅读判断")})[k[0]];
+  return ({a:tr("英美字母辨音"),k:tr("地名拼写"),y:tr("易混字母"),f:tr("口语纠错"),s:tr("口语题库"),d:tr("数字复练"),w:tr("单词听写"),v:tr("写作听写"),u:tr("写作全量听写"),r:tr("写作订正"),t:tr("软模板练习"),x:tr("写作专项"),g:tr("阅读定位"),b:tr("整句改写"),c:tr("出题思路"),l:tr("固定翻法"),j:tr("阅读判断")})[k[0]];
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("button[data-a]");

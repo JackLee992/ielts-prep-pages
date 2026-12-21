@@ -2,20 +2,22 @@
 // A shuffled name always points back to its original question. The three-letter drills
 // use separate keys, so they never change the name or vocabulary scores.
 const Towns=(()=>{
-  const [full,retry,letters]=townData.tracks;
-  const packs=[letters,retry,full], l=localise;
+  const [full,retry,letters,contrast]=townData.tracks;
+  const packs=[contrast,letters,retry,full], l=localise;
+  const packFor=kind=>({k:full,y:letters,a:contrast})[kind];
   const history=["first","second"].map((round,i)=>({
     id:"towns-20261221-"+(i+1), date:townData.date, label:i?"地名拼写 · 第二遍":"地名拼写 · 第一遍",
     entries:full.items.map(r=>({key:"k:"+r.n,value:r[round],note:""}))
   }));
   const prompt=(kind,n)=>{
-    const item=(kind==="k"?full:letters).items[+n-1];
+    const item=packFor(kind)?.items[+n-1];
     if(item)return {...item,spelling:true};
   };
-  const keys=pack=>pack.items.map(r=>(pack===letters?"y:":"k:")+r.n);
+  const keys=pack=>pack.items.map(r=>(pack===letters?"y:":pack===contrast?"a:":"k:")+r.n);
   const remaining=()=>due(keys(full),last);
   const link=()=>l("地名拼写 · 待练 ","Place names · To review ")+remaining().length;
-  const instruction=kind=>kind==="y"?l("每组三个字母，按顺序连写。","Type the three letters in order, without spaces."):
+  const instruction=kind=>kind==="a"?l("写下三个字母。zee 和 zed 都写 Z，see 写 C。","Type three letters. Both zee and zed mean Z. See means C."):
+    kind==="y"?l("每组三个字母，按顺序连写。","Type the three letters in order, without spaces."):
     l("先听地名，再听逐字母拼写。大小写均可。","Listen to the name and its spelling. Capitalisation does not matter.");
   const group=r=>{
     const a=r.a.toLowerCase(),b=r.second.toLowerCase();
@@ -26,7 +28,7 @@ const Towns=(()=>{
   };
   const counts=Object.fromEntries(["cz","mn","other"].map(k=>[k,full.items.filter(t=>group(t)===k).length]));
   const status=r=>["both","fixed","new","repeat"][Number(r.first.toLowerCase()!==r.a.toLowerCase())+2*Number(r.second.toLowerCase()!==r.a.toLowerCase())];
-  const selected=()=>packs.find(p=>p.id===modes.towns)||letters;
+  const selected=()=>packs.find(p=>p.id===modes.towns)||contrast;
   function score(label,n){
     return `<div><span>${label}</span><b>${n}/${full.items.length}</b><small>${pct(n/full.items.length)}</small></div>`;
   }
@@ -37,27 +39,50 @@ const Towns=(()=>{
     return `<section class="panel townPanel">
       <div class="townStats">${figures.join("")}</div>
       <div class="townNotes">
-        <div>${play(17,"Pen<strong>z</strong>an<strong>c</strong>e")}<p>${l("先是 Z（zed），再是 C（see）。第二遍有 "+counts.cz+" 题只把 C 写成 Z。","Z (zed) comes before C (see). In "+counts.cz+" names, the only slip was writing Z for C.")}</p></div>
+        <div>${play(17,"Pen<strong>z</strong>an<strong>c</strong>e")}<p>${l("这条录音先读 Z（zed），再读 C（see）。第二遍有 "+counts.cz+" 题只把 C 写成 Z。","Z (zed) comes before C (see). In "+counts.cz+" names, the only slip was writing Z for C.")}</p></div>
         <div>${play(45,"Teig<strong>n</strong><strong>m</strong>outh")}<p>${l("先是 N，再是 M，接着是 O U T H。第二遍有 "+counts.mn+" 题只把 M 写成 N。","N is followed by M, then O U T H. In "+counts.mn+" names, the only slip was writing N for M.")}</p></div>
       </div>
     </section>`;
   }
+  function compareSounds(){
+    const tones=[["see","C","/siː/"],["zee","Z","/ziː/"],["zed","Z","/zed/"]];
+    const buttons=tones.map(([name,letter,ipa])=>action("hear",icon("play",16)+
+      `<span>${letter} · ${name}</span><small>${ipa}</small>`,"contrast:"+name,"soundExample"));
+    return `<div class="letterDemo">${buttons.join("")}</div><p class="fine">${l(
+      "美式 zee 和 see 结尾一样。听开头的 /z/ 嗡鸣和 /s/ 气流。英式 zed 和美式 zee 都写 Z。",
+      "See and zee rhyme. Listen for the hiss of /s/ or the buzz of /z/. Both British zed and American zee mean Z.")}</p>`;
+  }
+  function soundReport(entries){
+    const stats=new Map(["see","zee","zed","em","en"].map(name=>[name,[0,0]]));
+    for(const e of entries){
+      if(!e.key.startsWith("a:"))continue;
+      const item=prompt("a",e.key.slice(2));
+      item.spoken.forEach((sound,i)=>{
+        const score=stats.get(sound);
+        score[1]++;
+        if(item.a[i]===e.value.toUpperCase()[i])score[0]++;
+      });
+    }
+    const labels=[...stats].filter(([,s])=>s[1]).map(([name,s])=>`<span>${name} <b>${s.join("/")}</b></span>`);
+    return labels.length?`<div class="letterStats">${labels.join("")}</div>`:"";
+  }
   function training(){
     const p=selected();
-    const labels=[l("辨音 12 组","Letters 12"),l("乱序 26 题","Retry 26"),l("原卷 50 题","Full 50")];
-    const desc=p===letters?l("每组写三个字母。前四组 C/Z，中间四组 M/N，最后四组混合。","Three letters per group. Groups 1–4 use C/Z, 5–8 use M/N and 9–12 mix all four."):
+    const labels=[l("英美混合 24 组","Mixed 24"),l("英音 12 组","UK 12"),l("乱序 26 题","Retry 26"),l("原卷 50 题","Full 50")];
+    const desc=p===contrast?l("每组三个字母。1–8 组辨 see 和 zee，9–16 组加入 zed，17–24 组再加入 M 和 N。","Three letters each. Groups 1–8 contrast see and zee. Groups 9–16 add zed. Groups 17–24 also include M and N."):
+      p===letters?l("每组写三个字母。前四组 C/Z，中间四组 M/N，最后四组混合。","Three letters per group. Groups 1–4 use C/Z, 5–8 use M/N and 9–12 mix all four."):
       p===retry?l("第二遍未写对的 26 题。原声原速，每题一次。","The 26 names missed on the second pass. Each plays once at the original speed."):instruction("k");
     const groupKeys=keys(p),done=groupKeys.filter(k=>passed(last.get(k))).length;
-    const recentLetters=p===letters?groupKeys.map(k=>last.get(k)).filter(Boolean):[];
-    const byLetter=p===letters&&recentLetters.length?" · "+letterScore(recentLetters):"";
+    const recentLetters=p===letters||p===contrast?groupKeys.map(k=>last.get(k)).filter(Boolean):[];
+    const byLetter=recentLetters.length?" · "+letterScore(recentLetters):"";
     const recent=db.study.filter(s=>s.entries.some(e=>groupKeys.includes(e.key))).slice(-3).reverse();
     const log=recent.map(s=>action("session",`<small>${s.date}</small><span>${safe(displayLabel(s.label))}</span><b>${s.entries.filter(passed).length} / ${s.entries.length}</b>${icon("next",14)}`,s.id,"resultRow")).join("");
     return box(l("原速听写","Dictation at full speed"),
-      setMode(packs.map((t,i)=>[t.id,labels[i]]),p.id)+playerPanel(p,desc)+
+      setMode(packs.map((t,i)=>[t.id,labels[i]]),p.id)+(p===contrast?compareSounds():"")+playerPanel(p,desc)+
       `<div class="townAct">${offer(p.name,groupKeys,l("逐题听写","Practise one by one"),"primary",groupKeys.length,true)}
       ${action("townPaste",l("粘贴整套作答","Paste full attempt"),p.id,"outline")}
       ${done&&done<groupKeys.length?offer(p.name,due(groupKeys,last),l("只练剩余 ","Remaining ")+(groupKeys.length-done), "link", groupKeys.length,true):""}
-      <small>${l("逐题已答对 ","Latest correct ")}${done}/${p.items.length}${byLetter}</small></div>`+
+      <small>${l("逐题已答对 ","Latest correct ")}${done}/${p.items.length}${byLetter}</small></div>`+soundReport(recentLetters)+
       (log?`<h3 class="townLog">${l("最近相关练习 · 分数按当次题量计算","Recent sessions · scored separately")}</h3>${log}`:""),"","phones");
   }
   function review(){
@@ -91,7 +116,7 @@ const Towns=(()=>{
   }
   function letterScore(entries){
     const hits=entries.reduce((n,e)=>{
-      const a=prompt("y",e.key.split(":")[1]).a;
+      const a=prompt(...e.key.split(":")).a;
       return n+[...a].filter((letter,i)=>letter===e.value.toUpperCase()[i]).length;
     },0);
     return l("字母 ","Letters ")+hits+"/"+(entries.length*3);
@@ -113,5 +138,5 @@ const Towns=(()=>{
     addStudy(p.name,entries,id);
     modes.towns=p.id;render();showSession(id);
   }
-  return {history,link,prompt,instruction,letterScore,page,paste,grade,keys,group,status};
+  return {history,link,prompt,packFor,instruction,letterScore,soundReport,page,paste,grade,keys,group,status};
 })();

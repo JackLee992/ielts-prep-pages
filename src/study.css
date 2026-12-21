@@ -221,4 +221,17 @@ details[open] summary{margin-bottom:9px}
  .townSpell{display:block;font-size:13px}
 }
 .townSummary{margin:-5px 0 15px;line-height:1.6}
+.letterDemo{display:flex;gap:12px;margin:0 0 9px}
+.letterDemo+.fine{margin:0 0 14px}
+.soundExample{font-size:16px;font-weight:620;min-height:45px;padding:8px 14px;display:flex;gap:9px;align-items:center;background:#f2f5ff;border:1px solid #c9d6ff;color:#203bb0;border-radius:9px}
+.soundExample:hover,.soundExample:focus-visible{background:#e1e9ff}
+.soundExample small{font-weight:470;font-family:Arial,sans-serif}
+.letterStats{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0 4px;padding:11px 14px;border-radius:9px;background:#f0f5ff;color:#193691;font-variant-numeric:tabular-nums}
+@media(max-width:680px){
+ .letterDemo{gap:6px}
+ .soundExample{font-size:14px;flex:1;display:grid;grid-template-columns:auto auto;justify-content:center;gap:3px 4px;padding:9px 1px}
+ .soundExample small{grid-column:span 2}
+ .soundExample svg{width:14px}
+ .townPanel+.module .sectionTabs{display:grid;grid-template-columns:1fr 1fr}
+}
 @media(max-width:680px){.townPanel+.module .sectionTabs button{padding-inline:8px}}

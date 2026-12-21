@@ -41,6 +41,7 @@ const taskGuidance = [
   "Explain each step between the proposed action and the intended change."
 ];
 const englishText = {
+  "英美字母辨音": "Mixed letter names",
   "地名拼写": "Place names",
   "地名原题": "Original place names",
   "地名错题乱序": "Shuffled place names",
