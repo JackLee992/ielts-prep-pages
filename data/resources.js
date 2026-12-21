@@ -31,5 +31,6 @@ const resourceFiles = {
   "29": "speaking-atlas.html",
   "30": "IELTS-questions.pdf",
   "31": "IELTS-questions.csv",
-  "32": "IELTS-questions.txt"
+  "32": "IELTS-questions.txt",
+  "33": "IELTS-questions-en.pdf"
 };

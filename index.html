@@ -4589,7 +4589,8 @@ const resourceFiles = {
   "29": "speaking-atlas.html",
   "30": "IELTS-questions.pdf",
   "31": "IELTS-questions.csv",
-  "32": "IELTS-questions.txt"
+  "32": "IELTS-questions.txt",
+  "33": "IELTS-questions-en.pdf"
 };
 
 </script>
@@ -10135,7 +10136,7 @@ function oralPage(){
     }),{group:[tr("全部课堂反馈"),opts.map(n=>[n,tr(n)+" · "+speaking.feedback.filter(f=>f.group===n).length])],route:[tr("练习场景"),uniqOpts(speaking.routes.map(r=>r.title))],status:statusChoices},tr("搜课堂原句、订正或编号"))+
     `<p class="fine">${tr("23 张截图含 470 条句子与表达、34 条发音记录和 64 条词汇。370 条主问题按主要改动分类。57 条范句、42 条依赖语境的记录和 1 条同图重复不计入主问题。")}</p>`;
   }
-  return html+sideLinks(resource(30,localise("九大类题单 PDF","Question bank PDF"))+resource(31,localise("题单表格 CSV","Question bank CSV"))+resource(english?18:0,tr("课堂文字版"))+resource(1,tr("冲 7 手册"))+resource(2,tr("表达册"))+resource(3,tr("口试评分卡"))+resource(7,tr("九大类素材包"))+resource(10,tr("英文共练包")));
+  return html+sideLinks(resource(33,localise("纯英文题单 PDF","English PDF"))+resource(30,localise("中英对照题单 PDF","Bilingual PDF"))+resource(31,localise("题单表格 CSV","Question bank CSV"))+resource(english?18:0,tr("课堂文字版"))+resource(1,tr("冲 7 手册"))+resource(2,tr("表达册"))+resource(3,tr("口试评分卡"))+resource(7,tr("九大类素材包"))+resource(10,tr("英文共练包")));
 }
 function vocabulary(k){
   const c=speaking.cats[k], idioms=speaking.idioms[k];
