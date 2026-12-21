@@ -129,19 +129,37 @@ const Towns=(()=>{
     draft=e.target.value;
     $("#blindCount").textContent=itemCount(draft);
   });
+  function isBlindRound(record){
+    return record.label===blind.name && record.entries.length===blind.items.length &&
+      record.entries.every((e,i)=>e.key==="k:"+blind.items[i].n);
+  }
+  function blindSummary(record){
+    if(!isBlindRound(record))return "";
+    const focusKeys=new Set(keys(focusPack));
+    const focus=record.entries.filter(e=>focusKeys.has(e.key));
+    const right=focus.filter(passed).length;
+    const lines=focus.map(e=>{
+      const item=prompt("k",e.key.slice(2));
+      const [target,mine]=changes(item.a.toLowerCase(),e.value.toLowerCase());
+      const spelling=passed(e)?safe(item.a)+" ✓":mine+" → <b>"+target+"</b>";
+      return `<li>${spelling}</li>`;
+    }).join("");
+    return `<section class="focusScorecard"><b>${l("五个旧错词","Five previous misses")} · ${right}/5</b><ul>${lines}</ul></section>`;
+  }
   function blindForm(tabs){
-    const previous=db.study.filter(r=>r.label===blind.name&&r.entries.length===blind.items.length);
-    const record=previous.at(-1);
-    const score=record?record.entries.filter(passed).length:0;
-    const latest=record?action("session",l("最近盲测 ","Last test ")+score+"/50 · "+pct(score/50),record.id):
-      `<small>${l("尚未交卷","No test submitted")}</small>`;
+    const previous=db.study.filter(isBlindRound);
+    const latest=previous.length?previous.map((record,i)=>{
+      const score=record.entries.filter(passed).length;
+      const label=i?l("复测 "+i,"Retest "+i):l("盲测首轮","First blind test");
+      return action("session",`<small>${safe(record.date)}</small><span>${label}</span><b>${score}/50</b>`,record.id,"resultRow");
+    }).reverse().join(""):`<small>${l("尚未交卷","No test submitted")}</small>`;
     return box(l("整卷盲测","Shuffled test"),tabs+playerPanel(blind,l(
       "50 个地名已重新排序。每题读一次，听完再核对。",
       "All 50 names in a new order. Each plays once. Check answers at the end."))+
       `<div class="townAct"><label for="blindNames">${l("按播放顺序填写，空题用 - 占位。","Write in order. Use - for a missed name.")}</label>
        <small id="blindCount">${itemCount(draft)}</small></div>
        <textarea id="blindNames" rows="7" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="${l("每行一个地名，也可用空格分隔","One name per line or separate them with spaces")}">${safe(draft)}</textarea>
-       <p id="blindNotice" role="status"></p><div class="townAct">${action("townSubmitBlind",l("交卷并核对","Submit and check"),"","primary")}${latest}</div>`,
+       <p id="blindNotice" role="status"></p><div class="townAct">${action("townSubmitBlind",l("交卷并核对","Submit and check"),"","primary")}</div>${latest}`,
        "","phones");
   }
   function training(){
@@ -220,5 +238,5 @@ const Towns=(()=>{
     if(isBlind&&saved)draft="";
     modes.towns=p.id;render();showSession(id);
   }
-  return {history,link,prompt,packFor,recording,instruction,letterScore,soundReport,page,paste,grade,keys,group,status};
+  return {blindSummary,isBlindRound,history,link,prompt,packFor,recording,instruction,letterScore,soundReport,page,paste,grade,keys,group,status};
 })();

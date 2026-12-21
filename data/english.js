@@ -2373,3 +2373,20 @@ const teacherNotes = [
   "Start with a specific action. Follow its immediate effect through to an outcome relevant to the question.",
   "Restate the judgement. Explain how the two sides complement one another if that follows from the argument. Try it with an unseen question."
 ];
+
+Object.assign(englishText, {
+  "时间听写": "Time dictation",
+  "日期听写": "Date dictation",
+  "时间听写 · 第一遍": "Time dictation · First pass",
+  "时间听写 · 第二遍": "Time dictation · Second pass",
+  "时段缩写未写全": "Incomplete pm abbreviation",
+  "漏写 am / pm": "Missing am or pm",
+  "数值不同": "Different number",
+  "整题漏写": "Blank",
+  "every night 拼写及单复数": "Spelling and singular form of every night",
+  "漏写 every night": "Missing every night",
+  "漏写单位": "Missing unit",
+  "单位单复数": "Singular or plural form",
+  "单位拼写": "Unit spelling",
+  "单位选错": "Different unit"
+});

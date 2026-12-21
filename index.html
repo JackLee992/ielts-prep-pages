@@ -2064,6 +2064,20 @@ details[open] summary{margin-bottom:9px}
 }
 @media(max-width:680px){.townPanel+.module .sectionTabs button{padding-inline:8px}}
 
+.calScores{width:100%;border-collapse:collapse;text-align:left;margin:.6rem 0}
+.calScores :is(th,td){padding:.5rem .35rem;border-bottom:1px solid var(--line)}
+.calScores td{text-align:center;font-variant-numeric:tabular-nums}
+.calScores thead th:not(:first-child){text-align:center}
+.calList{list-style:none;padding:0}
+.calList li{display:flex;justify-content:space-between;align-items:center;gap:.65rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.calList .calAttempt{display:block;font-size:.88rem;line-height:1.55;overflow-wrap:anywhere}
+.calList .calAttempt strong{font-weight:500}
+.calList button{flex-shrink:0}
+.calKey,.focusScorecard{margin:.95rem 0}
+.focusScorecard ul{margin:.5rem 0;padding-left:1.2rem}
+#calendarAnswers{display:block;width:100%;font:inherit;margin:.45rem 0}
+#calendarNotice:empty{display:none}
+
 </style>
 <style>
 /* The switch stays visible while a learner is answering a speaking question. */
@@ -7057,6 +7071,23 @@ const teacherNotes = [
   "Restate the judgement. Explain how the two sides complement one another if that follows from the argument. Try it with an unseen question."
 ];
 
+Object.assign(englishText, {
+  "时间听写": "Time dictation",
+  "日期听写": "Date dictation",
+  "时间听写 · 第一遍": "Time dictation · First pass",
+  "时间听写 · 第二遍": "Time dictation · Second pass",
+  "时段缩写未写全": "Incomplete pm abbreviation",
+  "漏写 am / pm": "Missing am or pm",
+  "数值不同": "Different number",
+  "整题漏写": "Blank",
+  "every night 拼写及单复数": "Spelling and singular form of every night",
+  "漏写 every night": "Missing every night",
+  "漏写单位": "Missing unit",
+  "单位单复数": "Singular or plural form",
+  "单位拼写": "Unit spelling",
+  "单位选错": "Different unit"
+});
+
 </script>
 <script>
 "use strict";
@@ -7077,7 +7108,7 @@ function displayLabel(label){
   return tr(label);
 }
 function packLabel(pack){
-  return ["set0","set1","retry","nouns","write","writeall","final","recent","stubborn","towns","townretry","townfocus","townblind","alphabet","contrast"].includes(pack.id)?tr(pack.name):pack.name;
+  return ["set0","set1","retry","nouns","write","writeall","final","recent","stubborn","towns","townretry","townfocus","townblind","alphabet","contrast","clocktime","calendardates"].includes(pack.id)?tr(pack.name):pack.name;
 }
 function initLanguage(){
   let saved;
@@ -7145,10 +7176,10 @@ function switchLanguage(){
   window.scrollTo({top:mainY,behavior:"instant"});
   $(inDrill?"#modal .languageBtn":"#nav .languageBtn").focus({preventScroll:true});
 }
-const lessonTabs={towns:["contrast","alphabet","townretry","townfocus","townblind","towns"],oral:["fix","place","questions","bank","plan"],writing:["cards","audio","quick","teacher","stems","tasks","plan"],reading:["g","b","l","j","c","index","history"],words:["latest","stubborn","recent","all","retest","second","final","errors","original"]};
+const lessonTabs={calendar:["times","dates"],towns:["contrast","alphabet","townretry","townfocus","townblind","towns"],oral:["fix","place","questions","bank","plan"],writing:["cards","audio","quick","teacher","stems","tasks","plan"],reading:["g","b","l","j","c","index","history"],words:["latest","stubborn","recent","all","retest","second","final","errors","original"]};
 function openLesson(){
   const url=new URL(location.href),dest=url.searchParams.get("tab"),view=url.searchParams.get("view");
-  if(Object.hasOwn(pages,dest)||dest==="words"||dest==="towns"||dest==="errors"||dest==="shadow"){
+  if(Object.hasOwn(pages,dest)||dest==="words"||dest==="towns"||dest==="calendar"||dest==="errors"||dest==="shadow"){
     tab=dest;
     if(lessonTabs[dest]?.includes(view))modes[dest]=view;
     if(dest==="oral" && view==="place")Place.open(url.searchParams);
@@ -10616,6 +10647,160 @@ const townData = {
 <script type="application/octet-stream" id="sound-alphabet"></script>
 <script type="application/octet-stream" id="sound-contrast"></script>
 <script>
+const calendarData = {"date":"2026-12-21","tracks":[{"id":"clocktime","name":"时间听写","mp3":"time-37.mp3","items":[{"n":1,"a":"8:00 pm","start":0,"stop":1.54,"original":["8pm","8p"],"diagnoses":["ok","short"],"calendar":"time"},{"n":2,"a":"7:30 am","start":1.54,"stop":4.23,"original":["7.30 morning","7.30"],"diagnoses":["ok","period"],"calendar":"time"},{"n":3,"a":"8:55","start":4.23,"stop":6.31,"original":["8.55","8.55"],"diagnoses":["ok","ok"],"calendar":"time"},{"n":4,"a":"8:30 pm","start":6.31,"stop":8.79,"original":["5.30pm","8.30"],"diagnoses":["num","period"],"calendar":"time"},{"n":5,"a":"11:15 am","start":8.79,"stop":11.62,"original":["11.15 am","11.15"],"diagnoses":["ok","period"],"calendar":"time"},{"n":6,"a":"11:00 am","start":11.62,"stop":13.77,"original":["11.00 am","11am"],"diagnoses":["ok","ok"],"calendar":"time"},{"n":7,"a":"1:30 pm","start":13.77,"stop":16.27,"original":["","1.30 pm"],"diagnoses":["blank","ok"],"calendar":"time"},{"n":8,"a":"8:15","start":16.27,"stop":18.43,"original":["8.15","8.15"],"diagnoses":["ok","ok"],"calendar":"time"},{"n":9,"a":"12:40","start":18.43,"stop":20.43,"original":["12.40","12.40"],"diagnoses":["ok","ok"],"calendar":"time"},{"n":10,"a":"9:50 pm","start":20.43,"stop":22.98,"original":["9.50 pm","9.50"],"diagnoses":["ok","period"],"calendar":"time"},{"n":11,"a":"7:45 pm","start":22.98,"stop":25.96,"original":["","7.45"],"diagnoses":["blank","period"],"calendar":"time"},{"n":12,"a":"8:40","start":25.96,"stop":27.85,"original":["8.40","8.40"],"diagnoses":["ok","ok"],"calendar":"time"},{"n":13,"a":"7:40 pm","start":27.85,"stop":30.48,"original":["7.40 pm","7.40"],"diagnoses":["ok","period"],"calendar":"time"},{"n":14,"a":"11:45","start":30.48,"stop":33.08,"original":["","11.45"],"diagnoses":["blank","ok"],"calendar":"time"},{"n":15,"a":"4:30 pm","start":33.08,"stop":35.6,"original":["4.30","4.30"],"diagnoses":["period","period"],"calendar":"time"},{"n":16,"a":"2:00","start":35.6,"stop":37.45,"original":["2:00","2.00"],"diagnoses":["ok","ok"],"calendar":"time"},{"n":17,"a":"5:30","start":37.45,"stop":39.47,"original":["","5.30"],"diagnoses":["blank","ok"],"calendar":"time"},{"n":18,"a":"11:30 every night","start":39.47,"stop":42.64,"original":["11.30 evry/nights","11.30"],"diagnoses":["freqspell","freq"],"calendar":"time"},{"n":19,"a":"58 years","start":42.64,"stop":45.11,"original":["","58"],"diagnoses":["blank","unit"],"calendar":"time"},{"n":20,"a":"3 months","start":45.11,"stop":47.08,"original":["3 months",""],"diagnoses":["ok","blank"],"calendar":"time"},{"n":21,"a":"2 nights","start":47.08,"stop":49.0,"original":["2 night","2 night"],"diagnoses":["form","form"],"calendar":"time"},{"n":22,"a":"3 days","start":49.0,"stop":50.97,"original":["3days","3 days"],"diagnoses":["ok","ok"],"calendar":"time"},{"n":23,"a":"30 minutes","start":50.97,"stop":53.13,"original":["30 mins","30 mints"],"diagnoses":["ok","spell"],"calendar":"time"},{"n":24,"a":"a week","start":53.13,"stop":54.6,"original":["a week","a week"],"diagnoses":["ok","ok"],"calendar":"time"},{"n":25,"a":"5 years","start":54.6,"stop":56.84,"original":["5 years","5 years"],"diagnoses":["ok","ok"],"calendar":"time"},{"n":26,"a":"15 minutes","start":56.84,"stop":59.13,"original":["15 mins","15"],"diagnoses":["ok","unit"],"calendar":"time"},{"n":27,"a":"20 minutes","start":59.13,"stop":61.25,"original":["20 mins","20"],"diagnoses":["ok","unit"],"calendar":"time"},{"n":28,"a":"1 hour","start":61.25,"stop":63.06,"original":["1 hour","1 hour"],"diagnoses":["ok","ok"],"calendar":"time"},{"n":29,"a":"1 month","start":63.06,"stop":64.91,"original":["1 minute","1months"],"diagnoses":["wrongunit","form"],"calendar":"time"},{"n":30,"a":"40 minutes","start":64.91,"stop":67.16,"original":["","40 minutes"],"diagnoses":["blank","ok"],"calendar":"time"},{"n":31,"a":"8 years","start":67.16,"stop":69.14,"original":["8 years","89 years"],"diagnoses":["ok","num"],"calendar":"time"},{"n":32,"a":"13 days","start":69.14,"stop":71.54,"original":["","13 days"],"diagnoses":["blank","ok"],"calendar":"time"},{"n":33,"a":"3 weeks","start":71.54,"stop":73.48,"original":["3 weeks",""],"diagnoses":["ok","blank"],"calendar":"time"},{"n":34,"a":"6 months","start":73.48,"stop":75.59,"original":["3 months","6 months"],"diagnoses":["num","ok"],"calendar":"time"},{"n":35,"a":"45 minutes","start":75.59,"stop":78.13,"original":["35 mins","45 minus"],"diagnoses":["num","spell"],"calendar":"time"},{"n":36,"a":"5 hours","start":78.13,"stop":80.09,"original":["","5 hours"],"diagnoses":["blank","ok"],"calendar":"time"},{"n":37,"a":"10 months","start":80.09,"stop":81.931,"original":["10 month","10 month"],"diagnoses":["form","form"],"calendar":"time"}]},{"id":"calendardates","name":"日期听写","mp3":"dates-50.mp3","items":[{"n":1,"a":"25 December","m":12,"d":25,"y":0,"us":"December 25","phrase":"December twenty-fifth","cn":"12月25日","calendar":"date","start":0.3,"stop":1.71},{"n":2,"a":"6 March 1986","m":3,"d":6,"y":1986,"us":"March 6, 1986","phrase":"March sixth, nineteen eighty-six","cn":"1986年3月6日","calendar":"date","start":4.11,"stop":6.47},{"n":3,"a":"30 January 1983","m":1,"d":30,"y":1983,"us":"January 30, 1983","phrase":"January thirtieth, nineteen eighty-three","cn":"1983年1月30日","calendar":"date","start":8.87,"stop":11.105},{"n":4,"a":"17 October","m":10,"d":17,"y":0,"us":"October 17","phrase":"October seventeenth","cn":"10月17日","calendar":"date","start":13.505,"stop":14.69},{"n":5,"a":"12 September","m":9,"d":12,"y":0,"us":"September 12","phrase":"the twelfth of September","cn":"9月12日","calendar":"date","start":17.09,"stop":18.77},{"n":6,"a":"18 August","m":8,"d":18,"y":0,"us":"August 18","phrase":"August eighteenth","cn":"8月18日","calendar":"date","start":21.17,"stop":22.53},{"n":7,"a":"15 September 2015","m":9,"d":15,"y":2015,"us":"September 15, 2015","phrase":"September fifteenth, twenty fifteen","cn":"2015年9月15日","calendar":"date","start":24.93,"stop":27.705},{"n":8,"a":"29 August","m":8,"d":29,"y":0,"us":"August 29","phrase":"August twenty-ninth","cn":"8月29日","calendar":"date","start":30.105,"stop":31.495},{"n":9,"a":"16 June","m":6,"d":16,"y":0,"us":"June 16","phrase":"June sixteenth","cn":"6月16日","calendar":"date","start":33.895,"stop":35.26},{"n":10,"a":"7 December 2007","m":12,"d":7,"y":2007,"us":"December 7, 2007","phrase":"the seventh of December, two thousand and seven","cn":"2007年12月7日","calendar":"date","start":37.66,"stop":40.43},{"n":11,"a":"1 July 2010","m":7,"d":1,"y":2010,"us":"July 1, 2010","phrase":"July first, twenty ten","cn":"2010年7月1日","calendar":"date","start":42.83,"stop":44.145},{"n":12,"a":"2 August 2022","m":8,"d":2,"y":2022,"us":"August 2, 2022","phrase":"the second of August, twenty twenty-two","cn":"2022年8月2日","calendar":"date","start":46.545,"stop":48.71},{"n":13,"a":"28 February","m":2,"d":28,"y":0,"us":"February 28","phrase":"February twenty-eighth","cn":"2月28日","calendar":"date","start":51.11,"stop":52.415},{"n":14,"a":"31 December 1999","m":12,"d":31,"y":1999,"us":"December 31, 1999","phrase":"the thirty-first of December, nineteen ninety-nine","cn":"1999年12月31日","calendar":"date","start":54.815,"stop":57.825},{"n":15,"a":"2 November","m":11,"d":2,"y":0,"us":"November 2","phrase":"the second of November","cn":"11月2日","calendar":"date","start":60.225,"stop":61.865},{"n":16,"a":"20 January","m":1,"d":20,"y":0,"us":"January 20","phrase":"the twentieth of January","cn":"1月20日","calendar":"date","start":64.265,"stop":66.02},{"n":17,"a":"12 May 2008","m":5,"d":12,"y":2008,"us":"May 12, 2008","phrase":"May twelfth, two thousand and eight","cn":"2008年5月12日","calendar":"date","start":68.42,"stop":70.445},{"n":18,"a":"10 July","m":7,"d":10,"y":0,"us":"July 10","phrase":"the tenth of July","cn":"7月10日","calendar":"date","start":72.845,"stop":74.105},{"n":19,"a":"4 April 2004","m":4,"d":4,"y":2004,"us":"April 4, 2004","phrase":"the fourth of April, two thousand and four","cn":"2004年4月4日","calendar":"date","start":76.505,"stop":79.4},{"n":20,"a":"23 February 2023","m":2,"d":23,"y":2023,"us":"February 23, 2023","phrase":"the twenty-third of February, twenty twenty-three","cn":"2023年2月23日","calendar":"date","start":81.8,"stop":84.935},{"n":21,"a":"23 December","m":12,"d":23,"y":0,"us":"December 23","phrase":"December twenty-third","cn":"12月23日","calendar":"date","start":87.335,"stop":88.555},{"n":22,"a":"29 February 2024","m":2,"d":29,"y":2024,"us":"February 29, 2024","phrase":"the twenty-ninth of February, twenty twenty-four","cn":"2024年2月29日","calendar":"date","start":90.955,"stop":93.99},{"n":23,"a":"22 July 1976","m":7,"d":22,"y":1976,"us":"July 22, 1976","phrase":"July twenty-second, nineteen seventy-six","cn":"1976年7月22日","calendar":"date","start":96.39,"stop":98.765},{"n":24,"a":"3 June 2003","m":6,"d":3,"y":2003,"us":"June 3, 2003","phrase":"the third of June, two thousand and three","cn":"2003年6月3日","calendar":"date","start":101.165,"stop":103.39},{"n":25,"a":"28 November 2028","m":11,"d":28,"y":2028,"us":"November 28, 2028","phrase":"November twenty-eighth, twenty twenty-eight","cn":"2028年11月28日","calendar":"date","start":105.79,"stop":108.405},{"n":26,"a":"21 June 2021","m":6,"d":21,"y":2021,"us":"June 21, 2021","phrase":"the twenty-first of June, twenty twenty-one","cn":"2021年6月21日","calendar":"date","start":110.805,"stop":113.625},{"n":27,"a":"21 November","m":11,"d":21,"y":0,"us":"November 21","phrase":"the twenty-first of November","cn":"11月21日","calendar":"date","start":116.025,"stop":117.65},{"n":28,"a":"14 September 2014","m":9,"d":14,"y":2014,"us":"September 14, 2014","phrase":"September fourteenth, twenty fourteen","cn":"2014年9月14日","calendar":"date","start":120.05,"stop":122.545},{"n":29,"a":"14 April","m":4,"d":14,"y":0,"us":"April 14","phrase":"April fourteenth","cn":"4月14日","calendar":"date","start":124.945,"stop":126.12},{"n":30,"a":"13 March 2030","m":3,"d":13,"y":2030,"us":"March 13, 2030","phrase":"March thirteenth, twenty thirty","cn":"2030年3月13日","calendar":"date","start":128.52,"stop":130.725},{"n":31,"a":"30 March","m":3,"d":30,"y":0,"us":"March 30","phrase":"the thirtieth of March","cn":"3月30日","calendar":"date","start":133.125,"stop":134.62},{"n":32,"a":"20 May 2020","m":5,"d":20,"y":2020,"us":"May 20, 2020","phrase":"May twentieth, twenty twenty","cn":"2020年5月20日","calendar":"date","start":137.02,"stop":139.215},{"n":33,"a":"27 August 1997","m":8,"d":27,"y":1997,"us":"August 27, 1997","phrase":"the twenty-seventh of August, nineteen ninety-seven","cn":"1997年8月27日","calendar":"date","start":141.615,"stop":144.76},{"n":34,"a":"16 October 1960","m":10,"d":16,"y":1960,"us":"October 16, 1960","phrase":"the sixteenth of October, nineteen sixty","cn":"1960年10月16日","calendar":"date","start":147.16,"stop":149.5},{"n":35,"a":"13 January","m":1,"d":13,"y":0,"us":"January 13","phrase":"the thirteenth of January","cn":"1月13日","calendar":"date","start":151.9,"stop":153.58},{"n":36,"a":"24 July","m":7,"d":24,"y":0,"us":"July 24","phrase":"the twenty-fourth of July","cn":"7月24日","calendar":"date","start":155.98,"stop":157.32},{"n":37,"a":"15 May","m":5,"d":15,"y":0,"us":"May 15","phrase":"the fifteenth of May","cn":"5月15日","calendar":"date","start":159.72,"stop":160.99},{"n":38,"a":"6 September","m":9,"d":6,"y":0,"us":"September 6","phrase":"the sixth of September","cn":"9月6日","calendar":"date","start":163.39,"stop":164.6},{"n":39,"a":"3 February","m":2,"d":3,"y":0,"us":"February 3","phrase":"February third","cn":"2月3日","calendar":"date","start":167.0,"stop":168.06},{"n":40,"a":"31 July","m":7,"d":31,"y":0,"us":"July 31","phrase":"the thirty-first of July","cn":"7月31日","calendar":"date","start":170.46,"stop":172.165},{"n":41,"a":"1 May","m":5,"d":1,"y":0,"us":"May 1","phrase":"the first of May","cn":"5月1日","calendar":"date","start":174.565,"stop":175.82},{"n":42,"a":"22 April","m":4,"d":22,"y":0,"us":"April 22","phrase":"April twenty-second","cn":"4月22日","calendar":"date","start":178.22,"stop":179.635},{"n":43,"a":"26 October 2000","m":10,"d":26,"y":2000,"us":"October 26, 2000","phrase":"the twenty-sixth of October, two thousand","cn":"2000年10月26日","calendar":"date","start":182.035,"stop":184.525},{"n":44,"a":"8 March","m":3,"d":8,"y":0,"us":"March 8","phrase":"the eighth of March","cn":"3月8日","calendar":"date","start":186.925,"stop":188.39},{"n":45,"a":"5 January 1905","m":1,"d":5,"y":1905,"us":"January 5, 1905","phrase":"January fifth, nineteen oh five","cn":"1905年1月5日","calendar":"date","start":190.79,"stop":193.24},{"n":46,"a":"19 May 1990","m":5,"d":19,"y":1990,"us":"May 19, 1990","phrase":"May nineteenth, nineteen ninety","cn":"1990年5月19日","calendar":"date","start":195.64,"stop":197.85},{"n":47,"a":"4 October","m":10,"d":4,"y":0,"us":"October 4","phrase":"October fourth","cn":"10月4日","calendar":"date","start":200.25,"stop":201.17},{"n":48,"a":"30 April 2013","m":4,"d":30,"y":2013,"us":"April 30, 2013","phrase":"the thirtieth of April, twenty thirteen","cn":"2013年4月30日","calendar":"date","start":203.57,"stop":205.665},{"n":49,"a":"11 November 1918","m":11,"d":11,"y":1918,"us":"November 11, 1918","phrase":"November eleventh, nineteen eighteen","cn":"1918年11月11日","calendar":"date","start":208.065,"stop":210.14},{"n":50,"a":"3 June","m":6,"d":3,"y":0,"us":"June 3","phrase":"the third of June","cn":"6月3日","calendar":"date","start":212.54,"stop":213.48}]}],"reasons":{"ok":"✓","short":"时段缩写未写全","period":"漏写 am / pm","num":"数值不同","blank":"整题漏写","freqspell":"every night 拼写及单复数","freq":"漏写 every night","unit":"漏写单位","form":"单位单复数","spell":"单位拼写","wrongunit":"单位选错"}};
+
+</script>
+<script type="application/octet-stream" id="sound-clocktime"></script>
+<script type="application/octet-stream" id="sound-calendardates"></script>
+<script>
+"use strict";
+
+const CalendarPractice = (() => {
+  const [time, dates] = calendarData.tracks;
+  const sourceDate = calendarData.date;
+  const l = localise;
+  const packs = {i: time, e: dates};
+  const kindFor = pack => pack === time ? "i" : "e";
+  const keyFor = (pack, item) => kindFor(pack) + ":" + item.n;
+  const draft = {clocktime: "", calendardates: ""};
+  const history = [0,1].map(index => ({
+    id: "time-20261221-" + (index + 1), date: sourceDate,
+    label: index ? "时间听写 · 第二遍" : "时间听写 · 第一遍",
+    entries: time.items.map(item => ({key: keyFor(time,item), value: item.original[index], note: ""}))
+  }));
+  const monthNames = "January February March April May June July August September October November December".toLowerCase().split(" ");
+  const ordinals = "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth twenty-first twenty-second twenty-third twenty-fourth twenty-fifth twenty-sixth twenty-seventh twenty-eighth twenty-ninth thirtieth thirty-first".split(" ");
+  function dateMatches(item, value) {
+    const input = value.trim().toLowerCase().replace(/[.,]/g," ").replace(/\s+/g," ").trim();
+    const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input);
+    if (iso) return item.y === +iso[1] && item.m === +iso[2] && item.d === +iso[3];
+    const month = monthNames[item.m-1], abbr = month.slice(0,3);
+    const suffix = [11,12,13].includes(item.d % 100) ? "th" : ({1:"st",2:"nd",3:"rd"}[item.d % 10] || "th");
+    const writtenDay = item.d < 10 ? "0?" + item.d : String(item.d);
+    const day = "(?:"+writtenDay+"(?:"+suffix+")?|"+ordinals[item.d-1].replace("-","[- ]")+")";
+    const name = "(?:"+[month,abbr,...(item.m===9?["sept"]:[])].join("|")+")";
+    const year = item.y ? " "+item.y : "";
+    return new RegExp("^(?:(?:the )?"+day+"(?: of)? "+name+"|"+name+" (?:the )?"+day+")"+year+"$").test(input);
+  }
+  function extractClock(text) {
+    const match = /^(\d{1,2})(?:[:.](\d{2}))?\s*(.*)$/.exec(text);
+    if (!match) return null;
+    const suffix = match[3].replace(/\./g,"").trim();
+    const period = ({"am":"am","morning":"am","in the morning":"am","pm":"pm","evening":"pm","in the evening":"pm","in the afternoon":"pm"})[suffix] || suffix;
+    return {hour:+match[1],minute:+(match[2]||0),period};
+  }
+  function timeScore(item, value) {
+    const text = value.trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ").replace(/[,;]$/,"").trim();
+    const present = Boolean(text && !/^[-—]+$/.test(text));
+    let number = false, complete = false;
+    if (present && item.n <= 18) {
+      const expected = extractClock(item.a), found = extractClock(text);
+      if (found) {
+        const hour24 = expected.hour % 12 + (["pm","every night"].includes(expected.period) ? 12 : 0);
+        const in24h = (["am","pm","every night"].includes(expected.period)) &&
+          (found.hour > 12 || found.hour === 0) && found.hour === hour24;
+        number = expected.minute === found.minute && (found.hour === expected.hour || in24h);
+        complete = number && (found.period === expected.period || (in24h && !found.period && expected.period!=="every night"));
+      }
+    } else if (present) {
+      const expected = /^(\d+|a) (\w+)$/.exec(item.a);
+      const small = ["zero","one","two","three","four","five","six","seven","eight","nine","ten"];
+      const words = {"a":1,"an":1,"thirteen":13,"fifteen":15,"twenty":20,"thirty":30,"forty":40,"forty-five":45,"fifty-eight":58};
+      small.forEach((s,i)=>{words[s]=i;});
+      const input = text.replace(/^forty five\b/,"forty-five").replace(/^fifty eight\b/,"fifty-eight");
+      const found = /^(\d+|[a-z-]+)\s*([a-z.]*)$/.exec(input);
+      if (found) {
+        const value = /^[0-9]+$/.test(found[1]) ? +found[1] : words[found[1]];
+        number = value === (expected[1] === "a" ? 1 : +expected[1]);
+        const unit = found[2].replace(/\.$/,"");
+        const aliases = {min:"minute",mins:"minutes",hr:"hour",hrs:"hours",wk:"week",wks:"weeks",yr:"year",yrs:"years",mo:"month",mos:"months"};
+        complete = number && (aliases[unit] || unit) === expected[2];
+      }
+    }
+    return {present,number,complete};
+  }
+  const prompt = (kind,id) => packs[kind]?.items[+id-1];
+  const accepted = (item,value) => item.calendar === "date" ? dateMatches(item,value) : timeScore(item,value).complete;
+  const desc = pack => pack===dates ?
+    l("英音男声，每个日期读一遍。写出日、英文月份，以及听到的年份。","Each date plays once in a British male voice. Write the day, the month in English and any year you hear.") :
+    l("原声共 18 个时刻和 19 个时长。听到时段、频率或单位时，把它们一起写下。","Listen to 18 clock times and 19 durations. Include any time of day, frequency or unit you hear.");
+  const instructions = kind => kind==="e" ? l("写出日期，月份可写全称或英文缩写。","Write the date with the month name or its abbreviation.") :
+    l("写下时间，以及读出的时段、频率或单位。","Write the time and any time of day, frequency or unit you hear.");
+  function timeTally(entries) {
+    const totals = {present:0,number:0,complete:0};
+    for (const entry of entries) {
+      const part = timeScore(prompt("i",entry.key.slice(2)),entry.value);
+      for (const measure of Object.keys(totals)) totals[measure] += Number(part[measure]);
+    }
+    return totals;
+  }
+  function timeReview() {
+    const tallies = history.map(session=>timeTally(session.entries));
+    const measures = [["present",l("有作答","Attempted")],["number",l("数值听对","Numbers correct")],["complete",l("完整写对","Complete answers")]];
+    const head = l("12 月 21 日 · 两遍作答","21 December · Two passes");
+    const table = `<table class="calScores"><thead><tr><th>${l("指标","Measure")}</th><th>${l("第一遍","First pass")}</th><th>${l("第二遍","Second pass")}</th></tr></thead><tbody>${measures.map(([key,name])=>`<tr><th scope="row">${name}</th>${tallies.map(v=>`<td>${v[key]}/37</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    const rows = time.items.map(item => {
+      const answers = item.original.map((v,i)=>`<span class="calAttempt">${l("第 "+(i+1)+" 遍","Pass "+(i+1))}　${safe(v || l("未写","Blank"))}　<strong>${timeScore(item,v).complete?"✓":tr(calendarData.reasons[item.diagnoses[i]])}</strong></span>`);
+      return `<li><div><b>${item.n}. ${item.a}</b>${answers.join("")}</div>${action("hear",icon("play",16)+shortTime(item.start),time.id+":"+(item.n-1),"outline")}</li>`;
+    }).join("");
+    const sourceNote = l("第 5 题原声为 11:15 am，讲义第 2 页印为 10:15 am。两遍均按录音核对。「30 minutes」和「a week」各算一题。","Item 5 says 11:15 am. Page 2 of the handout prints 10:15 am. Both passes use the audio. “30 minutes” and “a week” are separate items.");
+    return box(head,table+`<p>${l("第二遍 18 个时刻的数值全部听对，其中 9 个写全。时长里，8 years 写成了 89 years，3 months 和 3 weeks 漏写。","On the second pass, all 18 clock values were right and 9 answers were complete. For durations, 8 years became 89 years. The two blanks were 3 months and 3 weeks.")}</p>
+      <details><summary>${l("逐题核对及原声点听","Compare all answers and replay each item")}</summary><p class="fine">${sourceNote}</p><ol class="calList">${rows}</ol></details>`,"","bars");
+  }
+  function dateAnswers() {
+    const rows = dates.items.map(item=>`<li><div><b>${item.n}. ${item.a}</b><span class="calAttempt">${safe(item.us)}${english?"":" · "+safe(item.cn)}</span><span class="calAttempt">${safe(item.phrase)}</span></div>${action("hear",icon("play",16)+shortTime(item.start),dates.id+":"+(item.n-1),"outline")}</li>`);
+    return `<details class="calKey"><summary>${l("听完查看 50 题答案","Reveal all 50 answers after listening")}</summary><ol class="calList">${rows.join("")}</ol></details>`;
+  }
+  function homeLink() {
+    const missed=time.items.filter(item=>!passed(last.get(keyFor(time,item)))).length;
+    return l("时间听写 · 待练 "+missed+" 题","Time dictation · "+missed+" to review");
+  }
+  function page() {
+    const pack = modes.calendar==="dates" ? dates : time;
+    const tabs = setMode([["times",l("时间复盘","Time review")],["dates",l("日期听写","Date dictation")]],modes.calendar);
+    const keys = pack.items.map(item=>keyFor(pack,item));
+    const missed = keys.filter(key=>last.has(key)&&!passed(last.get(key)));
+    const controls = offer(pack.name,keys,l("逐题听写","Practise one at a time"),"outline",keys.length,true)+
+      (missed.length ? offer(pack.name,missed,l("复听错题 ","Practise misses ")+missed.length,"link",missed.length,true) : "");
+    const label = pack===dates ? l("可写 9 April 2031 或 April 9, 2031。","You can write 9 April 2031 or April 9, 2031.") : l("可写 6:20 pm 或 12 minutes。","You can write 6:20 pm or 12 minutes.");
+    const scheduled = db.study.filter(r=>r.label===pack.name && r.entries.length===keys.length &&
+      r.entries.every((e,i)=>e.key===keys[i])).slice().reverse();
+    const logs = scheduled.map(s=>action("session",`<small>${safe(s.date)}</small><span>${l("整套成绩","Full attempt")}</span><b>${s.entries.filter(passed).length}/${keys.length}</b>`,s.id,"resultRow")).join("");
+    const practice = box(pack===dates ? l("日期盲听","Date dictation") : l("时间与时长","Clock times and durations"),
+      playerPanel(pack,desc(pack))+`<div class="townAct">${controls}</div><label for="calendarAnswers">${l("每行一题，空题填 -。","One answer per line. Use - for a blank.")} ${label}</label>
+      <textarea id="calendarAnswers" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off">${safe(draft[pack.id])}</textarea>
+      <p id="calendarNotice" role="status"></p><div class="townAct">${action("calendarSubmit",l("交卷并核对","Submit and check"),pack.id,"primary")}</div>`+
+      logs+(pack===dates?dateAnswers():""),"","phones");
+    return intro(l("时间与日期","Times and dates"),l("雅思听力 · 原速听写","IELTS listening · Full-speed dictation"),lessonButton())+
+      digitLinks()+tabs+(pack===time ? timeReview()+practice : practice);
+  }
+  document.addEventListener("input",e=>{
+    if(e.target.id==="calendarAnswers") draft[modes.calendar==="dates"?dates.id:time.id]=e.target.value;
+  });
+  function submit(id) {
+    const pack = id===dates.id ? dates : time;
+    const answers = $("#calendarAnswers").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+    if(answers.length!==pack.items.length || answers.some(s=>s.length>80) || answers.every(s=>/^[-—]+$/.test(s))){
+      $("#calendarNotice").textContent=l("请填写 "+pack.items.length+" 行，空题用 -，每项最多 80 个字符。目前有 "+answers.length+" 行。","Enter "+pack.items.length+" lines. Use - for blanks, up to 80 characters per answer. Received "+answers.length+" lines.");
+      return;
+    }
+    const entries = pack.items.map((item,i)=>({key:keyFor(pack,item),value:/^[-—]+$/.test(answers[i])?"":answers[i],note:""}));
+    const session = uid();
+    if(!addStudy(pack.name,entries,session)) return;
+    draft[id]="";
+    render();
+    showSession(session);
+  }
+  function summary(record) {
+    if(!record.entries.every(e=>e.key.startsWith("i:"))) return "";
+    const tally = timeTally(record.entries);
+    return `<p>${l("数值听对","Numbers correct")} <b>${tally.number}/${record.entries.length}</b> · ${l("完整写对","Complete answers")} <b>${tally.complete}/${record.entries.length}</b></p>`;
+  }
+  return {homeLink,history,prompt,accepted,timeTally,timeScore,dateMatches,instructions,page,submit,summary};
+})();
+
+</script>
+<script>
 "use strict";
 // A shuffled name always points back to its original question. The three-letter drills
 // use separate keys, so they never change the name or vocabulary scores.
@@ -10747,19 +10932,37 @@ const Towns=(()=>{
     draft=e.target.value;
     $("#blindCount").textContent=itemCount(draft);
   });
+  function isBlindRound(record){
+    return record.label===blind.name && record.entries.length===blind.items.length &&
+      record.entries.every((e,i)=>e.key==="k:"+blind.items[i].n);
+  }
+  function blindSummary(record){
+    if(!isBlindRound(record))return "";
+    const focusKeys=new Set(keys(focusPack));
+    const focus=record.entries.filter(e=>focusKeys.has(e.key));
+    const right=focus.filter(passed).length;
+    const lines=focus.map(e=>{
+      const item=prompt("k",e.key.slice(2));
+      const [target,mine]=changes(item.a.toLowerCase(),e.value.toLowerCase());
+      const spelling=passed(e)?safe(item.a)+" ✓":mine+" → <b>"+target+"</b>";
+      return `<li>${spelling}</li>`;
+    }).join("");
+    return `<section class="focusScorecard"><b>${l("五个旧错词","Five previous misses")} · ${right}/5</b><ul>${lines}</ul></section>`;
+  }
   function blindForm(tabs){
-    const previous=db.study.filter(r=>r.label===blind.name&&r.entries.length===blind.items.length);
-    const record=previous.at(-1);
-    const score=record?record.entries.filter(passed).length:0;
-    const latest=record?action("session",l("最近盲测 ","Last test ")+score+"/50 · "+pct(score/50),record.id):
-      `<small>${l("尚未交卷","No test submitted")}</small>`;
+    const previous=db.study.filter(isBlindRound);
+    const latest=previous.length?previous.map((record,i)=>{
+      const score=record.entries.filter(passed).length;
+      const label=i?l("复测 "+i,"Retest "+i):l("盲测首轮","First blind test");
+      return action("session",`<small>${safe(record.date)}</small><span>${label}</span><b>${score}/50</b>`,record.id,"resultRow");
+    }).reverse().join(""):`<small>${l("尚未交卷","No test submitted")}</small>`;
     return box(l("整卷盲测","Shuffled test"),tabs+playerPanel(blind,l(
       "50 个地名已重新排序。每题读一次，听完再核对。",
       "All 50 names in a new order. Each plays once. Check answers at the end."))+
       `<div class="townAct"><label for="blindNames">${l("按播放顺序填写，空题用 - 占位。","Write in order. Use - for a missed name.")}</label>
        <small id="blindCount">${itemCount(draft)}</small></div>
        <textarea id="blindNames" rows="7" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="${l("每行一个地名，也可用空格分隔","One name per line or separate them with spaces")}">${safe(draft)}</textarea>
-       <p id="blindNotice" role="status"></p><div class="townAct">${action("townSubmitBlind",l("交卷并核对","Submit and check"),"","primary")}${latest}</div>`,
+       <p id="blindNotice" role="status"></p><div class="townAct">${action("townSubmitBlind",l("交卷并核对","Submit and check"),"","primary")}</div>${latest}`,
        "","phones");
   }
   function training(){
@@ -10838,7 +11041,7 @@ const Towns=(()=>{
     if(isBlind&&saved)draft="";
     modes.towns=p.id;render();showSession(id);
   }
-  return {history,link,prompt,packFor,recording,instruction,letterScore,soundReport,page,paste,grade,keys,group,status};
+  return {blindSummary,isBlindRound,history,link,prompt,packFor,recording,instruction,letterScore,soundReport,page,paste,grade,keys,group,status};
 })();
 
 </script>
@@ -10882,7 +11085,7 @@ const wordReview = {id:"review-1217",date:wordData.date,label:"错词复练 · �
 const wordRetest = {id:"retest-1217",date:wordData.date,label:"错词复练 · 第二遍",
   entries:retryWords.map(w=>({key:wordKey(w),value:w.latest,
     note:w.change+(w.rawLatest!==w.latest?" · 原位置写了 "+w.rawLatest+"，与相邻项换序":"")+(w.latestTip?" · "+w.latestTip:"")}))};
-const withReview = study => [wordReview,wordRetest,...Towns.history,...study];
+const withReview = study => [wordReview,wordRetest,...Towns.history,...CalendarPractice.history,...study];
 function wordTotal(latest){
   return words.filter(w=>{
     const entry=latest.get(wordKey(w));
@@ -10895,6 +11098,7 @@ const digitPacks = new Map(seed.packs.map(p => [p.id, p]));
 const writingTargets = new Map(writingAll.items.map((t,index)=>[t.id,{...t,index,full:true}]));
 function promptFor(key) {
   const [kind, id, , i] = key.split(":");
+  if (kind === "i" || kind === "e") return CalendarPractice.prompt(kind,id);
   if (kind === "u") return writingTargets.get(+id);
   if (kind === "v") return writing.cues[id];
   if (kind === "j") return judgement[id];
@@ -10906,6 +11110,7 @@ function promptFor(key) {
 function accepted(item, value) {
   const s = value.trim().replace(/\s+/g, " ").toLowerCase();
   if (!s) return false;
+  if (item.calendar) return CalendarPractice.accepted(item,s);
   if (item.topic || item.spelling) return s===item.a.toLowerCase();
   if (item.full) return normalWriting(s) === normalWriting(item.a);
   if (item.writing) {
@@ -10949,7 +11154,7 @@ function validateStudy(list) {
       const place = /^z:(?:place:(?:[1-9]|1[0-5])|lex:(?:[1-9]|[1-8]\d|90))$/.test(key);
       if(place)check(s.entries.length===1,tr("练习记录无效或重复。"));
       const self = day || place || (/^l:\d{1,2}$/.test(key) && translation[key.slice(2)]) || (/^t:\d{1,2}:\d$/.test(key) && teacher.stems[key.split(":")[1]] && teacher.tasks[key.split(":")[2]]) || (/^g:[1-9]\d{0,3}$/.test(key) && locationsBank.clues[key.slice(2)-1]) || (/^c:[1-9]\d?$/.test(key) && locationsBank.cases[key.slice(2)-1]) || (/^b:[1-9]\d{0,3}$/.test(key) && reading[key.slice(2)-1]) || (/^x:\d{1,2}$/.test(key) && writing.tasks[key.slice(2)]) || questionByKey.has(key) || (key.startsWith("f:") && feedbackById.has(key.slice(2)));
-      const typed = /^(?:d:set[01]:[a-z0-9-]{5,50}:(?:0|[1-9]\d?)|[wkya]:[1-9]\d{0,2}|u:[1-9]\d{0,2}|[rvj]:\d{1,3})$/.test(key);
+      const typed = /^(?:d:set[01]:[a-z0-9-]{5,50}:(?:0|[1-9]\d?)|[wkyaie]:[1-9]\d{0,2}|u:[1-9]\d{0,2}|[rvj]:\d{1,3})$/.test(key);
       check(self ? ["ok", "again"].includes(value) : typed && promptFor(key), tr("不存在的练习题或自评结果。"));
       return { key, value, note };
     });
@@ -11076,7 +11281,7 @@ function overview(){
       Place.links()+sideLinks(action("startFix",tr("先改一句，再练两题 ")+icon("next",16),target.id)+action("oralPlan",localise("第 ","Day ")+day[0]+tr(" 天计划"))),tabLink("oral",tr("查看全部 ")+icon("next",16)),"wave")+
     box(tr("听力 · 数字和单词"),
       result(rate60.m?`${tr("60 组合漏写 ")}${rate60.m} / ${rate60.n}${tr(" 次")}`:safe(a.name),`${safe(a.name)}${localise("，",", ")}${a.items.length-a.correct}${tr(" 题未写对。101 项复练有 11 项连续错漏、8 项回错。")}`)+
-      showRows(drows)+sideLinks(offer(tr("数字错题"),pools[0],tr("数字错题复练"))+offer(tr("错词巩固"),pools[1],tr("错词听写"))+tabLink("words",tr("11 项音频"))+tabLink("towns",Towns.link())+tabLink("shadow",localise("影子跟读复盘 · 9 段原速","Shadowing reviews · Nine clips"))+archiveLink("listen",tr("套题复盘"))),tabLink("words",tr("逐词批改 ")+icon("next",16)),"phones")+
+      showRows(drows)+sideLinks(offer(tr("数字错题"),pools[0],tr("数字错题复练"))+offer(tr("错词巩固"),pools[1],tr("错词听写"))+tabLink("words",tr("11 项音频"))+tabLink("towns",Towns.link())+action("openTimeReview",CalendarPractice.homeLink())+tabLink("shadow",localise("影子跟读复盘 · 9 段原速","Shadowing reviews · Nine clips"))+archiveLink("listen",tr("套题复盘"))),tabLink("words",tr("逐词批改 ")+icon("next",16)),"phones")+
     box(tr("写作 · 拼写和搭配"),
       result(tr("44 篇原稿 · 33 个反复拼错的目标"),tr("exercise、because、definitely 各有 4 张纠错卡。"))+
       showRows(write)+sideLinks(action("fullWriting",localise("321 项完整听写","All 321 items"))+offer(tr("写作全量听写"),allCards,tr("听写 10 项"))+action("writingMethod",tr("老师的软模板"))+archiveLink("write",tr("原稿与范文"))),tabLink("writing",tr("写作训练 ")+icon("next",16)),"list")+
@@ -11089,7 +11294,7 @@ function overview(){
     studyHistory(true);
 }
 function digitLinks(){
-  return `<div class="sectionTabs">${[["home",tr("数字听写")],["errors",tr("错题复听")],["words",tr("单词听写")],["towns",tr("地名拼写")],["shadow",localise("点听与跟读","Shadowing")]].map(([k,t])=>tabLink(k,t,k===tab?"sel":"")).join("")}
+  return `<div class="sectionTabs">${[["home",tr("数字听写")],["errors",tr("错题复听")],["words",tr("单词听写")],["towns",tr("地名拼写")],["calendar",localise("时间与日期","Times and dates")],["shadow",localise("点听与跟读","Shadowing")]].map(([k,t])=>tabLink(k,t,k===tab?"sel":"")).join("")}
   ${archiveLink("listen",tr("听力整卷复盘"))}</div>`;
 }
 function openLocal(href,name){
@@ -11139,7 +11344,7 @@ function displayNote(e){
   return e.note;
 }
 function entryText(e){
-  if(/^[kya]:/.test(e.key)){
+  if(/^[kyaie]:/.test(e.key)){
     const item=promptFor(e.key);
     return "#"+item.n+"　"+(e.value||tr("未写"))+(passed(e)?" ✓":" → "+item.a)+(item.spoken?"　"+item.spoken.join(" · "):"");
   }
@@ -11163,10 +11368,10 @@ function showSession(id){
   const r=withReview(db.study).find(t=>t.id===id), keys=r.entries.map(e=>e.key).filter(k=>!k.startsWith("p:"));
   const shadow=ShadowReview.isSession(r);
   const spelling=r.entries.every(e=>/^[kya]:/.test(e.key));
-  const score=spelling?" · "+r.entries.filter(passed).length+"/"+r.entries.length+
+  const score=spelling||r.entries.every(e=>e.key.startsWith("e:"))?" · "+r.entries.filter(passed).length+"/"+r.entries.length+
     (r.entries.every(e=>/^[ay]:/.test(e.key))?" · "+Towns.letterScore(r.entries):""):"";
-  popup(safe(displayLabel(r.label)),`<p>${r.date}${score}</p>`+Towns.soundReport(r.entries)+r.entries.map(e=>`<p class="entry ${passed(e)?"":"retry"}">${safe(entryText(e))}</p>`).join(""),
-    (Towns.history.includes(r)?tabLink("towns",tr("地名拼写")):[wordReview,wordRetest].includes(r)?tabLink("words",tr("逐词对照")):action("eraseSession",tr("删除记录"),id,"link bad"))+
+  popup(safe(displayLabel(r.label)),`<p>${r.date}${score}</p>`+Towns.blindSummary(r)+CalendarPractice.summary(r)+Towns.soundReport(r.entries)+r.entries.map(e=>`<p class="entry ${passed(e)?"":"retry"}">${safe(entryText(e))}</p>`).join(""),
+    (CalendarPractice.history.includes(r)?action("openTimeReview",localise("时间复盘","Time review")):Towns.history.includes(r)?tabLink("towns",tr("地名拼写")):[wordReview,wordRetest].includes(r)?tabLink("words",tr("逐词对照")):action("eraseSession",tr("删除记录"),id,"link bad"))+
     (keys[0]?.startsWith("z:")?action("place",localise("回到这题","Open this exercise"),keys[0],"primary"):shadow?tabLink("shadow",localise("继续跟读","Continue shadowing"),"primary"):keys.length?offer(tr("再次练习"),keys,tr("再练这一组"),"primary"):""),"wide");
 }
 function library(items,filters={},placeholder=tr("搜索题目或关键词"),tools=""){
@@ -11177,7 +11382,7 @@ function library(items,filters={},placeholder=tr("搜索题目或关键词"),too
   return `<section class="panel module library"><div class="filters"><input id="lookup" type="search" aria-label="${placeholder}" placeholder="${placeholder}" value="${safe(state.q)}">${controls}${tools}</div><div id="matches">${listBody()}</div></section>`;
 }
 let activeList;
-const modes={towns:"townfocus",oral:"fix",reading:"g",writing:"cards",words:"latest"};
+const modes={calendar:"times",towns:"townfocus",oral:"fix",reading:"g",writing:"cards",words:"latest"};
 const textKey=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\s/g,"");
 function listBody(){
   const {state:s,items,filters}=activeList;
@@ -11206,7 +11411,7 @@ function playerPanel(pack,desc){
     <audio controls preload="metadata" aria-label="${packLabel(pack)}" src="${getSound(pack)}"></audio>
     ${action("audioSave",icon("save",16)+tr("下载音频"),pack.id)}</div>`;
 }
-function mediaPack(id){return [...wordPacks,...townData.tracks,writingPack,writingAll,...seed.packs].find(p=>p.id===id);}
+function mediaPack(id){return [...wordPacks,...townData.tracks,...calendarData.tracks,writingPack,writingAll,...seed.packs].find(p=>p.id===id);}
 const spellingTips={86:"respon 末尾别漏 n",538:"双写 m",573:"双写 n",718:"双写 p",302:"只写一个 t",368:"只写一个 n",648:"main / ten / ance",278:"prize 奖品，price 价格",692:"lecturer 讲师，lecture 讲座",776:"vacation 假期，vocation 职业"};
 function wordPage(){
   const mode=modes.words, total=wordTotal(last);
@@ -11326,6 +11531,7 @@ function startQueue(label,keys,limit=10,ordered=false){
 }
 function clipRef(key){
   const [kind,id,,ix]=key.split(":");
+  if(kind==="i"||kind==="e")return [kind==="i"?"clocktime":"calendardates",+id-1];
   if(kind==="k"||kind==="y"||kind==="a")return Towns.recording(kind,id);
   if(kind==="w"){
     const w=words[+id-1];
@@ -11357,7 +11563,7 @@ function showQuestion(){
   }
   const r=kind==="r"?writing.cards[id]:null;
   const content=r?`<p class="fine">${r.n} · ${tr(r.type)}${tr(" · 写出原文中下列片段的修正形式")}</p><div class="prompt">${safe(r.wrong)}</div><p>${safe(r.context)}</p>`:
-     `<div class="listenPrompt">${action("againClip",icon("play",36)+tr("再听一次"),"","outline")}<p>${item.spelling?Towns.instruction(kind):kind==="d"?tr("写下完整号码，保留开头的 0"):tr("英文只读一遍，随后读中文")}</p></div>`;
+     `<div class="listenPrompt">${action("againClip",icon("play",36)+tr("再听一次"),"","outline")}<p>${item.calendar?CalendarPractice.instructions(kind):item.spelling?Towns.instruction(kind):kind==="d"?tr("写下完整号码，保留开头的 0"):tr("英文只读一遍，随后读中文")}</p></div>`;
   popup(head,content+`<input id="tryAnswer" maxlength="${kind==="u"?240:80}" aria-label="${tr("我的答案")}" autocomplete="off" autocapitalize="off" spellcheck="false" ${kind==="d"?'inputmode="numeric"':""} placeholder="${tr("输入答案，按回车核对")}"><div id="checkAnswer" aria-live="polite"></div>`,
     action("skipItem",tr("没写出来"),"","outline")+action("gradeItem",tr("核对答案"),"","primary"),"wide");
   const field=$("#tryAnswer");field.focus();
@@ -11380,7 +11586,7 @@ function gradeItem(skip){
   const ok=passed(entry),[right,mine]=ok?[safe(item.a),""]:item.spelling?changes(item.a.toUpperCase(),val.toUpperCase()):changes(item.a,val);
   field.disabled=true;
   const card=kind==="r"?writing.cards[id]:null;
-  const hint=item.spoken?item.spoken.join(" · "):item.spelling?item.a.toUpperCase().split("").join(" · "):kind==="u"?fullHint(item):card?(english?card.context.replace(card.wrong,card.right):card.tip):
+  const hint=item.calendar?(item.phrase||CalendarPractice.instructions(kind)):item.spoken?item.spoken.join(" · "):item.spelling?item.a.toUpperCase().split("").join(" · "):kind==="u"?fullHint(item):card?(english?card.context.replace(card.wrong,card.right):card.tip):
     kind==="d"?item.groups.flat().join(" "):english&&kind==="w"?tr(spellingTips[id]||""):tr(item.cn);
   $("#checkAnswer").innerHTML=`<div class="feedback"><b class="${ok?"good":"bad"}">${ok?tr("写对了"):kind==="r"?tr("与参考改写不同"):tr("再练一次")}</b><p>${ok?"":mine+" → "}<strong>${right}</strong></p><p>${safe(hint)}</p>${item.latestTip||item.tip?`<p>${safe(tr(item.latestTip||item.tip))}</p>`:""}</div>`;
   $(".modalactions").innerHTML=action("advance",drill.index+1===drill.keys.length?tr("查看结果"):tr("下一题"),"","primary");
@@ -11422,6 +11628,8 @@ function clickStudy(a,v){
     case "exportWords":return exportWords();
     case "townPaste":return Towns.paste();
     case "townGrade":return Towns.grade();
+    case "openTimeReview":if(modal.open)modal.close();modes.calendar="times";return navigate("calendar");
+    case "calendarSubmit":return CalendarPractice.submit(v);
     case "townSubmitBlind":return Towns.grade(true);
     case "wordPaste":return wordPaste();
     case "fullWriting":modes.writing="audio";return navigate("writing");
@@ -11445,7 +11653,7 @@ function clickStudy(a,v){
   }
 }
 function labelFor(k){
-  return ({a:tr("英美字母辨音"),k:tr("地名拼写"),y:tr("易混字母"),f:tr("口语纠错"),s:tr("口语题库"),d:tr("数字复练"),w:tr("单词听写"),v:tr("写作听写"),u:tr("写作全量听写"),r:tr("写作订正"),t:tr("软模板练习"),x:tr("写作专项"),g:tr("阅读定位"),b:tr("整句改写"),c:tr("出题思路"),l:tr("固定翻法"),j:tr("阅读判断")})[k[0]];
+  return ({i:tr("时间听写"),e:tr("日期听写"),a:tr("英美字母辨音"),k:tr("地名拼写"),y:tr("易混字母"),f:tr("口语纠错"),s:tr("口语题库"),d:tr("数字复练"),w:tr("单词听写"),v:tr("写作听写"),u:tr("写作全量听写"),r:tr("写作订正"),t:tr("软模板练习"),x:tr("写作专项"),g:tr("阅读定位"),b:tr("整句改写"),c:tr("出题思路"),l:tr("固定翻法"),j:tr("阅读判断")})[k[0]];
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("button[data-a]");
@@ -13185,8 +13393,8 @@ function render(reset = false) {
         btn(
           "tab",
           tr(t),
-          k === (["errors","words","towns","shadow"].includes(tab) ? "home" : tab) ? "sel" : "",
-          'data-tab="' + k + '"' + (k === (["errors","words","towns","shadow"].includes(tab) ? "home" : tab) ? ' aria-current="page"' : ""),
+          k === (["errors","words","towns","calendar","shadow"].includes(tab) ? "home" : tab) ? "sel" : "",
+          'data-tab="' + k + '"' + (k === (["errors","words","towns","calendar","shadow"].includes(tab) ? "home" : tab) ? ' aria-current="page"' : ""),
         ),
       )
       .join("") +
@@ -13201,8 +13409,8 @@ function render(reset = false) {
     if(reset)window.scrollTo({top:0,behavior:"instant"});
     return;
   }
-  if (["start", "words", "towns", "oral", "writing", "reading"].includes(tab)) {
-    $("#main").innerHTML = tab === "start" ? overview() : tab === "words" ? wordPage() : tab === "towns" ? Towns.page() : tab === "writing" ? writingPage() : tab === "reading" ? readingPage() : oralPage();
+  if (["start", "words", "towns", "calendar", "oral", "writing", "reading"].includes(tab)) {
+    $("#main").innerHTML = tab === "start" ? overview() : tab === "words" ? wordPage() : tab === "towns" ? Towns.page() : tab === "calendar" ? CalendarPractice.page() : tab === "writing" ? writingPage() : tab === "reading" ? readingPage() : oralPage();
     if ($("#placeLab")) Place.mount();
     updatePlayButtons();
     if (reset) window.scrollTo({top:0, behavior:"instant"});

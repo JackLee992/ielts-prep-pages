@@ -263,3 +263,17 @@ details[open] summary{margin-bottom:9px}
  .townPanel+.module .sectionTabs,.module:has(#blindNames) .sectionTabs{display:grid;grid-template-columns:1fr 1fr}
 }
 @media(max-width:680px){.townPanel+.module .sectionTabs button{padding-inline:8px}}
+
+.calScores{width:100%;border-collapse:collapse;text-align:left;margin:.6rem 0}
+.calScores :is(th,td){padding:.5rem .35rem;border-bottom:1px solid var(--line)}
+.calScores td{text-align:center;font-variant-numeric:tabular-nums}
+.calScores thead th:not(:first-child){text-align:center}
+.calList{list-style:none;padding:0}
+.calList li{display:flex;justify-content:space-between;align-items:center;gap:.65rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.calList .calAttempt{display:block;font-size:.88rem;line-height:1.55;overflow-wrap:anywhere}
+.calList .calAttempt strong{font-weight:500}
+.calList button{flex-shrink:0}
+.calKey,.focusScorecard{margin:.95rem 0}
+.focusScorecard ul{margin:.5rem 0;padding-left:1.2rem}
+#calendarAnswers{display:block;width:100%;font:inherit;margin:.45rem 0}
+#calendarNotice:empty{display:none}
