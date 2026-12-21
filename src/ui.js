@@ -122,6 +122,7 @@ function refresh() {
   );
 }
 function render(reset = false) {
+  Place.dispose();
   Shadow.dispose();
   refresh();
   $("#tip").hidden = true;
@@ -145,13 +146,14 @@ function render(reset = false) {
     "</div>";
   updateStudy();
   if (tab==="shadow") {
-    $("#main").innerHTML=intro(localise("点听与影子跟读","Listening and shadowing"),localise("第一遍只听原音，第二遍跟读，最后核对漏词。","Listen first. Shadow on the second pass, then check the gaps."))+digitLinks()+'<div id="shadow"></div>';
+    $("#main").innerHTML=intro(localise("点听与影子跟读","Listening and shadowing"),localise("第一遍只听原音，第二遍跟读，最后核对漏词。","Listen first. Shadow on the second pass, then check the gaps."))+digitLinks()+Place.links()+'<div id="shadow"></div>';
     ShadowReview.mount($("#shadow"));
     if(reset)window.scrollTo({top:0,behavior:"instant"});
     return;
   }
   if (["start", "words", "oral", "writing", "reading"].includes(tab)) {
     $("#main").innerHTML = tab === "start" ? overview() : tab === "words" ? wordPage() : tab === "writing" ? writingPage() : tab === "reading" ? readingPage() : oralPage();
+    if ($("#placeLab")) Place.mount();
     updatePlayButtons();
     if (reset) window.scrollTo({top:0, behavior:"instant"});
     return;

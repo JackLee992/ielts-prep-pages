@@ -84,12 +84,13 @@ function switchLanguage(){
   window.scrollTo({top:mainY,behavior:"instant"});
   $(inDrill?"#modal .languageBtn":"#nav .languageBtn").focus({preventScroll:true});
 }
-const lessonTabs={oral:["fix","questions","bank","plan"],writing:["cards","audio","quick","teacher","stems","tasks","plan"],reading:["g","b","l","j","c","index","history"],words:["latest","stubborn","recent","all","retest","second","final","errors","original"]};
+const lessonTabs={oral:["fix","place","questions","bank","plan"],writing:["cards","audio","quick","teacher","stems","tasks","plan"],reading:["g","b","l","j","c","index","history"],words:["latest","stubborn","recent","all","retest","second","final","errors","original"]};
 function openLesson(){
   const url=new URL(location.href),dest=url.searchParams.get("tab"),view=url.searchParams.get("view");
   if(Object.hasOwn(pages,dest)||dest==="words"||dest==="errors"||dest==="shadow"){
     tab=dest;
     if(lessonTabs[dest]?.includes(view))modes[dest]=view;
+    if(dest==="oral" && view==="place")Place.open(url.searchParams);
     if(dest==="shadow")ShadowReview.open(url.searchParams);
   }
   render();
@@ -105,6 +106,7 @@ async function copyLesson(key){
   url.searchParams.set("lang","en");
   url.searchParams.set("tab",tab);
   if(modes[tab])url.searchParams.set("view",modes[tab]);
+  if(tab==="oral" && modes.oral==="place" && !key)Place.link(url.searchParams);
   if(questionByKey.has(key))url.searchParams.set("question",key);
   try {
     await navigator.clipboard.writeText(url.href);

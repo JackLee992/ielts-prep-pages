@@ -42,7 +42,7 @@ function overview(){
   const rate60=a.byVoice["60"];
   const priority = speaking.routes[target.route];
   const g = locationsBank.clues, readings=reading.filter(t=>t.relation_label==="同义改写").map(t=>"b:"+t.id);
-  const marked = [...last].filter(([k,v])=>!k.startsWith("p:") && !k.startsWith("h:") && !passed(v)).map(([k])=>k);
+  const marked = [...last].filter(([k,v])=>!k.startsWith("p:") && !k.startsWith("z:") && !k.startsWith("h:") && !passed(v)).map(([k])=>k);
   const rKeys = g.filter(t=>["信息未给","题文相反","反向表达"].includes(t.relation)).map(t=>"g:"+t.id);
   const result = (summary,msg)=>`<div class="weakText"><b>${summary}</b><p>${msg}</p></div>`;
   const allCards = writingAll.items.map(t=>"u:"+t.id);
@@ -61,7 +61,7 @@ function overview(){
     box(tr("口语 · 课堂纠错"),
       result(safe(target.id)+"　"+safe(tr(priority.title)),safe(target.raw))+
       showRows(oral.slice(0,3))+
-      sideLinks(action("startFix",tr("先改一句，再练两题 ")+icon("next",16),target.id)+action("oralPlan",localise("第 ","Day ")+day[0]+tr(" 天计划"))),tabLink("oral",tr("查看全部 ")+icon("next",16)),"wave")+
+      Place.links()+sideLinks(action("startFix",tr("先改一句，再练两题 ")+icon("next",16),target.id)+action("oralPlan",localise("第 ","Day ")+day[0]+tr(" 天计划"))),tabLink("oral",tr("查看全部 ")+icon("next",16)),"wave")+
     box(tr("听力 · 数字和单词"),
       result(rate60.m?`${tr("60 组合漏写 ")}${rate60.m} / ${rate60.n}${tr(" 次")}`:safe(a.name),`${safe(a.name)}${localise("，",", ")}${a.items.length-a.correct}${tr(" 题未写对。101 项复练有 11 项连续错漏、8 项回错。")}`)+
       showRows(drows)+sideLinks(offer(tr("数字错题"),pools[0],tr("数字错题复练"))+offer(tr("错词巩固"),pools[1],tr("错词听写"))+tabLink("words",tr("11 项音频"))+tabLink("shadow",localise("影子跟读复盘 · 9 段原速","Shadowing reviews · Nine clips"))+archiveLink("listen",tr("套题复盘"))),tabLink("words",tr("逐词批改 ")+icon("next",16)),"phones")+
@@ -127,6 +127,7 @@ function displayNote(e){
   return e.note;
 }
 function entryText(e){
+  if(e.key.startsWith("z:"))return Place.entry(e);
   if(e.key.startsWith("h:")){
     const attempt=ShadowProgress.decode(e);
     const gaps=ShadowProgress.spans(attempt.words,i=>attempt.marks[i]==="0").map(span=>span.text);
@@ -147,7 +148,7 @@ function showSession(id){
   const shadow=ShadowReview.isSession(r);
   popup(safe(displayLabel(r.label)),`<p>${r.date}</p>`+r.entries.map(e=>`<p class="entry ${passed(e)?"":"retry"}">${safe(entryText(e))}</p>`).join(""),
     ([wordReview,wordRetest].includes(r)?tabLink("words",tr("逐词对照")):action("eraseSession",tr("删除记录"),id,"link bad"))+
-    (shadow?tabLink("shadow",localise("继续跟读","Continue shadowing"),"primary"):keys.length?offer(tr("再次练习"),keys,tr("再练这一组"),"primary"):""),"wide");
+    (keys[0]?.startsWith("z:")?action("place",localise("回到这题","Open this exercise"),keys[0],"primary"):shadow?tabLink("shadow",localise("继续跟读","Continue shadowing"),"primary"):keys.length?offer(tr("再次练习"),keys,tr("再练这一组"),"primary"):""),"wide");
 }
 function library(items,filters={},placeholder=tr("搜索题目或关键词"),tools=""){
   const key=tab+"-"+(modes[tab]||"main");
@@ -382,6 +383,7 @@ function finishSelf(value){
 }
 function clickStudy(a,v){
   switch(a){
+    case "place":if(modal.open)modal.close();return Place.visit(v);
     case "asset":return fileDownload(v);
     case "archive":return archiveView(v);
     case "newEntry":return popup(tr("记录练习"),'<div class="stack">'+action("record",tr("数字 · 录入整轮"),"","outline")+action("wordPaste",tr("单词 · 粘贴整套作答"),"","outline")+action("chooseOral",tr("口语 · 选择题目保存文字稿"),"","outline")+action("chooseWriting",tr("写作 · 练习改写"),"","outline")+action("chooseReading",tr("阅读 · 练习定位"),"","outline")+"</div>");

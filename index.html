@@ -2194,6 +2194,86 @@ html:lang(en) .timer{flex-wrap:wrap}
 }
 
 </style>
+<style>
+#placeLab { scroll-margin-top:12px; padding-bottom:24px }
+#placeLab .panel {min-width:0;padding:clamp(16px,2.3vw,30px)}
+.plHead,.plModes,.plMarks,.plTools,.plRefs{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.plHead{justify-content:space-between;margin:4px 0 14px}
+.plModes{gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:#f7faff}
+.plModes button{padding:9px 17px;font-size:15px}
+.plModes [aria-pressed=true]{background:var(--blue);color:white}
+.plGrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(270px,1fr);gap:var(--gap);align-items:start}
+.plAudio{margin:0 0 20px;border-bottom:1px solid #dce4f5;padding-bottom:14px}
+#placeLab audio{display:block;width:100%;height:48px;border-radius:12px}
+.plMeta,#plProgress,.plStatus,.plField,#placeLab small{font-size:14px;color:var(--muted)}
+.plMeta,.plShopping p{margin:10px 0 0;line-height:1.65}
+.plKicker{font-size:14px;font-weight:650;color:var(--blue);margin-bottom:7px}
+#placeLab h2{font-size:clamp(19px,2.1vw,26px);line-height:1.4;display:block}
+.plTools,.plMarks{margin:16px 0;gap:9px 13px}
+#placeLab .primary,#placeLab .outline,#placeLab .select select{font-size:15px;height:43px;padding-inline:15px}
+#placeLab .select select{padding-right:36px}
+#placeLab .link{font-size:15px;min-height:36px;white-space:normal;text-align:left}
+.plPhrases{font-size:17px;line-height:1.65}
+.plRefs{border-top:1px solid #dce4f5;padding-top:16px;gap:7px}
+.plRefs strong{font-size:14px;margin-right:4px}
+.plPill{white-space:normal;text-align:left;justify-content:flex-start;background:#edf3ff;color:#183881;font-size:15px;padding:7px 10px;min-height:36px;font-weight:530}
+.plPill:hover,#plList button:hover,#plLines button:hover{background:#e3ebff}
+#placeLab .plPill small{flex-shrink:0;white-space:nowrap;color:#3d5797;font-size:13px}
+.plMenu h3{margin-bottom:11px}
+#plList button,#plLines button{display:grid;text-align:left;width:100%;align-items:baseline;white-space:normal;line-height:1.5;font-size:15px}
+#plList button{padding:10px 8px;grid-template-columns:26px 1fr auto}
+#plList b{font-weight:560}
+#plList span,#plList small{color:var(--muted);font-size:13px}
+#plList [aria-current=true],#plLines [aria-current=true]{background:#ebf0ff;color:#203bbd}
+#plLines{position:relative;max-height:340px;overflow-y:auto;border:1px solid var(--line);border-radius:11px;margin:16px 0;padding:5px}
+#plLines button{padding:9px;grid-template-columns:46px 1fr;font-size:17px;font-weight:430;line-height:1.55}
+.plMenu .select,.plMenu>.link{display:flex;width:100%;margin-top:10px;justify-content:space-between}
+.plMenu .select{margin:0 0 10px}
+.plField{display:block;margin-top:22px}
+#plDraft{width:100%;padding:11px 14px;border-radius:10px;border:1px solid #b4c4e3;font-size:17px;background:#fcfdff;display:block;margin-top:6px}
+.plKey{background:#f1f5ff;border-radius:11px;padding:14px 18px;line-height:1.6}
+.plKey p{margin-top:7px}
+.plKey h3{margin-top:4px;color:#19359a}
+.plKey details{margin-top:6px;font-size:14px}
+#placeLab summary{cursor:pointer;font-weight:600;color:#1d335f}
+.plWhole{border-top:1px solid var(--line);padding-top:16px;margin-top:17px}
+.plWhole h3{font-size:16px;margin-bottom:8px}
+#placeLab .plDone{color:var(--green);background:#e8faee;border-color:#90d5a7}
+#placeLab .plAgain{color:#97380d;background:#fff4e7;border-color:#f3bc83}
+#plReview .plPill{margin:5px 4px 0 0}
+.plShopping,.plFiles{margin-top:var(--gap)}
+.plShopping p{font-size:15px}
+.plRow{display:grid;grid-template-columns:14% 1fr 1fr;gap:18px;border-top:1px solid #dde5f5;padding:15px 0 0;margin-top:15px}
+.plRow b{color:#4a5d81;font-size:13px;display:block}
+.plRow .plPill{margin:5px 0}
+.plRow small{display:block;margin-bottom:4px}
+.plShopping a{font-size:14px;color:#2444be;text-underline-offset:3px}
+#plError{color:var(--bad);padding:8px}
+@media(max-width:850px){
+ .plGrid{grid-template-columns:1fr}
+ #plList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+ .plRow{grid-template-columns:1fr 1fr;gap:8px}
+ .plRow strong{grid-column:1 / -1}
+ .plMenu .select{display:inline-flex;width:48%;margin-right:1%}
+}
+@media(max-width:570px){
+ .plModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+ .plModes button{padding:8px 3px;font-size:14px;white-space:normal;height:100%}
+ .plHead{gap:6px;margin-bottom:9px}
+ #plProgress{font-size:13px}
+ #plList{display:block}
+ .plMenu .select{width:100%;margin-right:0}
+ #placeLab .primary,#placeLab .outline{font-size:14px;padding-inline:11px}
+ #placeLab .link{font-size:14px}
+ #plLines button{font-size:16px;grid-template-columns:39px 1fr;padding:8px 5px}
+ #plLines small{font-size:12px}
+ .plTools,.plMarks{gap:8px}
+ .plRow .plPill{padding:6px;gap:4px;display:block;font-size:14px}
+ .plRow .plPill small{display:inline;margin-right:4px}
+ .plShopping .resourceLinks{display:grid;justify-items:start}
+}
+
+</style>
 </head>
 <body>
 <header><div class="wrap top" id="nav"></div></header>
@@ -4496,7 +4576,16 @@ const resourceFiles = {
   "16": "12月17日听写-827项更新总表.txt",
   "17": "12月17日听写-11项顽固错词-答案.txt",
   "18": "Speaking - English class notes.txt",
-  "19": "写作听写-321项-答案与原错法.txt"
+  "19": "写作听写-321项-答案与原错法.txt",
+  "20": "place-shadowing.txt",
+  "21": "place-shadowing.lrc",
+  "22": "place-75-answers.txt",
+  "23": "place-75.tsv",
+  "24": "place-75.pdf",
+  "25": "place-75-offline.zip",
+  "26": "place-groceries.lrc",
+  "27": "place-groceries.txt",
+  "28": "place-complete.txt"
 };
 
 </script>
@@ -6950,12 +7039,13 @@ function switchLanguage(){
   window.scrollTo({top:mainY,behavior:"instant"});
   $(inDrill?"#modal .languageBtn":"#nav .languageBtn").focus({preventScroll:true});
 }
-const lessonTabs={oral:["fix","questions","bank","plan"],writing:["cards","audio","quick","teacher","stems","tasks","plan"],reading:["g","b","l","j","c","index","history"],words:["latest","stubborn","recent","all","retest","second","final","errors","original"]};
+const lessonTabs={oral:["fix","place","questions","bank","plan"],writing:["cards","audio","quick","teacher","stems","tasks","plan"],reading:["g","b","l","j","c","index","history"],words:["latest","stubborn","recent","all","retest","second","final","errors","original"]};
 function openLesson(){
   const url=new URL(location.href),dest=url.searchParams.get("tab"),view=url.searchParams.get("view");
   if(Object.hasOwn(pages,dest)||dest==="words"||dest==="errors"||dest==="shadow"){
     tab=dest;
     if(lessonTabs[dest]?.includes(view))modes[dest]=view;
+    if(dest==="oral" && view==="place")Place.open(url.searchParams);
     if(dest==="shadow")ShadowReview.open(url.searchParams);
   }
   render();
@@ -6971,6 +7061,7 @@ async function copyLesson(key){
   url.searchParams.set("lang","en");
   url.searchParams.set("tab",tab);
   if(modes[tab])url.searchParams.set("view",modes[tab]);
+  if(tab==="oral" && modes.oral==="place" && !key)Place.link(url.searchParams);
   if(questionByKey.has(key))url.searchParams.set("question",key);
   try {
     await navigator.clipboard.writeText(url.href);
@@ -9137,7 +9228,9 @@ function validateStudy(list) {
         return { key, value, note };
       }
       const day = /^p:([1-9]|[12]\d|30)$/.test(key);
-      const self = day || (/^l:\d{1,2}$/.test(key) && translation[key.slice(2)]) || (/^t:\d{1,2}:\d$/.test(key) && teacher.stems[key.split(":")[1]] && teacher.tasks[key.split(":")[2]]) || (/^g:[1-9]\d{0,3}$/.test(key) && locationsBank.clues[key.slice(2)-1]) || (/^c:[1-9]\d?$/.test(key) && locationsBank.cases[key.slice(2)-1]) || (/^b:[1-9]\d{0,3}$/.test(key) && reading[key.slice(2)-1]) || (/^x:\d{1,2}$/.test(key) && writing.tasks[key.slice(2)]) || questionByKey.has(key) || (key.startsWith("f:") && feedbackById.has(key.slice(2)));
+      const place = /^z:(?:place:(?:[1-9]|1[0-5])|lex:(?:[1-9]|[1-8]\d|90))$/.test(key);
+      if(place)check(s.entries.length===1,tr("练习记录无效或重复。"));
+      const self = day || place || (/^l:\d{1,2}$/.test(key) && translation[key.slice(2)]) || (/^t:\d{1,2}:\d$/.test(key) && teacher.stems[key.split(":")[1]] && teacher.tasks[key.split(":")[2]]) || (/^g:[1-9]\d{0,3}$/.test(key) && locationsBank.clues[key.slice(2)-1]) || (/^c:[1-9]\d?$/.test(key) && locationsBank.cases[key.slice(2)-1]) || (/^b:[1-9]\d{0,3}$/.test(key) && reading[key.slice(2)-1]) || (/^x:\d{1,2}$/.test(key) && writing.tasks[key.slice(2)]) || questionByKey.has(key) || (key.startsWith("f:") && feedbackById.has(key.slice(2)));
       const typed = /^(?:d:set[01]:[a-z0-9-]{5,50}:(?:0|[1-9]\d?)|w:[1-9]\d{0,2}|u:[1-9]\d{0,2}|[rvj]:\d{1,3})$/.test(key);
       check(self ? ["ok", "again"].includes(value) : typed && promptFor(key), tr("不存在的练习题或自评结果。"));
       return { key, value, note };
@@ -9243,7 +9336,7 @@ function overview(){
   const rate60=a.byVoice["60"];
   const priority = speaking.routes[target.route];
   const g = locationsBank.clues, readings=reading.filter(t=>t.relation_label==="同义改写").map(t=>"b:"+t.id);
-  const marked = [...last].filter(([k,v])=>!k.startsWith("p:") && !k.startsWith("h:") && !passed(v)).map(([k])=>k);
+  const marked = [...last].filter(([k,v])=>!k.startsWith("p:") && !k.startsWith("z:") && !k.startsWith("h:") && !passed(v)).map(([k])=>k);
   const rKeys = g.filter(t=>["信息未给","题文相反","反向表达"].includes(t.relation)).map(t=>"g:"+t.id);
   const result = (summary,msg)=>`<div class="weakText"><b>${summary}</b><p>${msg}</p></div>`;
   const allCards = writingAll.items.map(t=>"u:"+t.id);
@@ -9262,7 +9355,7 @@ function overview(){
     box(tr("口语 · 课堂纠错"),
       result(safe(target.id)+"　"+safe(tr(priority.title)),safe(target.raw))+
       showRows(oral.slice(0,3))+
-      sideLinks(action("startFix",tr("先改一句，再练两题 ")+icon("next",16),target.id)+action("oralPlan",localise("第 ","Day ")+day[0]+tr(" 天计划"))),tabLink("oral",tr("查看全部 ")+icon("next",16)),"wave")+
+      Place.links()+sideLinks(action("startFix",tr("先改一句，再练两题 ")+icon("next",16),target.id)+action("oralPlan",localise("第 ","Day ")+day[0]+tr(" 天计划"))),tabLink("oral",tr("查看全部 ")+icon("next",16)),"wave")+
     box(tr("听力 · 数字和单词"),
       result(rate60.m?`${tr("60 组合漏写 ")}${rate60.m} / ${rate60.n}${tr(" 次")}`:safe(a.name),`${safe(a.name)}${localise("，",", ")}${a.items.length-a.correct}${tr(" 题未写对。101 项复练有 11 项连续错漏、8 项回错。")}`)+
       showRows(drows)+sideLinks(offer(tr("数字错题"),pools[0],tr("数字错题复练"))+offer(tr("错词巩固"),pools[1],tr("错词听写"))+tabLink("words",tr("11 项音频"))+tabLink("shadow",localise("影子跟读复盘 · 9 段原速","Shadowing reviews · Nine clips"))+archiveLink("listen",tr("套题复盘"))),tabLink("words",tr("逐词批改 ")+icon("next",16)),"phones")+
@@ -9328,6 +9421,7 @@ function displayNote(e){
   return e.note;
 }
 function entryText(e){
+  if(e.key.startsWith("z:"))return Place.entry(e);
   if(e.key.startsWith("h:")){
     const attempt=ShadowProgress.decode(e);
     const gaps=ShadowProgress.spans(attempt.words,i=>attempt.marks[i]==="0").map(span=>span.text);
@@ -9348,7 +9442,7 @@ function showSession(id){
   const shadow=ShadowReview.isSession(r);
   popup(safe(displayLabel(r.label)),`<p>${r.date}</p>`+r.entries.map(e=>`<p class="entry ${passed(e)?"":"retry"}">${safe(entryText(e))}</p>`).join(""),
     ([wordReview,wordRetest].includes(r)?tabLink("words",tr("逐词对照")):action("eraseSession",tr("删除记录"),id,"link bad"))+
-    (shadow?tabLink("shadow",localise("继续跟读","Continue shadowing"),"primary"):keys.length?offer(tr("再次练习"),keys,tr("再练这一组"),"primary"):""),"wide");
+    (keys[0]?.startsWith("z:")?action("place",localise("回到这题","Open this exercise"),keys[0],"primary"):shadow?tabLink("shadow",localise("继续跟读","Continue shadowing"),"primary"):keys.length?offer(tr("再次练习"),keys,tr("再练这一组"),"primary"):""),"wide");
 }
 function library(items,filters={},placeholder=tr("搜索题目或关键词"),tools=""){
   const key=tab+"-"+(modes[tab]||"main");
@@ -9583,6 +9677,7 @@ function finishSelf(value){
 }
 function clickStudy(a,v){
   switch(a){
+    case "place":if(modal.open)modal.close();return Place.visit(v);
     case "asset":return fileDownload(v);
     case "archive":return openOriginal(v);
     case "newEntry":return popup(tr("记录练习"),'<div class="stack">'+action("record",tr("数字 · 录入整轮"),"","outline")+action("wordPaste",tr("单词 · 粘贴整套作答"),"","outline")+action("chooseOral",tr("口语 · 选择题目保存文字稿"),"","outline")+action("chooseWriting",tr("写作 · 练习改写"),"","outline")+action("chooseReading",tr("阅读 · 练习定位"),"","outline")+"</div>");
@@ -9641,6 +9736,338 @@ $("#modal").addEventListener("close",()=>{silenceClip();clearInterval(clockTimer
 
 </script>
 <script>
+const placePack = {"tracks":[{"id":"placeanswers","mp3":"place-shadowing.mp3"},{"id":"placewords","mp3":"place-75.mp3"},{"id":"placeshop","mp3":"place-groceries.mp3"},{"id":"placemore","mp3":"place-shopping-15.mp3"}],"chapters":[{"id":"1.1","zh":"下班后的公园","en":"The park after work","question":"Is there a park near where you live?","start":0.0,"end":21.207,"lines":[[0.0,"There's a little park just a stone's throw from my flat."],[5.04,"I often go there to wind down after work."],[8.98,"There's a bench by the river where I like to sit and watch the dogs chasing each other."],[15.62,"I know half the dogs by name now, but hardly any of their owners."]],"phrases":["a stone's throw from my flat","wind down after work","there's a bench by the river where"],"refs":[3,42,21]},{"id":"1.2","zh":"常去的咖啡馆","en":"A favourite café","question":"Where do you like to meet your friends?","start":21.207,"end":42.477,"lines":[[21.207,"My go-to place is a low-key café near the station."],[25.387,"There's a cosy corner at the back with two old armchairs."],[30.117,"A friend and I go there most Fridays."],[32.937,"We always say we'll just pop in for a coffee, and somehow we're still there when the staff start putting the chairs away."]],"phrases":["my go-to place","a low-key café","a cosy corner"],"refs":[18,57,14,33]},{"id":"1.3","zh":"周末买菜","en":"Food shopping","question":"Where do you usually do your food shopping?","start":42.477,"end":66.607,"lines":[[42.477,"There's a bustling market within walking distance of my flat, so I go there on Saturday mornings to stock up on groceries."],[52.857,"I usually take a list, but I never quite stick to it."],[57.557,"Last week I went in for some tomatoes and ran out of space in my bag before I even got to the fruit stall."]],"phrases":["within walking distance","stock up on groceries","ran out of space"],"refs":[12,59,49,70]},{"id":"1.4","zh":"街区的变化","en":"A changing neighbourhood","question":"Has your neighbourhood changed much in recent years?","start":66.607,"end":87.387,"lines":[[66.607,"It has, actually."],[68.117,"It's gradually getting busier, especially in the evenings."],[72.527,"The old cinema in my neighbourhood was turned into a live music venue last year."],[78.257,"I sometimes drop by after work."],[81.017,"Even if I don't go in, I can hear the band warming up as I walk past."]],"phrases":["gradually getting busier","a live music venue","drop by after work"],"refs":[11,27,15,46]},{"id":"1.5","zh":"家里最喜欢的地方","en":"A balcony at home","question":"What's your favourite part of your home?","start":87.387,"end":108.497,"lines":[[87.387,"Probably the balcony off the kitchen."],[90.487,"It looks out over an inner courtyard, so it's surprisingly quiet, even during the morning rush hour."],[99.027,"There's one little corner that gets the morning sun."],[103.517,"My cat and I have a bit of a competition to see who gets there first."]],"phrases":["an inner courtyard","surprisingly quiet","the morning sun"],"refs":[58,74,34]},{"id":"1.6","zh":"住处与通勤","en":"Moving somewhere quieter","question":"Would you like to move to a quieter area?","start":108.497,"end":129.877,"lines":[[108.497,"Only if I could stay fairly close to the city centre."],[112.547,"My flat is handy for the station, but the first train wakes me up most mornings."],[119.427,"If I had the choice, I'd move a couple of streets back."],[124.017,"I'd still be within walking distance of work, and I'd get a bit more sleep."]],"phrases":["handy for the station","if I had the choice","within walking distance"],"refs":[53,66,59]},{"id":"2.1","zh":"喜欢去的建筑 · 运河边的图书馆","en":"The library by the canal","question":"Describe a building you enjoy visiting.","start":129.877,"end":206.775,"lines":[[129.877,"There's a public library by the canal that's only a stone's throw from my flat."],[136.062,"You could easily walk past it, and for months I did."],[140.107,"All you can see from the street is a long red brick wall with a pair of enormous green doors."],[147.323,"I first went in to take shelter from the rain."],[151.418,"I was standing there trying to dry my glasses on my sleeve when a woman at the desk handed me a tissue."],[159.178,"We got chatting, and she told me the building used to be a factory."],[164.926,"Upstairs, there's a spacious reading room with these huge windows overlooking the water."],[171.601,"That's where I spend most of my time."],[174.891,"One Saturday I came across an old map of the neighbourhood, and I thought I'd see if I could find my street."],[181.687,"Well, there was no street."],[184.502,"There was just a little drawing of a boatyard, right where my block of flats is now."],[190.897,"I took a photo of the map and showed it to my neighbour, who actually remembered the place."],[197.278,"We've been going back together ever since."],[199.928,"If I hadn't gone in that afternoon, I'd probably still be walking straight past those green doors."]],"phrases":["a stone's throw from my flat","take shelter from the rain","a spacious reading room","if I hadn't gone in"],"refs":[3,17,60,69,64]},{"id":"2.2","zh":"城市里的自然去处 · 跟爸爸看鸟","en":"Birdwatching with Dad","question":"Describe a natural place in your city that you enjoy visiting.","start":206.775,"end":280.173,"lines":[[206.775,"The most peaceful place I know is actually about ten minutes from a rather busy railway station."],[213.985,"There's a little park there, and if you follow the path along the waterfront, you come to a bend in the river where the trees almost touch the water."],[225.034,"I go there with my dad most Sundays."],[228.409,"He's really into birds, so he always brings his binoculars."],[232.854,"I used to find the whole thing a bit slow, to be honest."],[236.589,"We'd sit on the same bench for ages, and nothing much would happen."],[242.042,"Then one evening, just as we were about to leave, I saw this flash of blue."],[247.472,"A tiny bird had landed on a branch right in front of us."],[252.157,"Dad quietly passed me the binoculars, and for once I knew exactly where to look."],[258.878,"It's particularly beautiful at dusk, when you can see the last bit of sunlight on the river."],[265.843,"But I think what really helps me wind down is sitting next to my dad without either of us feeling we have to say anything."],[275.388,"These days, I'm usually the one who suggests we stay a bit longer."]],"phrases":["along the waterfront","particularly beautiful at dusk","the most peaceful place I know","wind down"],"refs":[43,20,73,42]},{"id":"2.3","zh":"去过的拥挤场所 · 夜市里的红伞","en":"A red umbrella in the market","question":"Describe a crowded place you went to.","start":280.173,"end":352.747,"lines":[[280.173,"Last Saturday, a friend and I went to a night market near the station."],[285.508,"We'd heard about it through word of mouth."],[288.623,"Apparently, there was a man there who made fresh noodles by hand, and you could watch him pull the dough into these incredibly thin strands."],[298.226,"We got there at about seven, which turned out to be the worst possible time."],[303.511,"The place was packed with people."],[306.241,"The queue for the noodles stretched right across a narrow aisle, and everyone was trying to squeeze past with bowls of hot soup."],[315.621,"I stepped aside to let two children through, and when I turned round, my friend had disappeared."],[323.066,"I tried calling him, but I couldn't hear a word he was saying."],[327.586,"Then I spotted a bright red umbrella bobbing up and down above the crowd."],[332.376,"It was his."],[333.932,"I was so relieved."],[335.837,"We decided to stick around for a while, and eventually we got our noodles."],[341.067,"We ended up eating them on a step by the river, where we had plenty of room."],[346.517,"I'd happily go back for the food, but next time I'll get there before six."]],"phrases":["through word of mouth","packed with people","a narrow aisle","stick around for a while"],"refs":[61,26,63]},{"id":"3.1","zh":"公共空间 · 谁真正用得上","en":"Useful public spaces","question":"What makes a public space useful to the local community?","start":352.747,"end":381.357,"lines":[[352.747,"I think it comes down to whether people can use it on a regular basis."],[357.962,"Take a park near a station."],[360.077,"It might look lovely, but if there's nowhere to sit in the shade, hardly anyone will stay for long in summer."],[368.247,"Put a few benches under the trees, though, and suddenly people have a peaceful spot to eat their lunch."],[375.837,"Small changes like that can make a real difference to the local community."]],"phrases":["the local community","a peaceful spot","on a regular basis"],"refs":[40,39,24]},{"id":"3.2","zh":"旧建筑 · 留下什么，改造什么","en":"A second life for old buildings","question":"Should cities keep old buildings even when they are no longer used?","start":381.357,"end":409.662,"lines":[[381.357,"It depends on the building."],[383.357,"If an old factory is a local landmark, I'd try to find a new use for it first."],[390.017,"There's one near me that was turned into a library, and the huge windows make it a lovely place to read."],[397.587,"I wouldn't insist on keeping every detail, though."],[401.547,"If the doors are too narrow for a wheelchair, I'd much rather see them widened so everyone can get in."]],"phrases":["a local landmark","turned into a library","if the doors are too narrow"],"refs":[72,69]},{"id":"3.3","zh":"旅游业 · 游客和居民的需要","en":"Tourism and local shops","question":"How can tourism change a neighbourhood?","start":409.662,"end":437.571,"lines":[[409.662,"Well, it can be a real boost for a place that's a bit off the beaten track."],[414.342,"A few more customers might be enough to keep the local market going."],[419.747,"The problem starts when every stall sells souvenirs because there's more money in them."],[425.262,"Imagine living within walking distance of a market and still having to catch a bus to buy fresh vegetables."],[433.707,"I think that's when residents start to feel left out."]],"phrases":["off the beaten track","the local market","within walking distance"],"refs":[8,59]},{"id":"1.7","zh":"下班顺路买菜","en":"Shopping on the way home","question":"Where do you usually buy your groceries?","start":0.0,"end":21.1,"lines":[[0.0,"I usually pop to the shops on my way home from work."],[4.99,"There's a little supermarket just round the corner, so I often nip in for a few bits and pieces."],[13.51,"It's a one-stop shop for groceries, which means I don't need to visit several shops."]],"phrases":["pop to the shops","a few bits and pieces","a one-stop shop for groceries"],"refs":[83,7,85,81,84]},{"id":"2.4","zh":"一家常去的社区超市","en":"A neighbourhood supermarket","question":"Describe a shop you often go to. Say where it is, what you buy there, how you found it and why you keep going back.","start":21.1,"end":90.144,"lines":[[21.1,"There's a little supermarket a stone's throw from my flat."],[25.79,"I first came across it one rainy evening when I was walking home with a friend."],[31.6,"We'd run out of milk, and she suggested we pop in."],[36.47,"These days I go there two or three times a week."],[39.849,"It's a well-organised grocery store, and the shelves are packed with fresh produce, snacks and household essentials."],[47.689,"It's fully stocked, so I can usually find everything I need in one place."],[52.809,"What really won me over, though, was the man who works in the fruit and veg section."],[60.224,"Once, I was trying to pick out a ripe mango for a salad."],[66.049,"He asked me when I was going to eat it."],[68.624,"Then he picked one out for me and said, 'That one's for tonight.'"],[73.444,"He was spot on."],[74.004,"Now, whenever I'm in there buying my daily essentials, I always have a chat with him about what's good that week."],[81.924,"Having everything under one roof is handy, but honestly, it's those little conversations that keep me coming back."]],"phrases":["a stone's throw from","fully stocked","fresh produce","daily essentials","under one roof"],"refs":[3,28,78,80,77,82,79,87]},{"id":"3.4","zh":"大超市和小店各有什么优势","en":"Supermarkets or local shops?","question":"Why do some people prefer large supermarkets to small local shops?","start":90.144,"end":121.771,"lines":[[90.144,"I think a lot depends on how much time people have."],[93.999,"If you're doing a weekly shop for a family of four, a large supermarket makes sense."],[100.324,"There's a wide range of products, and you can compare prices without driving all over town."],[106.804,"You might save a bit if you shop around for a better deal, but that takes time."],[113.344,"On the other hand, if you only need a loaf of bread, a small shop within walking distance is probably quicker."]],"phrases":["a wide range of products","shop around for a better deal","within walking distance"],"refs":[76,88,59]}],"categories":[["形容词 A","Adjectives A"],["形容词 B","Adjectives B"],["主题名词","Place nouns"],["短语动词","Phrasal verbs"],["副词与频率","Adverbs & frequency"],["地道表达","Everyday expressions"],["Part 1 开头","Part 1 openers"],["从句与被动","Clauses & passives"],["时态与条件句","Tenses & conditionals"],["超市与购物","Grocery shopping"]],"words":[{"n":14,"g":0,"en":"a cosy corner","zh":"一个温馨舒适的角落","ex":"There's a cosy corner by the window where I can read for hours.","tag":"咖啡馆","start":64.14,"cut":65.2,"end":67.57},{"n":57,"g":0,"en":"a low-key café","zh":"一家低调的小咖啡馆","ex":"We picked a low-key café so we could hear each other talk.","tag":"约朋友","start":286.41,"cut":288.06,"end":290.2},{"n":60,"g":0,"en":"a spacious reading room","zh":"一间宽敞的阅览室","ex":"Upstairs, there's a spacious reading room with long oak tables.","tag":"图书馆","start":299.005,"cut":300.245,"end":302.455},{"n":30,"g":0,"en":"a mellow atmosphere","zh":"轻松舒缓的氛围","ex":"Soft jazz gives the place a mellow atmosphere in the evenings.","tag":"听音乐","start":143.975,"cut":145.095,"end":147.035},{"n":75,"g":0,"en":"a welcoming entrance","zh":"让人想走进去的入口","ex":"Flowers and an open gate make for a welcoming entrance.","tag":"建筑","start":372.295,"cut":373.535,"end":375.515},{"n":10,"g":0,"en":"a well-maintained trail","zh":"一条维护良好的步道","ex":"A well-maintained trail runs all the way round the lake.","tag":"公园","start":44.765,"cut":46.495,"end":48.725},{"n":4,"g":0,"en":"packed with commuters","zh":"挤满了上班族","ex":"By eight, the train is packed with commuters.","tag":"通勤","start":14.695,"cut":16.035,"end":17.99},{"n":37,"g":0,"en":"affordable housing","zh":"价格可负担的住房","ex":"It's hard to find affordable housing near the city centre.","tag":"城市生活","start":182.53,"cut":183.55,"end":185.855},{"n":48,"g":0,"en":"a convenient location","zh":"便利的地理位置","ex":"It's a convenient location for anyone who works in town.","tag":"选址","start":240.05,"cut":241.51,"end":243.565},{"n":53,"g":1,"en":"handy for the station","zh":"去车站很方便","ex":"The hotel is handy for the station, especially with heavy bags.","tag":"住宿","start":267.79,"cut":269.06,"end":270.815},{"n":56,"g":1,"en":"a quaint little village","zh":"一座古色古香的小村庄","ex":"We took a wrong turn and ended up in a quaint little village.","tag":"旅行","start":281.175,"cut":282.795,"end":285.26},{"n":47,"g":1,"en":"a vibrant neighbourhood","zh":"一个充满活力的街区","ex":"It's a vibrant neighbourhood with a different gig on every Friday.","tag":"社区","start":234.96,"cut":236.21,"end":238.9},{"n":12,"g":1,"en":"a bustling market","zh":"一个熙熙攘攘的集市","ex":"On Sundays, the car park becomes a bustling market.","tag":"集市","start":54.935,"cut":56.285,"end":58.455},{"n":39,"g":1,"en":"a peaceful spot","zh":"一个清静的地方","ex":"I found a peaceful spot under a willow tree.","tag":"休息","start":192.38,"cut":193.885,"end":195.75},{"n":45,"g":1,"en":"a pristine beach","zh":"一片洁净如初的海滩","ex":"A ten-minute walk took us to a pristine beach.","tag":"海边","start":225.12,"cut":226.33,"end":228.865},{"n":13,"g":1,"en":"a secluded garden","zh":"一座僻静的花园","ex":"Behind the hotel there's a secluded garden with just two benches.","tag":"庭院","start":59.605,"cut":60.93,"end":62.99},{"n":5,"g":1,"en":"an atmospheric old theatre","zh":"一座很有韵味的老剧院","ex":"We saw the play in an atmospheric old theatre lit by candles.","tag":"剧院","start":19.14,"cut":20.76,"end":23.14},{"n":44,"g":1,"en":"a one-of-a-kind bookshop","zh":"一家独一无二的书店","ex":"It's a one-of-a-kind bookshop where you pay what you can afford.","tag":"小店","start":219.815,"cut":221.54,"end":223.97},{"n":19,"g":2,"en":"a relaxed ambience","zh":"轻松自在的氛围","ex":"The warm lighting gives the café a relaxed ambience.","tag":"咖啡馆","start":88.46,"cut":89.84,"end":92.01},{"n":27,"g":2,"en":"in my neighbourhood","zh":"在我家附近","ex":"Most shops in my neighbourhood shut by eight.","tag":"生活圈","start":127.06,"cut":128.03,"end":129.61},{"n":15,"g":2,"en":"a live music venue","zh":"一个现场音乐演出场地","ex":"The old cinema is now a live music venue.","tag":"演出","start":68.72,"cut":70.25,"end":72.88},{"n":72,"g":2,"en":"a local landmark","zh":"当地的地标","ex":"The clock tower is a local landmark, so it's an easy place to meet.","tag":"地标","start":359.725,"cut":360.785,"end":362.195},{"n":7,"g":2,"en":"just around the corner","zh":"就在拐角处","ex":"The chemist's is just around the corner, opposite the bakery.","tag":"指路","start":30.85,"cut":32.38,"end":33.98},{"n":26,"g":2,"en":"a narrow aisle","zh":"一条狭窄的过道","ex":"I had to turn sideways to get down a narrow aisle.","tag":"拥挤","start":122.95,"cut":124.07,"end":125.91},{"n":17,"g":2,"en":"take shelter from the rain","zh":"避雨","ex":"We ran into the library to take shelter from the rain.","tag":"避雨","start":80.055,"cut":81.805,"end":82.95},{"n":58,"g":2,"en":"an inner courtyard","zh":"一个内院","ex":"All the windows face an inner courtyard.","tag":"建筑","start":291.35,"cut":292.73,"end":293.995},{"n":20,"g":2,"en":"along the waterfront","zh":"沿着水边","ex":"We walked along the waterfront until the lights came on.","tag":"散步","start":93.16,"cut":94.55,"end":96.13},{"n":24,"g":2,"en":"the local community","zh":"当地社区","ex":"The garden gives the local community somewhere to meet.","tag":"公共空间","start":113.265,"cut":114.515,"end":115.985},{"n":46,"g":3,"en":"drop by after work","zh":"下班后顺路去一趟","ex":"I sometimes drop by after work to see what's new on the shelves.","tag":"顺路拜访","start":230.015,"cut":231.305,"end":233.81},{"n":23,"g":3,"en":"drop in for a chat","zh":"顺道来聊聊天","ex":"My neighbours often drop in for a chat on Sundays.","tag":"随意拜访","start":109.035,"cut":110.495,"end":112.115},{"n":67,"g":3,"en":"chill out with friends","zh":"和朋友一起放松","ex":"It's a good place to chill out with friends after an exam.","tag":"休闲","start":337.85,"cut":339.06,"end":340.865},{"n":42,"g":3,"en":"wind down after work","zh":"下班后慢慢放松下来","ex":"A walk by the river helps me wind down after work.","tag":"放松","start":207.665,"cut":209.075,"end":211.675},{"n":55,"g":3,"en":"hang out at the mall","zh":"在商场闲逛","ex":"We used to hang out at the mall while we waited for the bus.","tag":"打发时间","start":277.12,"cut":278.32,"end":280.025},{"n":33,"g":3,"en":"pop in for a coffee","zh":"进去喝杯咖啡","ex":"I sometimes pop in for a coffee before my train leaves.","tag":"短暂停留","start":160.355,"cut":161.345,"end":163.025},{"n":70,"g":3,"en":"run out of space","zh":"空间不够用","ex":"We run out of space as soon as the lunch crowd arrives.","tag":"容量","start":351.28,"cut":352.45,"end":354.04},{"n":49,"g":3,"en":"stock up on groceries","zh":"多买些食品和日用品备着","ex":"I go to the market on Saturdays to stock up on groceries.","tag":"采购","start":244.715,"cut":246.205,"end":249.435},{"n":54,"g":3,"en":"turn into a tourist attraction","zh":"变成旅游景点","ex":"I'd hate to see this quiet lane turn into a tourist attraction.","tag":"变化","start":271.965,"cut":273.84,"end":275.97},{"n":63,"g":3,"en":"stick around for a while","zh":"再待一会儿","ex":"If the band's good, we stick around for a while.","tag":"多留一会","start":312.43,"cut":313.92,"end":315.26},{"n":32,"g":4,"en":"Honestly, I prefer the park.","zh":"说实话，我更喜欢公园。","ex":"Would you rather meet in a café or in the park?","tag":"说出偏好","start":154.76,"cut":156.495,"end":159.205},{"n":2,"g":4,"en":"I usually go alone.","zh":"我通常一个人去。","ex":"Who do you go to the library with?","tag":"频率","start":5.355,"cut":6.625,"end":8.48},{"n":11,"g":4,"en":"It's gradually getting busier.","zh":"那里正渐渐热闹起来。","ex":"Has the street changed much since you moved here?","tag":"逐渐变化","start":49.875,"cut":51.545,"end":53.785},{"n":74,"g":4,"en":"surprisingly quiet","zh":"出乎意料地安静","ex":"For a café right by the station, it's surprisingly quiet.","tag":"出乎意料","start":367.98,"cut":369.37,"end":371.145},{"n":73,"g":4,"en":"particularly beautiful at dusk","zh":"黄昏时格外美","ex":"The waterfront is particularly beautiful at dusk.","tag":"强调时段","start":363.345,"cut":365.195,"end":366.83},{"n":52,"g":4,"en":"pretty crowded at weekends","zh":"周末相当拥挤","ex":"The market gets pretty crowded at weekends.","tag":"口语程度","start":263.04,"cut":264.81,"end":266.64},{"n":62,"g":4,"en":"I normally walk there.","zh":"我一般走路去。","ex":"How do you get to the park?","tag":"平时习惯","start":308.115,"cut":309.535,"end":311.28},{"n":40,"g":4,"en":"on a regular basis","zh":"定期地","ex":"People use the hall for dance classes on a regular basis.","tag":"定期","start":196.9,"cut":198.44,"end":199.87},{"n":1,"g":4,"en":"I still go back from time to time.","zh":"我偶尔还会回去。","ex":"Do you still visit the area where you grew up?","tag":"不定期回访","start":0.3,"cut":2.305,"end":4.205},{"n":3,"g":5,"en":"a stone's throw from my flat","zh":"离我住的公寓很近","ex":"The park is just a stone's throw from my flat.","tag":"离家很近","start":9.63,"cut":11.49,"end":13.545},{"n":71,"g":5,"en":"It's only a stone's throw away.","zh":"那地方近在咫尺。","ex":"Is the library far from here?","tag":"不接地点","start":355.19,"cut":356.89,"end":358.575},{"n":59,"g":5,"en":"within walking distance","zh":"步行可达","ex":"Both the library and the pool are within walking distance.","tag":"步行可达","start":295.145,"cut":296.385,"end":297.855},{"n":18,"g":5,"en":"my go-to place","zh":"我最常去的地方","ex":"It's my go-to place for a quick lunch.","tag":"常去首选","start":84.1,"cut":85.34,"end":87.31},{"n":61,"g":5,"en":"through word of mouth","zh":"通过口口相传","ex":"I heard about the bookshop through word of mouth.","tag":"口头推荐","start":303.605,"cut":305.005,"end":306.965},{"n":68,"g":5,"en":"a bit out of the way","zh":"有点不顺路","ex":"The bakery is a bit out of the way, but the bread is worth the trip.","tag":"有点绕路","start":342.015,"cut":342.925,"end":344.345},{"n":8,"g":5,"en":"off the beaten track","zh":"远离热门路线，少有人去","ex":"We stayed in a fishing village off the beaten track.","tag":"游客少","start":35.13,"cut":36.135,"end":38.575},{"n":65,"g":5,"en":"a home away from home","zh":"像家一样自在的地方","ex":"After a few months, the café felt like a home away from home.","tag":"归属感","start":325.31,"cut":327.005,"end":329.815},{"n":9,"g":6,"en":"Definitely. I go there every week.","zh":"当然，我每周都去。","ex":"Do you visit your local library regularly?","tag":"明确肯定","start":39.725,"cut":41.585,"end":43.615},{"n":36,"g":6,"en":"Of course. There's one near my office.","zh":"当然，我公司附近就有一家。","ex":"Are there any cafés in your area?","tag":"熟悉的事","start":176.6,"cut":178.38,"end":181.38},{"n":41,"g":6,"en":"Absolutely. I love the view.","zh":"当然，我特别喜欢那里的风景。","ex":"Do you like sitting by the window?","tag":"强烈肯定","start":201.02,"cut":203.135,"end":206.515},{"n":38,"g":6,"en":"Sure. I can walk you there.","zh":"没问题，我可以陪你走过去。","ex":"Could you show me where the bookshop is?","tag":"轻松应允","start":187.005,"cut":188.415,"end":191.23},{"n":22,"g":6,"en":"Yeah, for sure. I miss that place.","zh":"嗯，当然，我很想念那个地方。","ex":"Do you ever think about your old neighbourhood?","tag":"口语肯定","start":102.895,"cut":104.87,"end":107.885},{"n":29,"g":6,"en":"Generally speaking, I prefer quieter places.","zh":"总的来说，我更喜欢安静的地方。","ex":"What kind of place do you choose when you need a break?","tag":"概括倾向","start":136.93,"cut":139.815,"end":142.825},{"n":21,"g":7,"en":"There's a bench where I like to sit.","zh":"有张长椅，我喜欢坐在那儿。","ex":"There's a café where I get most of my reading done.","tag":"where 指地点","start":97.28,"cut":99.11,"end":101.745},{"n":34,"g":7,"en":"I like the corner that gets the morning sun.","zh":"我喜欢早上能晒到太阳的那个角落。","ex":"I always choose the table that overlooks the canal.","tag":"that 作主语","start":164.175,"cut":166.67,"end":169.49},{"n":31,"g":7,"en":"It's free to enter, which makes a difference.","zh":"那里免费开放，这一点很重要。","ex":"It stays open until ten, which suits people who work late.","tag":"which 指前文","start":148.185,"cut":150.795,"end":153.61},{"n":6,"g":7,"en":"The courtyard is kept tidy by volunteers.","zh":"志愿者一直把院子收拾得很整洁。","ex":"The park gates are locked at dusk.","tag":"一般现在时被动","start":24.29,"cut":26.79,"end":29.7},{"n":69,"g":7,"en":"The factory was turned into a library.","zh":"那座工厂被改成了图书馆。","ex":"The old station was converted into a concert hall.","tag":"一般过去时被动","start":345.495,"cut":347.505,"end":350.13},{"n":35,"g":7,"en":"The area is packed with tourists in summer.","zh":"夏天这一带挤满了游客。","ex":"The bus is packed with students at four.","tag":"描述拥挤状态","start":170.64,"cut":173.08,"end":175.45},{"n":50,"g":7,"en":"Although it's small, it never feels cramped.","zh":"虽然地方小，但从来不显得拥挤。","ex":"Although it's next to a busy road, you can still hear the birds.","tag":"让步从句","start":250.585,"cut":253.335,"end":256.81},{"n":16,"g":8,"en":"I've been going there since I was a kid.","zh":"我从小就常去那儿。","ex":"I've been coming here since we moved to this street.","tag":"现在完成进行时","start":74.03,"cut":76.76,"end":78.905},{"n":28,"g":8,"en":"I first came across it by chance.","zh":"我最初是偶然发现那里的。","ex":"I first noticed the shop when I got off at the wrong stop.","tag":"一般过去时","start":130.76,"cut":133.315,"end":135.78},{"n":51,"g":8,"en":"It's more convenient than driving.","zh":"这样比开车更方便。","ex":"Taking the train is more convenient than looking for parking.","tag":"比较级","start":257.96,"cut":259.835,"end":261.89},{"n":43,"g":8,"en":"It's the most peaceful place I know.","zh":"这是我知道的最清静的地方。","ex":"It's the quietest room in the building.","tag":"最高级","start":212.825,"cut":215.645,"end":218.665},{"n":25,"g":8,"en":"If I finish early, I'll drop by.","zh":"如果我早点忙完，就顺路过去。","ex":"If it stays dry, I'll walk home along the river.","tag":"第一条件句","start":117.135,"cut":119.26,"end":121.8},{"n":66,"g":8,"en":"If I had more time, I'd go every day.","zh":"如果时间更充裕，我会每天都去。","ex":"If I lived closer, I'd borrow books more often.","tag":"第二条件句","start":330.965,"cut":333.545,"end":336.7},{"n":64,"g":8,"en":"If I hadn't moved here, I'd still be commuting for hours.","zh":"要是当初没搬来，我现在通勤还得花好几个小时。","ex":"If they hadn't saved the hall, we'd have nowhere to rehearse now.","tag":"混合条件句","start":316.41,"cut":319.515,"end":324.16},{"n":76,"g":9,"en":"a wide range of products","zh":"种类丰富的商品","ex":"Even the little chemist on our street carries a wide range of products.","tag":"品类丰富","region":"","start":0.3,"cut":1.905,"end":3.935},{"n":77,"g":9,"en":"fully stocked","zh":"备货充足","ex":"The shelves are usually fully stocked first thing in the morning.","tag":"库存充足","region":"","start":5.085,"cut":5.945,"end":7.655},{"n":78,"g":9,"en":"packed with fresh produce","zh":"摆满了新鲜果蔬","ex":"By eight, the market stalls are packed with fresh produce.","tag":"摆满实物","region":"","start":8.805,"cut":10.475,"end":12.76},{"n":79,"g":9,"en":"daily essentials","zh":"生活必需品","ex":"I buy most of my daily essentials at the shop downstairs.","tag":"日常用品","region":"","start":13.91,"cut":15.12,"end":16.945},{"n":80,"g":9,"en":"fresh produce","zh":"新鲜果蔬","ex":"We go to the farmers' market for fresh produce on Saturdays.","tag":"生鲜区","region":"","start":18.095,"cut":19.505,"end":21.18},{"n":81,"g":9,"en":"a one-stop shop for groceries","zh":"买菜和日用品能一站购齐的店","ex":"The new supermarket is a one-stop shop for groceries.","tag":"一站购齐","region":"","start":22.33,"cut":24.315,"end":27.885},{"n":82,"g":9,"en":"You can find almost everything you need in one place.","zh":"在一个地方就能买到几乎所有需要的东西。","ex":"Why is the shopping centre so popular? You can find almost everything you need in one place.","tag":"说明便利性","region":"","start":29.035,"cut":31.665,"end":35.05},{"n":83,"g":9,"en":"pop to the shops","zh":"很快去趟商店","ex":"I'll just pop to the shops before they close.","tag":"英式常用","region":"UK","start":36.2,"cut":37.235,"end":39.005},{"n":84,"g":9,"en":"make a grocery run","zh":"去趟超市买东西","ex":"It's my turn to make a grocery run, so send me your list.","tag":"美式常用","region":"US","start":40.155,"cut":41.095,"end":43.035},{"n":85,"g":9,"en":"pick up a few bits and pieces","zh":"顺手买几样零碎的东西","ex":"I need to pick up a few bits and pieces for dinner.","tag":"英式常用","region":"UK","start":44.185,"cut":45.815,"end":48.225},{"n":86,"g":9,"en":"grab a few things","zh":"快速买几样东西","ex":"I'll grab a few things on my way over.","tag":"顺手买东西","region":"","start":49.375,"cut":50.625,"end":52.585},{"n":87,"g":9,"en":"all under one roof","zh":"全都集中在一处","ex":"There's a café, a library and a gym, all under one roof.","tag":"同一屋檐下","region":"","start":53.735,"cut":55.255,"end":57.13},{"n":88,"g":9,"en":"shop around for a better deal","zh":"货比三家,找个更划算的价格","ex":"If I were buying a laptop, I'd shop around for a better deal.","tag":"货比三家","region":"","start":58.28,"cut":60.27,"end":63.645},{"n":89,"g":9,"en":"queue at the till","zh":"在收银台排队","ex":"I go early so I don't have to queue at the till.","tag":"英式常用","region":"UK","start":64.795,"cut":66.2,"end":67.93},{"n":90,"g":9,"en":"wait in the checkout line","zh":"排队等着结账","ex":"I usually read the headlines while I wait in the checkout line.","tag":"美式常用","region":"US","start":69.08,"cut":70.48,"end":72.23}]};
+
+</script>
+<script type="application/octet-stream" id="sound-placeanswers"></script>
+<script type="application/octet-stream" id="sound-placewords"></script>
+<script type="application/octet-stream" id="sound-placeshop"></script>
+<script type="application/octet-stream" id="sound-placemore"></script>
+<script>
+"use strict";
+const Place = (() => {
+  const {words, chapters, categories, tracks} = placePack;
+  const byNumber = [...words].sort((a,b)=>a.n-b.n);
+  const name = c=>localise(c.zh,c.en);
+  const titleFor = w=>localise(...categories[w.g]);
+  const clock = sec=>two(Math.floor(sec/60))+":"+two(Math.floor(sec%60));
+  const wordKey = n=>"z:lex:"+n;
+  const chapterKey = i=>"z:place:"+(i+1);
+  let mode="answers", chapter=0, n=1, group="all", draft="", revealed=false, transcript=false;
+  let player, clip, timer;
+  const key = ()=>mode==="words" ? wordKey(n) : chapterKey(chapter);
+  function links(){
+    return sideLinks(action("place",icon("phones",17)+localise("Place · 15 段跟读","Place · 15 answers"),"answers")+
+      action("place",localise("90 项听写","90 dictations"),"words")+
+      action("place",localise("超市加练 · 英美表达","Grocery shopping · UK & US"),"shop"));
+  }
+  function chooseChapter(i){
+    chapter=i;
+    mode=i>=12?"shop":"answers";
+  }
+  function chooseWord(num,filter="all"){
+    mode="words";
+    group=filter;
+    n=num;
+    draft="";
+    revealed=false;
+  }
+  function open(params){
+    const number=Number(params.get("word"));
+    if(params.get("mode")==="words"||byNumber[number-1]){
+      chooseWord(byNumber[number-1]?.n||1,number>=76&&number<=90?"9":"all");
+      return;
+    }
+    const i=chapters.findIndex(c=>c.id===params.get("chapter"));
+    chooseChapter(i<0?(params.get("mode")==="shop"?12:0):i);
+  }
+  function link(params){
+    if(mode==="words"){
+      params.set("mode","words");
+      params.set("word",n);
+    }else params.set("chapter",chapters[chapter].id);
+  }
+  function visit(where){
+    const [kind,type,id]=where.split(":");
+    if(kind==="z"){
+      if(type==="lex")chooseWord(+id,+id>=76?"9":"all");
+      else chooseChapter(+id-1);
+    }else if(where==="words")chooseWord(1);
+    else chooseChapter(where==="shop"?12:0);
+    modes.oral="place";
+    navigate("oral");
+  }
+  function entry(e){
+    const [,kind,id]=e.key.split(":");
+    const what=kind==="lex" ? "#"+two(+id)+"  "+byNumber[id-1].en : name(chapters[id-1]);
+    return [what,e.value==="ok"?tr("已完成"):tr("还要练"),e.note].filter(Boolean).join("\n");
+  }
+  function button(id,label,cl="link"){
+    return `<button type="button" class="${cl}" data-pl="${id}">${label}</button>`;
+  }
+  function progress(){
+    const count=ks=>ks.filter(k=>last.get(k)?.value==="ok").length;
+    const done=chapters.map((c,i)=>chapterKey(i)), items=words.map(w=>wordKey(w.n));
+    return `${localise("跟读","Shadowed")} ${count(done)}/${done.length}　${localise("听写","Dictated")} ${count(items)}/${items.length}`;
+  }
+  function score(){
+    const val=last.get(key())?.value;
+    return `<div class="plMarks">${button("again",localise("还要练","Practise again"),"outline"+(val==="again"?" plAgain":""))}
+      ${button("ok",icon("check",17)+localise("已掌握","Got it"),"outline"+(val==="ok"?" plDone":""))}
+      <span class="plStatus" role="status">${val?localise("已记录","Recorded"):""}</span></div>`;
+  }
+  function remember(value){
+    const label="Place · "+(mode==="words"?"#"+two(n):"Part "+chapters[chapter].id);
+    const saved=addStudy(label,[{key:key(),value,note:mode==="words"?draft.trim():""}]);
+    $("#plScore").innerHTML=score();
+    $("#plProgress").textContent=progress();
+    if(!saved)$(".plStatus").textContent=localise("仅本次有效，无法保存","Could not save to this device");
+    if(mode!=="words")$("#plList").innerHTML=chapterList();
+    else $("#plReview").innerHTML=review();
+  }
+  function downloads(){
+    const mp3=(i,t)=>button("dl:"+i,icon("save",15)+t);
+    return `<details class="panel plFiles"><summary>${localise("下载音频、同步字幕和讲义","Download audio, lyrics and study sheets")}</summary>
+      ${sideLinks(resource(28,localise("完整语料 · 15 段 + 90 项 TXT","All 15 answers & 90 prompts · TXT"))+resource(27,localise("超市专题 TXT","Shopping notes · TXT")))}
+      ${sideLinks(mp3(2,localise("超市跟读 MP3","Shopping answers · MP3"))+resource(26,localise("超市字幕 LRC","Shopping captions · LRC"))+mp3(3,localise("购物 15 项 MP3","Shopping dictation · MP3")))}
+      ${sideLinks(mp3(0,localise("原版跟读 MP3","Original answers · MP3"))+resource(20,localise("原文 TXT","Script · TXT"))+resource(21,localise("字幕 LRC","Captions · LRC")))}
+      ${sideLinks(mp3(1,localise("原版 75 项 MP3","Original 75 · MP3"))+resource(22,localise("答案 TXT","Key · TXT"))+resource(23,localise("词表 TSV","Phrases · TSV"))+resource(24,localise("讲义 PDF","Workbook · PDF"))+resource(25,localise("原版 75 项离线包 ZIP","Offline set of 75 · ZIP")))}
+      <p class="plMeta">${localise("音频由 AI 合成。跟读和听写英文均使用英式男声，听写附普通话释义。","AI-generated speech. British male voice for English, with Mandarin glosses on dictation tracks.")}</p></details>`;
+  }
+  const pill = w=>button("word:"+w.n,`<small>#${two(w.n)}</small> ${safe(w.en)}`,"plPill");
+  function shopping(){
+    const rows=[
+      [83,84,localise("去趟商店","A quick trip")],
+      [85,86,localise("顺手买几样","A few items")],
+      [89,90,localise("排队结账","At the checkout")]
+    ];
+    const cell=n=>`<div>${pill(byNumber[n-1])}<small>${safe(localise(byNumber[n-1].zh,byNumber[n-1].ex))}</small></div>`;
+    return `<section class="panel plShopping">
+      <h2>${localise("逛超市时怎么说","Everyday grocery shopping")}</h2>
+      <p class="plMeta">${localise("英美标签只提示常见用法。点一个表达就能听写。","UK and US labels suggest typical usage. Select a phrase to practise it.")}</p>
+      ${rows.map(([a,b,scene])=>`<div class="plRow"><strong>${scene}</strong><div><b>UK</b>${cell(a)}</div><div><b>${b===86?"UK / US":"US"}</b>${cell(b)}</div></div>`).join("")}
+      <p><b>${localise("Part 1 换成美式说法","Try a US version of Part 1")}</b>　<span lang="en">I usually make a grocery run on Fridays. I go after dinner so I can grab a few things without having to wait in the checkout line.</span></p>
+      <div class="plRow"><strong>${localise("货架","On the shelf")}</strong>
+      <div>${cell(76)}${cell(77)}</div><div>${cell(78)}${cell(80)}</div></div>
+      <p>${localise("fully stocked 强调备货足，a wide range of products 强调品类多。packed with 后面接人或物都行。人多用 packed with shoppers，东西多用 packed with fresh produce。这里的 produce 是名词，重音在第一音节。","Use fully stocked for supply and a wide range of products for variety. A shop can be packed with shoppers, while its shelves are packed with fresh produce. Stress the first syllable of the noun produce.")}</p>
+      <div class="plRow"><strong>${localise("换题复用","Reuse")}</strong><div>${cell(79)}${cell(81)}${cell(82)}</div><div>${cell(87)}${cell(88)}</div></div>
+      <p><b>${localise("Part 2 也可以这样收尾","Another way to end Part 2")}</b>　${safe(chapters[12].lines.at(-1)[1])}</p>
+      <div class="resourceLinks">${button("word:76",localise("从第 76 项开始练","Practise from #76")+icon("next",16))}
+        <a href="https://dictionary.cambridge.org/dictionary/english/shop-around" target="_blank" rel="noopener noreferrer">Cambridge · shop around ↗</a>
+        <a href="https://www.espressoenglish.net/25-different-ways-to-use-the-word-run-in-english/" target="_blank" rel="noopener noreferrer">Espresso English · run ↗</a>
+      </div></section>`;
+  }
+  function chapterList(){
+    return chapters.map((c,i)=>{
+      if((i>=12)!==(mode==="shop"))return "";
+      const mark=last.get(chapterKey(i))?.value;
+      return `<button type="button" data-pl="chapter:${i}" aria-current="${i===chapter}">
+        <span>${c.id}</span><b>${safe(name(c))}</b><small>${mark==="ok"?"✓ ":mark==="again"?"↻ ":""}${clock(c.end-c.start+.5)}</small></button>`;
+    }).join("");
+  }
+  function answer(){
+    const c=chapters[chapter];
+    return `<div class="plKicker">PART ${c.id}　·　${safe(name(c))}</div>
+      <h2 lang="en">${safe(c.question)}</h2>
+      <div class="plTools">${button("start",icon("play",19)+localise("从这题跟读","Play from here"),"primary")}
+       ${button("text",icon("eye",17)+(transcript?localise("隐藏原文","Hide script"):localise("显示原文","Show script")),"outline")}
+       ${button("repeat",localise("重听本句","Replay sentence"))}</div>
+      <div id="plLines" ${transcript?"":"hidden"}>${c.lines.map(([t,text],i)=>
+        `<button lang="en" type="button" data-pl="line:${i}"><small>${clock(t)}</small><span>${safe(text)}</span></button>`).join("")}</div>
+      <p class="plMeta">${localise("复述时选一两组","Pick one or two for your retelling")}</p><p lang="en" class="plPhrases">${safe(c.phrases.join("  /  "))}</p>
+      <div id="plScore">${score()}</div>
+      <div class="plRefs"><strong>${localise("相关听写","Related dictation")}</strong>${c.refs.map(id=>pill(byNumber[id-1])).join("")}</div>`;
+  }
+  function shadow(){
+    return `<div class="plGrid"><div class="panel plMain">
+      <div class="plAudio"><audio id="plTrack" controls preload="metadata" aria-label="${localise("英文连续跟读","English shadowing")}"></audio>
+      <p class="plMeta">${localise("只读英文回答，连续播放，不留跟读空白。点原文中的句子可跳转。","Continuous answers only, with no practice gaps. Tap a sentence to jump to it.")}</p></div>
+      <div id="plAnswer">${answer()}</div></div>
+      <aside class="panel plMenu"><h3>${mode==="shop"?localise("超市加练","Grocery shopping"):localise("跟读目录","Answer list")}</h3><div id="plList">${chapterList()}</div></aside></div>
+      ${mode==="shop"?shopping():""}`;
+  }
+
+  const groupWords = filter=>filter==="all"?byNumber:words.filter(w=>w.g===Number(filter));
+  function review(){
+    const pending=byNumber.filter(w=>last.get(wordKey(w.n))?.value==="again");
+    return pending.length?`<p class="plMeta">${localise("待复练","Try again")}</p>`+
+      pending.map(w=>button("word:"+w.n,"#"+two(w.n),"plPill")).join(""):"";
+  }
+  function result(){
+    const w=byNumber[n-1], norm=t=>t.toLowerCase().replace(/[’‘]/g,"'").replace(/[‐‑–—-]/g," ").replace(/[.,!?]/g,"").trim().replace(/\s+/g," ");
+    const match=draft.trim()?norm(draft)===norm(w.en):null;
+    const label=match===null?"":match?localise("与原文一致","Matches the prompt"):localise("和原文对照一下","Compare your answer");
+    return `<div class="plKey"><small class="${match?"good":""}">${label}</small>
+      <h3 lang="en">${safe(w.en)}${w.region?` <small>${w.region}</small>`:""}</h3>
+      ${english?`<details><summary>Chinese meaning</summary><p lang="zh">${safe(w.zh)}</p></details>`:`<p>${safe(w.zh)} · ${safe(w.tag)}</p>`}
+      <p lang="en">${safe(w.ex)}</p></div><div id="plScore">${score()}</div>`;
+  }
+  function dictation(){
+    const w=byNumber[n-1], set=groupWords(group), i=set.indexOf(w);
+    const groups=[["all",localise("全部 90 项","All 90 prompts")],...categories.map((t,g)=>[g,localise(...t)])];
+    return `<div class="plGrid"><section class="panel plMain">
+      <div class="plKicker">#${two(w.n)}　·　${safe(titleFor(w))}</div>
+      <h2>${localise("听一遍，写下英文","Listen once and write it down")}</h2>
+      <div class="plTools">${button("pair",icon("play",18)+localise("英文 + 中文","English + Chinese"),"primary")}
+        ${button("single",localise("只听英文","English only"),"outline")}
+        ${button("stop",localise("停止","Stop"))}</div>
+      <label class="plField">${localise("听写作答（可选）","Your answer (optional)")}
+        <input id="plDraft" type="text" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" maxlength="260" placeholder="${localise("输入后按回车核对","Press Enter to check")}" value="${safe(draft)}"></label>
+      <div class="plTools">${button("check",icon("eye",17)+localise("核对答案","Check answer"),"outline")}
+        ${button("prev",localise("上一项","Previous"))} ${button("next",localise("下一项","Next")+icon("next",16))}</div>
+      <div id="plResult" aria-live="polite">${revealed?result():""}</div>
+      <div class="plWhole"><h3>${n>75?localise("购物 15 项连播","Shopping · 15 prompts"):localise("原版 75 项连播","Original set · 75 prompts")}</h3>
+      <audio id="plTrack" controls preload="metadata" aria-label="${localise("整套听写","Full dictation")}"></audio>
+      <p class="plMeta">${localise("按音频原顺序连播，英文一遍后接中文。上方可单独练习每一项。","The full track follows its original order, with English once and then Mandarin. Use the buttons above for one prompt.")}</p></div>
+      </section>
+      <aside class="panel plMenu"><h3>${localise("分类选题","Choose a prompt")}</h3>
+        ${choices("plGroup",groups,group,localise("类别","Category"))}
+        ${choices("plIndex",set.map(t=>[t.n,"#"+two(t.n)+" · "+titleFor(t)]),n,localise("题号","Number"))}
+        <p class="plMeta">${i+1} / ${set.length}</p>
+        ${button("word:76",localise("购物 15 项","Shopping set")+icon("next",16))}
+        ${button("shop",localise("超市 Part 1–3","Shopping Part 1–3")+icon("next",16))}
+        <div id="plReview">${review()}</div>
+      </aside></div>${w.g===9?shopping():""}`;
+  }
+  function page(){
+    const modes=[["answers",localise("原版跟读","Core answers")],["shop",localise("超市加练","Grocery shopping")],["words",localise("分类听写","Dictation")]];
+    return `<section id="placeLab"><div class="plHead"><div class="plModes">${modes.map(([k,v])=>
+      `<button type="button" data-pl="${k}" aria-pressed="${mode===k}">${v}</button>`).join("")}</div>
+      <span id="plProgress">${progress()}</span></div><p id="plError" role="alert" hidden></p>
+      ${mode==="words"?dictation():shadow()}${downloads()}</section>`;
+  }
+  function stopClip(){
+    clearInterval(timer);
+    if(clip)clip.pause();
+  }
+  function dispose(){
+    stopClip();
+    if(player){
+      player.ontimeupdate=player.onplay=player.onerror=null;
+      player.pause();
+    }
+    player=clip=null;
+  }
+  function handleError(e){
+    const msg=$("#plError");
+    if(msg && e?.name!=="AbortError"){
+      msg.hidden=false;
+      msg.textContent=localise("音频暂时无法播放，请重试或下载 MP3。","Playback failed. Try again or download the MP3.");
+    }
+  }
+  function playSegment(pair){
+    stopClip();
+    player.pause();
+    $("#plError").hidden=true;
+    const w=byNumber[n-1], end=pair?w.end:w.cut;
+    if(!clip)clip=new Audio(getSound(tracks[n>75?3:1]));
+    clip.currentTime=Math.max(0,w.start-.08);
+    clip.play().catch(handleError);
+    timer=setInterval(()=>{
+      if(!clip || clip.error || clip.ended || (!clip.seeking && clip.currentTime>=end+.07))stopClip();
+    },30);
+  }
+  function currentLine(){
+    const lines=chapters[chapter].lines;
+    let i=lines.length-1;
+    while(i>0 && lines[i][0]>player.currentTime)i--;
+    return i;
+  }
+  function follow(){
+    const start=mode==="shop"?12:0, end=mode==="shop"?15:12;
+    let i=start;
+    while(i+1<end && chapters[i+1].start<=player.currentTime)i++;
+    if(i!==chapter){
+      chooseChapter(i);
+      $("#plList").innerHTML=chapterList();
+      $("#plAnswer").innerHTML=answer();
+    }
+    const lines=$("#plLines"), line=lines.children[currentLine()];
+    if(line && !line.hasAttribute("aria-current")){
+      lines.querySelector("[aria-current]")?.removeAttribute("aria-current");
+      line.setAttribute("aria-current","true");
+      if(transcript && (line.offsetTop<lines.scrollTop || line.offsetTop+line.offsetHeight>lines.scrollTop+lines.clientHeight))
+        lines.scrollTop=Math.max(0,line.offsetTop-lines.clientHeight/3);
+    }
+  }
+  function playAt(t){
+    $("#plError").hidden=true;
+    player.currentTime=t;
+    player.play().catch(handleError);
+    follow();
+  }
+  function reveal(){
+    revealed=true;
+    $("#plResult").innerHTML=result();
+  }
+  function redraw(top=false){
+    render();
+    if(top)$("#placeLab").scrollIntoView({block:"start"});
+  }
+  function click(e){
+    const b=e.target.closest("[data-pl]");
+    if(!b)return;
+    const [what,arg]=b.dataset.pl.split(":");
+    switch(what){
+      case "dl":return openLocal(getSound(tracks[arg]),tracks[arg].mp3);
+      case "answers":chooseChapter(0);return redraw();
+      case "shop":chooseChapter(12);return redraw(true);
+      case "words":chooseWord(mode==="shop"?76:n,mode==="shop"?"9":"all");return redraw();
+      case "word":chooseWord(+arg,+arg>=76?"9":"all");return redraw(true);
+      case "start":return playAt(chapters[chapter].start);
+      case "chapter":
+        playAt(chapters[arg].start);
+        if(matchMedia("(max-width: 850px)").matches)$(".plAudio").scrollIntoView({block:"start"});
+        return;
+      case "line":return playAt(chapters[chapter].lines[arg][0]);
+      case "repeat":return playAt(chapters[chapter].lines[currentLine()][0]);
+      case "text":
+        transcript=!transcript;
+        $("#plAnswer").innerHTML=answer();
+        follow();
+        return;
+      case "single":case "pair":return playSegment(what==="pair");
+      case "stop":stopClip();player.pause();return;
+      case "check":return reveal();
+      case "again":case "ok":return remember(what);
+      case "prev":case "next":{
+        const set=groupWords(group), idx=set.findIndex(w=>w.n===n);
+        chooseWord(set[(idx+set.length+(what==="next"?1:-1))%set.length].n,group);
+        return redraw();
+      }
+    }
+  }
+  function mount(){
+    const lab=$("#placeLab");
+    player=$("#plTrack");
+    lab.onclick=click;
+    player.onerror=handleError;
+    if(mode==="words"){
+      player.src=getSound(tracks[n>75?3:1]);
+      player.onplay=stopClip;
+      $("#plGroup").onchange=e=>{
+        const filter=e.target.value;
+        chooseWord(groupWords(filter)[0].n,filter);
+        redraw();
+      };
+      $("#plIndex").onchange=e=>{chooseWord(+e.target.value,group);redraw();};
+      $("#plDraft").oninput=e=>{
+        draft=e.target.value;
+        if(revealed){revealed=false;$("#plResult").innerHTML="";}
+      };
+      $("#plDraft").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)reveal();};
+    }else{
+      player.src=getSound(tracks[mode==="shop"?2:0]);
+      player.currentTime=chapters[chapter].start;
+      player.ontimeupdate=follow;
+      follow();
+    }
+  }
+  return {page,mount,open,link,dispose,entry,visit,links};
+})();
+
+</script>
+<script>
 "use strict";
 const focusIDs=["S03-G08","S12-G11","S01-G06","S11-G11","S14-G01","S04-G06","S04-G04","S15-G20"];
 const mainFixes = speaking.feedback.filter(isFix);
@@ -9670,8 +10097,11 @@ const groupChoices = speaking.order.map(k=>[k,speaking.cats[k].en+" · "+speakin
 const topicPhrases=t=>t.extra.map(x=>x.replace(/[\u3400-\u9fff].*$/,"").trim()).filter(Boolean).join(" · ");
 function oralPage(){
   const mode=modes.oral, d=nextDay(), done=speaking.plan.filter(t=>passed(last.get("p:"+t[0]))).length;
-  let html=intro(tr("口语训练"),tr("370 条主要问题 · Part 1 共 145 问 · Part 2 共 58 张题卡"),lessonButton()+action("transcripts",tr("文字稿对照"),"","outline"))+
-    setMode([["fix",tr("课堂纠错")],["questions","Part 1 / 2"],["bank",tr("分类语料")],["plan",tr("30 天计划")]],mode);
+  let html=(mode==="place" ? intro(localise("Place · 地点口语","Place practice"),
+      localise("15 段连续跟读 · 90 项分类听写","15 sample answers · 90 dictation prompts"),lessonButton()) :
+    intro(tr("口语训练"),tr("370 条主要问题 · Part 1 共 145 问 · Part 2 共 58 张题卡"),lessonButton()+action("transcripts",tr("文字稿对照"),"","outline")))+
+    setMode([["fix",tr("课堂纠错")],["place",localise("Place 跟读与听写","Place audio")],["questions","Part 1 / 2"],["bank",tr("分类语料")],["plan",tr("30 天计划")]],mode);
+  if(mode==="place")return html+Place.page();
   if(mode==="plan"){
     html+=box(tr("每天 45 分钟 · 已完成 ")+done+" / 30",
       `<p>${tr("旧题复述 10 分钟，选两个表达 10 分钟，写关键词 5 分钟，三遍开口 15 分钟，改一句 5 分钟。第一遍直接答，第二遍修正老错误，第三遍只看关键词。隔天换题再说一次。")}</p>
@@ -9701,7 +10131,7 @@ function vocabulary(k){
   const examples=r=>`<details class="usage"><summary>${safe(r.en)}　<small>${safe(english?(r.simple||""):r.cn)}</small></summary>
     <p>${safe(english?(r.form||""):r.form||r.note)}</p>${r.links.map(([id,text])=>`<p>${topicButton(id)}　${safe(text)}</p>`).join("")}
     ${!english&&r.tip?`<p class="fine">${safe(r.tip)}</p>`:""}</details>`;
-  return box(english?c.en:c.en+" · "+c.cn,`<p>${safe(tr(c.lead))}　${safe(tr(c.line))}</p><p class="fine">${tr("先选一个小话题，积累 10 个主题词或搭配、4 个短语动词、5 个副词或搭配、3 个固定表达。用同一件事练 7 种语法，覆盖被动和第一、第二、混合条件句。每次作答自然用上其中一两项。")}</p><details><summary>${tr("本类常用表达与例句")}</summary>${bankContent(c.key)}</details>`+sideLinks(c.groups.map(g=>action("bank",tr(speaking.bank[g].t),g)).join(""))+
+  return (k==="L"?Place.links():"")+box(english?c.en:c.en+" · "+c.cn,`<p>${safe(tr(c.lead))}　${safe(tr(c.line))}</p><p class="fine">${tr("先选一个小话题，积累 10 个主题词或搭配、4 个短语动词、5 个副词或搭配、3 个固定表达。用同一件事练 7 种语法，覆盖被动和第一、第二、混合条件句。每次作答自然用上其中一两项。")}</p><details><summary>${tr("本类常用表达与例句")}</summary>${bankContent(c.key)}</details>`+sideLinks(c.groups.map(g=>action("bank",tr(speaking.bank[g].t),g)).join(""))+
     `<h3>${tr("地道表达")}</h3>${idioms.rows.map(examples).join("")}<h3>${tr("跨题复用")}</h3>${speaking.usages.filter(r=>r.c===k).map(examples).join("")}`,
     choices("category",groupChoices,k,tr("选择语料分类")))+
     box(tr("语法换说"),speaking.grammarhelp.map(([n,when,ex,how])=>`<details><summary>${tr(n)} · ${tr(when)}</summary><p>${safe(ex)}</p><p>${safe(tr(how))}</p></details>`).join("")+
@@ -11001,6 +11431,7 @@ function refresh() {
   );
 }
 function render(reset = false) {
+  Place.dispose();
   Shadow.dispose();
   refresh();
   $("#tip").hidden = true;
@@ -11024,13 +11455,14 @@ function render(reset = false) {
     "</div>";
   updateStudy();
   if (tab==="shadow") {
-    $("#main").innerHTML=intro(localise("点听与影子跟读","Listening and shadowing"),localise("第一遍只听原音，第二遍跟读，最后核对漏词。","Listen first. Shadow on the second pass, then check the gaps."))+digitLinks()+'<div id="shadow"></div>';
+    $("#main").innerHTML=intro(localise("点听与影子跟读","Listening and shadowing"),localise("第一遍只听原音，第二遍跟读，最后核对漏词。","Listen first. Shadow on the second pass, then check the gaps."))+digitLinks()+Place.links()+'<div id="shadow"></div>';
     ShadowReview.mount($("#shadow"));
     if(reset)window.scrollTo({top:0,behavior:"instant"});
     return;
   }
   if (["start", "words", "oral", "writing", "reading"].includes(tab)) {
     $("#main").innerHTML = tab === "start" ? overview() : tab === "words" ? wordPage() : tab === "writing" ? writingPage() : tab === "reading" ? readingPage() : oralPage();
+    if ($("#placeLab")) Place.mount();
     updatePlayButtons();
     if (reset) window.scrollTo({top:0, behavior:"instant"});
     return;

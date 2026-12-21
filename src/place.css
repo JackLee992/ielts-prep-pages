@@ -1,0 +1,77 @@
+#placeLab { scroll-margin-top:12px; padding-bottom:24px }
+#placeLab .panel {min-width:0;padding:clamp(16px,2.3vw,30px)}
+.plHead,.plModes,.plMarks,.plTools,.plRefs{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.plHead{justify-content:space-between;margin:4px 0 14px}
+.plModes{gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:#f7faff}
+.plModes button{padding:9px 17px;font-size:15px}
+.plModes [aria-pressed=true]{background:var(--blue);color:white}
+.plGrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(270px,1fr);gap:var(--gap);align-items:start}
+.plAudio{margin:0 0 20px;border-bottom:1px solid #dce4f5;padding-bottom:14px}
+#placeLab audio{display:block;width:100%;height:48px;border-radius:12px}
+.plMeta,#plProgress,.plStatus,.plField,#placeLab small{font-size:14px;color:var(--muted)}
+.plMeta,.plShopping p{margin:10px 0 0;line-height:1.65}
+.plKicker{font-size:14px;font-weight:650;color:var(--blue);margin-bottom:7px}
+#placeLab h2{font-size:clamp(19px,2.1vw,26px);line-height:1.4;display:block}
+.plTools,.plMarks{margin:16px 0;gap:9px 13px}
+#placeLab .primary,#placeLab .outline,#placeLab .select select{font-size:15px;height:43px;padding-inline:15px}
+#placeLab .select select{padding-right:36px}
+#placeLab .link{font-size:15px;min-height:36px;white-space:normal;text-align:left}
+.plPhrases{font-size:17px;line-height:1.65}
+.plRefs{border-top:1px solid #dce4f5;padding-top:16px;gap:7px}
+.plRefs strong{font-size:14px;margin-right:4px}
+.plPill{white-space:normal;text-align:left;justify-content:flex-start;background:#edf3ff;color:#183881;font-size:15px;padding:7px 10px;min-height:36px;font-weight:530}
+.plPill:hover,#plList button:hover,#plLines button:hover{background:#e3ebff}
+#placeLab .plPill small{flex-shrink:0;white-space:nowrap;color:#3d5797;font-size:13px}
+.plMenu h3{margin-bottom:11px}
+#plList button,#plLines button{display:grid;text-align:left;width:100%;align-items:baseline;white-space:normal;line-height:1.5;font-size:15px}
+#plList button{padding:10px 8px;grid-template-columns:26px 1fr auto}
+#plList b{font-weight:560}
+#plList span,#plList small{color:var(--muted);font-size:13px}
+#plList [aria-current=true],#plLines [aria-current=true]{background:#ebf0ff;color:#203bbd}
+#plLines{position:relative;max-height:340px;overflow-y:auto;border:1px solid var(--line);border-radius:11px;margin:16px 0;padding:5px}
+#plLines button{padding:9px;grid-template-columns:46px 1fr;font-size:17px;font-weight:430;line-height:1.55}
+.plMenu .select,.plMenu>.link{display:flex;width:100%;margin-top:10px;justify-content:space-between}
+.plMenu .select{margin:0 0 10px}
+.plField{display:block;margin-top:22px}
+#plDraft{width:100%;padding:11px 14px;border-radius:10px;border:1px solid #b4c4e3;font-size:17px;background:#fcfdff;display:block;margin-top:6px}
+.plKey{background:#f1f5ff;border-radius:11px;padding:14px 18px;line-height:1.6}
+.plKey p{margin-top:7px}
+.plKey h3{margin-top:4px;color:#19359a}
+.plKey details{margin-top:6px;font-size:14px}
+#placeLab summary{cursor:pointer;font-weight:600;color:#1d335f}
+.plWhole{border-top:1px solid var(--line);padding-top:16px;margin-top:17px}
+.plWhole h3{font-size:16px;margin-bottom:8px}
+#placeLab .plDone{color:var(--green);background:#e8faee;border-color:#90d5a7}
+#placeLab .plAgain{color:#97380d;background:#fff4e7;border-color:#f3bc83}
+#plReview .plPill{margin:5px 4px 0 0}
+.plShopping,.plFiles{margin-top:var(--gap)}
+.plShopping p{font-size:15px}
+.plRow{display:grid;grid-template-columns:14% 1fr 1fr;gap:18px;border-top:1px solid #dde5f5;padding:15px 0 0;margin-top:15px}
+.plRow b{color:#4a5d81;font-size:13px;display:block}
+.plRow .plPill{margin:5px 0}
+.plRow small{display:block;margin-bottom:4px}
+.plShopping a{font-size:14px;color:#2444be;text-underline-offset:3px}
+#plError{color:var(--bad);padding:8px}
+@media(max-width:850px){
+ .plGrid{grid-template-columns:1fr}
+ #plList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+ .plRow{grid-template-columns:1fr 1fr;gap:8px}
+ .plRow strong{grid-column:1 / -1}
+ .plMenu .select{display:inline-flex;width:48%;margin-right:1%}
+}
+@media(max-width:570px){
+ .plModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+ .plModes button{padding:8px 3px;font-size:14px;white-space:normal;height:100%}
+ .plHead{gap:6px;margin-bottom:9px}
+ #plProgress{font-size:13px}
+ #plList{display:block}
+ .plMenu .select{width:100%;margin-right:0}
+ #placeLab .primary,#placeLab .outline{font-size:14px;padding-inline:11px}
+ #placeLab .link{font-size:14px}
+ #plLines button{font-size:16px;grid-template-columns:39px 1fr;padding:8px 5px}
+ #plLines small{font-size:12px}
+ .plTools,.plMarks{gap:8px}
+ .plRow .plPill{padding:6px;gap:4px;display:block;font-size:14px}
+ .plRow .plPill small{display:inline;margin-right:4px}
+ .plShopping .resourceLinks{display:grid;justify-items:start}
+}

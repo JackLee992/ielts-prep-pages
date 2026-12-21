@@ -27,8 +27,11 @@ const groupChoices = speaking.order.map(k=>[k,speaking.cats[k].en+" · "+speakin
 const topicPhrases=t=>t.extra.map(x=>x.replace(/[\u3400-\u9fff].*$/,"").trim()).filter(Boolean).join(" · ");
 function oralPage(){
   const mode=modes.oral, d=nextDay(), done=speaking.plan.filter(t=>passed(last.get("p:"+t[0]))).length;
-  let html=intro(tr("口语训练"),tr("370 条主要问题 · Part 1 共 145 问 · Part 2 共 58 张题卡"),lessonButton()+action("transcripts",tr("文字稿对照"),"","outline"))+
-    setMode([["fix",tr("课堂纠错")],["questions","Part 1 / 2"],["bank",tr("分类语料")],["plan",tr("30 天计划")]],mode);
+  let html=(mode==="place" ? intro(localise("Place · 地点口语","Place practice"),
+      localise("15 段连续跟读 · 90 项分类听写","15 sample answers · 90 dictation prompts"),lessonButton()) :
+    intro(tr("口语训练"),tr("370 条主要问题 · Part 1 共 145 问 · Part 2 共 58 张题卡"),lessonButton()+action("transcripts",tr("文字稿对照"),"","outline")))+
+    setMode([["fix",tr("课堂纠错")],["place",localise("Place 跟读与听写","Place audio")],["questions","Part 1 / 2"],["bank",tr("分类语料")],["plan",tr("30 天计划")]],mode);
+  if(mode==="place")return html+Place.page();
   if(mode==="plan"){
     html+=box(tr("每天 45 分钟 · 已完成 ")+done+" / 30",
       `<p>${tr("旧题复述 10 分钟，选两个表达 10 分钟，写关键词 5 分钟，三遍开口 15 分钟，改一句 5 分钟。第一遍直接答，第二遍修正老错误，第三遍只看关键词。隔天换题再说一次。")}</p>
@@ -58,7 +61,7 @@ function vocabulary(k){
   const examples=r=>`<details class="usage"><summary>${safe(r.en)}　<small>${safe(english?(r.simple||""):r.cn)}</small></summary>
     <p>${safe(english?(r.form||""):r.form||r.note)}</p>${r.links.map(([id,text])=>`<p>${topicButton(id)}　${safe(text)}</p>`).join("")}
     ${!english&&r.tip?`<p class="fine">${safe(r.tip)}</p>`:""}</details>`;
-  return box(english?c.en:c.en+" · "+c.cn,`<p>${safe(tr(c.lead))}　${safe(tr(c.line))}</p><p class="fine">${tr("先选一个小话题，积累 10 个主题词或搭配、4 个短语动词、5 个副词或搭配、3 个固定表达。用同一件事练 7 种语法，覆盖被动和第一、第二、混合条件句。每次作答自然用上其中一两项。")}</p><details><summary>${tr("本类常用表达与例句")}</summary>${bankContent(c.key)}</details>`+sideLinks(c.groups.map(g=>action("bank",tr(speaking.bank[g].t),g)).join(""))+
+  return (k==="L"?Place.links():"")+box(english?c.en:c.en+" · "+c.cn,`<p>${safe(tr(c.lead))}　${safe(tr(c.line))}</p><p class="fine">${tr("先选一个小话题，积累 10 个主题词或搭配、4 个短语动词、5 个副词或搭配、3 个固定表达。用同一件事练 7 种语法，覆盖被动和第一、第二、混合条件句。每次作答自然用上其中一两项。")}</p><details><summary>${tr("本类常用表达与例句")}</summary>${bankContent(c.key)}</details>`+sideLinks(c.groups.map(g=>action("bank",tr(speaking.bank[g].t),g)).join(""))+
     `<h3>${tr("地道表达")}</h3>${idioms.rows.map(examples).join("")}<h3>${tr("跨题复用")}</h3>${speaking.usages.filter(r=>r.c===k).map(examples).join("")}`,
     choices("category",groupChoices,k,tr("选择语料分类")))+
     box(tr("语法换说"),speaking.grammarhelp.map(([n,when,ex,how])=>`<details><summary>${tr(n)} · ${tr(when)}</summary><p>${safe(ex)}</p><p>${safe(tr(how))}</p></details>`).join("")+

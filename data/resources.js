@@ -18,5 +18,14 @@ const resourceFiles = {
   "16": "12月17日听写-827项更新总表.txt",
   "17": "12月17日听写-11项顽固错词-答案.txt",
   "18": "Speaking - English class notes.txt",
-  "19": "写作听写-321项-答案与原错法.txt"
+  "19": "写作听写-321项-答案与原错法.txt",
+  "20": "place-shadowing.txt",
+  "21": "place-shadowing.lrc",
+  "22": "place-75-answers.txt",
+  "23": "place-75.tsv",
+  "24": "place-75.pdf",
+  "25": "place-75-offline.zip",
+  "26": "place-groceries.lrc",
+  "27": "place-groceries.txt",
+  "28": "place-complete.txt"
 };
