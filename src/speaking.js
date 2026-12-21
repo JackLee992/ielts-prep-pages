@@ -32,11 +32,16 @@ function atlasLink(place=false,cl="outline"){
   const suffix=place?"&amp;cat=L&amp;all=1":"";
   return '<a class="'+cl+'" href="resources/speaking-atlas.html?lang='+localise("zh","en")+suffix+'" style="text-decoration:none">'+text+' ↗</a>';
 }
+function categoryChartLink(cl="outline"){
+  if(document.getElementById("file-29"))return "";
+  return '<a class="'+cl+'" href="resources/speaking-atlas.html?lang='+localise("zh","en")+
+    '&amp;view=shares" style="text-decoration:none">'+localise("题量占比","Category shares")+'</a>';
+}
 function oralPage(){
   const mode=modes.oral, d=nextDay(), done=speaking.plan.filter(t=>passed(last.get("p:"+t[0]))).length;
   let html=(mode==="place" ? intro(localise("Place · 地点口语","Place practice"),
-      localise("15 段连续跟读 · 90 项分类听写","15 sample answers · 90 dictation prompts"),atlasLink(true)+lessonButton()) :
-    intro(tr("口语训练"),localise("682 道分类题 · 15 组串题 · 370 条课堂纠错","682 prompts · 15 story sets · 370 class corrections"),atlasLink()+lessonButton()+action("transcripts",tr("文字稿对照"),"","outline")))+
+      localise("15 段连续跟读 · 90 项分类听写","15 sample answers · 90 dictation prompts"),atlasLink(true)+categoryChartLink()+lessonButton()) :
+    intro(tr("口语训练"),localise("682 道分类题 · 15 组串题 · 370 条课堂纠错","682 prompts · 15 story sets · 370 class corrections"),atlasLink()+categoryChartLink()+lessonButton()+action("transcripts",tr("文字稿对照"),"","outline")))+
     setMode([["fix",tr("课堂纠错")],["place",localise("Place 跟读与听写","Place audio")],["questions","Part 1 / 2"],["bank",tr("分类语料")],["plan",tr("30 天计划")]],mode);
   if(mode==="place")return html+Place.page();
   if(mode==="plan"){
