@@ -2,8 +2,8 @@
 // A shuffled name always points back to its original question. The three-letter drills
 // use separate keys, so they never change the name or vocabulary scores.
 const Towns=(()=>{
-  const [full,retry,letters,contrast,focusPack]=townData.tracks;
-  const packs=[focusPack,retry,full,contrast,letters], l=localise;
+  const [full,retry,letters,contrast,focusPack,blind]=townData.tracks;
+  const packs=[focusPack,blind,retry,full,contrast,letters], l=localise;
   const packFor=kind=>({k:full,y:letters,a:contrast})[kind];
   const history=["first","second"].map((round,i)=>({
     id:"towns-20261221-"+(i+1), date:townData.date, label:i?"地名拼写 · 第二遍":"地名拼写 · 第一遍",
@@ -13,7 +13,11 @@ const Towns=(()=>{
     entries:townData.mixedFirst.map((value,i)=>({key:"a:"+(i+1),value,note:""}))};
   const retryFirst={id:"townretry-20261221-1",date:townData.date,label:"地名乱序复练 · 第一遍",
     entries:retry.items.map((r,i)=>({key:"k:"+r.n,value:townData.retryFirst[i],note:""}))};
-  history.push(mixedFirst,retryFirst);
+  const rounds=townData.focusRounds.map((answers,i)=>({
+    id:"townfocus-20261221-"+(i+1), date:townData.date,label:"地名五题 · 第 "+(i+1)+" 轮",
+    entries:focusPack.items.map((r,j)=>({key:"k:"+r.n,value:answers[j],note:""}))
+  }));
+  history.push(mixedFirst,retryFirst,...rounds);
   const prompt=(kind,n)=>{
     const item=packFor(kind)?.items[+n-1];
     if(item)return {...item,spelling:true};
@@ -37,7 +41,7 @@ const Towns=(()=>{
   function recording(kind,n){
     if(kind==="k"&&tab==="towns"){
       const p=selected();
-      if(p===focusPack||p===retry){
+      if(p===focusPack||p===retry||p===blind){
         const i=p.items.findIndex(r=>r.n===+n);
         if(i>=0)return [p.id,i];
       }
@@ -61,6 +65,17 @@ const Towns=(()=>{
       <span>${l("本次改对 21 题，另 24 题沿用第二遍。","21 corrected. The other 24 names were not retested.")}</span></div>
       <details class="townMisses"><summary>${l("查看 5 个错词，按 26 题录音定位","Review five misses by time in the 26-name recording")}</summary><p class="fine">${l("同一批 26 题里，C 写成 Z 从 21 处降到 1 处，M 写成 N 从 5 处降到 3 处。另漏写 C 和 E 各一次。","Across the same 26 names, C written as Z fell from 21 to 1 and M written as N from 5 to 3. One C and one E were omitted.")}</p>${rows.join("")}</details>`;
   }
+  function focusScores(){
+    const scores=rounds.map(r=>r.entries.filter(passed).length);
+    const streak=scores.length-1-scores.findLastIndex(n=>n!==focusPack.items.length);
+    const total=scores.reduce((a,n)=>a+n,0),tries=focusPack.items.length*rounds.length;
+    const cells=rounds.map((r,i)=>action("session",
+      `<small>${l("第 "+(i+1)+" 轮","Round "+(i+1))}</small><b>${scores[i]}/${r.entries.length}</b>`,r.id,"focusRound")).join("");
+    return `<div class="focusScore"><b>${l("五题专项","Five-name review")} · ${total}/${tries} · ${pct(total/tries)}</b>
+      <span>${l("连续 "+streak+" 轮全对",streak+" perfect rounds in a row")}</span></div>
+      <div class="focusRounds">${cells}</div>
+      <p class="fine">${l("上方 50 题按每题最后一次作答合并。点轮次看原答，选「盲测 50 题」检验整卷表现。","The 50-name total combines the latest answer per name. Select a round to review it or take the shuffled test for a separate score.")}</p>`;
+  }
   function introCard(){
     const figures=history.slice(0,2).map((h,i)=>score(i?l("第二遍","Second pass"):l("第一遍","First pass"),h.entries.filter(passed).length));
     figures.push(score(l("逐题最近一次","Latest per name"),full.items.length-remaining().length));
@@ -70,7 +85,7 @@ const Towns=(()=>{
         <div>${play(45,"Teig<strong>n</strong><strong>m</strong>outh")}<p>${l("先是 N，再是 M，接着是 O U T H。第二遍有 "+counts.mn+" 题只把 M 写成 N。","N is followed by M, then O U T H. In "+counts.mn+" names, the only slip was writing N for M.")}</p></div>
       </div>`;
     return `<section class="panel townPanel">
-      <div class="townStats">${figures.join("")}</div>${retrySummary()}
+      <div class="townStats">${figures.join("")}</div>${retrySummary()}${focusScores()}
       ${[letters,contrast].includes(selected())?examples:""}
     </section>`;
   }
@@ -104,9 +119,36 @@ const Towns=(()=>{
       return action("hear",icon("play",16)+"#"+id+" · "+shortTime(t.start),pack.id+":"+(id-1));
     }).join("")}</div>`;
   }
+  function parseAnswers(text){
+    return text.trim().split(/[\s,，]+/).filter(v=>v&&!/^[.。]$/.test(v)).map(v=>/^[-—]+$/.test(v)?"":v);
+  }
+  let draft="";
+  const itemCount=text=>l("已填 ","Entered ")+parseAnswers(text).length+" / "+blind.items.length;
+  document.addEventListener("input",e=>{
+    if(e.target.id!=="blindNames")return;
+    draft=e.target.value;
+    $("#blindCount").textContent=itemCount(draft);
+  });
+  function blindForm(tabs){
+    const previous=db.study.filter(r=>r.label===blind.name&&r.entries.length===blind.items.length);
+    const record=previous.at(-1);
+    const score=record?record.entries.filter(passed).length:0;
+    const latest=record?action("session",l("最近盲测 ","Last test ")+score+"/50 · "+pct(score/50),record.id):
+      `<small>${l("尚未交卷","No test submitted")}</small>`;
+    return box(l("整卷盲测","Shuffled test"),tabs+playerPanel(blind,l(
+      "50 个地名已重新排序。每题读一次，听完再核对。",
+      "All 50 names in a new order. Each plays once. Check answers at the end."))+
+      `<div class="townAct"><label for="blindNames">${l("按播放顺序填写，空题用 - 占位。","Write in order. Use - for a missed name.")}</label>
+       <small id="blindCount">${itemCount(draft)}</small></div>
+       <textarea id="blindNames" rows="7" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="${l("每行一个地名，也可用空格分隔","One name per line or separate them with spaces")}">${safe(draft)}</textarea>
+       <p id="blindNotice" role="status"></p><div class="townAct">${action("townSubmitBlind",l("交卷并核对","Submit and check"),"","primary")}${latest}</div>`,
+       "","phones");
+  }
   function training(){
     const p=selected();
-    const labels=[l("复听 5 题","Focus 5"),l("乱序 26 题","Retry 26"),l("原卷 50 题","Full 50"),l("英美混合 24 组","Mixed 24"),l("英音 12 组","UK 12")];
+    const labels=[l("复听 5 题","Focus 5"),l("盲测 50 题","Test 50"),l("乱序 26 题","Retry 26"),l("原卷 50 题","Full 50"),l("英美混合 24 组","Mixed 24"),l("英音 12 组","UK 12")];
+    const tabs=setMode(packs.map((t,i)=>[t.id,labels[i]]),p.id);
+    if(p===blind)return blindForm(tabs);
     const desc=p===focusPack?l("重新乱序，原速播放 43 秒。每题先读地名，再逐字母拼读。","Five names in a new order. Listen to each name and its spelling at full speed (43 seconds)."):
       p===contrast?l("每组三个字母。1–8 组辨 see 和 zee，9–16 组加入 zed，17–24 组再加入 M 和 N。","Three letters each. Groups 1–8 contrast see and zee. Groups 9–16 add zed. Groups 17–24 also include M and N."):
       p===letters?l("每组写三个字母。前四组 C/Z，中间四组 M/N，最后四组混合。","Three letters per group. Groups 1–4 use C/Z, 5–8 use M/N and 9–12 mix all four."):
@@ -117,7 +159,7 @@ const Towns=(()=>{
     const recent=withReview(db.study).filter(s=>s.entries.some(e=>groupKeys.includes(e.key))).slice(-3).reverse();
     const log=recent.map(s=>action("session",`<small>${s.date}</small><span>${safe(displayLabel(s.label))}</span><b>${s.entries.filter(passed).length} / ${s.entries.length}</b>${icon("next",14)}`,s.id,"resultRow")).join("");
     return box(l("原速听写","Dictation at full speed"),
-      setMode(packs.map((t,i)=>[t.id,labels[i]]),p.id)+(p===contrast?compareSounds():"")+playerPanel(p,desc)+
+      tabs+(p===contrast?compareSounds():"")+playerPanel(p,desc)+
       `<div class="townAct">${offer(p.name,groupKeys,l("逐题听写","Practise one by one"),"primary",groupKeys.length,true)}
       ${action("townPaste",l("粘贴整套作答","Paste full attempt"),p.id,"outline")}
       ${done&&done<groupKeys.length?offer(p.name,due(groupKeys,last),l("只练剩余 ","Remaining ")+(groupKeys.length-done), "link", groupKeys.length,true):""}
@@ -151,7 +193,7 @@ const Towns=(()=>{
   }
   function page(){
     return intro(tr("地名拼写"),townData.date+l(" · 50 题，按整词计分，忽略大小写。"," · 50 names. Exact spelling, case insensitive."),lessonButton())+
-      digitLinks()+introCard()+training()+review();
+      digitLinks()+(selected()===blind?training():introCard()+training()+review());
   }
   function letterScore(entries){
     const hits=entries.reduce((n,e)=>{
@@ -167,14 +209,15 @@ const Towns=(()=>{
       `<p class="fine">${l("按选中音频的顺序输入，空格或换行分隔。空题填 -。每组字母连写。","Use the selected track order. Separate items by spaces or lines. Use - for a blank. Keep each triplet together.")}</p><textarea id="townAnswers" rows="9" autocorrect="off" spellcheck="false" aria-label="${tr("我的答案")}"></textarea><p role="status" id="townNotice"></p>`,
       action("townGrade",tr("批改并保存"),"","primary"),"wide");
   }
-  function grade(){
-    const p=packs.find(t=>t.id===$("#townPack").value);
-    const a=$("#townAnswers").value.trim().split(/[\s,，]+/).filter(v=>v&&!/^[.。]$/.test(v)).map(v=>/^[-—]+$/.test(v)?"":v);
+  function grade(isBlind=false){
+    const p=isBlind?blind:packs.find(t=>t.id===$("#townPack").value);
+    const a=parseAnswers($(isBlind?"#blindNames":"#townAnswers").value);
     if(a.length!==p.items.length||a.some(v=>v.length>80)||!a.some(Boolean)){
-      $("#townNotice").textContent=l("需要 "+p.items.length+" 项，收到 "+a.length+" 项。每项最多 80 个字符。","Expected "+p.items.length+" entries. Received "+a.length+". Limit each to 80 characters.");return;
+      $(isBlind?"#blindNotice":"#townNotice").textContent=l("需要 "+p.items.length+" 项，收到 "+a.length+" 项。每项最多 80 个字符。","Expected "+p.items.length+" entries. Received "+a.length+". Limit each to 80 characters.");return;
     }
     const id=uid(),entries=keys(p).map((key,i)=>({key,value:a[i],note:""}));
-    addStudy(p.name,entries,id);
+    const saved=addStudy(p.name,entries,id);
+    if(isBlind&&saved)draft="";
     modes.towns=p.id;render();showSession(id);
   }
   return {history,link,prompt,packFor,recording,instruction,letterScore,soundReport,page,paste,grade,keys,group,status};

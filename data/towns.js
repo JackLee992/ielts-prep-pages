@@ -979,6 +979,313 @@ const townData = {
           "stop": 41.59
         }
       ]
+    },
+    {
+      "id": "townblind",
+      "name": "地名乱序盲测",
+      "mp3": "towns-blind-50.mp3",
+      "items": [
+        {
+          "n": 47,
+          "a": "Scarborough",
+          "start": 0.35,
+          "stop": 8.231
+        },
+        {
+          "n": 28,
+          "a": "Morpeth",
+          "start": 10.331,
+          "stop": 15.772
+        },
+        {
+          "n": 45,
+          "a": "Teignmouth",
+          "start": 17.872,
+          "stop": 24.7
+        },
+        {
+          "n": 34,
+          "a": "Leominster",
+          "start": 26.8,
+          "stop": 33.612
+        },
+        {
+          "n": 24,
+          "a": "Fowey",
+          "start": 35.712,
+          "stop": 39.752
+        },
+        {
+          "n": 27,
+          "a": "Keighley",
+          "start": 41.852,
+          "stop": 47.602
+        },
+        {
+          "n": 35,
+          "a": "Glastonbury",
+          "start": 49.702,
+          "stop": 57.271
+        },
+        {
+          "n": 10,
+          "a": "Loughborough",
+          "start": 59.371,
+          "stop": 67.765
+        },
+        {
+          "n": 25,
+          "a": "Harrogate",
+          "start": 69.865,
+          "stop": 76.268
+        },
+        {
+          "n": 36,
+          "a": "Falmouth",
+          "start": 78.368,
+          "stop": 84.406
+        },
+        {
+          "n": 43,
+          "a": "Towcester",
+          "start": 86.506,
+          "stop": 92.753
+        },
+        {
+          "n": 7,
+          "a": "Chichester",
+          "start": 94.853,
+          "stop": 102.105
+        },
+        {
+          "n": 26,
+          "a": "Greenwich",
+          "start": 104.205,
+          "stop": 111.204
+        },
+        {
+          "n": 44,
+          "a": "Lichfield",
+          "start": 113.304,
+          "stop": 119.843
+        },
+        {
+          "n": 30,
+          "a": "Stirling",
+          "start": 121.943,
+          "stop": 127.721
+        },
+        {
+          "n": 15,
+          "a": "Dumfries",
+          "start": 129.821,
+          "stop": 135.763
+        },
+        {
+          "n": 31,
+          "a": "Warwick",
+          "start": 137.863,
+          "stop": 143.224
+        },
+        {
+          "n": 5,
+          "a": "Farnborough",
+          "start": 145.324,
+          "stop": 153.045
+        },
+        {
+          "n": 18,
+          "a": "Hitchin",
+          "start": 155.145,
+          "stop": 160.578
+        },
+        {
+          "n": 6,
+          "a": "Frome",
+          "start": 162.678,
+          "stop": 166.674
+        },
+        {
+          "n": 20,
+          "a": "Skipton",
+          "start": 168.774,
+          "stop": 174.107
+        },
+        {
+          "n": 8,
+          "a": "Alnwick",
+          "start": 176.207,
+          "stop": 181.26
+        },
+        {
+          "n": 50,
+          "a": "Happisburgh",
+          "start": 183.36,
+          "stop": 191.493
+        },
+        {
+          "n": 23,
+          "a": "Cirencester",
+          "start": 193.593,
+          "stop": 201.238
+        },
+        {
+          "n": 21,
+          "a": "Aldeburgh",
+          "start": 203.338,
+          "stop": 209.769
+        },
+        {
+          "n": 14,
+          "a": "Exmouth",
+          "start": 211.869,
+          "stop": 217.194
+        },
+        {
+          "n": 4,
+          "a": "Hexham",
+          "start": 219.294,
+          "stop": 223.987
+        },
+        {
+          "n": 1,
+          "a": "Whitby",
+          "start": 226.087,
+          "stop": 231.056
+        },
+        {
+          "n": 33,
+          "a": "Ipswich",
+          "start": 233.156,
+          "stop": 238.957
+        },
+        {
+          "n": 17,
+          "a": "Penzance",
+          "start": 241.057,
+          "stop": 246.659
+        },
+        {
+          "n": 9,
+          "a": "Beverley",
+          "start": 248.759,
+          "stop": 254.513
+        },
+        {
+          "n": 49,
+          "a": "Leicester",
+          "start": 256.613,
+          "stop": 262.752
+        },
+        {
+          "n": 3,
+          "a": "Shrewsbury",
+          "start": 264.852,
+          "stop": 272.396
+        },
+        {
+          "n": 41,
+          "a": "Gloucester",
+          "start": 274.496,
+          "stop": 281.608
+        },
+        {
+          "n": 38,
+          "a": "Aylesbury",
+          "start": 283.708,
+          "stop": 290.307
+        },
+        {
+          "n": 16,
+          "a": "Wymondham",
+          "start": 292.407,
+          "stop": 298.782
+        },
+        {
+          "n": 46,
+          "a": "Suffolk",
+          "start": 300.882,
+          "stop": 306.111
+        },
+        {
+          "n": 40,
+          "a": "Chesham",
+          "start": 308.211,
+          "stop": 313.36
+        },
+        {
+          "n": 22,
+          "a": "Kendal",
+          "start": 315.46,
+          "stop": 319.829
+        },
+        {
+          "n": 13,
+          "a": "Bicester",
+          "start": 321.929,
+          "stop": 327.623
+        },
+        {
+          "n": 48,
+          "a": "Reigate",
+          "start": 329.723,
+          "stop": 334.824
+        },
+        {
+          "n": 2,
+          "a": "Keswick",
+          "start": 336.924,
+          "stop": 341.925
+        },
+        {
+          "n": 11,
+          "a": "Salisbury",
+          "start": 344.025,
+          "stop": 350.424
+        },
+        {
+          "n": 29,
+          "a": "Ruislip",
+          "start": 352.524,
+          "stop": 357.941
+        },
+        {
+          "n": 19,
+          "a": "Worcester",
+          "start": 360.041,
+          "stop": 366.5
+        },
+        {
+          "n": 37,
+          "a": "Norwich",
+          "start": 368.6,
+          "stop": 374.017
+        },
+        {
+          "n": 42,
+          "a": "Berwick",
+          "start": 376.117,
+          "stop": 381.178
+        },
+        {
+          "n": 32,
+          "a": "Windermere",
+          "start": 383.278,
+          "stop": 390.174
+        },
+        {
+          "n": 12,
+          "a": "Ilkley",
+          "start": 392.274,
+          "stop": 396.767
+        },
+        {
+          "n": 39,
+          "a": "Ludlow",
+          "start": 398.867,
+          "stop": 403.368
+        }
+      ]
     }
   ],
   "mixedFirst": [
@@ -1034,5 +1341,35 @@ const townData = {
     "frome",
     "towcester",
     "farnborough"
+  ],
+  "focusRounds": [
+    [
+      "teignmough",
+      "sirencester",
+      "falouth",
+      "hitchin",
+      "windermere"
+    ],
+    [
+      "teignmouth",
+      "cirencester",
+      "falmouth",
+      "hitchin",
+      "windermere"
+    ],
+    [
+      "teignmouth",
+      "cirencester",
+      "falmouth",
+      "hitchin",
+      "windermere"
+    ],
+    [
+      "teignmouth",
+      "cirencester",
+      "falmouth",
+      "hitchin",
+      "windermere"
+    ]
   ]
 };

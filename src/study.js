@@ -410,6 +410,7 @@ function clickStudy(a,v){
     case "exportWords":return exportWords();
     case "townPaste":return Towns.paste();
     case "townGrade":return Towns.grade();
+    case "townSubmitBlind":return Towns.grade(true);
     case "wordPaste":return wordPaste();
     case "fullWriting":modes.writing="audio";return navigate("writing");
     case "pasteFull":return pasteFull();

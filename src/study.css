@@ -221,6 +221,22 @@ details[open] summary{margin-bottom:9px}
  .townSpell{display:block;font-size:13px}
 }
 .townSummary{margin:-5px 0 15px;line-height:1.6}
+.focusScore{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;font-weight:600;color:var(--ink);font-size:16px}
+.focusScore span{color:var(--blue);font-size:14px}
+.focusRounds{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:11px 0 9px}
+.focusRound{background:#f0f4ff;border-radius:9px;color:var(--ink);min-height:46px;display:flex;align-items:center;justify-content:center;gap:9px}
+.focusRound:hover,.focusRound:focus-visible{background:#dfe9ff}
+.focusRound b{font-size:18px;color:var(--blue)}
+.focusRound small{font-size:14px}
+.townPanel>.fine{margin:0 0 9px}
+#blindNames{width:100%;resize:vertical;line-height:1.55;margin:10px 0;font-size:17px}
+#blindNotice{color:#a83918}
+@media(max-width:680px){
+  .focusRounds{gap:6px}
+  .focusRound{flex-direction:column;gap:3px;padding:7px 0}
+  .focusRound small{font-size:12px}
+  .focusScore b{font-size:15px}
+}
 .retestSummary,.townMisses>div{display:flex;align-items:center;flex-wrap:wrap;gap:6px 20px}
 .retestSummary span{color:var(--muted);font-size:14px}
 .townMisses{font-size:15px;margin:10px 0 12px}
@@ -231,7 +247,7 @@ details[open] summary{margin-bottom:9px}
 @media(max-width:680px){
  .townMisses>div{gap:6px 12px}
  .townMisses>div span{order:3;width:100%}
- .townPanel+.module .sectionTabs button:first-child{grid-column:span 2}
+ .townPanel+.module .sectionTabs button:first-child{grid-column:auto}
 }
 .letterDemo{display:flex;gap:12px;margin:0 0 9px}
 .letterDemo+.fine{margin:0 0 14px}
@@ -244,6 +260,6 @@ details[open] summary{margin-bottom:9px}
  .soundExample{font-size:14px;flex:1;display:grid;grid-template-columns:auto auto;justify-content:center;gap:3px 4px;padding:9px 1px}
  .soundExample small{grid-column:span 2}
  .soundExample svg{width:14px}
- .townPanel+.module .sectionTabs{display:grid;grid-template-columns:1fr 1fr}
+ .townPanel+.module .sectionTabs,.module:has(#blindNames) .sectionTabs{display:grid;grid-template-columns:1fr 1fr}
 }
 @media(max-width:680px){.townPanel+.module .sectionTabs button{padding-inline:8px}}
