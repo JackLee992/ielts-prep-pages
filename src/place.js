@@ -11,7 +11,7 @@ const Place = (() => {
   let player, clip, timer;
   const key = ()=>mode==="words" ? wordKey(n) : chapterKey(chapter);
   function links(){
-    return sideLinks(atlasLink(false,"link")+categoryChartLink("link")+action("place",icon("phones",17)+localise("Place · 15 段跟读","Place · 15 answers"),"answers")+
+    return sideLinks(action("placeLesson",PlaceLesson.title())+atlasLink(false,"link")+categoryChartLink("link")+action("place",icon("phones",17)+localise("Place · 15 段跟读","Place · 15 answers"),"answers")+
       action("place",localise("90 项听写","90 dictations"),"words")+
       action("place",localise("超市加练 · 英美表达","Grocery shopping · UK & US"),"shop"));
   }

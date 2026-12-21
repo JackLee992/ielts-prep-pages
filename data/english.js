@@ -1790,6 +1790,28 @@ const englishText = {
   "introverted（内向的）, reticence（沉默） = shyness": "introverted, reticence = shyness"
 };
 const tutorFeedback = {
+  "S24-P01": "necessities · /nəˈses.ə.tiz/",
+  "S24-G01": "pay attention to",
+  "S24-G02": "on my own",
+  "S24-G03": "a lot of spacious reading rooms",
+  "S24-G04": "get rid of some things",
+  "S24-G05": "have a quick lunch together",
+  "S24-G06": "a park which has a lot of flowers",
+  "S24-G07": "a tourist spot",
+  "S24-G08": "my workplace",
+  "S24-G09": "during the pandemic",
+  "S24-G10": "during Spring Festival",
+  "S24-G11": "You'll need to take an umbrella with you.",
+  "S24-G12": "people would be happy to commute",
+  "S24-G13": "a driver who took us to places",
+  "S24-G14": "into cars",
+  "S24-G15": "it is spacious",
+  "S24-G16": "it takes hours",
+  "S24-G17": "an exhausting walk / I felt exhausted",
+  "S24-G18": "If there was a really long traffic jam, I would report it.",
+  "S24-W01": "a walking trail",
+  "S24-W02": "drop by the shop",
+  "S24-W03": "off the beaten track",
   "S01-G01": "Not as smart as them. A more formal alternative is “not as smart as they are.”",
   "S01-G02": "Use the present simple for a routine. “Before I leave the office, I always check my desk.”",
   "S01-G03": "study how people use AI / study the use of AI",
@@ -2375,6 +2397,8 @@ const teacherNotes = [
 ];
 
 Object.assign(englishText, {
+  "Place · 反复出现的表达": "Place · recurring targets",
+  "Place · 课堂复盘": "Place · class review",
   "时间听写": "Time dictation",
   "日期听写": "Date dictation",
   "日期听写 · 第一遍": "Date dictation · First pass",

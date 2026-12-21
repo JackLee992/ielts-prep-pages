@@ -39,10 +39,11 @@ function categoryChartLink(cl="outline"){
 }
 function oralPage(){
   const mode=modes.oral, d=nextDay(), done=speaking.plan.filter(t=>passed(last.get("p:"+t[0]))).length;
-  let html=(mode==="place" ? intro(localise("Place · 地点口语","Place practice"),
+  let html=(mode==="placelesson" ? intro(PlaceLesson.title(),localise("口语 · 老师反馈","Speaking · Teacher feedback"),lessonButton()) : mode==="place" ? intro(localise("Place · 地点口语","Place practice"),
       localise("15 段连续跟读 · 90 项分类听写","15 sample answers · 90 dictation prompts"),atlasLink(true)+categoryChartLink()+lessonButton()) :
-    intro(tr("口语训练"),localise("682 道分类题 · 15 组串题 · 370 条课堂纠错","682 prompts · 15 story sets · 370 class corrections"),atlasLink()+categoryChartLink()+lessonButton()+action("transcripts",tr("文字稿对照"),"","outline")))+
-    setMode([["fix",tr("课堂纠错")],["place",localise("Place 跟读与听写","Place audio")],["questions","Part 1 / 2"],["bank",tr("分类语料")],["plan",tr("30 天计划")]],mode);
+    intro(tr("口语训练"),localise("682 道分类题 · 15 组串题 · "+mainFixes.length+" 条重点纠错","682 prompts · 15 story sets · "+mainFixes.length+" priority corrections"),atlasLink()+categoryChartLink()+lessonButton()+action("transcripts",tr("文字稿对照"),"","outline")))+
+    setMode([["fix",tr("课堂纠错")],["placelesson",localise("Place 课堂复盘","Place class review")],["place",localise("Place 跟读与听写","Place audio")],["questions","Part 1 / 2"],["bank",tr("分类语料")],["plan",tr("30 天计划")]],mode);
+  if(mode==="placelesson")return html+PlaceLesson.page();
   if(mode==="place")return html+Place.page();
   if(mode==="plan"){
     html+=box(tr("每天 45 分钟 · 已完成 ")+done+" / 30",
@@ -59,12 +60,13 @@ function oralPage(){
     html+=box(tr("从原句练到换题"),`<div class="focusQuote"><span>${f.id} · ${tr(f.group)}</span><h3>${safe(f.raw)}</h3><p>${safe(tr(r.task))}</p></div>`+sideLinks(paired(r)),
       action("startFix",tr("开始三步练习"),f.id,"primary"),"target");
     const opts=[...skills.map(s=>s[0]),"范句或可选表达","需结合语境","同图重复","发音","词汇"];
-    html+=library(speaking.feedback.map(f=>{
+    const recent=PlaceLesson.items;
+    html+=library([...recent,...speaking.feedback.filter(f=>!recent.includes(f))].map(f=>{
       const key=fixKey(f),route=speaking.routes[f.route];
       return {key,status:statusOf(key),group:f.group,route:route?.title,search:[f.id,f.raw,f.fix,tutorFeedback[f.id],f.group,tr(f.group),route?.title,tr(route?.title)].join(" "),
         draw:()=>rowItem(key,f.id+" · "+tr(f.group),safe(f.raw),route?safe(tr(route.title))+" · "+safe(tr(route.task)):"",route?action("startFix",tr("换题练习"),f.id):"")};
     }),{group:[tr("全部课堂反馈"),opts.map(n=>[n,tr(n)+" · "+speaking.feedback.filter(f=>f.group===n).length])],route:[tr("练习场景"),uniqOpts(speaking.routes.map(r=>r.title))],status:statusChoices},tr("搜课堂原句、订正或编号"))+
-    `<p class="fine">${tr("23 张截图含 470 条句子与表达、34 条发音记录和 64 条词汇。370 条主问题按主要改动分类。57 条范句、42 条依赖语境的记录和 1 条同图重复不计入主问题。")}</p>`;
+    `<p class="fine">${localise("24 张课堂截图共 590 项。包括 488 条句子与表达、35 条发音和 67 条词汇。句子与表达中有 384 条重点纠错，其余含 57 条范句、46 条需结合语境的记录和 1 条同图重复。","The 24 class screenshots contain 590 entries. They include 488 sentence and phrasing notes, 35 pronunciation notes and 67 vocabulary entries. The sentence notes cover 384 priority corrections, 57 model phrases, 46 context-dependent choices and one duplicate within a screenshot.")}</p>`;
   }
   return html+sideLinks(resource(33,localise("纯英文题单 PDF","English PDF"))+resource(30,localise("中英对照题单 PDF","Bilingual PDF"))+resource(31,localise("题单表格 CSV","Question bank CSV"))+resource(english?18:0,tr("课堂文字版"))+resource(1,tr("冲 7 手册"))+resource(2,tr("表达册"))+resource(3,tr("口试评分卡"))+resource(7,tr("九大类素材包"))+resource(10,tr("英文共练包")));
 }
@@ -89,6 +91,7 @@ function bankDialog(g){
 function oralCard(key){
   if(key.startsWith("f:")){
     const f=feedbackById.get(key.slice(2)), r=speaking.routes[f.route];
+    if(f.cue)return PlaceLesson.practiceCard(f);
     const instruct=({"选词与词语搭配":tr("说出动词和它搭配的对象，连成一句，再换对象。"),"谓语结构与动词形式":tr("找主语和谓语，检查情态动词、助动词之后的形式。"),
       "词性与派生词":tr("先判断空位需要哪种词性，再用同一词族换一句。"),
       "介词与固定结构":tr("把介词和前后的词一起说，再换一个名词。"),
@@ -136,6 +139,7 @@ function manuscripts(){
     keys.length?action("exportOral",tr("导出文字稿"),"","primary"):"","wide");
 }
 function oralAction(a,v){
+  if(a==="placeLesson"){if(modal.open)modal.close();modes.oral="placelesson";return navigate("oral");}
   if(a==="extendFix"){
     const r=speaking.routes[feedbackById.get(v).route];
     drill.label=r.title;

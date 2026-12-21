@@ -51,7 +51,7 @@ function overview(){
   const metrics = [
     [tr("数字"),pct(a.accuracy),tr("最新整轮 · ")+a.correct+"/"+a.total,"home",tr("正确率")],
     [tr("单词"),pct(wordTotal(last)/words.length),tr("逐词合并 · ")+wordTotal(last)+"/827","words",tr("合并估算")],
-    [tr("口语"),due(speaking.feedback.filter(isFix).map(fixKey),last).length,tr("待纠正 / 370 条"),"oral",tr("待纠正")],
+    [tr("口语"),due(speaking.feedback.filter(isFix).map(fixKey),last).length,localise("待纠正 / "+mainFixes.length+" 条","To review / "+mainFixes.length),"oral",tr("待纠正")],
     [tr("写作"),due(pools[3],last).length,tr("待练 / 342 张卡"),"writing",tr("待练")],
     [tr("阅读"),due(readingKeys,last).length,tr("待背 / 4,301 项"),"reading",tr("待背")],
   ];
@@ -101,9 +101,10 @@ function archiveView(target){
   frame.onload=jump;$("#arcJump").onchange=jump;frame.srcdoc=model.html;
 }
 function studyHistory(short=false){
-  const sessions=withReview(db.study).reverse();
+  const sessions=[...withReview([]),speaking.placeLesson,...db.study].reverse().sort((a,b)=>b.date.localeCompare(a.date));
   const s=short?sessions.slice(0,4):sessions;
   const rows=s.map(r=>{
+    if(r===speaking.placeLesson)return action("placeLesson",`<small>${r.date}</small><span>${PlaceLesson.title()}</span><b>${localise("22 条批注","22 notes")}</b>`,"","resultRow");
     if(ShadowReview.isSession(r)){
       const attempt=ShadowProgress.decode(r.entries[0]);
       return action("session",`<small>${safe(r.date)}</small><span>${safe(r.label)} · ${localise("跟读","Shadowing")}</span><b>${ShadowReview.rate(attempt.hits,attempt.total)}</b>${icon("next",16)}`,r.id,"resultRow");

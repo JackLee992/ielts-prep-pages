@@ -75,3 +75,7 @@
  .plRow .plPill small{display:inline;margin-right:4px}
  .plShopping .resourceLinks{display:grid;justify-items:start}
 }
+.lessonGroup+.lessonGroup,.lessonPrompt+.lessonPrompt{margin-top:1.6rem}
+.lessonGroup h3{margin-bottom:.5rem}
+[data-lesson-item] blockquote,.practiceDialog blockquote{margin:.4rem 0 .9rem;padding-left:.85rem;border-left:3px solid #a6b7d7;overflow-wrap:anywhere}
+.lessonGroup summary small{color:#445572}
