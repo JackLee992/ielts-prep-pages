@@ -38,6 +38,7 @@ const readChecks=["时态与先后","主动与被动","单数与复数"];
 function readingSummary(entries){
   const rows=entries.filter(e=>/^[bgcl]:/.test(e.key));
   if(!rows.length)return "";
+  if(rows.length===entries.length && rows.every(e=>e.key.startsWith("b:")))return `<p>${localise("进度已按这个方向保存。下次背诵会优先安排没记住和到期的表达。","Progress is saved for this direction. Your next set starts with missed pairs and due reviews.")}</p>`;
   return "<p>"+tr("本组自查次数　")+readChecks.map(s=>tr(s)+" "+rows.filter(e=>e.note?.split("已检查 ")[1]?.includes(s)).length+"/"+rows.length).join("　")+"</p>";
 }
 function readingPractice(){
@@ -55,17 +56,22 @@ function readingPractice(){
 }
 
 const emphasize=t=>safe(t).replace(/\{([^{}]+)\}/g,"<mark>$1</mark>");
-const readModes=[["g","3,000 条定位"],["b","1,301 组替换"],["l","固定翻法"],["j","三项判断"],["c","出题思路"],["index","题组索引"],["history","历次失分"]];
+const readModes=[["recall","同义替换背诵"],["b","1,301 组替换"],["g","3,000 条定位"],["l","固定翻法"],["j","三项判断"],["c","出题思路"],["index","题组索引"],["history","历次失分"]];
 const indexFor=ref=>locationsBank.index.find(x=>ref.startsWith(x.ref+" "));
 const attemptsOf=kind=>[...last].filter(([k])=>k.startsWith(kind+":"));
 function readingPage(){
   const mode=modes.reading;
+  if(mode==="recall"){
+    const practised=ReadingRecall.coverage(last);
+    return intro(tr("阅读练习"),localise("背过的表达　","Pairs practised　")+practised+" / 1,301 · "+localise("144 个主题","144 topics"),lessonButton())+
+      '<div class="rrNav">'+setMode(readModes,mode)+'</div>'+ReadingRecall.page();
+  }
   const keys=readingKeys;
   const repeat=keys.filter(k=>last.has(k)&&!passed(last.get(k)));
   const n=keys.length-due(keys,last).length;
   let h=intro(tr("阅读练习"),tr("定位与改写 · 已完成 ")+n+" / "+keys.length,archiveLink("read",tr("历史原文与作答")))+
   box(tr("按老师的方法练"),`<div class="methodGrid">
-    <div><b>${tr("01　背同义替换")}</b><p>${tr("先看题目词，遮住原文。回忆对应表达，再辨别近义、相反或信息未给。")}</p>${offer(tr("定位与整句改写"),keys,tr("继续背 10 项"))}</div>
+    <div><b>${tr("01　背同义替换")}</b><p>${tr("先看题目词，遮住原文。回忆对应表达，再辨别近义、相反或信息未给。")}</p>${action("view",tr("同义替换背诵"),"recall")}</div>
     <div><b>${tr("02　按意群顺句翻译")}</b><p>${tr("看一段就译一段，按原顺序推进。练习比较、先后、形式主语、被动和介词。")}</p>${action("view",tr("练固定翻法"),"l")}</div>
     <div><b>${tr("03　核对时态、语态和单复数")}</b><p>${tr("圈时间词，确认谁做、谁承受，再核对数量、否定和条件是否改变。")}</p>${action("view",tr("练三项判断"),"j")}</div></div>
     <div class="resourceLinks">${repeat.length?offer(tr("未记住的替换"),repeat,tr("复习未记住的 ")+repeat.length+tr(" 项")):""}${action("view",tr("拆解 18 道例题"),"c")}
@@ -175,11 +181,7 @@ function literacyCard(key){
       answer(tr("对照老师的例句"),`<p>${safe(t.example)}</p><p>${tr("检查搭配是否完整、观点是否切题、原因到结果之间有没有跳步。")}</p>`);
   }
   let main="";
-  if(kind==="b"){
-    const t=reading[id-1];
-    main=`<p>${localise("第 ","Set ")}${id}${tr(" 组 · ")}${safe(tr(t.section))}${tr(" · 先找原文里可以替换的部分")}</p><div class="prompt">${emphasize(t.a)}</div>`+
-      answer(tr("显示题干改写与辨析"),`<p>${emphasize(t.b)}</p><b>${safe(tr(t.relation_label))} · ${safe(tr(t.display_expression).replace(/\s*=\s*/g," ／ "))}</b><p>${safe(english?readingGuidance(t.relation_label):t.display_note)}</p><p>${safe(t.methods.map(tr).join(" · "))}</p>`);
-  }else if(kind==="l"){
+  if(kind==="l"){
     const [name,page,q,zh,tip]=translation[id];
     main=`<p>${tr("固定翻法 · ")}${tr(name)}${tr(" · 课件第 ")}${page}${tr(" 页")}</p><div class="prompt" id="segment">${safe(q.split(" / ")[0])}</div>${action("nextSegment",tr("下一个意群"),id)}`+
       answer(tr("核对整句与译文"),`<p>${safe(q)}</p><p>${safe(tr(zh))}</p><p>${safe(tr(tip))}</p>`);
@@ -204,4 +206,7 @@ function literacyAction(a,v){
     if(i+1>=parts.length)$('[data-a="nextSegment"]').hidden=true;
   }
 }
-document.addEventListener("change",e=>{if(e.target.id==="essayTitle"){practiceTopic=+e.target.value;render();}});
+document.addEventListener("change",e=>{
+  if(e.target.id==="essayTitle"){practiceTopic=+e.target.value;render();}
+  else ReadingRecall.change(e.target);
+});

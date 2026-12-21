@@ -2430,3 +2430,35 @@ Object.assign(englishText, {
   "单位拼写": "Unit spelling",
   "单位选错": "Different unit"
 });
+
+Object.assign(englishText, {
+  "同义替换背诵": "Paraphrase flashcards",
+  "同义替换反向背诵": "Reverse paraphrase recall",
+  "同义替换正向背诵": "Forward paraphrase recall"
+});
+
+const readingCorrectionNotes = {
+  "13": "The source gives “thank to”. The expression is “thanks to”. A starts with the cause, the new bus service. B starts with the result and uses the passive “travelling time was reduced”.",
+  "341": "Use “determined by” for the factor that sets the fee. The source gives “determined with”. Here the factor is the size of the property.",
+  "367": "“Replay” means playing something again. In a letter answering a complaint, the word for a response is “reply”.",
+  "422": "The source gives “minish”. “Diminish” is the more usual verb. Keep “aim to” in B. A says the rules limit noise with the aim of reducing it. The actual result is unknown.",
+  "482": "For products kept in a warehouse, the usual noun is the plural “goods”. The adjective “good” describes quality.",
+  "557": "The source spelling “saft” should be “safe”. A describes an enclosure designed to keep animals safe. B describes how an unsafe enclosure may harm them.",
+  "703": "The source gives “rely information”. Use “relay information” for passing information from one team to another.",
+  "766": "Use the whole phrasal verb “figure out” when you mean “understand”. Keep “out” when describing how the team tried to understand the failure.",
+  "785": "The notice sets a requirement. Here “are expected to” means visitors are told to bring ID. The source’s “out to” does not express this instruction.",
+  "799": "The source gives “measure A to B”. For judging a design by a standard, use “measure A against B”.",
+  "831": "The source gives “long hold” and “traditional believe”. The sentences need “have long held” and the passive “has traditionally been believed”.",
+  "930": "The source gives “well know”. The adjective describing the town is “well-known”, with a final n in “known”.",
+  "942": "The source spelling “renumeration” should be “remuneration”. In this job description, “compensation” means pay for work.",
+  "956": "Use “open-ended” for the source’s “open-form”. The sentences contrast two question types. A asks for yes or no. B allows people to answer in their own words.",
+  "977": "Use the plural noun “surroundings” for the area around the building. The source gives “surrounding”, which works as an adjective in “the surrounding environment”.",
+  "981": "The source gives “a whole field of light, sound and warmth”. B uses more natural wording for all three conditions. It can name them because A specifies the light, sound and warmth the animals need.",
+  "1000": "The source gives “raising crop”. Use “growing crops” here. A mentions fields of grain, which supports that specific kind of food production.",
+  "1032": "The source gives “be bred up”. In modern English, “be brought up” is a more natural way to describe where someone was raised.",
+  "1033": "The source gives “upbring”. Use the noun “upbringing” and rebuild the sentence around it. The children grew up in a bilingual home, so they had a bilingual upbringing.",
+  "1067": "The source gives “after eradication”. Use “after attempted eradication” because A describes an effort to eliminate the plants. Their reappearance tells us the treatment did not eliminate them all.",
+  "1106": "The source gives “social bounding”. Use “social bonding” for the process of forming personal connections.",
+  "1127": "The source gives “good transport”. Write “goods transport” for carrying freight. A discusses goods, while B gives a different example about passengers.",
+  "1163": "Use “produce speech” for the source’s “create speech”. A names the skills separately. B needs both hearing and understanding language, as well as producing speech."
+};

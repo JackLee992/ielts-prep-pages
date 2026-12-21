@@ -45,6 +45,7 @@ function switchLanguage(){
   const draft=inDrill?$("#selfNote").value:null;
   const ticks=inDrill?$$(".checks input").map(x=>x.checked):[];
   const clock=$("#clock")?.textContent;
+  const recallShown=inDrill && $("#recallAnswer")?.hidden===false;
   const expanded=root=>Array.from(root.querySelectorAll("details"),x=>x.open);
   const restore=(root,flags)=>root.querySelectorAll("details").forEach((d,i)=>{if(i<flags.length)d.open=flags[i];});
   const mainDetails=expanded($("#main")), drillDetails=expanded(modal);
@@ -74,6 +75,7 @@ function switchLanguage(){
     const key=drill.keys[drill.index];
     selfPractice(safe(displayLabel(drill.label))+"　"+(drill.index+1)+" / "+drill.keys.length,key);
     $("#selfNote").value=draft;
+    if(recallShown)ReadingRecall.reveal(false);
     if(key.startsWith("q:"))WritingWorkshop.updateCount();
     $$(".checks input").forEach((x,i)=>x.checked=ticks[i]);
     if(clock&&$("#clock"))$("#clock").textContent=clock==="时间到"||clock==="Time’s up"?tr("时间到"):clock;
@@ -85,7 +87,7 @@ function switchLanguage(){
   window.scrollTo({top:mainY,behavior:"instant"});
   $(inDrill?"#modal .languageBtn":"#nav .languageBtn").focus({preventScroll:true});
 }
-const lessonTabs={calendar:["times","dates","datereview"],towns:["contrast","alphabet","townretry","townfocus","townblind","towns"],oral:["fix","placelesson","place","questions","bank","plan"],writing:["cards","workshop","letters","audio","quick","teacher","stems","tasks","plan"],reading:["g","b","l","j","c","index","history"],words:["latest","stubborn","recent","all","retest","second","final","errors","original"]};
+const lessonTabs={calendar:["times","dates","datereview"],towns:["contrast","alphabet","townretry","townfocus","townblind","towns"],oral:["fix","placelesson","place","questions","bank","plan"],writing:["cards","workshop","letters","audio","quick","teacher","stems","tasks","plan"],reading:["recall","g","b","l","j","c","index","history"],words:["latest","stubborn","recent","all","retest","second","final","errors","original"]};
 function openLesson(){
   const url=new URL(location.href),dest=url.searchParams.get("tab"),view=url.searchParams.get("view");
   if(Object.hasOwn(pages,dest)||dest==="words"||dest==="towns"||dest==="calendar"||dest==="errors"||dest==="shadow"){
@@ -93,6 +95,7 @@ function openLesson(){
     if(lessonTabs[dest]?.includes(view))modes[dest]=view;
     if(dest==="oral" && view==="place")Place.open(url.searchParams);
     if(dest==="writing")WritingWorkshop.open(view,url.searchParams);
+    if(dest==="reading" && modes.reading==="recall")ReadingRecall.open(url.searchParams);
     if(dest==="shadow")ShadowReview.open(url.searchParams);
   }
   render();
@@ -110,6 +113,7 @@ async function copyLesson(key){
   if(modes[tab])url.searchParams.set("view",modes[tab]);
   if(tab==="oral" && modes.oral==="place" && !key)Place.link(url.searchParams);
   if(tab==="writing" && ["workshop","letters"].includes(modes.writing))WritingWorkshop.share(url.searchParams,key);
+  if(tab==="reading" && modes.reading==="recall")ReadingRecall.share(url.searchParams);
   if(questionByKey.has(key))url.searchParams.set("question",key);
   try {
     await navigator.clipboard.writeText(url.href);

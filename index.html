@@ -2089,6 +2089,28 @@ details[open] summary{margin-bottom:9px}
 .whLetter{border-top:1px solid #cbd8ee;padding-top:.5rem}
 .whLetter p{max-width:72ch}
 .whCheck{margin-top:1rem}
+.rrLead{margin:.25rem 0 1rem;line-height:1.6}
+.rrFilters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem 1rem}
+.rrFilters label[for]{display:block;margin:0 0 .35rem;font-size:.875rem;font-weight:650}
+.rrFilters .select,.rrFilters select{width:100%;min-width:0;max-width:100%}
+.rrScope,.rrCaption{font-size:.9rem;color:var(--muted)}
+.rrScope{margin:1.1rem 0 .45rem}
+.rrStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#f1f5ff;border-radius:10px}
+.rrStats div{padding:.7rem .85rem;display:grid;gap:.1rem}
+.rrStats b{font-size:1.5rem;color:#263c80}
+.rrStats span{font-size:.875rem;color:#33456a}
+.rrActions{display:flex;gap:.65rem;flex-wrap:wrap;margin:1rem 0}
+.rrActions:empty{display:none}
+.rrMissed ul{margin:.5rem 0;padding:0;list-style:none;max-height:24rem;overflow:auto}
+.rrMissed li{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding:.3rem 0}
+.rrCaption{margin:.65rem 0 .25rem}
+.rrTarget{padding:.8rem 1rem;border-left:3px solid #6684ce;background:#f2f6fc;line-height:1.65}
+.rrGap{font-weight:700;color:#3855a3;letter-spacing:.05em;white-space:nowrap}
+.rrAnswer{border-top:1px solid var(--line);margin-top:1rem;padding-top:.5rem;line-height:1.65}
+.rrAnswer[hidden]{display:none}
+.rrAnswer h3{color:#243b83;margin:.35rem 0}
+@media(max-width:650px){.rrFilters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rrFilters>div:last-child{grid-column:1/-1}.rrStats{grid-template-columns:repeat(2,minmax(0,1fr))}.rrActions button{min-height:44px}}
+@media(max-width:650px){.rrNav .sectionTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.rrNav .sectionTabs button{flex:none;white-space:nowrap}}
 
 </style>
 <style>
@@ -7150,6 +7172,38 @@ Object.assign(englishText, {
   "单位选错": "Different unit"
 });
 
+Object.assign(englishText, {
+  "同义替换背诵": "Paraphrase flashcards",
+  "同义替换反向背诵": "Reverse paraphrase recall",
+  "同义替换正向背诵": "Forward paraphrase recall"
+});
+
+const readingCorrectionNotes = {
+  "13": "The source gives “thank to”. The expression is “thanks to”. A starts with the cause, the new bus service. B starts with the result and uses the passive “travelling time was reduced”.",
+  "341": "Use “determined by” for the factor that sets the fee. The source gives “determined with”. Here the factor is the size of the property.",
+  "367": "“Replay” means playing something again. In a letter answering a complaint, the word for a response is “reply”.",
+  "422": "The source gives “minish”. “Diminish” is the more usual verb. Keep “aim to” in B. A says the rules limit noise with the aim of reducing it. The actual result is unknown.",
+  "482": "For products kept in a warehouse, the usual noun is the plural “goods”. The adjective “good” describes quality.",
+  "557": "The source spelling “saft” should be “safe”. A describes an enclosure designed to keep animals safe. B describes how an unsafe enclosure may harm them.",
+  "703": "The source gives “rely information”. Use “relay information” for passing information from one team to another.",
+  "766": "Use the whole phrasal verb “figure out” when you mean “understand”. Keep “out” when describing how the team tried to understand the failure.",
+  "785": "The notice sets a requirement. Here “are expected to” means visitors are told to bring ID. The source’s “out to” does not express this instruction.",
+  "799": "The source gives “measure A to B”. For judging a design by a standard, use “measure A against B”.",
+  "831": "The source gives “long hold” and “traditional believe”. The sentences need “have long held” and the passive “has traditionally been believed”.",
+  "930": "The source gives “well know”. The adjective describing the town is “well-known”, with a final n in “known”.",
+  "942": "The source spelling “renumeration” should be “remuneration”. In this job description, “compensation” means pay for work.",
+  "956": "Use “open-ended” for the source’s “open-form”. The sentences contrast two question types. A asks for yes or no. B allows people to answer in their own words.",
+  "977": "Use the plural noun “surroundings” for the area around the building. The source gives “surrounding”, which works as an adjective in “the surrounding environment”.",
+  "981": "The source gives “a whole field of light, sound and warmth”. B uses more natural wording for all three conditions. It can name them because A specifies the light, sound and warmth the animals need.",
+  "1000": "The source gives “raising crop”. Use “growing crops” here. A mentions fields of grain, which supports that specific kind of food production.",
+  "1032": "The source gives “be bred up”. In modern English, “be brought up” is a more natural way to describe where someone was raised.",
+  "1033": "The source gives “upbring”. Use the noun “upbringing” and rebuild the sentence around it. The children grew up in a bilingual home, so they had a bilingual upbringing.",
+  "1067": "The source gives “after eradication”. Use “after attempted eradication” because A describes an effort to eliminate the plants. Their reappearance tells us the treatment did not eliminate them all.",
+  "1106": "The source gives “social bounding”. Use “social bonding” for the process of forming personal connections.",
+  "1127": "The source gives “good transport”. Write “goods transport” for carrying freight. A discusses goods, while B gives a different example about passengers.",
+  "1163": "Use “produce speech” for the source’s “create speech”. A names the skills separately. B needs both hearing and understanding language, as well as producing speech."
+};
+
 </script>
 <script>
 "use strict";
@@ -7199,6 +7253,7 @@ function switchLanguage(){
   const draft=inDrill?$("#selfNote").value:null;
   const ticks=inDrill?$$(".checks input").map(x=>x.checked):[];
   const clock=$("#clock")?.textContent;
+  const recallShown=inDrill && $("#recallAnswer")?.hidden===false;
   const expanded=root=>Array.from(root.querySelectorAll("details"),x=>x.open);
   const restore=(root,flags)=>root.querySelectorAll("details").forEach((d,i)=>{if(i<flags.length)d.open=flags[i];});
   const mainDetails=expanded($("#main")), drillDetails=expanded(modal);
@@ -7228,6 +7283,7 @@ function switchLanguage(){
     const key=drill.keys[drill.index];
     selfPractice(safe(displayLabel(drill.label))+"　"+(drill.index+1)+" / "+drill.keys.length,key);
     $("#selfNote").value=draft;
+    if(recallShown)ReadingRecall.reveal(false);
     if(key.startsWith("q:"))WritingWorkshop.updateCount();
     $$(".checks input").forEach((x,i)=>x.checked=ticks[i]);
     if(clock&&$("#clock"))$("#clock").textContent=clock==="时间到"||clock==="Time’s up"?tr("时间到"):clock;
@@ -7239,7 +7295,7 @@ function switchLanguage(){
   window.scrollTo({top:mainY,behavior:"instant"});
   $(inDrill?"#modal .languageBtn":"#nav .languageBtn").focus({preventScroll:true});
 }
-const lessonTabs={calendar:["times","dates","datereview"],towns:["contrast","alphabet","townretry","townfocus","townblind","towns"],oral:["fix","placelesson","place","questions","bank","plan"],writing:["cards","workshop","letters","audio","quick","teacher","stems","tasks","plan"],reading:["g","b","l","j","c","index","history"],words:["latest","stubborn","recent","all","retest","second","final","errors","original"]};
+const lessonTabs={calendar:["times","dates","datereview"],towns:["contrast","alphabet","townretry","townfocus","townblind","towns"],oral:["fix","placelesson","place","questions","bank","plan"],writing:["cards","workshop","letters","audio","quick","teacher","stems","tasks","plan"],reading:["recall","g","b","l","j","c","index","history"],words:["latest","stubborn","recent","all","retest","second","final","errors","original"]};
 function openLesson(){
   const url=new URL(location.href),dest=url.searchParams.get("tab"),view=url.searchParams.get("view");
   if(Object.hasOwn(pages,dest)||dest==="words"||dest==="towns"||dest==="calendar"||dest==="errors"||dest==="shadow"){
@@ -7247,6 +7303,7 @@ function openLesson(){
     if(lessonTabs[dest]?.includes(view))modes[dest]=view;
     if(dest==="oral" && view==="place")Place.open(url.searchParams);
     if(dest==="writing")WritingWorkshop.open(view,url.searchParams);
+    if(dest==="reading" && modes.reading==="recall")ReadingRecall.open(url.searchParams);
     if(dest==="shadow")ShadowReview.open(url.searchParams);
   }
   render();
@@ -7264,6 +7321,7 @@ async function copyLesson(key){
   if(modes[tab])url.searchParams.set("view",modes[tab]);
   if(tab==="oral" && modes.oral==="place" && !key)Place.link(url.searchParams);
   if(tab==="writing" && ["workshop","letters"].includes(modes.writing))WritingWorkshop.share(url.searchParams,key);
+  if(tab==="reading" && modes.reading==="recall")ReadingRecall.share(url.searchParams);
   if(questionByKey.has(key))url.searchParams.set("question",key);
   try {
     await navigator.clipboard.writeText(url.href);
@@ -15580,6 +15638,180 @@ const Towns=(()=>{
 </script>
 <script>
 "use strict";
+const ReadingRecall = (() => {
+  const intervals = [1, 3, 7, 14, 30];
+  const relations = { synonym: "同义改写", context: "限定语境对应", contrast: "辨析对照", correction: "纠错示范" };
+  const topics = new Map(reading.map(t => [String(t.section_index), t.section]));
+  const state = { topic: "", relation: "", direction: "forward" };
+  const dayNumber = date => Math.floor(Date.parse(date + "T00:00:00Z") / 86400000);
+  const isoDay = n => new Date(n * 86400000).toISOString().slice(0, 10);
+  const unitKey = (id, direction) => "b:" + id + (direction === "reverse" ? ":r" : "");
+  const kindOf = t => t.relation_label.startsWith("纠错") ? "correction" :
+    t.contrast ? "contrast" : t.relation_label === relations.context ? "context" : "synonym";
+  const ordered = (t, reverse) => reverse ? [t.b, t.a] : [t.a, t.b];
+  const focus = sentence => Array.from(sentence.matchAll(/\{([^{}]+)\}/g), m => m[1]).join(" … ");
+  const countPairs = n => n + localise(" 组", n === 1 ? " pair" : " pairs");
+  function resolve(key) {
+    const m = /^b:([1-9]\d{0,3})(:r)?$/.exec(key);
+    if (!m || !reading[Number(m[1]) - 1]) return;
+    return { item: reading[Number(m[1]) - 1], reverse: !!m[2] };
+  }
+  function open(params) {
+    state.topic = topics.has(params.get("topic")) ? params.get("topic") : "";
+    state.relation = Object.hasOwn(relations, params.get("relation")) ? params.get("relation") : "";
+    state.direction = params.get("direction") === "reverse" ? "reverse" : "forward";
+  }
+  function share(params) {
+    if (state.topic) params.set("topic", state.topic);
+    if (state.relation) params.set("relation", state.relation);
+    if (state.direction === "reverse") params.set("direction", state.direction);
+  }
+  function schedule(sessions) {
+    const records = new Map();
+    const rounds = sessions.filter(s => s.entries.some(e => e.key.startsWith("b:")))
+      .sort((a, b) => a.date.localeCompare(b.date));
+    let order = 0;
+    for (const round of rounds) {
+      const day = dayNumber(round.date);
+      if (!Number.isFinite(day)) continue;
+      for (const e of round.entries) {
+        if (!resolve(e.key)) continue;
+        const prev = records.get(e.key);
+        let level = prev?.level || 0;
+        let next = prev?.next ?? day;
+        if (e.value === "again") {
+          level = 0;
+          next = day;
+        } else if (!level || day >= next) {
+          level = Math.min(level + 1, intervals.length);
+          next = day + intervals[level - 1];
+        }
+        records.set(e.key, { level, next, order: ++order });
+      }
+    }
+    return records;
+  }
+  function groups(records, filters, date) {
+    const cards = { fresh: [], again: [], due: [], later: [] };
+    const now = dayNumber(date);
+    for (const t of reading) {
+      if (filters.topic && String(t.section_index) !== filters.topic) continue;
+      if (filters.relation && kindOf(t) !== filters.relation) continue;
+      const key = unitKey(t.id, filters.direction);
+      const rec = records.get(key);
+      if (!rec) cards.fresh.push(key);
+      else if (!rec.level) cards.again.push(key);
+      else if (rec.next <= now) cards.due.push(key);
+      else cards.later.push(key);
+    }
+    for (const keys of [cards.again, cards.due, cards.later]) {
+      keys.sort((a, b) => records.get(a).next - records.get(b).next || records.get(a).order - records.get(b).order);
+    }
+    return cards;
+  }
+  function coverage(latest) {
+    const ids = new Set();
+    for (const key of latest.keys()) {
+      if (key.startsWith("b:") && resolve(key)) ids.add(key.split(":")[1]);
+    }
+    return ids.size;
+  }
+  function selection(id, label, options, value) {
+    return `<div><label for="${id}">${label}</label>${choices(id, options, value, label)}</div>`;
+  }
+  function page() {
+    const l = localise, ledger = schedule(db.study), s = groups(ledger, state, today());
+    const total = s.fresh.length + s.again.length + s.due.length + s.later.length;
+    const size = Math.min(10, s.again.length + s.due.length + s.fresh.length);
+    const filters = selection("recallTopic", l("主题", "Topic"), [["", l("全部主题", "All topics")], ...topics], state.topic) +
+      selection("recallRelation", l("表达关系", "Relationship"), [["", l("全部关系", "All relationships")], ...Object.entries(relations)], state.relation) +
+      selection("recallDirection", l("回忆方向", "Direction"), [["forward", l("原句到改写句", "Original to paired sentence")], ["reverse", l("改写句到原句", "Paired sentence to original")]], state.direction);
+    const stats = [[s.fresh, l("还没背", "Unseen")], [s.again, l("没记住", "Try again")], [s.due, l("到期复习", "Due today")], [s.later, l("未到复习日", "Scheduled")]];
+    const next = s.later.length ? isoDay(ledger.get(s.later[0]).next) : "";
+    const empty = !total ? l("这个主题没有此类条目，可切换主题或表达关系。", "No pairs match this combination. Choose another topic or relationship.") :
+      !size ? l("本组已复习完。下次复习日为 ", "Next review for this selection is ") + next + localise("。", ".") : "";
+    const actions = (size ? action("recallTrain", l("开始背 ", "Practise ") + countPairs(size), "next", "primary") : "") +
+      (s.again.length ? action("recallTrain", l("只练没记住的", "Retry missed pairs"), "again", "outline") : "") +
+      (!size && s.later.length ? action("recallTrain", l("提前抽查", "Review early"), "later", "outline") : "");
+    const missed = s.again.length ? `<details class="rrMissed"><summary>${l("没记住的表达", "Expressions to revisit")} · ${s.again.length}</summary>
+      <ul>${s.again.map(key => {
+        const { item, reverse } = resolve(key);
+        return `<li><span lang="en">${safe(focus(ordered(item, reverse)[0]))}</span>${action("one", l("重练", "Practise"), key)}</li>`;
+      }).join("")}</ul></details>` : "";
+    return box(l("同义替换背诵", "Reading flashcards"),
+      `<p class="rrLead">${l("读第一句，试着说出另一句横线处的表达，再翻卡核对。", "Read the first sentence. Recall the missing expression in its partner, then reveal the card.")}</p>
+      <div class="rrFilters">${filters}</div>
+      ${empty ? `<p role="status">${empty}</p>` : ""}<div class="rrActions">${actions}</div>
+      <div class="rrScope">${l("当前方向", "This direction")} · ${countPairs(total)}</div>
+      <div class="rrStats">${stats.map(([keys, label]) => `<div><b>${keys.length}</b><span>${label}</span></div>`).join("")}</div>
+      ${missed}
+      <details><summary>${l("复习间隔与计数", "Review intervals and progress")}</summary>
+      <p>${l("每组最多 10 张，先练没记住的，再复习到期卡，最后背新卡。记住后按 1、3、7、14、30 天安排复习。提前抽查不延长间隔。忘记时重新从 1 天开始。", "Each set starts with missed pairs, then due reviews and new pairs, up to 10 in total. Successful scheduled reviews move from 1 to 3, 7, 14 and 30 days. An early check keeps the same due date. After a miss, the next successful recall starts at one day.")}</p>
+      <p>${l("两个方向分别记录。旧的整句改写记录计入正向。全库覆盖按编号去重，3,000 条剑雅定位线索单独练。", "Each direction has its own record. Earlier paired-sentence practice counts in the forward direction. Bank coverage counts each pair once. The 3,000 Cambridge locator clues have their own practice bank.")}</p></details>`,
+      action("view", l("查整套词库", "Browse the bank"), "b"), "target");
+  }
+  function start(which) {
+    const s = groups(schedule(db.study), state, today());
+    const keys = which === "again" ? s.again : which === "later" ? pick(s.later, new Map(), 10) : [...s.again, ...s.due, ...s.fresh];
+    startQueue(state.direction === "reverse" ? "同义替换反向背诵" : "同义替换正向背诵", keys, 10, true);
+  }
+  function instruction(t) {
+    if (t.contrast) return localise("回忆横线处的表达，再说出两句话的意思差在哪里。", "Recall the missing expression and explain what changes in meaning.");
+    if (kindOf(t) === "correction") return localise("写出这个语境下正确的词形或搭配。", "Recall the correct form or collocation for this sentence.");
+    if (kindOf(t) === "context") return localise("补出表达，再找出让两句话能对应的条件。", "Supply the expression and identify the context that connects the two statements.");
+    return localise("口头说出或写下横线处的表达。", "Say or write the missing expression.");
+  }
+  function card(key, previous) {
+    const { item, reverse } = resolve(key), l = localise;
+    const [cue, target] = ordered(item, reverse);
+    const gap = '<span class="rrGap" role="img" aria-label="' + l("空格", "blank") + '">_____</span>';
+    const masked = safe(target).replace(/\{[^{}]+\}/g, gap);
+    const note = english ? readingCorrectionNotes[item.id] || readingGuidance(item.relation_label) : item.display_note;
+    return `<p class="fine">#${item.id} · ${safe(tr(item.section))} · ${safe(tr(item.relation_label))} · ${reverse ? l("反向", "Reverse") : l("正向", "Forward")}</p>
+      <p class="rrCaption">${reverse ? l("B · 改写句", "B · Paired sentence") : l("A · 原句", "A · Original sentence")}</p><p lang="en" class="prompt">${emphasize(cue)}</p>
+      <p class="rrCaption">${reverse ? "A" : "B"} · ${instruction(item)}</p><p lang="en" class="rrTarget">${masked}</p>
+      <label for="selfNote">${l("我的回忆（可只口答）", "My recall (speaking is fine)")}</label>
+      <textarea id="selfNote" lang="en" rows="2" maxlength="11000" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      <section id="recallAnswer" class="rrAnswer" aria-live="polite" hidden>
+      <h3 lang="en">${safe(focus(target))}</h3><p lang="en">${emphasize(target)}</p>
+      ${note ? `<p>${safe(note)}</p>` : ""}<p class="fine">${safe(item.methods.map(tr).join(" · "))}</p>
+      <details><summary>${l("检查时态、语态和单复数", "Check tense, voice and number")}</summary>
+      <div class="checks">${readChecks.map(x => `<label><input type="checkbox" value="${x}">${tr(x)}</label>`).join("")}</div></details>
+      ${previous?.note ? `<details><summary>${tr("上次记录")}</summary><p class="entry">${safe(displayNote(previous))}</p></details>` : ""}</section>`;
+  }
+  function reveal(focusAnswer = true) {
+    const answer = $("#recallAnswer");
+    if (!answer) return;
+    answer.hidden = false;
+    $(".modalactions").innerHTML = action("reviewItem", localise("没记住，再练", "Missed it"), "again", "outline") +
+      action("reviewItem", localise("记住了", "Recalled it"), "ok", "primary");
+    if (focusAnswer) {
+      const heading = answer.querySelector("h3");
+      heading.tabIndex = -1;
+      heading.focus();
+    }
+  }
+  function entryText(e) {
+    const { item, reverse } = resolve(e.key);
+    const [a, b] = ordered(item, reverse);
+    const direction = reverse ? localise("反向", "Reverse") : localise("正向", "Forward");
+    return ["#" + item.id + " · " + tr(item.section) + " · " + tr(item.relation_label) + " · " + direction,
+      focus(a) + " → " + focus(b), passed(e) ? localise("记住了", "Recalled it") : tr("还要练"), displayNote(e)].filter(Boolean).join("\n");
+  }
+  function change(el) {
+    if (el.id === "recallTopic") state.topic = topics.has(el.value) ? el.value : "";
+    else if (el.id === "recallRelation") state.relation = Object.hasOwn(relations, el.value) ? el.value : "";
+    else if (el.id === "recallDirection") state.direction = el.value === "reverse" ? "reverse" : "forward";
+    else return;
+    render();
+    document.getElementById(el.id)?.focus({preventScroll:true});
+  }
+  return { resolve, open, share, schedule, groups, coverage, page, start, card, reveal, entryText, change };
+})();
+
+</script>
+<script>
+"use strict";
 
 const WritingWorkshop = (() => {
   const units = new Map(writingHandouts.map(unit => [unit.id,unit]));
@@ -15846,7 +16078,7 @@ function validateStudy(list) {
       const day = /^p:([1-9]|[12]\d|30)$/.test(key);
       const place = /^z:(?:place:(?:[1-9]|1[0-5])|lex:(?:[1-9]|[1-8]\d|90))$/.test(key);
       if(place)check(s.entries.length===1,tr("练习记录无效或重复。"));
-      const self = day || place || (key.startsWith("q:") && WritingWorkshop.resolve(key)) || (/^l:\d{1,2}$/.test(key) && translation[key.slice(2)]) || (/^t:\d{1,2}:\d$/.test(key) && teacher.stems[key.split(":")[1]] && teacher.tasks[key.split(":")[2]]) || (/^g:[1-9]\d{0,3}$/.test(key) && locationsBank.clues[key.slice(2)-1]) || (/^c:[1-9]\d?$/.test(key) && locationsBank.cases[key.slice(2)-1]) || (/^b:[1-9]\d{0,3}$/.test(key) && reading[key.slice(2)-1]) || (/^x:\d{1,2}$/.test(key) && writing.tasks[key.slice(2)]) || questionByKey.has(key) || (key.startsWith("f:") && feedbackById.has(key.slice(2)));
+      const self = day || place || (key.startsWith("q:") && WritingWorkshop.resolve(key)) || (/^l:\d{1,2}$/.test(key) && translation[key.slice(2)]) || (/^t:\d{1,2}:\d$/.test(key) && teacher.stems[key.split(":")[1]] && teacher.tasks[key.split(":")[2]]) || (/^g:[1-9]\d{0,3}$/.test(key) && locationsBank.clues[key.slice(2)-1]) || (/^c:[1-9]\d?$/.test(key) && locationsBank.cases[key.slice(2)-1]) || (key.startsWith("b:") && ReadingRecall.resolve(key)) || (/^x:\d{1,2}$/.test(key) && writing.tasks[key.slice(2)]) || questionByKey.has(key) || (key.startsWith("f:") && feedbackById.has(key.slice(2)));
       const typed = /^(?:d:set[01]:[a-z0-9-]{5,50}:(?:0|[1-9]\d?)|[wkyaie]:[1-9]\d{0,2}|u:[1-9]\d{0,2}|[rvj]:\d{1,3})$/.test(key);
       check(self ? ["ok", "again"].includes(value) : typed && promptFor(key), tr("不存在的练习题或自评结果。"));
       return { key, value, note };
@@ -15963,10 +16195,13 @@ function overview(){
     [tr("单词"),pct(wordTotal(last)/words.length),tr("逐词合并 · ")+wordTotal(last)+"/827","words",tr("合并估算")],
     [tr("口语"),due(speaking.feedback.filter(isFix).map(fixKey),last).length,localise("待纠正 / "+mainFixes.length+" 条","To review / "+mainFixes.length),"oral",tr("待纠正")],
     [tr("写作"),due(pools[3],last).length,tr("待练 / 342 张卡"),"writing",tr("待练")],
-    [tr("阅读"),due(readingKeys,last).length,tr("待背 / 4,301 项"),"reading",tr("待背")],
+    [tr("阅读"),ReadingRecall.coverage(last),localise("已练过 / 1,301 组","Practised / 1,301 pairs"),"reading",localise("已练过","Practised")],
   ];
   return intro(tr("学习概览"),tr("从薄弱点开始，做完一组再看变化。"),marked.length?offer(tr("待复习"),marked,icon("play",20)+tr("重练 ")+Math.min(10,marked.length)+tr(" 项"),"primary"):action("startFix",icon("play",20)+tr("从口语错句开始"),target.id,"primary"))+
-    `<section class="panel quickStats">${metrics.map(([label,n,hint,t,short])=>tabLink(t,`<span>${label}</span><b>${n}</b><small data-short="${short}">${hint}</small>`,"quickStat")).join("")}</section>
+    `<section class="panel quickStats">${metrics.map(([label,n,hint,t,short])=>{
+      const content=`<span>${label}</span><b>${n}</b><small data-short="${short}">${hint}</small>`;
+      return t==="reading"?action("openRecall",content,"","quickStat"):tabLink(t,content,"quickStat");
+    }).join("")}</section>
     <div class="subjectGrid">`+
     box(tr("口语 · 课堂纠错"),
       result(safe(target.id)+"　"+safe(tr(priority.title)),safe(target.raw))+
@@ -15978,10 +16213,10 @@ function overview(){
     box(tr("写作 · 拼写和搭配"),
       result(tr("44 篇原稿 · 33 个反复拼错的目标"),tr("exercise、because、definitely 各有 4 张纠错卡。"))+
       showRows(write)+sideLinks(action("fullWriting",localise("321 项完整听写","All 321 items"))+offer(tr("写作全量听写"),allCards,tr("听写 10 项"))+action("writingMethod",localise("Task 2 课堂讲义","Task 2 handouts"))+action("writingMethod",localise("Task 1 书信讲义","Task 1 letters"),"letters")+archiveLink("write",tr("原稿与范文"))),tabLink("writing",tr("写作训练 ")+icon("next",16)),"list")+
-    box(tr("阅读 · 定位与改写"),
-      result(tr("历史复盘 · 149 次失分"),tr("12 次低分卷记录中，34 题未作答，15 题涉及段落功能，12 题涉及同义改写。"))+
+    box(localise("阅读 · 同义替换背诵","Reading · Paraphrase recall"),
+      result(localise("1,301 组表达 · 144 个主题","1,301 expression pairs · 144 topics"),localise("先回忆另一种说法，再用两句英文核对语义和用法。","Recall the other expression, then compare its meaning and use in the two sentences."))+
       showRows([["同义改写",readings],[tr("固定翻法"),translation.map((_,i)=>"l:"+i)],[tr("反向与未给"),rKeys]])+
-      sideLinks(offer(tr("背定位词与整句改写"),readingKeys,tr("继续背 10 项"))+action("related",tr("从历史错题重做"),"read")+archiveLink("read",tr("原文与作答"))),tabLink("reading",tr("阅读题库 ")+icon("next",16)),"bars")+
+      sideLinks(action("openRecall",localise("进入背诵与到期复习","Open flashcards and reviews"))+action("related",tr("从历史错题重做"),"read")+archiveLink("read",tr("原文与作答"))),tabLink("reading",tr("阅读题库 ")+icon("next",16)),"bars")+
     `</div><p class="fine">${tr("单词按每词最近一次作答合并，未复测的沿用首轮。数字取最新有录音的轮次，不同错因可能重叠。条形长度表示组内待练题量。阅读题量来自练习库，个人错题分开记录。")}</p>`+
     box(tr("今日口语任务"),dayLine(day)+`<p class="fine">${tr("先说再看范例。把首答和重答的文字稿留在题目下，回看自己修正了哪一句。")}</p>`,action("oralPlan",tr("30 天计划 ")+icon("next",16)),"target")+
     studyHistory(true);
@@ -16038,6 +16273,7 @@ function displayNote(e){
   return e.note;
 }
 function entryText(e){
+  if(e.key.startsWith("b:"))return ReadingRecall.entryText(e);
   if(/^[kyaie]:/.test(e.key)){
     const item=promptFor(e.key);
     return "#"+item.n+"　"+(e.value||tr("未写"))+(passed(e)?" ✓":" → "+item.a)+(item.spoken?"　"+item.spoken.join(" · "):"");
@@ -16053,7 +16289,7 @@ function entryText(e){
   }
   const [kind,id,i]=e.key.split(":"), q=questionByKey.get(e.key);
   const topic = (kind==="j"?judgement[id].claim+" → "+judgement[id].a:promptFor(e.key)?.a) ?? q?.q ?? ({
-    l:translation[id]?.[2],f:feedbackById.get(id)?.raw,b:reading[id-1]?.a,g:locationsBank.clues[id-1]?.cue,c:locationsBank.cases[id-1]?.cue,
+    l:translation[id]?.[2],f:feedbackById.get(id)?.raw,g:locationsBank.clues[id-1]?.cue,c:locationsBank.cases[id-1]?.cue,
     t:teacher.stems[id]?.stem+" · "+teacher.tasks[i],p:localise("第 ","Day ")+id+tr(" 天"),x:tr(writing.tasks[id]?.wrong),
   })[kind];
   const val=promptFor(e.key)?(e.value||tr("未写")):passed(e)?tr("已完成"):tr("还要练");
@@ -16077,7 +16313,7 @@ function library(items,filters={},placeholder=tr("搜索题目或关键词"),too
   return `<section class="panel module library"><div class="filters"><input id="lookup" type="search" aria-label="${placeholder}" placeholder="${placeholder}" value="${safe(state.q)}">${controls}${tools}</div><div id="matches">${listBody()}</div></section>`;
 }
 let activeList;
-const modes={calendar:"times",towns:"townfocus",oral:"fix",reading:"g",writing:"cards",words:"latest"};
+const modes={calendar:"times",towns:"townfocus",oral:"fix",reading:"recall",writing:"cards",words:"latest"};
 const textKey=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\s/g,"");
 function listBody(){
   const {state:s,items,filters}=activeList;
@@ -16289,6 +16525,8 @@ function gradeItem(skip){
 }
 function selfPractice(head,key){
   const kind=key[0], previousNote=last.get(key)?.note||"";
+  if(kind==="b")return popup(head,ReadingRecall.card(key,last.get(key)),
+    action("revealReading",localise("翻卡核对","Reveal answer"),"","primary"),"wide practiceDialog");
   const card=kind==="s"||kind==="f"?oralCard(key):literacyCard(key);
   popup(head,card+
     (kind==="q"?WritingWorkshop.field(key,previousNote):kind==="s"?transcriptArea(key):`<label for="selfNote">${kind==="t"||kind==="x"?tr("我的改写"):tr("练习笔记（选填）")}</label><textarea id="selfNote" maxlength="12000" rows="${kind==="t"||kind==="x"?5:2}" placeholder="${tr("记录原话、改法或回忆线索")}"></textarea>${previousNote?`<details><summary>${tr("上次记录")}</summary><p class="entry">${safe(displayNote(last.get(key)))}</p></details>`:""}`),
@@ -16307,10 +16545,14 @@ function clickStudy(a,v){
     case "place":if(modal.open)modal.close();return Place.visit(v);
     case "asset":return fileDownload(v);
     case "archive":return openOriginal(v);
-    case "newEntry":return popup(tr("记录练习"),'<div class="stack">'+action("record",tr("数字 · 录入整轮"),"","outline")+action("wordPaste",tr("单词 · 粘贴整套作答"),"","outline")+action("townPaste",localise("地名 · 粘贴拼写作答","Place names · Paste answers"),"","outline")+action("chooseOral",tr("口语 · 选择题目保存文字稿"),"","outline")+action("chooseWriting",tr("写作 · 练习改写"),"","outline")+action("chooseReading",tr("阅读 · 练习定位"),"","outline")+"</div>");
-    case "chooseOral":case "chooseWriting":case "chooseReading":
-      modal.close();modes.oral="questions";return navigate(a==="chooseOral"?"oral":a==="chooseWriting"?"writing":"reading");
+    case "newEntry":return popup(tr("记录练习"),'<div class="stack">'+action("record",tr("数字 · 录入整轮"),"","outline")+action("wordPaste",tr("单词 · 粘贴整套作答"),"","outline")+action("townPaste",localise("地名 · 粘贴拼写作答","Place names · Paste answers"),"","outline")+action("chooseOral",tr("口语 · 选择题目保存文字稿"),"","outline")+action("chooseWriting",tr("写作 · 练习改写"),"","outline")+action("chooseReading",localise("阅读 · 同义替换背诵","Reading · Paraphrase flashcards"),"","outline")+"</div>");
+    case "chooseReading":modal.close();modes.reading="recall";return navigate("reading");
+    case "chooseOral":case "chooseWriting":
+      modal.close();modes.oral="questions";return navigate(a==="chooseOral"?"oral":"writing");
     case "view":modes[tab]=v;return render(true);
+    case "openRecall":modes.reading="recall";return navigate("reading");
+    case "recallTrain":return ReadingRecall.start(v);
+    case "revealReading":return ReadingRecall.reveal();
     case "begin":{const q=queues[+v];return startQueue(q.label,q.keys,q.limit,q.ordered);}
     case "one":return startQueue(labelFor(v),[v],1,true);
     case "practiceMatches":return startQueue(labelFor(activeKeys[0]),activeKeys);
@@ -16349,8 +16591,9 @@ function clickStudy(a,v){
   }
 }
 function labelFor(k){
+  if(k?.startsWith("b:"))return tr(k.endsWith(":r")?"同义替换反向背诵":"同义替换正向背诵");
   if(k.startsWith("q:"))return tr(WritingWorkshop.resolve(k)?.unit.id==="letters"?"书信写作练习":"课堂写作练习");
-  return ({i:tr("时间听写"),e:tr("日期听写"),a:tr("英美字母辨音"),k:tr("地名拼写"),y:tr("易混字母"),f:tr("口语纠错"),s:tr("口语题库"),d:tr("数字复练"),w:tr("单词听写"),v:tr("写作听写"),u:tr("写作全量听写"),r:tr("写作订正"),t:tr("软模板练习"),x:tr("写作专项"),g:tr("阅读定位"),b:tr("整句改写"),c:tr("出题思路"),l:tr("固定翻法"),j:tr("阅读判断")})[k[0]];
+  return ({i:tr("时间听写"),e:tr("日期听写"),a:tr("英美字母辨音"),k:tr("地名拼写"),y:tr("易混字母"),f:tr("口语纠错"),s:tr("口语题库"),d:tr("数字复练"),w:tr("单词听写"),v:tr("写作听写"),u:tr("写作全量听写"),r:tr("写作订正"),t:tr("软模板练习"),x:tr("写作专项"),g:tr("阅读定位"),c:tr("出题思路"),l:tr("固定翻法"),j:tr("阅读判断")})[k[0]];
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("button[data-a]");
@@ -16982,6 +17225,7 @@ const readChecks=["时态与先后","主动与被动","单数与复数"];
 function readingSummary(entries){
   const rows=entries.filter(e=>/^[bgcl]:/.test(e.key));
   if(!rows.length)return "";
+  if(rows.length===entries.length && rows.every(e=>e.key.startsWith("b:")))return `<p>${localise("进度已按这个方向保存。下次背诵会优先安排没记住和到期的表达。","Progress is saved for this direction. Your next set starts with missed pairs and due reviews.")}</p>`;
   return "<p>"+tr("本组自查次数　")+readChecks.map(s=>tr(s)+" "+rows.filter(e=>e.note?.split("已检查 ")[1]?.includes(s)).length+"/"+rows.length).join("　")+"</p>";
 }
 function readingPractice(){
@@ -16999,17 +17243,22 @@ function readingPractice(){
 }
 
 const emphasize=t=>safe(t).replace(/\{([^{}]+)\}/g,"<mark>$1</mark>");
-const readModes=[["g","3,000 条定位"],["b","1,301 组替换"],["l","固定翻法"],["j","三项判断"],["c","出题思路"],["index","题组索引"],["history","历次失分"]];
+const readModes=[["recall","同义替换背诵"],["b","1,301 组替换"],["g","3,000 条定位"],["l","固定翻法"],["j","三项判断"],["c","出题思路"],["index","题组索引"],["history","历次失分"]];
 const indexFor=ref=>locationsBank.index.find(x=>ref.startsWith(x.ref+" "));
 const attemptsOf=kind=>[...last].filter(([k])=>k.startsWith(kind+":"));
 function readingPage(){
   const mode=modes.reading;
+  if(mode==="recall"){
+    const practised=ReadingRecall.coverage(last);
+    return intro(tr("阅读练习"),localise("背过的表达　","Pairs practised　")+practised+" / 1,301 · "+localise("144 个主题","144 topics"),lessonButton())+
+      '<div class="rrNav">'+setMode(readModes,mode)+'</div>'+ReadingRecall.page();
+  }
   const keys=readingKeys;
   const repeat=keys.filter(k=>last.has(k)&&!passed(last.get(k)));
   const n=keys.length-due(keys,last).length;
   let h=intro(tr("阅读练习"),tr("定位与改写 · 已完成 ")+n+" / "+keys.length,archiveLink("read",tr("历史原文与作答")))+
   box(tr("按老师的方法练"),`<div class="methodGrid">
-    <div><b>${tr("01　背同义替换")}</b><p>${tr("先看题目词，遮住原文。回忆对应表达，再辨别近义、相反或信息未给。")}</p>${offer(tr("定位与整句改写"),keys,tr("继续背 10 项"))}</div>
+    <div><b>${tr("01　背同义替换")}</b><p>${tr("先看题目词，遮住原文。回忆对应表达，再辨别近义、相反或信息未给。")}</p>${action("view",tr("同义替换背诵"),"recall")}</div>
     <div><b>${tr("02　按意群顺句翻译")}</b><p>${tr("看一段就译一段，按原顺序推进。练习比较、先后、形式主语、被动和介词。")}</p>${action("view",tr("练固定翻法"),"l")}</div>
     <div><b>${tr("03　核对时态、语态和单复数")}</b><p>${tr("圈时间词，确认谁做、谁承受，再核对数量、否定和条件是否改变。")}</p>${action("view",tr("练三项判断"),"j")}</div></div>
     <div class="resourceLinks">${repeat.length?offer(tr("未记住的替换"),repeat,tr("复习未记住的 ")+repeat.length+tr(" 项")):""}${action("view",tr("拆解 18 道例题"),"c")}
@@ -17119,11 +17368,7 @@ function literacyCard(key){
       answer(tr("对照老师的例句"),`<p>${safe(t.example)}</p><p>${tr("检查搭配是否完整、观点是否切题、原因到结果之间有没有跳步。")}</p>`);
   }
   let main="";
-  if(kind==="b"){
-    const t=reading[id-1];
-    main=`<p>${localise("第 ","Set ")}${id}${tr(" 组 · ")}${safe(tr(t.section))}${tr(" · 先找原文里可以替换的部分")}</p><div class="prompt">${emphasize(t.a)}</div>`+
-      answer(tr("显示题干改写与辨析"),`<p>${emphasize(t.b)}</p><b>${safe(tr(t.relation_label))} · ${safe(tr(t.display_expression).replace(/\s*=\s*/g," ／ "))}</b><p>${safe(english?readingGuidance(t.relation_label):t.display_note)}</p><p>${safe(t.methods.map(tr).join(" · "))}</p>`);
-  }else if(kind==="l"){
+  if(kind==="l"){
     const [name,page,q,zh,tip]=translation[id];
     main=`<p>${tr("固定翻法 · ")}${tr(name)}${tr(" · 课件第 ")}${page}${tr(" 页")}</p><div class="prompt" id="segment">${safe(q.split(" / ")[0])}</div>${action("nextSegment",tr("下一个意群"),id)}`+
       answer(tr("核对整句与译文"),`<p>${safe(q)}</p><p>${safe(tr(zh))}</p><p>${safe(tr(tip))}</p>`);
@@ -17148,7 +17393,10 @@ function literacyAction(a,v){
     if(i+1>=parts.length)$('[data-a="nextSegment"]').hidden=true;
   }
 }
-document.addEventListener("change",e=>{if(e.target.id==="essayTitle"){practiceTopic=+e.target.value;render();}});
+document.addEventListener("change",e=>{
+  if(e.target.id==="essayTitle"){practiceTopic=+e.target.value;render();}
+  else ReadingRecall.change(e.target);
+});
 
 </script>
 <script>
