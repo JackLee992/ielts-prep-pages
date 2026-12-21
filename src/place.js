@@ -83,8 +83,8 @@ const Place = (() => {
     const mp3=(i,t)=>button("dl:"+i,icon("save",15)+t);
     return `<details class="panel plFiles"><summary>${localise("下载音频、同步字幕和讲义","Download audio, lyrics and study sheets")}</summary>
       ${sideLinks(resource(28,localise("完整语料 · 15 段 + 90 项 TXT","All 15 answers & 90 prompts · TXT"))+resource(27,localise("超市专题 TXT","Shopping notes · TXT")))}
-      ${sideLinks(mp3(2,localise("超市跟读 MP3","Shopping answers · MP3"))+resource(26,localise("超市字幕 LRC","Shopping captions · LRC"))+mp3(3,localise("购物 15 项 MP3","Shopping dictation · MP3")))}
-      ${sideLinks(mp3(0,localise("原版跟读 MP3","Original answers · MP3"))+resource(20,localise("原文 TXT","Script · TXT"))+resource(21,localise("字幕 LRC","Captions · LRC")))}
+      ${sideLinks(mp3(2,localise("超市原速跟读 MP3","Shopping at original speed · MP3"))+resource(26,localise("超市字幕 LRC","Shopping captions · LRC"))+mp3(3,localise("购物 15 项 MP3","Shopping dictation · MP3")))}
+      ${sideLinks(mp3(0,localise("地点原速跟读 MP3","Places at original speed · MP3"))+resource(20,localise("原文 TXT","Script · TXT"))+resource(21,localise("字幕 LRC","Captions · LRC")))}
       ${sideLinks(mp3(1,localise("原版 75 项 MP3","Original 75 · MP3"))+resource(22,localise("答案 TXT","Key · TXT"))+resource(23,localise("词表 TSV","Phrases · TSV"))+resource(24,localise("讲义 PDF","Workbook · PDF"))+resource(25,localise("原版 75 项离线包 ZIP","Offline set of 75 · ZIP")))}
       <p class="plMeta">${localise("音频由 AI 合成。跟读和听写英文均使用英式男声，听写附普通话释义。","AI-generated speech. British male voice for English, with Mandarin glosses on dictation tracks.")}</p></details>`;
   }
@@ -135,7 +135,7 @@ const Place = (() => {
   function shadow(){
     return `<div class="plGrid"><div class="panel plMain">
       <div class="plAudio"><audio id="plTrack" controls preload="metadata" aria-label="${localise("英文连续跟读","English shadowing")}"></audio>
-      <p class="plMeta">${localise("只读英文回答，连续播放，不留跟读空白。点原文中的句子可跳转。","Continuous answers only, with no practice gaps. Tap a sentence to jump to it.")}</p></div>
+      <p class="plMeta">${localise("按录制原速连续播放英文回答，保留自然停顿。点原文中的句子可跳转。","English answers at their original pace, with natural pauses. Tap a sentence to jump to it.")}</p></div>
       <div id="plAnswer">${answer()}</div></div>
       <aside class="panel plMenu"><h3>${mode==="shop"?localise("超市加练","Grocery shopping"):localise("跟读目录","Answer list")}</h3><div id="plList">${chapterList()}</div></aside></div>
       ${mode==="shop"?shopping():""}`;

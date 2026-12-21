@@ -907,7 +907,10 @@ function stop() {
 function getSound(pack) {
   if (!urls[pack.id]) {
     const encoded = $("#sound-" + pack.id).textContent;
-    if (!encoded) return "audio/" + encodeURIComponent(pack.mp3);
+    if (!encoded) {
+      const rev = pack.revision && /^https?:$/.test(location.protocol) ? "?v=" + encodeURIComponent(pack.revision) : "";
+      return "audio/" + encodeURIComponent(pack.mp3) + rev;
+    }
     const binary = atob(encoded),
       arr = new Uint8Array(binary.length);
     for (let i = 0; i < binary.length; i++) arr[i] = binary.charCodeAt(i);
