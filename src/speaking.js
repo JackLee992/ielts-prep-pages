@@ -25,11 +25,18 @@ function dayLine(day){
 let catId="L";
 const groupChoices = speaking.order.map(k=>[k,speaking.cats[k].en+" · "+speaking.cats[k].cn]);
 const topicPhrases=t=>t.extra.map(x=>x.replace(/[\u3400-\u9fff].*$/,"").trim()).filter(Boolean).join(" · ");
+function atlasLink(place=false,cl="outline"){
+  const text=place ? localise("地点串题 · 54 + 55 题","Place · 54 core + 55 related") :
+    localise("九大类题单 · 682 题","All 682 speaking prompts");
+  if(document.getElementById("file-29"))return resource(29,text);
+  const suffix=place?"&amp;cat=L&amp;all=1":"";
+  return '<a class="'+cl+'" href="resources/speaking-atlas.html?lang='+localise("zh","en")+suffix+'" style="text-decoration:none">'+text+' ↗</a>';
+}
 function oralPage(){
   const mode=modes.oral, d=nextDay(), done=speaking.plan.filter(t=>passed(last.get("p:"+t[0]))).length;
   let html=(mode==="place" ? intro(localise("Place · 地点口语","Place practice"),
-      localise("15 段连续跟读 · 90 项分类听写","15 sample answers · 90 dictation prompts"),lessonButton()) :
-    intro(tr("口语训练"),tr("370 条主要问题 · Part 1 共 145 问 · Part 2 共 58 张题卡"),lessonButton()+action("transcripts",tr("文字稿对照"),"","outline")))+
+      localise("15 段连续跟读 · 90 项分类听写","15 sample answers · 90 dictation prompts"),atlasLink(true)+lessonButton()) :
+    intro(tr("口语训练"),localise("682 道分类题 · 15 组串题 · 370 条课堂纠错","682 prompts · 15 story sets · 370 class corrections"),atlasLink()+lessonButton()+action("transcripts",tr("文字稿对照"),"","outline")))+
     setMode([["fix",tr("课堂纠错")],["place",localise("Place 跟读与听写","Place audio")],["questions","Part 1 / 2"],["bank",tr("分类语料")],["plan",tr("30 天计划")]],mode);
   if(mode==="place")return html+Place.page();
   if(mode==="plan"){
@@ -54,7 +61,7 @@ function oralPage(){
     }),{group:[tr("全部课堂反馈"),opts.map(n=>[n,tr(n)+" · "+speaking.feedback.filter(f=>f.group===n).length])],route:[tr("练习场景"),uniqOpts(speaking.routes.map(r=>r.title))],status:statusChoices},tr("搜课堂原句、订正或编号"))+
     `<p class="fine">${tr("23 张截图含 470 条句子与表达、34 条发音记录和 64 条词汇。370 条主问题按主要改动分类。57 条范句、42 条依赖语境的记录和 1 条同图重复不计入主问题。")}</p>`;
   }
-  return html+sideLinks(resource(english?18:0,tr("课堂文字版"))+resource(1,tr("冲 7 手册"))+resource(2,tr("表达册"))+resource(3,tr("口试评分卡"))+resource(7,tr("九大类素材包"))+resource(10,tr("英文共练包")));
+  return html+sideLinks(resource(30,localise("九大类题单 PDF","Question bank PDF"))+resource(31,localise("题单表格 CSV","Question bank CSV"))+resource(english?18:0,tr("课堂文字版"))+resource(1,tr("冲 7 手册"))+resource(2,tr("表达册"))+resource(3,tr("口试评分卡"))+resource(7,tr("九大类素材包"))+resource(10,tr("英文共练包")));
 }
 function vocabulary(k){
   const c=speaking.cats[k], idioms=speaking.idioms[k];

@@ -27,5 +27,9 @@ const resourceFiles = {
   "25": "place-75-offline.zip",
   "26": "place-groceries.lrc",
   "27": "place-groceries.txt",
-  "28": "place-complete.txt"
+  "28": "place-complete.txt",
+  "29": "speaking-atlas.html",
+  "30": "IELTS-questions.pdf",
+  "31": "IELTS-questions.csv",
+  "32": "IELTS-questions.txt"
 };
