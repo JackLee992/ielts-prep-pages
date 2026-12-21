@@ -67,7 +67,7 @@ function overview(){
       showRows(drows)+sideLinks(offer(tr("数字错题"),pools[0],tr("数字错题复练"))+offer(tr("错词巩固"),pools[1],tr("错词听写"))+tabLink("words",tr("11 项音频"))+tabLink("towns",Towns.link())+action("openTimeReview",CalendarPractice.homeLink())+action("openDateReview",DateReview.homeLink())+tabLink("shadow",localise("影子跟读复盘 · 9 段原速","Shadowing reviews · Nine clips"))+archiveLink("listen",tr("套题复盘"))),tabLink("words",tr("逐词批改 ")+icon("next",16)),"phones")+
     box(tr("写作 · 拼写和搭配"),
       result(tr("44 篇原稿 · 33 个反复拼错的目标"),tr("exercise、because、definitely 各有 4 张纠错卡。"))+
-      showRows(write)+sideLinks(action("fullWriting",localise("321 项完整听写","All 321 items"))+offer(tr("写作全量听写"),allCards,tr("听写 10 项"))+action("writingMethod",tr("老师的软模板"))+archiveLink("write",tr("原稿与范文"))),tabLink("writing",tr("写作训练 ")+icon("next",16)),"list")+
+      showRows(write)+sideLinks(action("fullWriting",localise("321 项完整听写","All 321 items"))+offer(tr("写作全量听写"),allCards,tr("听写 10 项"))+action("writingMethod",localise("Task 2 课堂讲义","Task 2 handouts"))+action("writingMethod",localise("Task 1 书信讲义","Task 1 letters"),"letters")+archiveLink("write",tr("原稿与范文"))),tabLink("writing",tr("写作训练 ")+icon("next",16)),"list")+
     box(tr("阅读 · 定位与改写"),
       result(tr("历史复盘 · 149 次失分"),tr("12 次低分卷记录中，34 题未作答，15 题涉及段落功能，12 题涉及同义改写。"))+
       showRows([["同义改写",readings],[tr("固定翻法"),translation.map((_,i)=>"l:"+i)],[tr("反向与未给"),rKeys]])+
@@ -132,6 +132,7 @@ function entryText(e){
     const item=promptFor(e.key);
     return "#"+item.n+"　"+(e.value||tr("未写"))+(passed(e)?" ✓":" → "+item.a)+(item.spoken?"　"+item.spoken.join(" · "):"");
   }
+  if(e.key.startsWith("q:"))return [WritingWorkshop.titleFor(e.key),passed(e)?tr("已完成"):tr("还要练"),e.note].filter(Boolean).join("\n");
   if(e.key.startsWith("z:"))return Place.entry(e);
   if(e.key.startsWith("h:")){
     const attempt=ShadowProgress.decode(e);
@@ -380,8 +381,8 @@ function selfPractice(head,key){
   const kind=key[0], previousNote=last.get(key)?.note||"";
   const card=kind==="s"||kind==="f"?oralCard(key):literacyCard(key);
   popup(head,card+
-    (kind==="s"?transcriptArea(key):`<label for="selfNote">${kind==="t"||kind==="x"?tr("我的改写"):tr("练习笔记（选填）")}</label><textarea id="selfNote" maxlength="12000" rows="${kind==="t"||kind==="x"?5:2}" placeholder="${tr("记录原话、改法或回忆线索")}"></textarea>${previousNote?`<details><summary>${tr("上次记录")}</summary><p class="entry">${safe(displayNote(last.get(key)))}</p></details>`:""}`),
-    action("reviewItem",tr("还要练"),"again","outline")+action("reviewItem",kind==="s"?tr("保存本次练习"):tr("已完成"),"ok","primary"),"wide practiceDialog");
+    (kind==="q"?WritingWorkshop.field(key,previousNote):kind==="s"?transcriptArea(key):`<label for="selfNote">${kind==="t"||kind==="x"?tr("我的改写"):tr("练习笔记（选填）")}</label><textarea id="selfNote" maxlength="12000" rows="${kind==="t"||kind==="x"?5:2}" placeholder="${tr("记录原话、改法或回忆线索")}"></textarea>${previousNote?`<details><summary>${tr("上次记录")}</summary><p class="entry">${safe(displayNote(last.get(key)))}</p></details>`:""}`),
+    action("reviewItem",tr("还要练"),"again","outline")+action("reviewItem",(kind==="s"||kind==="q")?tr("保存本次练习"):tr("已完成"),"ok","primary"),"wide practiceDialog");
 }
 function finishSelf(value){
   const key=drill.keys[drill.index];
@@ -438,6 +439,7 @@ function clickStudy(a,v){
   }
 }
 function labelFor(k){
+  if(k.startsWith("q:"))return tr(WritingWorkshop.resolve(k)?.unit.id==="letters"?"书信写作练习":"课堂写作练习");
   return ({i:tr("时间听写"),e:tr("日期听写"),a:tr("英美字母辨音"),k:tr("地名拼写"),y:tr("易混字母"),f:tr("口语纠错"),s:tr("口语题库"),d:tr("数字复练"),w:tr("单词听写"),v:tr("写作听写"),u:tr("写作全量听写"),r:tr("写作订正"),t:tr("软模板练习"),x:tr("写作专项"),g:tr("阅读定位"),b:tr("整句改写"),c:tr("出题思路"),l:tr("固定翻法"),j:tr("阅读判断")})[k[0]];
 }
 document.addEventListener("click",e=>{

@@ -277,3 +277,15 @@ details[open] summary{margin-bottom:9px}
 .focusScorecard ul{margin:.5rem 0;padding-left:1.2rem}
 #calendarAnswers{display:block;width:100%;font:inherit;margin:.45rem 0}
 #calendarNotice:empty{display:none}
+.whControls{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;margin:.7rem 0}
+.whControls .select{min-width:0;max-width:100%}
+.whControls select{font-size:1rem;max-width:100%;text-overflow:ellipsis}
+.whPrompt,.whStem{font-size:1.08rem;line-height:1.55;overflow-wrap:anywhere}
+.whPrompt{margin:.85rem 0;padding:.75rem 1rem;border-left:3px solid #5377cb;background:#f4f7ff;white-space:pre-line}
+.whBullets{padding-left:1.5rem;line-height:1.6}
+.whNote+.whNote,.whLetter{margin-top:1.2rem}
+.whNote h4,.whLetter h4{margin:.5rem 0}
+.whNote p,.whLetter p,.whExample,.whCheck{line-height:1.65;white-space:pre-line}
+.whLetter{border-top:1px solid #cbd8ee;padding-top:.5rem}
+.whLetter p{max-width:72ch}
+.whCheck{margin-top:1rem}

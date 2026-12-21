@@ -109,8 +109,10 @@ function readingPage(){
 let practiceTopic=0;
 function writingPage(){
   const mode=modes.writing;
-  let h=intro(tr("写作训练"),tr("44 篇作文 · 342 张订正卡 · 40 道专项练习"),archiveLink("write",tr("原稿、批注与范文")))+
-  setMode([["cards",tr("写作纠错")],["audio",localise("完整听写 · 321","All 321")],["quick",tr("精选 50 项")],["teacher",tr("老师的思路")],["stems",tr("软模板")],["tasks",tr("专项改写")],["plan",tr("20 天计划")]],mode);
+  const workshop=mode==="letters"||mode==="workshop";
+  let h=intro(tr("写作训练"),workshop?localise("Task 1 书信与 Task 2 课堂练习","Task 1 letters and Task 2 class practice"):tr("44 篇作文 · 342 张订正卡 · 40 道专项练习"),workshop?lessonButton():archiveLink("write",tr("原稿、批注与范文")))+
+  setMode([["cards",tr("写作纠错")],["workshop",localise("Task 2 课堂讲义","Task 2 handouts")],["letters",localise("Task 1 书信","Task 1 letters")],["audio",localise("完整听写 · 321","All 321")],["quick",tr("精选 50 项")],["stems",tr("软模板")],["tasks",tr("专项改写")],["plan",tr("20 天计划")]],mode);
+  if(workshop)return h+WritingWorkshop.page();
   if(mode==="cards"){
     h+=box(tr("从原句里纠错"),`<p>${tr("243 张拼写、88 张语法与搭配、11 张易混词。先写出改法，再看原句。改写按参考形式对照，其他合理说法可在专项改写中自评。")}</p>`+
       sideLinks(action("fullWriting",localise("去听写全部 321 项","Open all 321 items"))+offer(tr("高频拼写"),writing.cues.slice(0,33).map((_,i)=>"v:"+i),tr("听写高频拼写"))+action("view",tr("练 38 个软模板"),"stems")+action("view",tr("练审题与论证"),"tasks")),"","target");
@@ -161,6 +163,7 @@ function readingGuidance(relation){
 }
 function literacyCard(key){
   const [kind,id,topic]=key.split(":");
+  if(kind==="q")return WritingWorkshop.practiceCard(key);
   const answer=(name,body)=>`<details><summary>${tr(name)}</summary>${body}</details>`;
   if(kind==="x"){
     const x=writing.tasks[id];
@@ -190,7 +193,8 @@ function literacyCard(key){
   return main+`<p class="fine">${tr("顺句翻译后复核三项。片段没有明示的信息留待回原文核对。")}</p><div class="checks">${readChecks.map(x=>`<label><input type="checkbox" value="${x}">${tr(x)}</label>`).join("")}</div>`;
 }
 function literacyAction(a,v){
-  if(a==="writingMethod"){modes.writing="stems";navigate("writing");}
+  if(a==="writingCase")return WritingWorkshop.visit(v);
+  if(a==="writingMethod"){modes.writing=v==="letters"?"letters":"workshop";navigate("writing");}
   if(a==="related"){modes.reading="history";navigate("reading");}
   if(a==="locate"){modes.reading="g";listState["reading-g"]={q:v,page:0};navigate("reading");$(".library").scrollIntoView();}
   if(a==="nextSegment"){

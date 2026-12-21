@@ -32,5 +32,11 @@ const resourceFiles = {
   "30": "IELTS-questions.pdf",
   "31": "IELTS-questions.csv",
   "32": "IELTS-questions.txt",
-  "33": "IELTS-questions-en.pdf"
+  "33": "IELTS-questions-en.pdf",
+  "34": "task2-read-the-question.docx",
+  "35": "task2-both.docx",
+  "36": "task2-contrast.docx",
+  "37": "task2-objective.docx",
+  "38": "writing-task1-zh.pdf",
+  "39": "writing-task1-en.pdf"
 };

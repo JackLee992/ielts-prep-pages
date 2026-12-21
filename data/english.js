@@ -2397,6 +2397,8 @@ const teacherNotes = [
 ];
 
 Object.assign(englishText, {
+  "书信写作练习": "Letter writing practice",
+  "课堂写作练习": "Essay class practice",
   "Place · 反复出现的表达": "Place · recurring targets",
   "Place · 课堂复盘": "Place · class review",
   "时间听写": "Time dictation",
