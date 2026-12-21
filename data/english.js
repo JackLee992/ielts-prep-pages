@@ -2377,6 +2377,12 @@ const teacherNotes = [
 Object.assign(englishText, {
   "时间听写": "Time dictation",
   "日期听写": "Date dictation",
+  "日期听写 · 第一遍": "Date dictation · First pass",
+  "日期听写 · 第二遍": "Date dictation · Second pass",
+  "日期听写 · 序数后缀": "Date dictation · Ordinal endings",
+  "日期听写 · 年份与日数": "Date dictation · Year and day",
+  "日期听写 · 自标月份": "Date dictation · Marked months",
+  "日期听写 · 两遍空题": "Date dictation · Blanks on both passes",
   "时间听写 · 第一遍": "Time dictation · First pass",
   "时间听写 · 第二遍": "Time dictation · Second pass",
   "时间听写 · 第三遍": "Time dictation · Third pass",

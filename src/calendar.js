@@ -13,17 +13,60 @@ const CalendarPractice = (() => {
   }));
   const monthNames = "January February March April May June July August September October November December".toLowerCase().split(" ");
   const ordinals = "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth twenty-first twenty-second twenty-third twenty-fourth twenty-fifth twenty-sixth twenty-seventh twenty-eighth twenty-ninth thirtieth thirty-first".split(" ");
+  const suffixFor = day => [11,12,13].includes(day % 100) ? "th" : ({1:"st",2:"nd",3:"rd"}[day % 10] || "th");
   function dateMatches(item, value) {
     const input = value.trim().toLowerCase().replace(/[.,]/g," ").replace(/\s+/g," ").trim();
     const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input);
     if (iso) return item.y === +iso[1] && item.m === +iso[2] && item.d === +iso[3];
     const month = monthNames[item.m-1], abbr = month.slice(0,3);
-    const suffix = [11,12,13].includes(item.d % 100) ? "th" : ({1:"st",2:"nd",3:"rd"}[item.d % 10] || "th");
+    const suffix = suffixFor(item.d);
     const writtenDay = item.d < 10 ? "0?" + item.d : String(item.d);
     const day = "(?:"+writtenDay+"(?:"+suffix+")?|"+ordinals[item.d-1].replace("-","[- ]")+")";
     const name = "(?:"+[month,abbr,...(item.m===9?["sept"]:[])].join("|")+")";
     const year = item.y ? " "+item.y : "";
     return new RegExp("^(?:(?:the )?"+day+"(?: of)? "+name+"|"+name+" (?:the )?"+day+")"+year+"$").test(input);
+  }
+  const monthNumbers = new Map();
+  monthNames.forEach((name,i) => {
+    monthNumbers.set(name,i+1);
+    monthNumbers.set(name.slice(0,3),i+1);
+  });
+  monthNumbers.set("sept",9);
+  const observedMisspellings = new Set(["orgust","ogas","spect","januray","feburary"]);
+  function dateScore(item,value) {
+    const text = value.toLowerCase().replace(/[.,]/g," ").replace(/\s+/g," ").trim();
+    const present = Boolean(text && !/^[-—]+$/.test(text));
+    const withYear = Boolean(item.y);
+    const complete = dateMatches(item,value);
+    if (complete) {
+      return {present,month:true,day:true,monthDay:true,year:withYear,complete,suffixOnly:false,issues:[]};
+    }
+    const issues = [];
+    const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+    const words = text.split(" ");
+    const monthWord = words.find(word => monthNumbers.has(word));
+    const dayWord = words.find(word => /^\d{1,2}[a-z]*$/.test(word));
+    const dayMatch = /^(\d+)([a-z]*)$/.exec(dayWord || "");
+    const yearWord = iso ? iso[1] : words.find(word => /^\d{3,4}$/.test(word));
+    const writtenMonth = iso ? Number(iso[2]) : monthNumbers.get(monthWord);
+    const ordinal = words.filter(word=>!monthNumbers.has(word) && !observedMisspellings.has(word) &&
+      !["the","of"].includes(word) && word!==yearWord).join("-").replace(/-+/g,"-");
+    const writtenDay = iso ? Number(iso[3]) : dayMatch ? Number(dayMatch[1]) : ordinals.indexOf(ordinal)+1;
+    const month = writtenMonth === item.m;
+    const day = writtenDay === item.d;
+    const year = withYear && yearWord === String(item.y);
+    const invalidSuffix = Boolean(dayMatch?.[2] && dayMatch[2]!==suffixFor(writtenDay));
+    const suffixOnly = invalidSuffix && dateMatches(item,text.replace(dayWord,dayMatch[1]));
+    if (!present) issues.push("blank");
+    else {
+      if (!month) issues.push(writtenMonth?"monthWrong":words.some(word=>observedMisspellings.has(word))?"monthSpelling":"monthMissing");
+      if (!day) issues.push(writtenDay?"dayWrong":"dayMissing");
+      if (invalidSuffix) issues.push("suffix");
+      if (withYear && !year) issues.push(yearWord?"yearWrong":"yearMissing");
+      if (!withYear && yearWord) issues.push("yearExtra");
+      if (!issues.length) issues.push("format");
+    }
+    return {present,month,day,monthDay:month&&day,year,complete,suffixOnly,issues};
   }
   function extractClock(text) {
     const match = /^(\d{1,2})(?:[:.](\d{2}))?\s*(.*)$/.exec(text);
@@ -132,7 +175,9 @@ const CalendarPractice = (() => {
   }
   function page() {
     const pack = modes.calendar==="dates" ? dates : time;
-    const tabs = setMode([["times",l("时间复盘","Time review")],["dates",l("日期听写","Date dictation")]],modes.calendar);
+    const tabs = setMode([["times",l("时间复盘","Time review")],["dates",l("日期听写","Date dictation")],["datereview",l("日期复盘","Date review")]],modes.calendar);
+    const header = intro(l("时间与日期","Times and dates"),l("雅思听力 · 原速听写","IELTS listening · Full-speed dictation"),lessonButton())+digitLinks()+tabs;
+    if(modes.calendar==="datereview")return header+DateReview.page();
     const keys = pack.items.map(item=>keyFor(pack,item));
     const missed = keys.filter(key=>last.has(key)&&!passed(last.get(key)));
     const controls = offer(pack.name,keys,l("逐题听写","Practise one at a time"),"outline",keys.length,true)+
@@ -146,8 +191,7 @@ const CalendarPractice = (() => {
       <textarea id="calendarAnswers" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off">${safe(draft[pack.id])}</textarea>
       <p id="calendarNotice" role="status"></p><div class="townAct">${action("calendarSubmit",l("交卷并核对","Submit and check"),pack.id,"primary")}</div>`+
       logs+(pack===dates?dateAnswers():""),"","phones");
-    return intro(l("时间与日期","Times and dates"),l("雅思听力 · 原速听写","IELTS listening · Full-speed dictation"),lessonButton())+
-      digitLinks()+tabs+(pack===time ? timeReview()+practice : practice);
+    return header+(pack===time ? timeReview()+practice : practice);
   }
   document.addEventListener("input",e=>{
     if(e.target.id==="calendarAnswers") draft[modes.calendar==="dates"?dates.id:time.id]=e.target.value;
@@ -171,5 +215,6 @@ const CalendarPractice = (() => {
     const tally = timeTally(record.entries);
     return `<p>${l("数值听对","Numbers correct")} <b>${tally.number}/${record.entries.length}</b> · ${l("完整写对","Complete answers")} <b>${tally.complete}/${record.entries.length}</b></p>`;
   }
-  return {homeLink,history,recentTargets,prompt,accepted,timeTally,timeScore,dateMatches,instructions,page,submit,summary};
+  const monthNumber = name => monthNumbers.get(name.toLowerCase());
+  return {homeLink,history,recentTargets,prompt,accepted,timeTally,timeScore,monthNumber,dateScore,dateMatches,instructions,page,submit,summary};
 })();

@@ -37,7 +37,7 @@ const wordReview = {id:"review-1217",date:wordData.date,label:"错词复练 · �
 const wordRetest = {id:"retest-1217",date:wordData.date,label:"错词复练 · 第二遍",
   entries:retryWords.map(w=>({key:wordKey(w),value:w.latest,
     note:w.change+(w.rawLatest!==w.latest?" · 原位置写了 "+w.rawLatest+"，与相邻项换序":"")+(w.latestTip?" · "+w.latestTip:"")}))};
-const withReview = study => [wordReview,wordRetest,...Towns.history,...CalendarPractice.history,...study];
+const withReview = study => [wordReview,wordRetest,...Towns.history,...CalendarPractice.history,...DateReview.history,...study];
 function wordTotal(latest){
   return words.filter(w=>{
     const entry=latest.get(wordKey(w));
