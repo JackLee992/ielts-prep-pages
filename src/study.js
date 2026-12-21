@@ -64,7 +64,7 @@ function overview(){
       Place.links()+sideLinks(action("startFix",tr("先改一句，再练两题 ")+icon("next",16),target.id)+action("oralPlan",localise("第 ","Day ")+day[0]+tr(" 天计划"))),tabLink("oral",tr("查看全部 ")+icon("next",16)),"wave")+
     box(tr("听力 · 数字和单词"),
       result(rate60.m?`${tr("60 组合漏写 ")}${rate60.m} / ${rate60.n}${tr(" 次")}`:safe(a.name),`${safe(a.name)}${localise("，",", ")}${a.items.length-a.correct}${tr(" 题未写对。101 项复练有 11 项连续错漏、8 项回错。")}`)+
-      showRows(drows)+sideLinks(offer(tr("数字错题"),pools[0],tr("数字错题复练"))+offer(tr("错词巩固"),pools[1],tr("错词听写"))+tabLink("words",tr("11 项音频"))+tabLink("shadow",localise("影子跟读复盘 · 9 段原速","Shadowing reviews · Nine clips"))+archiveLink("listen",tr("套题复盘"))),tabLink("words",tr("逐词批改 ")+icon("next",16)),"phones")+
+      showRows(drows)+sideLinks(offer(tr("数字错题"),pools[0],tr("数字错题复练"))+offer(tr("错词巩固"),pools[1],tr("错词听写"))+tabLink("words",tr("11 项音频"))+tabLink("towns",Towns.link())+tabLink("shadow",localise("影子跟读复盘 · 9 段原速","Shadowing reviews · Nine clips"))+archiveLink("listen",tr("套题复盘"))),tabLink("words",tr("逐词批改 ")+icon("next",16)),"phones")+
     box(tr("写作 · 拼写和搭配"),
       result(tr("44 篇原稿 · 33 个反复拼错的目标"),tr("exercise、because、definitely 各有 4 张纠错卡。"))+
       showRows(write)+sideLinks(action("fullWriting",localise("321 项完整听写","All 321 items"))+offer(tr("写作全量听写"),allCards,tr("听写 10 项"))+action("writingMethod",tr("老师的软模板"))+archiveLink("write",tr("原稿与范文"))),tabLink("writing",tr("写作训练 ")+icon("next",16)),"list")+
@@ -77,7 +77,7 @@ function overview(){
     studyHistory(true);
 }
 function digitLinks(){
-  return `<div class="sectionTabs">${[["home",tr("数字听写")],["errors",tr("错题复听")],["words",tr("单词听写")],["shadow",localise("点听与跟读","Shadowing")]].map(([k,t])=>tabLink(k,t,k===tab?"sel":"")).join("")}
+  return `<div class="sectionTabs">${[["home",tr("数字听写")],["errors",tr("错题复听")],["words",tr("单词听写")],["towns",tr("地名拼写")],["shadow",localise("点听与跟读","Shadowing")]].map(([k,t])=>tabLink(k,t,k===tab?"sel":"")).join("")}
   ${archiveLink("listen",tr("听力整卷复盘"))}</div>`;
 }
 function openLocal(href,name){
@@ -127,6 +127,10 @@ function displayNote(e){
   return e.note;
 }
 function entryText(e){
+  if(/^[ky]:/.test(e.key)){
+    const item=promptFor(e.key);
+    return "#"+item.n+"　"+(e.value||tr("未写"))+(passed(e)?" ✓":" → "+item.a);
+  }
   if(e.key.startsWith("z:"))return Place.entry(e);
   if(e.key.startsWith("h:")){
     const attempt=ShadowProgress.decode(e);
@@ -146,8 +150,11 @@ function entryText(e){
 function showSession(id){
   const r=withReview(db.study).find(t=>t.id===id), keys=r.entries.map(e=>e.key).filter(k=>!k.startsWith("p:"));
   const shadow=ShadowReview.isSession(r);
-  popup(safe(displayLabel(r.label)),`<p>${r.date}</p>`+r.entries.map(e=>`<p class="entry ${passed(e)?"":"retry"}">${safe(entryText(e))}</p>`).join(""),
-    ([wordReview,wordRetest].includes(r)?tabLink("words",tr("逐词对照")):action("eraseSession",tr("删除记录"),id,"link bad"))+
+  const spelling=r.entries.every(e=>/^[ky]:/.test(e.key));
+  const score=spelling?" · "+r.entries.filter(passed).length+"/"+r.entries.length+
+    (r.entries.every(e=>e.key.startsWith("y:"))?" · "+Towns.letterScore(r.entries):""):"";
+  popup(safe(displayLabel(r.label)),`<p>${r.date}${score}</p>`+r.entries.map(e=>`<p class="entry ${passed(e)?"":"retry"}">${safe(entryText(e))}</p>`).join(""),
+    (Towns.history.includes(r)?tabLink("towns",tr("地名拼写")):[wordReview,wordRetest].includes(r)?tabLink("words",tr("逐词对照")):action("eraseSession",tr("删除记录"),id,"link bad"))+
     (keys[0]?.startsWith("z:")?action("place",localise("回到这题","Open this exercise"),keys[0],"primary"):shadow?tabLink("shadow",localise("继续跟读","Continue shadowing"),"primary"):keys.length?offer(tr("再次练习"),keys,tr("再练这一组"),"primary"):""),"wide");
 }
 function library(items,filters={},placeholder=tr("搜索题目或关键词"),tools=""){
@@ -158,7 +165,7 @@ function library(items,filters={},placeholder=tr("搜索题目或关键词"),too
   return `<section class="panel module library"><div class="filters"><input id="lookup" type="search" aria-label="${placeholder}" placeholder="${placeholder}" value="${safe(state.q)}">${controls}${tools}</div><div id="matches">${listBody()}</div></section>`;
 }
 let activeList;
-const modes={oral:"fix",reading:"g",writing:"cards",words:"latest"};
+const modes={towns:"alphabet",oral:"fix",reading:"g",writing:"cards",words:"latest"};
 const textKey=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\s/g,"");
 function listBody(){
   const {state:s,items,filters}=activeList;
@@ -187,7 +194,7 @@ function playerPanel(pack,desc){
     <audio controls preload="metadata" aria-label="${packLabel(pack)}" src="${getSound(pack)}"></audio>
     ${action("audioSave",icon("save",16)+tr("下载音频"),pack.id)}</div>`;
 }
-function mediaPack(id){return [...wordPacks,writingPack,writingAll,...seed.packs].find(p=>p.id===id);}
+function mediaPack(id){return [...wordPacks,...townData.tracks,writingPack,writingAll,...seed.packs].find(p=>p.id===id);}
 const spellingTips={86:"respon 末尾别漏 n",538:"双写 m",573:"双写 n",718:"双写 p",302:"只写一个 t",368:"只写一个 n",648:"main / ten / ance",278:"prize 奖品，price 价格",692:"lecturer 讲师，lecture 讲座",776:"vacation 假期，vocation 职业"};
 function wordPage(){
   const mode=modes.words, total=wordTotal(last);
@@ -307,6 +314,7 @@ function startQueue(label,keys,limit=10,ordered=false){
 }
 function clipRef(key){
   const [kind,id,,ix]=key.split(":");
+  if(kind==="k"||kind==="y")return [kind==="k"?"towns":"alphabet",+id-1];
   if(kind==="w"){
     const w=words[+id-1];
     if(w.persistent)return ["stubborn",w.persistent-1];
@@ -337,7 +345,7 @@ function showQuestion(){
   }
   const r=kind==="r"?writing.cards[id]:null;
   const content=r?`<p class="fine">${r.n} · ${tr(r.type)}${tr(" · 写出原文中下列片段的修正形式")}</p><div class="prompt">${safe(r.wrong)}</div><p>${safe(r.context)}</p>`:
-     `<div class="listenPrompt">${action("againClip",icon("play",36)+tr("再听一次"),"","outline")}<p>${kind==="d"?tr("写下完整号码，保留开头的 0"):tr("英文只读一遍，随后读中文")}</p></div>`;
+     `<div class="listenPrompt">${action("againClip",icon("play",36)+tr("再听一次"),"","outline")}<p>${item.spelling?Towns.instruction(kind):kind==="d"?tr("写下完整号码，保留开头的 0"):tr("英文只读一遍，随后读中文")}</p></div>`;
   popup(head,content+`<input id="tryAnswer" maxlength="${kind==="u"?240:80}" aria-label="${tr("我的答案")}" autocomplete="off" autocapitalize="off" spellcheck="false" ${kind==="d"?'inputmode="numeric"':""} placeholder="${tr("输入答案，按回车核对")}"><div id="checkAnswer" aria-live="polite"></div>`,
     action("skipItem",tr("没写出来"),"","outline")+action("gradeItem",tr("核对答案"),"","primary"),"wide");
   const field=$("#tryAnswer");field.focus();
@@ -357,10 +365,10 @@ function gradeItem(skip){
   const val=skip?"":field.value.trim();
   if(!val&&!skip){field.focus();return;}
   const entry=keepEntry(val),item=promptFor(entry.key),[kind,id]=entry.key.split(":");
-  const ok=passed(entry),[right,mine]=ok?[safe(item.a),""]:changes(item.a,val);
+  const ok=passed(entry),[right,mine]=ok?[safe(item.a),""]:item.spelling?changes(item.a.toUpperCase(),val.toUpperCase()):changes(item.a,val);
   field.disabled=true;
   const card=kind==="r"?writing.cards[id]:null;
-  const hint=kind==="u"?fullHint(item):card?(english?card.context.replace(card.wrong,card.right):card.tip):
+  const hint=item.spelling?item.a.toUpperCase().split("").join(" · "):kind==="u"?fullHint(item):card?(english?card.context.replace(card.wrong,card.right):card.tip):
     kind==="d"?item.groups.flat().join(" "):english&&kind==="w"?tr(spellingTips[id]||""):tr(item.cn);
   $("#checkAnswer").innerHTML=`<div class="feedback"><b class="${ok?"good":"bad"}">${ok?tr("写对了"):kind==="r"?tr("与参考改写不同"):tr("再练一次")}</b><p>${ok?"":mine+" → "}<strong>${right}</strong></p><p>${safe(hint)}</p>${item.latestTip||item.tip?`<p>${safe(tr(item.latestTip||item.tip))}</p>`:""}</div>`;
   $(".modalactions").innerHTML=action("advance",drill.index+1===drill.keys.length?tr("查看结果"):tr("下一题"),"","primary");
@@ -386,7 +394,7 @@ function clickStudy(a,v){
     case "place":if(modal.open)modal.close();return Place.visit(v);
     case "asset":return fileDownload(v);
     case "archive":return archiveView(v);
-    case "newEntry":return popup(tr("记录练习"),'<div class="stack">'+action("record",tr("数字 · 录入整轮"),"","outline")+action("wordPaste",tr("单词 · 粘贴整套作答"),"","outline")+action("chooseOral",tr("口语 · 选择题目保存文字稿"),"","outline")+action("chooseWriting",tr("写作 · 练习改写"),"","outline")+action("chooseReading",tr("阅读 · 练习定位"),"","outline")+"</div>");
+    case "newEntry":return popup(tr("记录练习"),'<div class="stack">'+action("record",tr("数字 · 录入整轮"),"","outline")+action("wordPaste",tr("单词 · 粘贴整套作答"),"","outline")+action("townPaste",localise("地名 · 粘贴拼写作答","Place names · Paste answers"),"","outline")+action("chooseOral",tr("口语 · 选择题目保存文字稿"),"","outline")+action("chooseWriting",tr("写作 · 练习改写"),"","outline")+action("chooseReading",tr("阅读 · 练习定位"),"","outline")+"</div>");
     case "chooseOral":case "chooseWriting":case "chooseReading":
       modal.close();modes.oral="questions";return navigate(a==="chooseOral"?"oral":a==="chooseWriting"?"writing":"reading");
     case "view":modes[tab]=v;return render(true);
@@ -400,6 +408,8 @@ function clickStudy(a,v){
     case "eraseOK":save({...db,study:db.study.filter(t=>t.id!==v)});modal.close();render();return;
     case "exportText":return download(withReview(db.study).map(r=>[r.date+"　"+displayLabel(r.label),...r.entries.map(entryText)].join("\n\n")).join("\n\n----------------\n\n"),"text/plain;charset=utf-8",tr("雅思练习记录-")+today()+".txt");
     case "exportWords":return exportWords();
+    case "townPaste":return Towns.paste();
+    case "townGrade":return Towns.grade();
     case "wordPaste":return wordPaste();
     case "fullWriting":modes.writing="audio";return navigate("writing");
     case "pasteFull":return pasteFull();
@@ -422,7 +432,7 @@ function clickStudy(a,v){
   }
 }
 function labelFor(k){
-  return ({f:tr("口语纠错"),s:tr("口语题库"),d:tr("数字复练"),w:tr("单词听写"),v:tr("写作听写"),u:tr("写作全量听写"),r:tr("写作订正"),t:tr("软模板练习"),x:tr("写作专项"),g:tr("阅读定位"),b:tr("整句改写"),c:tr("出题思路"),l:tr("固定翻法"),j:tr("阅读判断")})[k[0]];
+  return ({k:tr("地名拼写"),y:tr("易混字母"),f:tr("口语纠错"),s:tr("口语题库"),d:tr("数字复练"),w:tr("单词听写"),v:tr("写作听写"),u:tr("写作全量听写"),r:tr("写作订正"),t:tr("软模板练习"),x:tr("写作专项"),g:tr("阅读定位"),b:tr("整句改写"),c:tr("出题思路"),l:tr("固定翻法"),j:tr("阅读判断")})[k[0]];
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("button[data-a]");

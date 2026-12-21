@@ -183,3 +183,42 @@ details[open] summary{margin-bottom:9px}
   .quickStat b{font-size:16px}
   .module>.panelhead h2{font-size:16px}
 }
+
+/* Listening • place names */
+.townPanel{margin:0 0 var(--gap);padding:22px 26px;font-variant-numeric:tabular-nums}
+.townStats,.townNotes{display:grid;gap:18px}
+.townStats{grid-template-columns:repeat(3,1fr);padding-bottom:18px}
+.townStats>div{display:flex;align-items:baseline;gap:12px}
+.townStats span,.townStats small{color:var(--muted)}
+.townStats b{font-size:26px;letter-spacing:-.5px}
+.townStats>div:last-child b{color:var(--blue)}
+.townNotes{grid-template-columns:1fr 1fr;padding-top:17px;border-top:1px solid #dfe7f5}
+.townNotes p{margin-top:4px;font-size:15px;line-height:1.55}
+.townNotes .link{display:inline-flex;align-items:center;gap:8px;font-size:19px;color:var(--ink)}
+.townNotes .link strong{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.townSpell{font-size:14px;color:var(--muted);white-space:normal}
+.townAct{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:3px 0}
+.townAct .outline,.townAct .primary{font-size:15px;min-height:42px;height:auto;padding:9px 16px}
+.townAct small{margin-left:auto}
+.townLog{font-size:15px;margin:20px 0 10px}
+@media(max-width:980px){
+ .townStats span{display:block;width:100%;font-size:14px}
+ .townStats>div{flex-wrap:wrap;gap:4px 8px}
+ .townPanel{padding:18px}
+}
+@media(max-width:680px){
+ .townNotes{grid-template-columns:1fr;gap:12px;padding-top:12px}
+ .townPanel{padding:15px}
+ .townStats{gap:6px;padding-bottom:12px}
+ .townStats span{font-size:12px}
+ .townStats b{font-size:21px}
+ .townStats small{font-size:13px}
+ .townNotes .link{font-size:17px}
+ .townNotes p{font-size:14px}
+ .townAct{gap:9px}
+ .townAct .outline,.townAct .primary{font-size:14px;padding:8px 11px}
+ .townAct small{margin-left:0}
+ .townSpell{display:block;font-size:13px}
+}
+.townSummary{margin:-5px 0 15px;line-height:1.6}
+@media(max-width:680px){.townPanel+.module .sectionTabs button{padding-inline:8px}}

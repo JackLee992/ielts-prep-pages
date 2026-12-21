@@ -135,8 +135,8 @@ function render(reset = false) {
         btn(
           "tab",
           tr(t),
-          k === (["errors","words","shadow"].includes(tab) ? "home" : tab) ? "sel" : "",
-          'data-tab="' + k + '"' + (k === (["errors","words","shadow"].includes(tab) ? "home" : tab) ? ' aria-current="page"' : ""),
+          k === (["errors","words","towns","shadow"].includes(tab) ? "home" : tab) ? "sel" : "",
+          'data-tab="' + k + '"' + (k === (["errors","words","towns","shadow"].includes(tab) ? "home" : tab) ? ' aria-current="page"' : ""),
         ),
       )
       .join("") +
@@ -151,8 +151,8 @@ function render(reset = false) {
     if(reset)window.scrollTo({top:0,behavior:"instant"});
     return;
   }
-  if (["start", "words", "oral", "writing", "reading"].includes(tab)) {
-    $("#main").innerHTML = tab === "start" ? overview() : tab === "words" ? wordPage() : tab === "writing" ? writingPage() : tab === "reading" ? readingPage() : oralPage();
+  if (["start", "words", "towns", "oral", "writing", "reading"].includes(tab)) {
+    $("#main").innerHTML = tab === "start" ? overview() : tab === "words" ? wordPage() : tab === "towns" ? Towns.page() : tab === "writing" ? writingPage() : tab === "reading" ? readingPage() : oralPage();
     if ($("#placeLab")) Place.mount();
     updatePlayButtons();
     if (reset) window.scrollTo({top:0, behavior:"instant"});

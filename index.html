@@ -1984,6 +1984,45 @@ details[open] summary{margin-bottom:9px}
   .module>.panelhead h2{font-size:16px}
 }
 
+/* Listening • place names */
+.townPanel{margin:0 0 var(--gap);padding:22px 26px;font-variant-numeric:tabular-nums}
+.townStats,.townNotes{display:grid;gap:18px}
+.townStats{grid-template-columns:repeat(3,1fr);padding-bottom:18px}
+.townStats>div{display:flex;align-items:baseline;gap:12px}
+.townStats span,.townStats small{color:var(--muted)}
+.townStats b{font-size:26px;letter-spacing:-.5px}
+.townStats>div:last-child b{color:var(--blue)}
+.townNotes{grid-template-columns:1fr 1fr;padding-top:17px;border-top:1px solid #dfe7f5}
+.townNotes p{margin-top:4px;font-size:15px;line-height:1.55}
+.townNotes .link{display:inline-flex;align-items:center;gap:8px;font-size:19px;color:var(--ink)}
+.townNotes .link strong{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.townSpell{font-size:14px;color:var(--muted);white-space:normal}
+.townAct{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:3px 0}
+.townAct .outline,.townAct .primary{font-size:15px;min-height:42px;height:auto;padding:9px 16px}
+.townAct small{margin-left:auto}
+.townLog{font-size:15px;margin:20px 0 10px}
+@media(max-width:980px){
+ .townStats span{display:block;width:100%;font-size:14px}
+ .townStats>div{flex-wrap:wrap;gap:4px 8px}
+ .townPanel{padding:18px}
+}
+@media(max-width:680px){
+ .townNotes{grid-template-columns:1fr;gap:12px;padding-top:12px}
+ .townPanel{padding:15px}
+ .townStats{gap:6px;padding-bottom:12px}
+ .townStats span{font-size:12px}
+ .townStats b{font-size:21px}
+ .townStats small{font-size:13px}
+ .townNotes .link{font-size:17px}
+ .townNotes p{font-size:14px}
+ .townAct{gap:9px}
+ .townAct .outline,.townAct .primary{font-size:14px;padding:8px 11px}
+ .townAct small{margin-left:0}
+ .townSpell{display:block;font-size:13px}
+}
+.townSummary{margin:-5px 0 15px;line-height:1.6}
+@media(max-width:680px){.townPanel+.module .sectionTabs button{padding-inline:8px}}
+
 </style>
 <style>
 /* The switch stays visible while a learner is answering a speaking question. */
@@ -4644,6 +4683,12 @@ const taskGuidance = [
   "Explain each step between the proposed action and the intended change."
 ];
 const englishText = {
+  "地名拼写": "Place names",
+  "地名原题": "Original place names",
+  "地名错题乱序": "Shuffled place names",
+  "易混字母": "Letter contrasts",
+  "地名拼写 · 第一遍": "Place names · First pass",
+  "地名拼写 · 第二遍": "Place names · Second pass",
   "精选短语": "Extra phrases",
   "写作全量听写": "Full writing dictation",
   "精选 50 项": "Selected 50",
@@ -6982,7 +7027,7 @@ function displayLabel(label){
   return tr(label);
 }
 function packLabel(pack){
-  return ["set0","set1","retry","nouns","write","writeall","final","recent","stubborn"].includes(pack.id)?tr(pack.name):pack.name;
+  return ["set0","set1","retry","nouns","write","writeall","final","recent","stubborn","towns","townretry","alphabet"].includes(pack.id)?tr(pack.name):pack.name;
 }
 function initLanguage(){
   let saved;
@@ -7050,10 +7095,10 @@ function switchLanguage(){
   window.scrollTo({top:mainY,behavior:"instant"});
   $(inDrill?"#modal .languageBtn":"#nav .languageBtn").focus({preventScroll:true});
 }
-const lessonTabs={oral:["fix","place","questions","bank","plan"],writing:["cards","audio","quick","teacher","stems","tasks","plan"],reading:["g","b","l","j","c","index","history"],words:["latest","stubborn","recent","all","retest","second","final","errors","original"]};
+const lessonTabs={towns:["alphabet","townretry","towns"],oral:["fix","place","questions","bank","plan"],writing:["cards","audio","quick","teacher","stems","tasks","plan"],reading:["g","b","l","j","c","index","history"],words:["latest","stubborn","recent","all","retest","second","final","errors","original"]};
 function openLesson(){
   const url=new URL(location.href),dest=url.searchParams.get("tab"),view=url.searchParams.get("view");
-  if(Object.hasOwn(pages,dest)||dest==="words"||dest==="errors"||dest==="shadow"){
+  if(Object.hasOwn(pages,dest)||dest==="words"||dest==="towns"||dest==="errors"||dest==="shadow"){
     tab=dest;
     if(lessonTabs[dest]?.includes(view))modes[dest]=view;
     if(dest==="oral" && view==="place")Place.open(url.searchParams);
@@ -9137,6 +9182,786 @@ const ShadowProgress = (() => {
 
 </script>
 <script>
+const townData = {
+  "date": "2026-12-21",
+  "tracks": [
+    {
+      "id": "towns",
+      "name": "地名原题",
+      "mp3": "towns-50.mp3",
+      "items": [
+        {
+          "n": 1,
+          "a": "Whitby",
+          "first": "whitby",
+          "second": "whitby",
+          "start": 0.44,
+          "stop": 5.409
+        },
+        {
+          "n": 2,
+          "a": "Keswick",
+          "first": "keswizk",
+          "second": "keswizk",
+          "start": 7.509,
+          "stop": 12.51
+        },
+        {
+          "n": 3,
+          "a": "Shrewsbury",
+          "first": "shrewsbury",
+          "second": "shrewsbury",
+          "start": 14.61,
+          "stop": 22.154
+        },
+        {
+          "n": 4,
+          "a": "Hexham",
+          "first": "hexham",
+          "second": "hexham",
+          "start": 24.254,
+          "stop": 28.947
+        },
+        {
+          "n": 5,
+          "a": "Farnborough",
+          "first": "farnborgh",
+          "second": "sarnborough",
+          "start": 31.047,
+          "stop": 38.768
+        },
+        {
+          "n": 6,
+          "a": "Frome",
+          "first": "frome",
+          "second": "frone",
+          "start": 40.868,
+          "stop": 44.864
+        },
+        {
+          "n": 7,
+          "a": "Chichester",
+          "first": "zhizhester",
+          "second": "zhizhester",
+          "start": 46.964,
+          "stop": 54.216
+        },
+        {
+          "n": 8,
+          "a": "Alnwick",
+          "first": "alnwizk",
+          "second": "alnwizk",
+          "start": 56.316,
+          "stop": 61.369
+        },
+        {
+          "n": 9,
+          "a": "Beverley",
+          "first": "beverlevy",
+          "second": "beverley",
+          "start": 63.469,
+          "stop": 69.223
+        },
+        {
+          "n": 10,
+          "a": "Loughborough",
+          "first": "loughborough",
+          "second": "loughborough",
+          "start": 71.323,
+          "stop": 79.717
+        },
+        {
+          "n": 11,
+          "a": "Salisbury",
+          "first": "salisbury",
+          "second": "salisbury",
+          "start": 81.817,
+          "stop": 88.216
+        },
+        {
+          "n": 12,
+          "a": "Ilkley",
+          "first": "ilkley",
+          "second": "ilkley",
+          "start": 90.316,
+          "stop": 94.809
+        },
+        {
+          "n": 13,
+          "a": "Bicester",
+          "first": "bizester",
+          "second": "bizester",
+          "start": 96.909,
+          "stop": 102.603
+        },
+        {
+          "n": 14,
+          "a": "Exmouth",
+          "first": "exmouth",
+          "second": "exmouth",
+          "start": 104.703,
+          "stop": 110.028
+        },
+        {
+          "n": 15,
+          "a": "Dumfries",
+          "first": "dumfries",
+          "second": "dumfries",
+          "start": 112.128,
+          "stop": 118.07
+        },
+        {
+          "n": 16,
+          "a": "Wymondham",
+          "first": "wymondahan",
+          "second": "wymondham",
+          "start": 120.17,
+          "stop": 126.545
+        },
+        {
+          "n": 17,
+          "a": "Penzance",
+          "first": "penzanze",
+          "second": "penzanze",
+          "start": 128.645,
+          "stop": 134.247
+        },
+        {
+          "n": 18,
+          "a": "Hitchin",
+          "first": "hitzhin",
+          "second": "hitzhin",
+          "start": 136.347,
+          "stop": 141.78
+        },
+        {
+          "n": 19,
+          "a": "Worcester",
+          "first": "worzester",
+          "second": "worzester",
+          "start": 143.88,
+          "stop": 150.339
+        },
+        {
+          "n": 20,
+          "a": "Skipton",
+          "first": "skipton",
+          "second": "skipton",
+          "start": 152.439,
+          "stop": 157.772
+        },
+        {
+          "n": 21,
+          "a": "Aldeburgh",
+          "first": "aldebeurgh",
+          "second": "aldeburgh",
+          "start": 159.872,
+          "stop": 166.303
+        },
+        {
+          "n": 22,
+          "a": "Kendal",
+          "first": "Kendal",
+          "second": "kendal",
+          "start": 168.403,
+          "stop": 172.772
+        },
+        {
+          "n": 23,
+          "a": "Cirencester",
+          "first": "zirenenster",
+          "second": "zirenzenster",
+          "start": 174.872,
+          "stop": 182.517
+        },
+        {
+          "n": 24,
+          "a": "Fowey",
+          "first": "fowey",
+          "second": "fowey",
+          "start": 184.617,
+          "stop": 188.657
+        },
+        {
+          "n": 25,
+          "a": "Harrogate",
+          "first": "harrogate",
+          "second": "harrogate",
+          "start": 190.757,
+          "stop": 197.16
+        },
+        {
+          "n": 26,
+          "a": "Greenwich",
+          "first": "greenwh",
+          "second": "greenwizh",
+          "start": 199.26,
+          "stop": 206.259
+        },
+        {
+          "n": 27,
+          "a": "Keighley",
+          "first": "keighley",
+          "second": "keighley",
+          "start": 208.359,
+          "stop": 214.109
+        },
+        {
+          "n": 28,
+          "a": "Morpeth",
+          "first": "morpeth",
+          "second": "morpeth",
+          "start": 216.209,
+          "stop": 221.65
+        },
+        {
+          "n": 29,
+          "a": "Ruislip",
+          "first": "ruislip",
+          "second": "ruislip",
+          "start": 223.75,
+          "stop": 229.167
+        },
+        {
+          "n": 30,
+          "a": "Stirling",
+          "first": "stirling",
+          "second": "stirling",
+          "start": 231.267,
+          "stop": 237.045
+        },
+        {
+          "n": 31,
+          "a": "Warwick",
+          "first": "warwizk",
+          "second": "warwizk",
+          "start": 239.145,
+          "stop": 244.506
+        },
+        {
+          "n": 32,
+          "a": "Windermere",
+          "first": "windere",
+          "second": "windernere",
+          "start": 246.606,
+          "stop": 253.502
+        },
+        {
+          "n": 33,
+          "a": "Ipswich",
+          "first": "ipswizh",
+          "second": "ipswizh",
+          "start": 255.602,
+          "stop": 261.403
+        },
+        {
+          "n": 34,
+          "a": "Leominster",
+          "first": "leoninster",
+          "second": "leoninster",
+          "start": 263.503,
+          "stop": 270.315
+        },
+        {
+          "n": 35,
+          "a": "Glastonbury",
+          "first": "glastonbounury",
+          "second": "glastonbonury",
+          "start": 272.415,
+          "stop": 279.984
+        },
+        {
+          "n": 36,
+          "a": "Falmouth",
+          "first": "falnouth",
+          "second": "falnounth",
+          "start": 282.084,
+          "stop": 288.122
+        },
+        {
+          "n": 37,
+          "a": "Norwich",
+          "first": "norwizh",
+          "second": "norwizh",
+          "start": 290.222,
+          "stop": 295.639
+        },
+        {
+          "n": 38,
+          "a": "Aylesbury",
+          "first": "aylesbury",
+          "second": "aylesbury",
+          "start": 297.739,
+          "stop": 304.338
+        },
+        {
+          "n": 39,
+          "a": "Ludlow",
+          "first": "ludlow",
+          "second": "ludlow",
+          "start": 306.438,
+          "stop": 310.939
+        },
+        {
+          "n": 40,
+          "a": "Chesham",
+          "first": "chesham",
+          "second": "zheacham",
+          "start": 313.039,
+          "stop": 318.188
+        },
+        {
+          "n": 41,
+          "a": "Gloucester",
+          "first": "glouzester",
+          "second": "glouzester",
+          "start": 320.288,
+          "stop": 327.4
+        },
+        {
+          "n": 42,
+          "a": "Berwick",
+          "first": "berwizk",
+          "second": "berwizk",
+          "start": 329.5,
+          "stop": 334.561
+        },
+        {
+          "n": 43,
+          "a": "Towcester",
+          "first": "towzester",
+          "second": "towzester",
+          "start": 336.661,
+          "stop": 342.908
+        },
+        {
+          "n": 44,
+          "a": "Lichfield",
+          "first": "liehizld",
+          "second": "lizhfield",
+          "start": 345.008,
+          "stop": 351.547
+        },
+        {
+          "n": 45,
+          "a": "Teignmouth",
+          "first": "teigonnouth",
+          "second": "teignnouth",
+          "start": 353.647,
+          "stop": 360.475
+        },
+        {
+          "n": 46,
+          "a": "Suffolk",
+          "first": "suffolk",
+          "second": "suffolk",
+          "start": 362.575,
+          "stop": 367.804
+        },
+        {
+          "n": 47,
+          "a": "Scarborough",
+          "first": "scarbaough",
+          "second": "szarborough",
+          "start": 369.904,
+          "stop": 377.785
+        },
+        {
+          "n": 48,
+          "a": "Reigate",
+          "first": "reigate",
+          "second": "reigate",
+          "start": 379.885,
+          "stop": 384.986
+        },
+        {
+          "n": 49,
+          "a": "Leicester",
+          "first": "leizester",
+          "second": "leizester",
+          "start": 387.086,
+          "stop": 393.225
+        },
+        {
+          "n": 50,
+          "a": "Happisburgh",
+          "first": "happisburgh",
+          "second": "happisburgh",
+          "start": 395.325,
+          "stop": 403.458
+        }
+      ]
+    },
+    {
+      "id": "townretry",
+      "name": "地名错题乱序",
+      "mp3": "towns-26.mp3",
+      "items": [
+        {
+          "n": 41,
+          "a": "Gloucester",
+          "start": 0.35,
+          "stop": 7.462
+        },
+        {
+          "n": 17,
+          "a": "Penzance",
+          "start": 9.562,
+          "stop": 15.164
+        },
+        {
+          "n": 13,
+          "a": "Bicester",
+          "start": 17.264,
+          "stop": 22.958
+        },
+        {
+          "n": 42,
+          "a": "Berwick",
+          "start": 25.058,
+          "stop": 30.119
+        },
+        {
+          "n": 35,
+          "a": "Glastonbury",
+          "start": 32.219,
+          "stop": 39.788
+        },
+        {
+          "n": 2,
+          "a": "Keswick",
+          "start": 41.888,
+          "stop": 46.889
+        },
+        {
+          "n": 32,
+          "a": "Windermere",
+          "start": 48.989,
+          "stop": 55.885
+        },
+        {
+          "n": 33,
+          "a": "Ipswich",
+          "start": 57.985,
+          "stop": 63.786
+        },
+        {
+          "n": 23,
+          "a": "Cirencester",
+          "start": 65.886,
+          "stop": 73.531
+        },
+        {
+          "n": 19,
+          "a": "Worcester",
+          "start": 75.631,
+          "stop": 82.09
+        },
+        {
+          "n": 31,
+          "a": "Warwick",
+          "start": 84.19,
+          "stop": 89.551
+        },
+        {
+          "n": 26,
+          "a": "Greenwich",
+          "start": 91.651,
+          "stop": 98.65
+        },
+        {
+          "n": 36,
+          "a": "Falmouth",
+          "start": 100.75,
+          "stop": 106.788
+        },
+        {
+          "n": 7,
+          "a": "Chichester",
+          "start": 108.888,
+          "stop": 116.14
+        },
+        {
+          "n": 44,
+          "a": "Lichfield",
+          "start": 118.24,
+          "stop": 124.779
+        },
+        {
+          "n": 49,
+          "a": "Leicester",
+          "start": 126.879,
+          "stop": 133.018
+        },
+        {
+          "n": 8,
+          "a": "Alnwick",
+          "start": 135.118,
+          "stop": 140.171
+        },
+        {
+          "n": 40,
+          "a": "Chesham",
+          "start": 142.271,
+          "stop": 147.42
+        },
+        {
+          "n": 18,
+          "a": "Hitchin",
+          "start": 149.52,
+          "stop": 154.953
+        },
+        {
+          "n": 45,
+          "a": "Teignmouth",
+          "start": 157.053,
+          "stop": 163.881
+        },
+        {
+          "n": 37,
+          "a": "Norwich",
+          "start": 165.981,
+          "stop": 171.398
+        },
+        {
+          "n": 34,
+          "a": "Leominster",
+          "start": 173.498,
+          "stop": 180.31
+        },
+        {
+          "n": 47,
+          "a": "Scarborough",
+          "start": 182.41,
+          "stop": 190.291
+        },
+        {
+          "n": 6,
+          "a": "Frome",
+          "start": 192.391,
+          "stop": 196.387
+        },
+        {
+          "n": 43,
+          "a": "Towcester",
+          "start": 198.487,
+          "stop": 204.734
+        },
+        {
+          "n": 5,
+          "a": "Farnborough",
+          "start": 206.834,
+          "stop": 214.555
+        }
+      ]
+    },
+    {
+      "id": "alphabet",
+      "name": "易混字母",
+      "mp3": "letters-12.mp3",
+      "items": [
+        {
+          "n": 1,
+          "a": "ZCC",
+          "start": 0.35,
+          "stop": 1.948
+        },
+        {
+          "n": 2,
+          "a": "CZZ",
+          "start": 3.548,
+          "stop": 5.181
+        },
+        {
+          "n": 3,
+          "a": "CCZ",
+          "start": 6.781,
+          "stop": 8.414
+        },
+        {
+          "n": 4,
+          "a": "ZZC",
+          "start": 10.014,
+          "stop": 11.608
+        },
+        {
+          "n": 5,
+          "a": "MNN",
+          "start": 13.208,
+          "stop": 14.684
+        },
+        {
+          "n": 6,
+          "a": "NMM",
+          "start": 16.284,
+          "stop": 17.922
+        },
+        {
+          "n": 7,
+          "a": "NNM",
+          "start": 19.522,
+          "stop": 20.99
+        },
+        {
+          "n": 8,
+          "a": "MMN",
+          "start": 22.59,
+          "stop": 24.295
+        },
+        {
+          "n": 9,
+          "a": "ZMC",
+          "start": 25.895,
+          "stop": 27.528
+        },
+        {
+          "n": 10,
+          "a": "NMZ",
+          "start": 29.128,
+          "stop": 30.781
+        },
+        {
+          "n": 11,
+          "a": "CNM",
+          "start": 32.381,
+          "stop": 33.849
+        },
+        {
+          "n": 12,
+          "a": "ZCN",
+          "start": 35.449,
+          "stop": 37.134
+        }
+      ]
+    }
+  ]
+};
+
+</script>
+<script type="application/octet-stream" id="sound-towns"></script>
+<script type="application/octet-stream" id="sound-townretry"></script>
+<script type="application/octet-stream" id="sound-alphabet"></script>
+<script>
+"use strict";
+// A shuffled name always points back to its original question. The three-letter drills
+// use separate keys, so they never change the name or vocabulary scores.
+const Towns=(()=>{
+  const [full,retry,letters]=townData.tracks;
+  const packs=[letters,retry,full], l=localise;
+  const history=["first","second"].map((round,i)=>({
+    id:"towns-20261221-"+(i+1), date:townData.date, label:i?"地名拼写 · 第二遍":"地名拼写 · 第一遍",
+    entries:full.items.map(r=>({key:"k:"+r.n,value:r[round],note:""}))
+  }));
+  const prompt=(kind,n)=>{
+    const item=(kind==="k"?full:letters).items[+n-1];
+    if(item)return {...item,spelling:true};
+  };
+  const keys=pack=>pack.items.map(r=>(pack===letters?"y:":"k:")+r.n);
+  const remaining=()=>due(keys(full),last);
+  const link=()=>l("地名拼写 · 待练 ","Place names · To review ")+remaining().length;
+  const instruction=kind=>kind==="y"?l("每组三个字母，按顺序连写。","Type the three letters in order, without spaces."):
+    l("先听地名，再听逐字母拼写。大小写均可。","Listen to the name and its spelling. Capitalisation does not matter.");
+  const group=r=>{
+    const a=r.a.toLowerCase(),b=r.second.toLowerCase();
+    if(a===b)return "right";
+    if(a.replaceAll("c","z")===b)return "cz";
+    if(a.replaceAll("m","n")===b)return "mn";
+    return "other";
+  };
+  const counts=Object.fromEntries(["cz","mn","other"].map(k=>[k,full.items.filter(t=>group(t)===k).length]));
+  const status=r=>["both","fixed","new","repeat"][Number(r.first.toLowerCase()!==r.a.toLowerCase())+2*Number(r.second.toLowerCase()!==r.a.toLowerCase())];
+  const selected=()=>packs.find(p=>p.id===modes.towns)||letters;
+  function score(label,n){
+    return `<div><span>${label}</span><b>${n}/${full.items.length}</b><small>${pct(n/full.items.length)}</small></div>`;
+  }
+  function introCard(){
+    const figures=history.map((h,i)=>score(i?l("第二遍","Second pass"):l("第一遍","First pass"),h.entries.filter(passed).length));
+    figures.push(score(l("逐题最近一次","Latest per name"),full.items.length-remaining().length));
+    const play=(n,word)=>action("hear",icon("play",18)+"<span>"+word+"</span>","towns:"+(n-1),"link");
+    return `<section class="panel townPanel">
+      <div class="townStats">${figures.join("")}</div>
+      <div class="townNotes">
+        <div>${play(17,"Pen<strong>z</strong>an<strong>c</strong>e")}<p>${l("先是 Z（zed），再是 C（see）。第二遍有 "+counts.cz+" 题只把 C 写成 Z。","Z (zed) comes before C (see). In "+counts.cz+" names, the only slip was writing Z for C.")}</p></div>
+        <div>${play(45,"Teig<strong>n</strong><strong>m</strong>outh")}<p>${l("先是 N，再是 M，接着是 O U T H。第二遍有 "+counts.mn+" 题只把 M 写成 N。","N is followed by M, then O U T H. In "+counts.mn+" names, the only slip was writing N for M.")}</p></div>
+      </div>
+    </section>`;
+  }
+  function training(){
+    const p=selected();
+    const labels=[l("辨音 12 组","Letters 12"),l("乱序 26 题","Retry 26"),l("原卷 50 题","Full 50")];
+    const desc=p===letters?l("每组写三个字母。前四组 C/Z，中间四组 M/N，最后四组混合。","Three letters per group. Groups 1–4 use C/Z, 5–8 use M/N and 9–12 mix all four."):
+      p===retry?l("第二遍未写对的 26 题。原声原速，每题一次。","The 26 names missed on the second pass. Each plays once at the original speed."):instruction("k");
+    const groupKeys=keys(p),done=groupKeys.filter(k=>passed(last.get(k))).length;
+    const recentLetters=p===letters?groupKeys.map(k=>last.get(k)).filter(Boolean):[];
+    const byLetter=p===letters&&recentLetters.length?" · "+letterScore(recentLetters):"";
+    const recent=db.study.filter(s=>s.entries.some(e=>groupKeys.includes(e.key))).slice(-3).reverse();
+    const log=recent.map(s=>action("session",`<small>${s.date}</small><span>${safe(displayLabel(s.label))}</span><b>${s.entries.filter(passed).length} / ${s.entries.length}</b>${icon("next",14)}`,s.id,"resultRow")).join("");
+    return box(l("原速听写","Dictation at full speed"),
+      setMode(packs.map((t,i)=>[t.id,labels[i]]),p.id)+playerPanel(p,desc)+
+      `<div class="townAct">${offer(p.name,groupKeys,l("逐题听写","Practise one by one"),"primary",groupKeys.length,true)}
+      ${action("townPaste",l("粘贴整套作答","Paste full attempt"),p.id,"outline")}
+      ${done&&done<groupKeys.length?offer(p.name,due(groupKeys,last),l("只练剩余 ","Remaining ")+(groupKeys.length-done), "link", groupKeys.length,true):""}
+      <small>${l("逐题已答对 ","Latest correct ")}${done}/${p.items.length}${byLetter}</small></div>`+
+      (log?`<h3 class="townLog">${l("最近相关练习 · 分数按当次题量计算","Recent sessions · scored separately")}</h3>${log}`:""),"","phones");
+  }
+  function review(){
+    const states={repeat:l("两遍都错","Missed twice"),fixed:l("第二遍改对","Corrected"),new:l("第二遍回错","New miss"),both:l("两遍都对","Correct twice")};
+    const focus={cz:"C → Z",mn:"M → N",other:l("其他或混合","Other or mixed"),right:l("第二遍正确","Correct on pass 2")};
+    const options=(m,by)=>Object.keys(m).map(k=>[k,m[k]+" · "+full.items.filter(r=>by(r)===k).length]);
+    const rows=full.items.map(r=>{
+      const key="k:"+r.n,state=status(r),which=group(r),current=last.get(key);
+      const mine=current?.value??r.second;
+      return {key,state,which,status:statusOf(key),search:[r.n,r.a,r.first,r.second,mine].join(" "),draw:()=>{
+        const tag=`#${r.n} · ${shortTime(r.start)} · ${states[state]}`;
+        const diff=v=>changes(r.a.toLowerCase(),v.toLowerCase())[1];
+        const body=hiddenAnswers?l("先听后写","Listen and spell"):
+          `<strong>${r.a}</strong>　<span class="townSpell">${r.a.toUpperCase().split("").join(" ")}</span>`;
+        const sub=hiddenAnswers?"":l("第一遍 ","First ")+diff(r.first)+l("　第二遍 ","　Second ")+diff(r.second)+
+          (current&&current!==history[1].entries[r.n-1]?l("　最近 ","　Latest ")+diff(mine):"");
+        return rowItem(key,tag,body,sub,action("hear",icon("play",20)+tr("复听"),"towns:"+(r.n-1)));
+      }};
+    });
+    const n=k=>full.items.filter(r=>status(r)===k).length;
+    const same=full.items.filter(r=>status(r)==="repeat"&&r.first.toLowerCase()===r.second.toLowerCase()).length;
+    return `<h2 class="blockhead">${l("原卷逐题对照","Review all 50 names")}</h2>
+      <p class="fine townSummary">${l(`两遍都对 ${n("both")} 题，改对 ${n("fixed")} 题，回错 ${n("new")} 题。两遍都错的 ${n("repeat")} 题中，${same} 题错法完全相同。`,
+        `${n("both")} correct twice, ${n("fixed")} corrected and ${n("new")} new misses. Of ${n("repeat")} missed twice, ${same} had identical spellings both times.`)}</p>`+
+      library(rows,{state:[l("两遍对照","Compare passes"),options(states,status)],which:[l("第二遍错因","Pass 2 errors"),options(focus,group)],status:statusChoices},
+        l("查地名、错拼或题号","Search by name, attempt or number"),action("blind",icon("eye",17)+(hiddenAnswers?tr("显示答案"):tr("隐藏答案"))));
+  }
+  function page(){
+    return intro(tr("地名拼写"),townData.date+l(" · 50 题，按整词计分，忽略大小写。"," · 50 names. Exact spelling, case insensitive."),lessonButton())+
+      digitLinks()+introCard()+training()+review();
+  }
+  function letterScore(entries){
+    const hits=entries.reduce((n,e)=>{
+      const a=prompt("y",e.key.split(":")[1]).a;
+      return n+[...a].filter((letter,i)=>letter===e.value.toUpperCase()[i]).length;
+    },0);
+    return l("字母 ","Letters ")+hits+"/"+(entries.length*3);
+  }
+  function paste(){
+    const p=tab==="towns"?selected():full;
+    popup(l("地名与字母听写","Place names and letters"),
+      choices("townPack",packs.map(t=>[t.id,packLabel(t)+" · "+t.items.length]),p.id,l("听写顺序","Recording order"))+
+      `<p class="fine">${l("按选中音频的顺序输入，空格或换行分隔。空题填 -。每组字母连写。","Use the selected track order. Separate items by spaces or lines. Use - for a blank. Keep each triplet together.")}</p><textarea id="townAnswers" rows="9" autocorrect="off" spellcheck="false" aria-label="${tr("我的答案")}"></textarea><p role="status" id="townNotice"></p>`,
+      action("townGrade",tr("批改并保存"),"","primary"),"wide");
+  }
+  function grade(){
+    const p=packs.find(t=>t.id===$("#townPack").value);
+    const a=$("#townAnswers").value.trim().split(/[\s,，]+/).filter(Boolean).map(v=>/^[-—]+$/.test(v)?"":v);
+    if(a.length!==p.items.length||a.some(v=>v.length>80)||!a.some(Boolean)){
+      $("#townNotice").textContent=l("需要 "+p.items.length+" 项，收到 "+a.length+" 项。每项最多 80 个字符。","Expected "+p.items.length+" entries. Received "+a.length+". Limit each to 80 characters.");return;
+    }
+    const id=uid(),entries=keys(p).map((key,i)=>({key,value:a[i],note:""}));
+    addStudy(p.name,entries,id);
+    modes.towns=p.id;render();showSession(id);
+  }
+  return {history,link,prompt,instruction,letterScore,page,paste,grade,keys,group,status};
+})();
+
+</script>
+<script>
 "use strict";
 // Keep the recorded answers immutable. Only subsequent attempts affect the review queue.
 const words = wordData.items;
@@ -9176,7 +10001,7 @@ const wordReview = {id:"review-1217",date:wordData.date,label:"错词复练 · �
 const wordRetest = {id:"retest-1217",date:wordData.date,label:"错词复练 · 第二遍",
   entries:retryWords.map(w=>({key:wordKey(w),value:w.latest,
     note:w.change+(w.rawLatest!==w.latest?" · 原位置写了 "+w.rawLatest+"，与相邻项换序":"")+(w.latestTip?" · "+w.latestTip:"")}))};
-const withReview = study => [wordReview,wordRetest,...study];
+const withReview = study => [wordReview,wordRetest,...Towns.history,...study];
 function wordTotal(latest){
   return words.filter(w=>{
     const entry=latest.get(wordKey(w));
@@ -9195,11 +10020,12 @@ function promptFor(key) {
   if (kind === "r" && writing.cards[id]) return {a: writing.cards[id].right, cn: "写作", writing:true};
   if (kind === "d") return digitPacks.get(id)?.items[i];
   if (kind === "w") return words[Number(id) - 1];
+  if (kind === "k" || kind === "y") return Towns.prompt(kind,id);
 }
 function accepted(item, value) {
   const s = value.trim().replace(/\s+/g, " ").toLowerCase();
   if (!s) return false;
-  if (item.topic) return s===item.a.toLowerCase();
+  if (item.topic || item.spelling) return s===item.a.toLowerCase();
   if (item.full) return normalWriting(s) === normalWriting(item.a);
   if (item.writing) {
     const norm = t => t.trim().toLowerCase().replace(/[‘’]/g,"'").replace(/[‐‑–]/g,"-").replace(/\s+/g," ").replace(/[.!?]+$/,"");
@@ -9224,7 +10050,7 @@ function passed(entry) {
 }
 function validateStudy(list) {
   check(Array.isArray(list), tr("练习备份格式有误。"));
-  const ids = new Set([wordReview.id,wordRetest.id]);
+  const ids = new Set(withReview([]).map(s=>s.id));
   return list.map(s => {
     check(s && typeof s.id === "string" && /^[a-z0-9-]{5,50}$/.test(s.id) && !ids.has(s.id) &&
       typeof s.date === "string" && /^\d{4}-\d\d-\d\d$/.test(s.date) &&
@@ -9242,7 +10068,7 @@ function validateStudy(list) {
       const place = /^z:(?:place:(?:[1-9]|1[0-5])|lex:(?:[1-9]|[1-8]\d|90))$/.test(key);
       if(place)check(s.entries.length===1,tr("练习记录无效或重复。"));
       const self = day || place || (/^l:\d{1,2}$/.test(key) && translation[key.slice(2)]) || (/^t:\d{1,2}:\d$/.test(key) && teacher.stems[key.split(":")[1]] && teacher.tasks[key.split(":")[2]]) || (/^g:[1-9]\d{0,3}$/.test(key) && locationsBank.clues[key.slice(2)-1]) || (/^c:[1-9]\d?$/.test(key) && locationsBank.cases[key.slice(2)-1]) || (/^b:[1-9]\d{0,3}$/.test(key) && reading[key.slice(2)-1]) || (/^x:\d{1,2}$/.test(key) && writing.tasks[key.slice(2)]) || questionByKey.has(key) || (key.startsWith("f:") && feedbackById.has(key.slice(2)));
-      const typed = /^(?:d:set[01]:[a-z0-9-]{5,50}:(?:0|[1-9]\d?)|w:[1-9]\d{0,2}|u:[1-9]\d{0,2}|[rvj]:\d{1,3})$/.test(key);
+      const typed = /^(?:d:set[01]:[a-z0-9-]{5,50}:(?:0|[1-9]\d?)|[wky]:[1-9]\d{0,2}|u:[1-9]\d{0,2}|[rvj]:\d{1,3})$/.test(key);
       check(self ? ["ok", "again"].includes(value) : typed && promptFor(key), tr("不存在的练习题或自评结果。"));
       return { key, value, note };
     });
@@ -9369,7 +10195,7 @@ function overview(){
       Place.links()+sideLinks(action("startFix",tr("先改一句，再练两题 ")+icon("next",16),target.id)+action("oralPlan",localise("第 ","Day ")+day[0]+tr(" 天计划"))),tabLink("oral",tr("查看全部 ")+icon("next",16)),"wave")+
     box(tr("听力 · 数字和单词"),
       result(rate60.m?`${tr("60 组合漏写 ")}${rate60.m} / ${rate60.n}${tr(" 次")}`:safe(a.name),`${safe(a.name)}${localise("，",", ")}${a.items.length-a.correct}${tr(" 题未写对。101 项复练有 11 项连续错漏、8 项回错。")}`)+
-      showRows(drows)+sideLinks(offer(tr("数字错题"),pools[0],tr("数字错题复练"))+offer(tr("错词巩固"),pools[1],tr("错词听写"))+tabLink("words",tr("11 项音频"))+tabLink("shadow",localise("影子跟读复盘 · 9 段原速","Shadowing reviews · Nine clips"))+archiveLink("listen",tr("套题复盘"))),tabLink("words",tr("逐词批改 ")+icon("next",16)),"phones")+
+      showRows(drows)+sideLinks(offer(tr("数字错题"),pools[0],tr("数字错题复练"))+offer(tr("错词巩固"),pools[1],tr("错词听写"))+tabLink("words",tr("11 项音频"))+tabLink("towns",Towns.link())+tabLink("shadow",localise("影子跟读复盘 · 9 段原速","Shadowing reviews · Nine clips"))+archiveLink("listen",tr("套题复盘"))),tabLink("words",tr("逐词批改 ")+icon("next",16)),"phones")+
     box(tr("写作 · 拼写和搭配"),
       result(tr("44 篇原稿 · 33 个反复拼错的目标"),tr("exercise、because、definitely 各有 4 张纠错卡。"))+
       showRows(write)+sideLinks(action("fullWriting",localise("321 项完整听写","All 321 items"))+offer(tr("写作全量听写"),allCards,tr("听写 10 项"))+action("writingMethod",tr("老师的软模板"))+archiveLink("write",tr("原稿与范文"))),tabLink("writing",tr("写作训练 ")+icon("next",16)),"list")+
@@ -9382,7 +10208,7 @@ function overview(){
     studyHistory(true);
 }
 function digitLinks(){
-  return `<div class="sectionTabs">${[["home",tr("数字听写")],["errors",tr("错题复听")],["words",tr("单词听写")],["shadow",localise("点听与跟读","Shadowing")]].map(([k,t])=>tabLink(k,t,k===tab?"sel":"")).join("")}
+  return `<div class="sectionTabs">${[["home",tr("数字听写")],["errors",tr("错题复听")],["words",tr("单词听写")],["towns",tr("地名拼写")],["shadow",localise("点听与跟读","Shadowing")]].map(([k,t])=>tabLink(k,t,k===tab?"sel":"")).join("")}
   ${archiveLink("listen",tr("听力整卷复盘"))}</div>`;
 }
 function openLocal(href,name){
@@ -9432,6 +10258,10 @@ function displayNote(e){
   return e.note;
 }
 function entryText(e){
+  if(/^[ky]:/.test(e.key)){
+    const item=promptFor(e.key);
+    return "#"+item.n+"　"+(e.value||tr("未写"))+(passed(e)?" ✓":" → "+item.a);
+  }
   if(e.key.startsWith("z:"))return Place.entry(e);
   if(e.key.startsWith("h:")){
     const attempt=ShadowProgress.decode(e);
@@ -9451,8 +10281,11 @@ function entryText(e){
 function showSession(id){
   const r=withReview(db.study).find(t=>t.id===id), keys=r.entries.map(e=>e.key).filter(k=>!k.startsWith("p:"));
   const shadow=ShadowReview.isSession(r);
-  popup(safe(displayLabel(r.label)),`<p>${r.date}</p>`+r.entries.map(e=>`<p class="entry ${passed(e)?"":"retry"}">${safe(entryText(e))}</p>`).join(""),
-    ([wordReview,wordRetest].includes(r)?tabLink("words",tr("逐词对照")):action("eraseSession",tr("删除记录"),id,"link bad"))+
+  const spelling=r.entries.every(e=>/^[ky]:/.test(e.key));
+  const score=spelling?" · "+r.entries.filter(passed).length+"/"+r.entries.length+
+    (r.entries.every(e=>e.key.startsWith("y:"))?" · "+Towns.letterScore(r.entries):""):"";
+  popup(safe(displayLabel(r.label)),`<p>${r.date}${score}</p>`+r.entries.map(e=>`<p class="entry ${passed(e)?"":"retry"}">${safe(entryText(e))}</p>`).join(""),
+    (Towns.history.includes(r)?tabLink("towns",tr("地名拼写")):[wordReview,wordRetest].includes(r)?tabLink("words",tr("逐词对照")):action("eraseSession",tr("删除记录"),id,"link bad"))+
     (keys[0]?.startsWith("z:")?action("place",localise("回到这题","Open this exercise"),keys[0],"primary"):shadow?tabLink("shadow",localise("继续跟读","Continue shadowing"),"primary"):keys.length?offer(tr("再次练习"),keys,tr("再练这一组"),"primary"):""),"wide");
 }
 function library(items,filters={},placeholder=tr("搜索题目或关键词"),tools=""){
@@ -9463,7 +10296,7 @@ function library(items,filters={},placeholder=tr("搜索题目或关键词"),too
   return `<section class="panel module library"><div class="filters"><input id="lookup" type="search" aria-label="${placeholder}" placeholder="${placeholder}" value="${safe(state.q)}">${controls}${tools}</div><div id="matches">${listBody()}</div></section>`;
 }
 let activeList;
-const modes={oral:"fix",reading:"g",writing:"cards",words:"latest"};
+const modes={towns:"alphabet",oral:"fix",reading:"g",writing:"cards",words:"latest"};
 const textKey=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\s/g,"");
 function listBody(){
   const {state:s,items,filters}=activeList;
@@ -9492,7 +10325,7 @@ function playerPanel(pack,desc){
     <audio controls preload="metadata" aria-label="${packLabel(pack)}" src="${getSound(pack)}"></audio>
     ${action("audioSave",icon("save",16)+tr("下载音频"),pack.id)}</div>`;
 }
-function mediaPack(id){return [...wordPacks,writingPack,writingAll,...seed.packs].find(p=>p.id===id);}
+function mediaPack(id){return [...wordPacks,...townData.tracks,writingPack,writingAll,...seed.packs].find(p=>p.id===id);}
 const spellingTips={86:"respon 末尾别漏 n",538:"双写 m",573:"双写 n",718:"双写 p",302:"只写一个 t",368:"只写一个 n",648:"main / ten / ance",278:"prize 奖品，price 价格",692:"lecturer 讲师，lecture 讲座",776:"vacation 假期，vocation 职业"};
 function wordPage(){
   const mode=modes.words, total=wordTotal(last);
@@ -9612,6 +10445,7 @@ function startQueue(label,keys,limit=10,ordered=false){
 }
 function clipRef(key){
   const [kind,id,,ix]=key.split(":");
+  if(kind==="k"||kind==="y")return [kind==="k"?"towns":"alphabet",+id-1];
   if(kind==="w"){
     const w=words[+id-1];
     if(w.persistent)return ["stubborn",w.persistent-1];
@@ -9642,7 +10476,7 @@ function showQuestion(){
   }
   const r=kind==="r"?writing.cards[id]:null;
   const content=r?`<p class="fine">${r.n} · ${tr(r.type)}${tr(" · 写出原文中下列片段的修正形式")}</p><div class="prompt">${safe(r.wrong)}</div><p>${safe(r.context)}</p>`:
-     `<div class="listenPrompt">${action("againClip",icon("play",36)+tr("再听一次"),"","outline")}<p>${kind==="d"?tr("写下完整号码，保留开头的 0"):tr("英文只读一遍，随后读中文")}</p></div>`;
+     `<div class="listenPrompt">${action("againClip",icon("play",36)+tr("再听一次"),"","outline")}<p>${item.spelling?Towns.instruction(kind):kind==="d"?tr("写下完整号码，保留开头的 0"):tr("英文只读一遍，随后读中文")}</p></div>`;
   popup(head,content+`<input id="tryAnswer" maxlength="${kind==="u"?240:80}" aria-label="${tr("我的答案")}" autocomplete="off" autocapitalize="off" spellcheck="false" ${kind==="d"?'inputmode="numeric"':""} placeholder="${tr("输入答案，按回车核对")}"><div id="checkAnswer" aria-live="polite"></div>`,
     action("skipItem",tr("没写出来"),"","outline")+action("gradeItem",tr("核对答案"),"","primary"),"wide");
   const field=$("#tryAnswer");field.focus();
@@ -9662,10 +10496,10 @@ function gradeItem(skip){
   const val=skip?"":field.value.trim();
   if(!val&&!skip){field.focus();return;}
   const entry=keepEntry(val),item=promptFor(entry.key),[kind,id]=entry.key.split(":");
-  const ok=passed(entry),[right,mine]=ok?[safe(item.a),""]:changes(item.a,val);
+  const ok=passed(entry),[right,mine]=ok?[safe(item.a),""]:item.spelling?changes(item.a.toUpperCase(),val.toUpperCase()):changes(item.a,val);
   field.disabled=true;
   const card=kind==="r"?writing.cards[id]:null;
-  const hint=kind==="u"?fullHint(item):card?(english?card.context.replace(card.wrong,card.right):card.tip):
+  const hint=item.spelling?item.a.toUpperCase().split("").join(" · "):kind==="u"?fullHint(item):card?(english?card.context.replace(card.wrong,card.right):card.tip):
     kind==="d"?item.groups.flat().join(" "):english&&kind==="w"?tr(spellingTips[id]||""):tr(item.cn);
   $("#checkAnswer").innerHTML=`<div class="feedback"><b class="${ok?"good":"bad"}">${ok?tr("写对了"):kind==="r"?tr("与参考改写不同"):tr("再练一次")}</b><p>${ok?"":mine+" → "}<strong>${right}</strong></p><p>${safe(hint)}</p>${item.latestTip||item.tip?`<p>${safe(tr(item.latestTip||item.tip))}</p>`:""}</div>`;
   $(".modalactions").innerHTML=action("advance",drill.index+1===drill.keys.length?tr("查看结果"):tr("下一题"),"","primary");
@@ -9691,7 +10525,7 @@ function clickStudy(a,v){
     case "place":if(modal.open)modal.close();return Place.visit(v);
     case "asset":return fileDownload(v);
     case "archive":return openOriginal(v);
-    case "newEntry":return popup(tr("记录练习"),'<div class="stack">'+action("record",tr("数字 · 录入整轮"),"","outline")+action("wordPaste",tr("单词 · 粘贴整套作答"),"","outline")+action("chooseOral",tr("口语 · 选择题目保存文字稿"),"","outline")+action("chooseWriting",tr("写作 · 练习改写"),"","outline")+action("chooseReading",tr("阅读 · 练习定位"),"","outline")+"</div>");
+    case "newEntry":return popup(tr("记录练习"),'<div class="stack">'+action("record",tr("数字 · 录入整轮"),"","outline")+action("wordPaste",tr("单词 · 粘贴整套作答"),"","outline")+action("townPaste",localise("地名 · 粘贴拼写作答","Place names · Paste answers"),"","outline")+action("chooseOral",tr("口语 · 选择题目保存文字稿"),"","outline")+action("chooseWriting",tr("写作 · 练习改写"),"","outline")+action("chooseReading",tr("阅读 · 练习定位"),"","outline")+"</div>");
     case "chooseOral":case "chooseWriting":case "chooseReading":
       modal.close();modes.oral="questions";return navigate(a==="chooseOral"?"oral":a==="chooseWriting"?"writing":"reading");
     case "view":modes[tab]=v;return render(true);
@@ -9705,6 +10539,8 @@ function clickStudy(a,v){
     case "eraseOK":save({...db,study:db.study.filter(t=>t.id!==v)});modal.close();render();return;
     case "exportText":return download(withReview(db.study).map(r=>[r.date+"　"+displayLabel(r.label),...r.entries.map(entryText)].join("\n\n")).join("\n\n----------------\n\n"),"text/plain;charset=utf-8",tr("雅思练习记录-")+today()+".txt");
     case "exportWords":return exportWords();
+    case "townPaste":return Towns.paste();
+    case "townGrade":return Towns.grade();
     case "wordPaste":return wordPaste();
     case "fullWriting":modes.writing="audio";return navigate("writing");
     case "pasteFull":return pasteFull();
@@ -9727,7 +10563,7 @@ function clickStudy(a,v){
   }
 }
 function labelFor(k){
-  return ({f:tr("口语纠错"),s:tr("口语题库"),d:tr("数字复练"),w:tr("单词听写"),v:tr("写作听写"),u:tr("写作全量听写"),r:tr("写作订正"),t:tr("软模板练习"),x:tr("写作专项"),g:tr("阅读定位"),b:tr("整句改写"),c:tr("出题思路"),l:tr("固定翻法"),j:tr("阅读判断")})[k[0]];
+  return ({k:tr("地名拼写"),y:tr("易混字母"),f:tr("口语纠错"),s:tr("口语题库"),d:tr("数字复练"),w:tr("单词听写"),v:tr("写作听写"),u:tr("写作全量听写"),r:tr("写作订正"),t:tr("软模板练习"),x:tr("写作专项"),g:tr("阅读定位"),b:tr("整句改写"),c:tr("出题思路"),l:tr("固定翻法"),j:tr("阅读判断")})[k[0]];
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("button[data-a]");
@@ -11467,8 +12303,8 @@ function render(reset = false) {
         btn(
           "tab",
           tr(t),
-          k === (["errors","words","shadow"].includes(tab) ? "home" : tab) ? "sel" : "",
-          'data-tab="' + k + '"' + (k === (["errors","words","shadow"].includes(tab) ? "home" : tab) ? ' aria-current="page"' : ""),
+          k === (["errors","words","towns","shadow"].includes(tab) ? "home" : tab) ? "sel" : "",
+          'data-tab="' + k + '"' + (k === (["errors","words","towns","shadow"].includes(tab) ? "home" : tab) ? ' aria-current="page"' : ""),
         ),
       )
       .join("") +
@@ -11483,8 +12319,8 @@ function render(reset = false) {
     if(reset)window.scrollTo({top:0,behavior:"instant"});
     return;
   }
-  if (["start", "words", "oral", "writing", "reading"].includes(tab)) {
-    $("#main").innerHTML = tab === "start" ? overview() : tab === "words" ? wordPage() : tab === "writing" ? writingPage() : tab === "reading" ? readingPage() : oralPage();
+  if (["start", "words", "towns", "oral", "writing", "reading"].includes(tab)) {
+    $("#main").innerHTML = tab === "start" ? overview() : tab === "words" ? wordPage() : tab === "towns" ? Towns.page() : tab === "writing" ? writingPage() : tab === "reading" ? readingPage() : oralPage();
     if ($("#placeLab")) Place.mount();
     updatePlayButtons();
     if (reset) window.scrollTo({top:0, behavior:"instant"});
