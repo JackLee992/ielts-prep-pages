@@ -1,5 +1,5 @@
 "use strict";
-const focusIDs=["S03-G08","S12-G11","S01-G06","S11-G11","S14-G01","S04-G06","S04-G04","S15-G20"];
+const focusIDs=[...speaking.lessons.at(-1).drill,"S03-G08","S12-G11","S01-G06","S11-G11","S14-G01","S04-G06","S04-G04","S15-G20"];
 const mainFixes = speaking.feedback.filter(isFix);
 const nextDay=()=>speaking.plan.find(t=>!passed(last.get("p:"+t[0])))||speaking.plan.at(-1);
 function focusFix(day){
@@ -37,12 +37,20 @@ function categoryChartLink(cl="outline"){
   return '<a class="'+cl+'" href="resources/speaking-atlas.html?lang='+localise("zh","en")+
     '&amp;view=shares" style="text-decoration:none">'+localise("题量占比","Category shares")+'</a>';
 }
+function feedbackTotals(){
+  const notes=speaking.feedback, screens=new Set(notes.map(n=>n.id.split("-")[0])).size;
+  const n=t=>notes.filter(f=>f.id.split("-")[1].startsWith(t)).length;
+  return localise(
+    screens+" 张课堂截图共 "+notes.length+" 项，含 "+n("G")+" 条句子与表达、"+n("P")+" 条发音和 "+n("W")+" 条词汇。句子与表达中归入重点纠错的有 "+mainFixes.length+" 条。",
+    screens+" screenshots contain "+notes.length+" entries, including "+n("G")+" sentence and expression notes, "+n("P")+" pronunciation entries and "+n("W")+" vocabulary entries. The sentence notes include "+mainFixes.length+" priority corrections."
+  );
+}
 function oralPage(){
   const mode=modes.oral, d=nextDay(), done=speaking.plan.filter(t=>passed(last.get("p:"+t[0]))).length;
   let html=(mode==="placelesson" ? intro(PlaceLesson.title(),localise("口语 · 老师反馈","Speaking · Teacher feedback"),lessonButton()) : mode==="place" ? intro(localise("Place · 地点口语","Place practice"),
       localise("15 段连续跟读 · 90 项分类听写","15 sample answers · 90 dictation prompts"),atlasLink(true)+categoryChartLink()+lessonButton()) :
     intro(tr("口语训练"),localise("682 道分类题 · 15 组串题 · "+mainFixes.length+" 条重点纠错","682 prompts · 15 story sets · "+mainFixes.length+" priority corrections"),atlasLink()+categoryChartLink()+lessonButton()+action("transcripts",tr("文字稿对照"),"","outline")))+
-    setMode([["fix",tr("课堂纠错")],["placelesson",localise("Place 课堂复盘","Place class review")],["place",localise("Place 跟读与听写","Place audio")],["questions","Part 1 / 2"],["bank",tr("分类语料")],["plan",tr("30 天计划")]],mode);
+    setMode([["fix",tr("课堂纠错")],["placelesson",localise("按日课堂复盘","Class reviews by date")],["place",localise("Place 跟读与听写","Place audio")],["questions","Part 1 / 2"],["bank",tr("分类语料")],["plan",tr("30 天计划")]],mode);
   if(mode==="placelesson")return html+PlaceLesson.page();
   if(mode==="place")return html+Place.page();
   if(mode==="plan"){
@@ -66,7 +74,7 @@ function oralPage(){
       return {key,status:statusOf(key),group:f.group,route:route?.title,search:[f.id,f.raw,f.fix,tutorFeedback[f.id],f.group,tr(f.group),route?.title,tr(route?.title)].join(" "),
         draw:()=>rowItem(key,f.id+" · "+tr(f.group),safe(f.raw),route?safe(tr(route.title))+" · "+safe(tr(route.task)):"",route?action("startFix",tr("换题练习"),f.id):"")};
     }),{group:[tr("全部课堂反馈"),opts.map(n=>[n,tr(n)+" · "+speaking.feedback.filter(f=>f.group===n).length])],route:[tr("练习场景"),uniqOpts(speaking.routes.map(r=>r.title))],status:statusChoices},tr("搜课堂原句、订正或编号"))+
-    `<p class="fine">${localise("24 张课堂截图共 590 项。包括 488 条句子与表达、35 条发音和 67 条词汇。句子与表达中有 384 条重点纠错，其余含 57 条范句、46 条需结合语境的记录和 1 条同图重复。","The 24 class screenshots contain 590 entries. They include 488 sentence and phrasing notes, 35 pronunciation notes and 67 vocabulary entries. The sentence notes cover 384 priority corrections, 57 model phrases, 46 context-dependent choices and one duplicate within a screenshot.")}</p>`;
+    `<p class="fine">${feedbackTotals()}</p>`;
   }
   return html+sideLinks(resource(33,localise("纯英文题单 PDF","English PDF"))+resource(30,localise("中英对照题单 PDF","Bilingual PDF"))+resource(31,localise("题单表格 CSV","Question bank CSV"))+resource(english?18:0,tr("课堂文字版"))+resource(1,tr("冲 7 手册"))+resource(2,tr("表达册"))+resource(3,tr("口试评分卡"))+resource(7,tr("九大类素材包"))+resource(10,tr("英文共练包")));
 }
@@ -139,7 +147,7 @@ function manuscripts(){
     keys.length?action("exportOral",tr("导出文字稿"),"","primary"):"","wide");
 }
 function oralAction(a,v){
-  if(a==="placeLesson"){if(modal.open)modal.close();modes.oral="placelesson";return navigate("oral");}
+  if(a==="placeLesson")return PlaceLesson.visit(v);
   if(a==="extendFix"){
     const r=speaking.routes[feedbackById.get(v).route];
     drill.label=r.title;

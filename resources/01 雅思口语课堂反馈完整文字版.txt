@@ -1,26 +1,26 @@
 雅思口语课堂反馈完整文字版
-23 张课堂截图  ·  470 条句子与表达  ·  34 条发音记录  ·  64 条词汇复习
+25 张课堂截图  ·  515 条句子与表达  ·  37 条发音记录  ·  73 条词汇复习
 
 怎么查
-每张截图都有 S 编号及原文件名，按文件名排序。S04-G16 表示第 4 张图的第 16 条句子。P 表示发音，W 表示词汇。编号用于定位，不代表课次或上课日期。
+前 23 张截图按文件名编号，后续记录按收到的课堂日期追加。S04-G16 表示第 4 张图的第 16 条句子。P 表示发音，W 表示词汇。编号用于定位，不代表课次或上课日期。
 「课堂原记」是外教笔记中的文字，有些是片段。保留原有括号、斜杠、星号、拼写和重复。~~文字~~ 代表原图的删除线，粗体转为普通文本，同一条的换行已合并。星号标示截图中的增补或强调。括号有时也用来解释词义。
 「复习用法」是另行校读的自然说法、用法区分或示例。例句补出的主语、场景和细节可以换成自己的真实经历。
 
 高频问题索引
-470 条中有 370 条可归入一项主要问题。另有 57 条范句或可选表达、42 条需结合语境，以及 1 条同图内逐字重复的记录。这三类均保留原文。发音、词汇另算。
+515 条中有 407 条可归入一项主要问题。另有 59 条范句或可选表达、48 条需结合语境，以及 1 条同图内逐字重复的记录。这三类均保留原文。发音、词汇另算。
 每条只取一个主要改动。介词或支配结构单列，替换实词或词组归选词。缺助动词、被动和非谓语归动词形式，时间参照改变归时态。同一句内的其他问题仍在复习用法中处理。不同截图分别计数，截图数也不等同于课次数。
-  选词与词语搭配  ·  74 条  ·  见于 21 张截图
-  谓语结构与动词形式  ·  71 条  ·  见于 19 张截图
-  词性与派生词  ·  53 条  ·  见于 20 张截图
-  介词与固定结构  ·  47 条  ·  见于 20 张截图
-  语序、指代与重复  ·  46 条  ·  见于 19 张截图
-  数量、单复数与主谓一致  ·  39 条  ·  见于 20 张截图
-  时态与时间线  ·  34 条  ·  见于 14 张截图
-  比较与程度  ·  6 条  ·  见于 5 张截图
+  选词与词语搭配  ·  85 条  ·  见于 23 张截图
+  谓语结构与动词形式  ·  77 条  ·  见于 21 张截图
+  词性与派生词  ·  58 条  ·  见于 22 张截图
+  介词与固定结构  ·  56 条  ·  见于 22 张截图
+  语序、指代与重复  ·  47 条  ·  见于 20 张截图
+  数量、单复数与主谓一致  ·  42 条  ·  见于 22 张截图
+  时态与时间线  ·  35 条  ·  见于 15 张截图
+  比较与程度  ·  7 条  ·  见于 6 张截图
 
 从记录里选三个先练
 买鞋时把 spend money on 和 cost me 放在同一对话里。讲学骑车时交替用 taught me、didn’t teach 和 could ride。说感受时一口气说出 It was exhausting, so I was exhausted.
-发音栏按完整词或短语归并后有 31 项。determined 出现 3 次，smile 出现 2 次。jot 还出现在较长的短语里。截图反映老师圈出的练习点，实际发音需要结合录音。
+发音栏按完整词或短语归并后有 34 项。determined 出现 3 次，smile 出现 2 次。jot 还出现在较长的短语里。截图反映老师圈出的练习点，实际发音需要结合录音。
 
 
 逐图全文
@@ -2196,10 +2196,370 @@ S23-G12  〔介词与固定结构〕
   S23-W02  scarce    ｜    稀少的。难以获得的
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S24    2026-12-21    Place 语料与少量口语题
+老师标出 1 个发音词、18 条语法与表达，并复习了 3 个词组。on my own 和 exhausting / exhausted 都在之前的课堂笔记里出现过。
+
+发音  MISPRONOUNCED WORDS
+S24-P01  〔发音〕
+  课堂原记  necessities
+  复习用法  necessities · /nəˈses.ə.tiz/
+  练习提示  四个音节，第二音节 /ses/ 重读，复数词尾读 /z/。截图只标出单词，具体哪个音需要修正要听你的录音。
+  换题例句  I usually drop by the corner shop for daily necessities like soap and toothpaste.
+
+
+句子与表达  GRAMMAR CORRECTIONS
+S24-G01  〔介词与固定结构〕
+  课堂原记  fully pay attention (on) to
+  复习用法  pay attention to
+  练习提示  把 pay attention to 连起来说。强调专心时也可说 pay close attention to 或 give something my full attention。
+  换题例句  When I cross the cycle path, I pay close attention to the bikes coming from my left.
+
+S24-G02  〔介词与固定结构〕
+  课堂原记  (by) on my own
+  复习用法  on my own
+  练习提示  独自去可以说 on my own 或 by myself。换成复数练一次 on our own。
+  换题例句  I sometimes walk along the river on my own before work.
+
+S24-G03  〔数量、单复数与主谓一致〕
+  课堂原记  a lot of spacious reading (room) rooms
+  复习用法  a lot of spacious reading rooms
+  练习提示  这里指好几个阅览室，room 是可数名词。表示空间则可以说 a lot of room。
+  换题例句  The new library has a lot of spacious reading rooms, so I can usually find a seat.
+
+S24-G04  〔需结合语境〕
+  课堂原记  (drop off) get rid of some things
+  复习用法  get rid of some things
+  练习提示  清理不用的东西是 get rid of。把东西送到某处是 drop something off；顺道去某地是 drop by。
+  换题例句  We got rid of the old chairs and dropped off the books at a charity shop.
+
+S24-G05  〔需结合语境〕
+  课堂原记  brief lunch (with each other) together
+  复习用法  have a quick lunch together
+  练习提示  老师这句选 together。with each other 可以用于其他句子，如 We often talk to each other over lunch。
+  换题例句  We had a quick lunch together at the café near the station.
+
+S24-G06  〔需结合语境〕
+  课堂原记  a park which (contains) has a lot of flowers
+  复习用法  a park which has a lot of flowers
+  练习提示  描述家附近的公园，has 或 with 都很自然。contains 可以用于说明园内有哪些物种或馆藏。
+  换题例句  There's a park near my flat with a lot of flowers along the path.
+
+S24-G07  〔选词与词语搭配〕
+  课堂原记  (tourism) tourist spot
+  复习用法  a tourist spot
+  练习提示  说具体景点用 a tourist spot。讲旅游业可以说 the tourism industry。
+  换题例句  The old harbour is a popular tourist spot, especially in summer.
+
+S24-G08  〔选词与词语搭配〕
+  课堂原记  (working place) workplace
+  复习用法  my workplace
+  练习提示  说工作地点可用一个词 workplace。个人口语中也可以说 It's close to where I work。
+  换题例句  The café is only five minutes from my workplace, so I sometimes drop by at lunchtime.
+
+S24-G09  〔介词与固定结构〕
+  课堂原记  (among) during the pandemic
+  复习用法  during the pandemic
+  练习提示  during 接一段时间。among 可以说在人群中，如 among local residents。
+  换题例句  I started going for walks along the river during the pandemic.
+
+S24-G10  〔介词与固定结构〕
+  课堂原记  Although it's crowded (among) during Spring Festival,
+  复习用法  during Spring Festival
+  练习提示  这是同一个 during 的第二次课堂订正。although 引出让步从句，接一句你仍然去的理由。
+  换题例句  Although it gets crowded during the Spring Festival, I still go for the lanterns.
+
+S24-G11  〔谓语结构与动词形式〕
+  课堂原记  You will need (get) take an umbrella with you.
+  复习用法  You'll need to take an umbrella with you.
+  练习提示  截图标出的动词是 take。补成完整句时还要有 to，连读 need to take。
+  换题例句  If you go in April, you'll need to take an umbrella with you on the trail.
+
+S24-G12  〔谓语结构与动词形式〕
+  课堂原记  people would be happy (for commuting) to commute
+  复习用法  people would be happy to commute
+  练习提示  表达某人乐意做某事，用 be happy to do。形容路线适合通勤可以说 good for commuting。
+  换题例句  If there were a direct train, more people would be happy to commute by rail.
+
+S24-G13  〔时态与时间线〕
+  课堂原记  was a driver who (take) took us to places
+  复习用法  a driver who took us to places
+  练习提示  回忆过去的一次行程，从句也用 took。讲每周的习惯可以说 a driver who takes us there。
+  换题例句  Last summer we hired a driver who took us to a village off the beaten track.
+
+S24-G14  〔需结合语境〕
+  课堂原记  into (car) cars
+  复习用法  into cars
+  练习提示  老师写的是 into cars。截图只给出片段。讲爱好可以用 be into cars，讲上某一辆车则用 get into the car。
+  换题例句  My cousin is really into cars. After the show, we got into his car and drove home.
+
+S24-G15  〔语序、指代与重复〕
+  课堂原记  (is has a spacious space inside) it is spacious
+  复习用法  it is spacious
+  练习提示  选一个谓语。描述性质用 It's spacious，描述有什么用 It has plenty of space。
+  换题例句  The library looks small from the street, but it's surprisingly spacious inside.
+
+S24-G16  〔数量、单复数与主谓一致〕
+  课堂原记  It almost (take) takes hours
+  复习用法  it takes hours
+  练习提示  老师改的是 it takes。想表达差不多两小时，把 almost 放在 two hours 前；只强调耗时很久可说 It takes hours。
+  换题例句  On Fridays it takes almost two hours to get home from work.
+
+S24-G17  〔词性与派生词〕
+  课堂原记  totally (exhausted) exhausting
+  复习用法  an exhausting walk / I felt exhausted
+  练习提示  用 exhausting 描述让人累的事物，exhausted 描述感到筋疲力尽的人。先给两个形容词各找一个主语。
+  换题例句  The climb was exhausting. By the time we reached the top, I felt exhausted.
+
+S24-G18  〔谓语结构与动词形式〕
+  课堂原记  If there was a really long traffic jam, I (will) would report it.
+  复习用法  If there was a really long traffic jam, I would report it.
+  练习提示  这句在设想情景，用 if there was 或 were，主句接 would。换成真实的未来可能性可说 If there's a traffic jam, I'll report it。
+  换题例句  If there was a really long traffic jam, I'd report it on the traffic app.
+
+
+词汇  VOCABULARY REVIEW
+S24-W01  〔词汇〕
+  课堂原记  trail
+  复习用法  a walking trail
+  练习提示  这里的 trail 是步行或徒步的小径。可以说 follow a trail。
+  换题例句  There's a short walking trail that runs along the river.
+
+S24-W02  〔词汇〕
+  课堂原记  drop by
+  复习用法  drop by the shop
+  练习提示  顺道短暂拜访或去某处，drop by the shop；对象是人可以说 drop by to see a friend。
+  换题例句  I often drop by the corner shop on my way home.
+
+S24-W03  〔词汇〕
+  课堂原记  off the beaten track
+  复习用法  off the beaten track
+  练习提示  指游客少去、位置相对偏的地方。可以自然地接一个结果，如安静或人少。
+  换题例句  The village is a little off the beaten track, so we had the trail almost to ourselves.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S25    2026-12-22    地点、出行、食物与工作
+老师圈出了 brunch 和 breath；27 条句子与表达中包含一条完整范句和需要看语境的片段。6 个复习词里，brunch 还可以作为约人吃饭的表达来练。
+
+发音  MISPRONOUNCED WORDS
+S25-P01  〔发音〕
+  课堂原记  brunch
+  复习用法  brunch · /brʌntʃ/
+  练习提示  brunch（早午餐）只有一个音节。先连读 /br/，再把 /n/ 接到 /tʃ/。用 have brunch 把整个词带回句子里。
+  换题例句  Shall we have brunch at the café by the station?
+
+S25-P02  〔发音〕
+  课堂原记  breath
+  复习用法  breath · /breθ/
+  练习提示  breath 是名词，短元音 /e/，词尾 /θ/ 不振动声带。对照动词 breathe /briːð/，元音较长，词尾 /ð/ 振动。
+  换题例句  I stopped halfway across the footbridge to catch my breath.
+
+
+句子与表达  GRAMMAR CORRECTIONS
+S25-G01  〔词性与派生词〕
+  课堂原记  They have (confident) confidence
+  复习用法  They have confidence.
+  练习提示  have 后面用名词 confidence。可以说 have confidence in your coach，也可以用形容词 feel confident about a race。
+  换题例句  After a few practice runs, they have the confidence to enter their first race.
+
+S25-G02  〔选词与词语搭配〕
+  课堂原记  gym (tutor) trainer/coach
+  复习用法  a personal trainer at the gym / a sports coach
+  练习提示  健身房里指导个人训练的人常叫 a personal trainer。教某项运动或带队训练的人常叫 a coach。tutor 常指提供学业辅导的人。
+  换题例句  A personal trainer at my gym showed me how to lift the weights safely.
+
+S25-G03  〔选词与词语搭配〕
+  课堂原记  I was not (convincible) convincing
+  复习用法  I wasn't convincing.
+  练习提示  老师给的是 convincing，评价自己的话有没有说服力。如果想表达“我没被说服”，可说 I wasn't convinced。convincible 表示可以被说服。
+  换题例句  I tried to talk my friends into taking the longer trail, but I wasn't very convincing.
+
+S25-G04  〔词性与派生词〕
+  课堂原记  some are salty, some are (sweety) sweet
+  复习用法  Some are salty, and some are sweet.
+  练习提示  形容食物的甜味用形容词 sweet，可以说 a sweet filling 或 the dumplings are sweet。
+  换题例句  Some of the dumplings are salty, and the ones filled with red bean paste are sweet.
+
+S25-G05  〔选词与词语搭配〕
+  课堂原记  (memorize) commemorate ancestors
+  复习用法  commemorate our ancestors
+  练习提示  memorize 指把内容背下来。说纪念先人可以用 commemorate our ancestors，日常也可以说 honour our ancestors。
+  换题例句  We hold a small ceremony to commemorate our ancestors and share stories about their lives.
+
+S25-G06  〔介词与固定结构〕
+  课堂原记  made (by) of rice
+  复习用法  made of rice / made with sticky rice
+  练习提示  老师把表示材料的说法订为 made of rice。介绍菜里的配料，made with sticky rice and red beans 很自然。made by my grandmother 用来交代谁做的。
+  换题例句  These dumplings are made with sticky rice and red beans. My grandmother made this batch this morning.
+
+S25-G07  〔选词与词语搭配〕
+  课堂原记  which usually (costs) takes more than two hours
+  复习用法  which usually takes more than two hours
+  练习提示  说走完一段路通常需要多久，用 take。要强调耽搁或损失时间，可以说 The delay cost us two hours。
+  换题例句  I prefer the riverside walk, which usually takes more than two hours if I stop for photos.
+
+S25-G08  〔范句或可选表达〕
+  课堂原记  a trail for people to climb/hike
+  复习用法  a hiking trail / hike along the trail
+  练习提示  说徒步路线可以用 a hiking trail，描述动作可以说 hike along the trail。强调向上攀登时可以说 climb a steep section of the trail。
+  换题例句  There's a hiking trail behind the village that follows the river for about a mile.
+
+S25-G09  〔需结合语境〕
+  课堂原记  avoid the (crowds) crowd
+  复习用法  avoid the crowd / avoid the crowds
+  练习提示  老师在这句中选了 the crowd，适合指现场的一群人。泛指人多的场合可说 avoid crowds。说某地常见的人潮也可用 avoid the crowds。
+  换题例句  We used the side entrance to avoid the crowd waiting at the main gate.
+
+S25-G10  〔谓语结构与动词形式〕
+  课堂原记  My apartment *is conveniently located in...
+  复习用法  My apartment is conveniently located in …
+  练习提示  在 conveniently located 前补上与 apartment 搭配的 is。in 后接街区或区域，例如 in the city centre。
+  换题例句  My apartment is conveniently located in the city centre, a short walk from the station.
+
+S25-G11  〔选词与词语搭配〕
+  课堂原记  during (peak time) rush hour
+  复习用法  during rush hour
+  练习提示  说上下班交通高峰可以用 during rush hour。描述健身房或商店最忙的时段，at peak times 也自然。
+  换题例句  I leave home before seven because the buses get packed during rush hour.
+
+S25-G12  〔谓语结构与动词形式〕
+  课堂原记  which (nears) is near my flat
+  复习用法  which is near my flat
+  练习提示  描述固定位置，用 is near my flat，near 后面直接接地点。near 作动词可表示逐渐接近，例如 The train is nearing the station。
+  换题例句  I get my bread at the Saturday market, which is near my flat.
+
+S25-G13  〔词性与派生词〕
+  课堂原记  my job is not that (excited) exciting
+  复习用法  My job isn't that exciting.
+  练习提示  评价工作本身用 exciting，描述人的感受用 excited。isn't that exciting 表示“没那么令人兴奋”。
+  换题例句  My job isn't that exciting most days, but I was excited when I got to lead my first project.
+
+S25-G14  〔选词与词语搭配〕
+  课堂原记  Workers are asked to (be overworked) work overtime.
+  复习用法  Workers are asked to work overtime.
+  练习提示  work overtime 说的是超出正常工时上班。be overworked 描述工作负担过重的状态。句子保留 are asked to，说明是别人提出要求。
+  换题例句  When the hotel is full, staff are sometimes asked to work overtime.
+
+S25-G15  〔数量、单复数与主谓一致〕
+  课堂原记  If students (doesn't) don't
+  复习用法  If students don’t …
+  练习提示  复数 students 配 don’t，后面的实义动词用原形。换成单数 a student 时说 If a student doesn’t have …。
+  换题例句  If students don’t have a quiet place to study, they can use the library after school.
+
+S25-G16  〔词性与派生词〕
+  课堂原记  (innovation) innovative idea
+  复习用法  an innovative idea
+  练习提示  idea 前用形容词 innovative 表示有创意的。说一个想法时用 an innovative idea。名词 innovation 可以单独作中心词，如 a useful innovation。
+  换题例句  Turning an empty shop into a neighbourhood reading room was an innovative idea.
+
+S25-G17  〔选词与词语搭配〕
+  课堂原记  (repractice) practice again
+  复习用法  practice again (US) / practise again (UK)
+  练习提示  再练一次可说 practice again。美式动词写 practice，英式写 practise，发音相同。说明练什么时可接动名词，如 practise giving directions。
+  换题例句  Can we practise giving directions again before I try it without the map?
+
+S25-G18  〔需结合语境〕
+  课堂原记  I have (almost visited a lot)
+  复习用法  I’ve visited a lot of parks. / I almost visited the park.
+  练习提示  截图只有半句，没有给出完整订正。这两句示范两种可能的意思。实际去过许多地方用 I’ve visited a lot of parks。原本差点去、最后没去用 I almost visited the park。若想说几乎都去过，可以说 I’ve visited almost all of them。
+  换题例句  I’ve visited a lot of parks since I moved here. I almost visited the riverside park on Sunday, but I changed my plans.
+
+S25-G19  〔范句或可选表达〕
+  课堂原记  The parks are very different from the ones where I live.
+  复习用法  The parks are very different from the ones where I live.
+  练习提示  老师整句加粗，可作为比较地点的范句。the ones 指代复数 parks。换题时可用 the ones in my neighbourhood 交代比较的是哪里的公园。
+  换题例句  The parks here are much larger than the ones in my neighbourhood.
+
+S25-G20  〔选词与词语搭配〕
+  课堂原记  Universal (Studio) Studios
+  复习用法  Universal Studios
+  练习提示  把专名 Universal Studios 连起来记，末尾的 s 也是名称的一部分。说某一间录音室时，a studio 仍是单数。
+  换题例句  Universal Studios was the first stop on our family trip.
+
+S25-G21  〔介词与固定结构〕
+  课堂原记  a place *where I'm staying/a place I'm staying at
+  复习用法  a place where I’m staying / a place I’m staying at
+  练习提示  where 已表示地点，后面接 I’m staying 就完整了。换一种说法，去掉 where，保留末尾的 at。I’m staying 表示这段时间暂住。
+  换题例句  The place I’m staying at is just across the river from a museum.
+
+S25-G22  〔介词与固定结构〕
+  课堂原记  They're stone's *throw away from my flat.
+  复习用法  They’re a stone’s throw away from my flat.
+  练习提示  老师在 throw 旁加了星号。截图中的句子在 stone’s 前还需要冠词 a。整组说 a stone’s throw from 或 a stone’s throw away from，两种都表示离得很近。
+  换题例句  The park and the footbridge are only a stone’s throw from my flat.
+
+S25-G23  〔选词与词语搭配〕
+  课堂原记  (funny) fun places
+  复习用法  fun places to visit
+  练习提示  fun 形容某个地方好玩、有趣。funny 可以指逗人发笑或让人觉得奇怪。根据你想表达的感受选词。
+  换题例句  There are a few fun places to visit by the river, including a tiny board-game café.
+
+S25-G24  〔谓语结构与动词形式〕
+  课堂原记  easily (to get) gets dirty
+  复习用法  It gets dirty easily.
+  练习提示  原图没有给主语。若主语是 it 或 the floor，日常情况用 gets dirty。若主语是 the windows，换成 get dirty。easily 放在句末很自然。
+  换题例句  The pale kitchen floor gets dirty easily, especially on rainy days.
+
+S25-G25  〔介词与固定结构〕
+  课堂原记  (during/in) on most occasions/ in most cases
+  复习用法  on most occasions / in most cases
+  练习提示  on most occasions 表示在大多数场合或大多数时候。in most cases 表示在大多数情况下。背诵时把 on 和 occasions、in 和 cases 各自配成一组。
+  换题例句  On most occasions, we walk to the park after dinner.
+
+S25-G26  〔介词与固定结构〕
+  课堂原记  (during the) while driving
+  复习用法  while driving
+  练习提示  while driving 表示开车的同时，开车的人就是主句的主语。during 作介词时后接名词短语，也可说 during the drive。
+  换题例句  I noticed the new footbridge while driving through the village.
+
+S25-G27  〔比较与程度〕
+  课堂原记  be ~~more~~ easier
+  复习用法  be easier
+  练习提示  老师划掉的是 more。easy 的比较级是 easier。要说容易得多，可以在前面加 much，说 much easier。
+  换题例句  Taking the footbridge would be much easier than crossing the main road.
+
+
+词汇  VOCABULARY REVIEW
+S25-W01  〔词汇〕
+  课堂原记  brunch
+  复习用法  have brunch with someone
+  练习提示  brunch 是早午餐。约人时可以说 meet for brunch 或 have brunch with a friend。
+  换题例句  We often have brunch together after a walk by the river.
+
+S25-W02  〔词汇〕
+  课堂原记  footbridge
+  复习用法  cross a footbridge
+  练习提示  footbridge 是人行桥，过街时也可指人行天桥。把动作一起记成 cross a footbridge。
+  换题例句  I cross a footbridge on my way to the station.
+
+S25-W03  〔词汇〕
+  课堂原记  sticky rice dumpling
+  复习用法  a sticky rice dumpling
+  练习提示  sticky rice dumpling 是糯米团或糯米粽，讲粽子可先说 zongzi，再解释它的材料、包法或口味。
+  换题例句  It’s a sticky rice dumpling wrapped in bamboo leaves.
+
+S25-W04  〔词汇〕
+  课堂原记  commemorate
+  复习用法  commemorate a person or an event
+  练习提示  commemorate 指纪念人或事件，后面直接接纪念对象。形容背单词、记台词时用 memorise 或 memorize。
+  换题例句  The town holds a ceremony to commemorate the opening of its first railway.
+
+S25-W05  〔词汇〕
+  课堂原记  haggle
+  复习用法  haggle with someone over the price
+  练习提示  haggle 是讨价还价。with 后接对方，over 后接双方商量的价格或条件。
+  换题例句  I haggled with the stallholder over the price of a second-hand lamp.
+
+S25-W06  〔词汇〕
+  课堂原记  lockdown
+  复习用法  during lockdown
+  练习提示  lockdown 可指封控期。在英国英语里 during lockdown 很自然，也可用 during the lockdown 指双方都清楚的某一次封控。
+  换题例句  Our local café started doing deliveries during lockdown.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 按问题反查全部条目
 用编号搜索，可直接跳到相应原句。
 
-选词与词语搭配  ·  74 条
+选词与词语搭配  ·  85 条
 S02-G05   S02-G11   S02-G13   S02-G16   S03-G02   S03-G08   S03-G12
 S03-G13   S04-G01   S04-G02   S04-G05   S04-G08   S04-G12   S06-G01
 S06-G09   S06-G16   S07-G02   S07-G06   S07-G07   S07-G16   S08-G09
@@ -2210,9 +2570,11 @@ S14-G13   S14-G18   S15-G01   S15-G07   S15-G12   S15-G14   S15-G17
 S16-G08   S17-G05   S17-G14   S17-G17   S17-G23   S18-G03   S18-G17
 S18-G23   S18-G24   S19-G02   S19-G03   S19-G11   S19-G16   S19-G18
 S19-G20   S20-G02   S20-G10   S21-G10   S21-G18   S21-G21   S21-G28
-S21-G29   S22-G07   S22-G27   S23-G01
+S21-G29   S22-G07   S22-G27   S23-G01   S24-G07   S24-G08   S25-G02
+S25-G03   S25-G05   S25-G07   S25-G11   S25-G14   S25-G17   S25-G20
+S25-G23
 
-谓语结构与动词形式  ·  71 条
+谓语结构与动词形式  ·  77 条
 S03-G03   S04-G07   S04-G15   S04-G17   S06-G04   S06-G05   S06-G12
 S06-G13   S06-G14   S06-G18   S06-G24   S08-G01   S08-G02   S08-G08
 S08-G10   S08-G11   S08-G20   S08-G29   S09-G03   S09-G17   S09-G18
@@ -2223,9 +2585,9 @@ S16-G02   S16-G07   S17-G04   S17-G09   S17-G10   S18-G04   S18-G05
 S18-G06   S18-G10   S18-G11   S19-G04   S19-G06   S19-G07   S20-G05
 S20-G09   S20-G11   S20-G12   S21-G05   S21-G07   S21-G17   S21-G23
 S21-G26   S21-G30   S22-G04   S22-G11   S22-G14   S22-G29   S23-G02
-S23-G07
+S23-G07   S24-G11   S24-G12   S24-G18   S25-G10   S25-G12   S25-G24
 
-词性与派生词  ·  53 条
+词性与派生词  ·  58 条
 S01-G03   S01-G06   S01-G09   S02-G04   S02-G07   S02-G21   S04-G19
 S06-G22   S07-G14   S08-G13   S08-G21   S09-G01   S09-G15   S09-G22
 S10-G03   S10-G15   S10-G23   S10-G35   S11-G12   S12-G05   S12-G09
@@ -2233,45 +2595,47 @@ S12-G23   S14-G04   S14-G11   S14-G14   S14-G21   S15-G10   S15-G11
 S15-G16   S16-G01   S16-G03   S16-G04   S17-G03   S17-G08   S17-G27
 S18-G01   S18-G18   S19-G22   S20-G07   S20-G13   S21-G04   S21-G06
 S21-G08   S21-G15   S21-G20   S21-G25   S21-G27   S22-G03   S22-G05
-S22-G06   S22-G12   S22-G23   S23-G11
+S22-G06   S22-G12   S22-G23   S23-G11   S24-G17   S25-G01   S25-G04
+S25-G13   S25-G16
 
-介词与固定结构  ·  47 条
+介词与固定结构  ·  56 条
 S02-G02   S02-G06   S03-G01   S03-G07   S03-G14   S04-G03   S04-G14
 S06-G07   S06-G25   S06-G26   S07-G04   S07-G05   S08-G07   S08-G12
 S08-G18   S08-G23   S08-G24   S09-G05   S09-G09   S10-G06   S10-G12
 S10-G18   S10-G33   S11-G04   S11-G11   S12-G12   S12-G14   S13-G08
 S14-G09   S15-G04   S15-G13   S17-G26   S18-G07   S18-G22   S19-G13
 S20-G04   S21-G01   S21-G02   S21-G16   S22-G02   S22-G09   S22-G10
-S22-G15   S22-G17   S23-G08   S23-G10   S23-G12
+S22-G15   S22-G17   S23-G08   S23-G10   S23-G12   S24-G01   S24-G02
+S24-G09   S24-G10   S25-G06   S25-G21   S25-G22   S25-G25   S25-G26
 
-语序、指代与重复  ·  46 条
+语序、指代与重复  ·  47 条
 S01-G07   S01-G08   S02-G01   S02-G08   S03-G09   S06-G10   S06-G20
 S06-G21   S07-G18   S08-G03   S08-G17   S10-G05   S12-G08   S12-G28
 S13-G01   S13-G07   S14-G01   S14-G05   S14-G12   S14-G17   S15-G08
 S15-G15   S15-G21   S16-G09   S17-G01   S17-G06   S17-G11   S17-G15
 S17-G18   S17-G24   S18-G09   S18-G12   S18-G14   S18-G19   S18-G20
 S18-G21   S19-G15   S20-G01   S21-G09   S21-G11   S21-G19   S21-G22
-S22-G08   S22-G18   S22-G21   S23-G09
+S22-G08   S22-G18   S22-G21   S23-G09   S24-G15
 
-数量、单复数与主谓一致  ·  39 条
+数量、单复数与主谓一致  ·  42 条
 S01-G04   S02-G12   S03-G10   S03-G11   S04-G06   S05-G01   S05-G03
 S06-G27   S07-G10   S09-G04   S09-G27   S10-G07   S10-G08   S10-G09
 S10-G30   S11-G01   S12-G01   S12-G06   S12-G07   S12-G13   S12-G25
 S14-G08   S16-G10   S17-G02   S17-G07   S17-G12   S17-G16   S17-G19
 S18-G13   S19-G09   S19-G10   S19-G23   S20-G08   S21-G03   S21-G14
-S22-G13   S22-G24   S22-G26   S23-G06
+S22-G13   S22-G24   S22-G26   S23-G06   S24-G03   S24-G16   S25-G15
 
-时态与时间线  ·  34 条
+时态与时间线  ·  35 条
 S01-G02   S02-G03   S02-G09   S02-G15   S04-G04   S04-G18   S06-G08
 S06-G19   S06-G23   S07-G17   S08-G04   S08-G16   S08-G25   S09-G06
 S09-G07   S09-G08   S09-G10   S09-G11   S09-G13   S10-G25   S12-G27
 S13-G02   S13-G03   S13-G11   S14-G06   S14-G07   S14-G19   S15-G03
-S15-G19   S20-G06   S22-G01   S22-G19   S22-G22   S22-G28
+S15-G19   S20-G06   S22-G01   S22-G19   S22-G22   S22-G28   S24-G13
 
-比较与程度  ·  6 条
-S01-G01   S10-G04   S15-G20   S17-G29   S19-G01   S19-G17
+比较与程度  ·  7 条
+S01-G01   S10-G04   S15-G20   S17-G29   S19-G01   S19-G17   S25-G27
 
-范句或可选表达  ·  57 条
+范句或可选表达  ·  59 条
 S01-G05   S01-G10   S02-G14   S02-G17   S02-G18   S02-G20   S03-G05
 S04-G10   S04-G13   S06-G11   S06-G15   S06-G17   S07-G01   S07-G03
 S07-G09   S07-G11   S08-G22   S08-G27   S08-G28   S09-G02   S09-G12
@@ -2280,15 +2644,16 @@ S10-G27   S10-G31   S11-G02   S12-G15   S12-G20   S12-G21   S13-G10
 S14-G16   S14-G22   S15-G02   S15-G06   S15-G09   S16-G05   S17-G20
 S17-G22   S17-G28   S18-G08   S18-G15   S18-G16   S19-G12   S19-G14
 S20-G03   S21-G12   S21-G13   S21-G24   S22-G16   S22-G25   S23-G03
-S23-G04
+S23-G04   S25-G08   S25-G19
 
-需结合语境  ·  42 条
+需结合语境  ·  48 条
 S02-G10   S02-G19   S03-G04   S03-G06   S04-G09   S04-G11   S05-G02
 S05-G04   S06-G02   S06-G03   S06-G06   S07-G08   S07-G12   S07-G13
 S07-G15   S08-G05   S08-G06   S09-G24   S10-G02   S10-G19   S10-G21
 S10-G26   S10-G34   S11-G05   S11-G09   S12-G02   S12-G16   S12-G18
 S12-G22   S14-G02   S15-G18   S16-G06   S17-G13   S17-G21   S17-G25
 S18-G02   S19-G05   S19-G08   S19-G19   S19-G21   S22-G20   S23-G05
+S24-G04   S24-G05   S24-G06   S24-G14   S25-G09   S25-G18
 
 同图重复  ·  1 条
 S04-G16

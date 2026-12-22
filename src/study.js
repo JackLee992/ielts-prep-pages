@@ -104,10 +104,10 @@ function archiveView(target){
   frame.onload=jump;$("#arcJump").onchange=jump;frame.srcdoc=model.html;
 }
 function studyHistory(short=false){
-  const sessions=[...withReview([]),speaking.placeLesson,...db.study].reverse().sort((a,b)=>b.date.localeCompare(a.date));
+  const sessions=[...withReview([]),...PlaceLesson.lessons,...db.study].reverse().sort((a,b)=>b.date.localeCompare(a.date));
   const s=short?sessions.slice(0,4):sessions;
   const rows=s.map(r=>{
-    if(r===speaking.placeLesson)return action("placeLesson",`<small>${r.date}</small><span>${PlaceLesson.title()}</span><b>${localise("22 条批注","22 notes")}</b>`,"","resultRow");
+    if(PlaceLesson.lessons.includes(r))return action("placeLesson",`<small>${r.date}</small><span>${PlaceLesson.title(r)}</span><b>${PlaceLesson.count(r)} ${localise("条批注","notes")}</b>`,r.date,"resultRow");
     if(ShadowReview.isSession(r)){
       const attempt=ShadowProgress.decode(r.entries[0]);
       return action("session",`<small>${safe(r.date)}</small><span>${safe(r.label)} · ${localise("跟读","Shadowing")}</span><b>${ShadowReview.rate(attempt.hits,attempt.total)}</b>${icon("next",16)}`,r.id,"resultRow");

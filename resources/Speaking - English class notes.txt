@@ -1,30 +1,30 @@
 IELTS Speaking | Complete Class Feedback
 English edition for the learner and tutor
 
-23 screenshots   |   470 sentence and expression notes   |   34 pronunciation entries   |   64 vocabulary entries
+25 screenshots   |   515 sentence and expression notes   |   37 pronunciation entries   |   73 vocabulary entries
 
 Finding a note
-S04-G16 means sentence note 16 on screenshot 04. P identifies a pronunciation item and W identifies a vocabulary item. Screenshots are ordered by filename. The same IDs appear in the learner’s other edition.
+S04-G16 means sentence note 16 on screenshot 04. P identifies a pronunciation item and W identifies a vocabulary item. The first 23 screenshots are ordered by filename. Later entries are appended by classroom date. The same IDs appear in the learner’s other edition.
 Each “Class note” reproduces the tutor’s written wording, including fragments, spellings, brackets, slashes and repeated lines. Asterisks mark words added or emphasised in the note. Double tildes indicate a deletion. Bold type and original line wraps have been converted to plain text.
 “Practice” gives a usable form, an example or a distinction to discuss. Some class notes already give a good sentence. When two meanings are possible, ask the learner which one they wanted to express.
 
 Recurring patterns
-Of the 470 sentence notes, 370 each have one main language issue. The remaining entries comprise 57 models or alternative expressions, 42 context-dependent notes and one repeated line on the same screenshot. Pronunciation and vocabulary are counted separately.
+Of the 515 sentence notes, 407 each have one main language issue. The remaining entries comprise 59 models or alternative expressions, 48 context-dependent notes and one repeated line on the same screenshot. Pronunciation and vocabulary are counted separately.
 The focus label records the main change. A verb that needs an auxiliary, a participle or an infinitive is coded under verb patterns. A change of time reference is coded under tense. Changes to a preposition have their own category. Examples may also repair a secondary issue.
-  Word choice and collocation  |  74 notes across 21 screenshots
-  Verb patterns and forms  |  71 notes across 19 screenshots
-  Parts of speech and word formation  |  53 notes across 20 screenshots
-  Prepositions and fixed patterns  |  47 notes across 20 screenshots
-  Word order, reference and repetition  |  46 notes across 19 screenshots
-  Quantity, number and agreement  |  39 notes across 20 screenshots
-  Tense and time reference  |  34 notes across 14 screenshots
-  Comparison and degree  |  6 notes across 5 screenshots
+  Word choice and collocation  |  85 notes across 23 screenshots
+  Verb patterns and forms  |  77 notes across 21 screenshots
+  Parts of speech and word formation  |  58 notes across 22 screenshots
+  Prepositions and fixed patterns  |  56 notes across 22 screenshots
+  Word order, reference and repetition  |  47 notes across 20 screenshots
+  Quantity, number and agreement  |  42 notes across 22 screenshots
+  Tense and time reference  |  35 notes across 15 screenshots
+  Comparison and degree  |  7 notes across 6 screenshots
 
 Three ways to start a lesson
 1. Ask what a pair of shoes cost. Elicit the same fact with “I spent … on …” and “The shoes cost me …”.
 2. Ask about learning to cycle. Listen for “he taught me,” “he didn’t teach me” and “I could ride.”
 3. Ask about a concert or a long day. Elicit an event and a feeling, as in “It was exhausting, so I was exhausted.”
-The pronunciation list contains 31 distinct whole words or phrases. “Determined” appears three times and “smile” twice. “Jot” also appears inside a longer phrase. Listen to a current recording to identify which sounds still need practice.
+The pronunciation list contains 34 distinct whole words or phrases. “Determined” appears three times and “smile” twice. “Jot” also appears inside a longer phrase. Listen to a current recording to identify which sounds still need practice.
 
 Full record
 
@@ -2263,10 +2263,370 @@ S23-W02  scarce
   Meaning       In short supply or hard to find.
 
 ====================================================================
+S24    2026-12-21    Place expressions and a few speaking questions
+The teacher flagged one pronunciation target, reviewed 18 sentences and expressions and revisited three vocabulary items. On my own and exhausting / exhausted also appear in earlier lessons.
+
+Pronunciation flagged in class
+S24-P01  [Pronunciation]
+  Class note    necessities
+  Practice      necessities · /nəˈses.ə.tiz/
+  Guidance      Stress the second of four syllables, /ses/, and finish the plural with /z/. The teacher flagged the word. A recording would show which sound needs work.
+  Example       I usually drop by the corner shop for daily necessities like soap and toothpaste.
+
+
+Sentences and expressions
+S24-G01  [Prepositions and fixed patterns]
+  Class note    fully pay attention (on) to
+  Practice      pay attention to
+  Guidance      Learn pay attention to as a unit. For extra emphasis, try pay close attention to or give something my full attention.
+  Example       When I cross the cycle path, I pay close attention to the bikes coming from my left.
+
+S24-G02  [Prepositions and fixed patterns]
+  Class note    (by) on my own
+  Practice      on my own
+  Guidance      For doing something alone, use on my own or by myself. Try changing the subject to we and saying on our own.
+  Example       I sometimes walk along the river on my own before work.
+
+S24-G03  [Quantity, number and agreement]
+  Class note    a lot of spacious reading (room) rooms
+  Practice      a lot of spacious reading rooms
+  Guidance      A reading room is countable. Use rooms for several of them. A lot of room can also mean plenty of space.
+  Example       The new library has a lot of spacious reading rooms, so I can usually find a seat.
+
+S24-G04  [Depends on context]
+  Class note    (drop off) get rid of some things
+  Practice      get rid of some things
+  Guidance      Get rid of means remove something you no longer want. Drop something off means deliver it. Drop by means make a short visit.
+  Example       We got rid of the old chairs and dropped off the books at a charity shop.
+
+S24-G05  [Depends on context]
+  Class note    brief lunch (with each other) together
+  Practice      have a quick lunch together
+  Guidance      The teacher chose together for a shared lunch. With each other can describe a reciprocal action, as in sharing food with each other.
+  Example       We had a quick lunch together at the café near the station.
+
+S24-G06  [Depends on context]
+  Class note    a park which (contains) has a lot of flowers
+  Practice      a park which has a lot of flowers
+  Guidance      Has or with suits a casual description. Contains also works in an inventory, for example when listing plant species.
+  Example       There's a park near my flat with a lot of flowers along the path.
+
+S24-G07  [Word choice and collocation]
+  Class note    (tourism) tourist spot
+  Practice      a tourist spot
+  Guidance      Use a tourist spot for a place people visit. Use tourism in expressions such as the tourism industry.
+  Example       The old harbour is a popular tourist spot, especially in summer.
+
+S24-G08  [Word choice and collocation]
+  Class note    (working place) workplace
+  Practice      my workplace
+  Guidance      Write workplace as one word. In conversation, It's close to where I work is another natural choice.
+  Example       The café is only five minutes from my workplace, so I sometimes drop by at lunchtime.
+
+S24-G09  [Prepositions and fixed patterns]
+  Class note    (among) during the pandemic
+  Practice      during the pandemic
+  Guidance      Use during for a period of time. Among describes a group, as in among local residents.
+  Example       I started going for walks along the river during the pandemic.
+
+S24-G10  [Prepositions and fixed patterns]
+  Class note    Although it's crowded (among) during Spring Festival,
+  Practice      during Spring Festival
+  Guidance      This is the second during correction in this lesson. After the although clause, finish the sentence with your reason for going.
+  Example       Although it gets crowded during the Spring Festival, I still go for the lanterns.
+
+S24-G11  [Verb patterns and forms]
+  Class note    You will need (get) take an umbrella with you.
+  Practice      You'll need to take an umbrella with you.
+  Guidance      The teacher highlighted take. The complete advice uses need to take. Get an umbrella can mean obtain one.
+  Example       If you go in April, you'll need to take an umbrella with you on the trail.
+
+S24-G12  [Verb patterns and forms]
+  Class note    people would be happy (for commuting) to commute
+  Practice      people would be happy to commute
+  Guidance      Use be happy to do something for willingness. A route or location can be good for commuting.
+  Example       If there were a direct train, more people would be happy to commute by rail.
+
+S24-G13  [Tense and time reference]
+  Class note    was a driver who (take) took us to places
+  Practice      a driver who took us to places
+  Guidance      Use took for a finished trip. For a regular lift you could say a driver who takes us there.
+  Example       Last summer we hired a driver who took us to a village off the beaten track.
+
+S24-G14  [Depends on context]
+  Class note    into (car) cars
+  Practice      into cars
+  Guidance      The note gives only a fragment. Be into cars describes an interest. Get into the car describes entering a particular vehicle.
+  Example       My cousin is really into cars. After the show, we got into his car and drove home.
+
+S24-G15  [Word order, reference and repetition]
+  Class note    (is has a spacious space inside) it is spacious
+  Practice      it is spacious
+  Guidance      Choose one main verb. It's spacious describes a quality. It has plenty of space describes what is available.
+  Example       The library looks small from the street, but it's surprisingly spacious inside.
+
+S24-G16  [Quantity, number and agreement]
+  Class note    It almost (take) takes hours
+  Practice      it takes hours
+  Guidance      The teacher corrected the verb to takes. For a duration just under two hours, say it takes almost two hours. It takes hours also works on its own.
+  Example       On Fridays it takes almost two hours to get home from work.
+
+S24-G17  [Parts of speech and word formation]
+  Class note    totally (exhausted) exhausting
+  Practice      an exhausting walk / I felt exhausted
+  Guidance      Use exhausting for what causes tiredness and exhausted for the person feeling it. Give each adjective its own subject.
+  Example       The climb was exhausting. By the time we reached the top, I felt exhausted.
+
+S24-G18  [Verb patterns and forms]
+  Class note    If there was a really long traffic jam, I (will) would report it.
+  Practice      If there was a really long traffic jam, I would report it.
+  Guidance      For an imagined jam, pair if there was or were with would. For a real future possibility, try If there's a traffic jam, I'll report it.
+  Example       If there was a really long traffic jam, I'd report it on the traffic app.
+
+
+Vocabulary review
+S24-W01  [Vocabulary]
+  Class note    trail
+  Practice      a walking trail
+  Guidance      Here, a trail is a path for walking. Try follow a trail or a walking trail.
+  Example       There's a short walking trail that runs along the river.
+
+S24-W02  [Vocabulary]
+  Class note    drop by
+  Practice      drop by the shop
+  Guidance      Use drop by for a short, casual visit. Try drop by the shop or drop by to see a friend.
+  Example       I often drop by the corner shop on my way home.
+
+S24-W03  [Vocabulary]
+  Class note    off the beaten track
+  Practice      off the beaten track
+  Guidance      Use it for a place away from the usual tourist routes. Add a consequence, such as quieter paths.
+  Example       The village is a little off the beaten track, so we had the trail almost to ourselves.
+
+====================================================================
+S25    2026-12-22    Places, transport, food and work
+The teacher flagged brunch and breath. The 27 sentence and expression notes include a complete model and fragments that depend on context. The six vocabulary items revisit brunch as a way to make plans.
+
+Pronunciation flagged in class
+S25-P01  [Pronunciation]
+  Class note    brunch
+  Practice      brunch · /brʌntʃ/
+  Guidance      Brunch has one syllable. Join /b/ to /r/, then move from /n/ straight into /tʃ/. Try it again in “have brunch”.
+  Example       Shall we have brunch at the café by the station?
+
+S25-P02  [Pronunciation]
+  Class note    breath
+  Practice      breath · /breθ/
+  Guidance      Breath is the noun. It has a short /e/ and a voiceless /θ/. In the verb breathe /briːð/, hold the vowel longer and voice the last sound.
+  Example       I stopped halfway across the footbridge to catch my breath.
+
+
+Sentences and expressions
+S25-G01  [Parts of speech and word formation]
+  Class note    They have (confident) confidence
+  Practice      They have confidence.
+  Guidance      Use the noun confidence after have. You can have confidence in your coach and feel confident about a race.
+  Example       After a few practice runs, they have the confidence to enter their first race.
+
+S25-G02  [Word choice and collocation]
+  Class note    gym (tutor) trainer/coach
+  Practice      a personal trainer at the gym / a sports coach
+  Guidance      A personal trainer can guide your workout at the gym. A coach can help a player or team improve at a sport. A tutor often teaches an academic subject.
+  Example       A personal trainer at my gym showed me how to lift the weights safely.
+
+S25-G03  [Word choice and collocation]
+  Class note    I was not (convincible) convincing
+  Practice      I wasn't convincing.
+  Guidance      Convincing describes the effect of your words. If someone tried to persuade you and you still had doubts, say “I wasn't convinced.” Convincible means capable of being persuaded.
+  Example       I tried to talk my friends into taking the longer trail, but I wasn't very convincing.
+
+S25-G04  [Parts of speech and word formation]
+  Class note    some are salty, some are (sweety) sweet
+  Practice      Some are salty, and some are sweet.
+  Guidance      Use the adjective sweet for taste. You can describe a sweet filling or say the dumplings are sweet.
+  Example       Some of the dumplings are salty, and the ones filled with red bean paste are sweet.
+
+S25-G05  [Word choice and collocation]
+  Class note    (memorize) commemorate ancestors
+  Practice      commemorate our ancestors
+  Guidance      Memorize means to learn something by heart. Commemorate our ancestors describes an act of remembrance. Honour our ancestors also works in everyday speech.
+  Example       We hold a small ceremony to commemorate our ancestors and share stories about their lives.
+
+S25-G06  [Prepositions and fixed patterns]
+  Class note    made (by) of rice
+  Practice      made of rice / made with sticky rice
+  Guidance      The teacher used made of rice to name the material. Made with works well when listing ingredients. Made by my grandmother tells us who prepared the food.
+  Example       These dumplings are made with sticky rice and red beans. My grandmother made this batch this morning.
+
+S25-G07  [Word choice and collocation]
+  Class note    which usually (costs) takes more than two hours
+  Practice      which usually takes more than two hours
+  Guidance      Use take for the duration of a walk. A delay can cost you two hours if that time is lost.
+  Example       I prefer the riverside walk, which usually takes more than two hours if I stop for photos.
+
+S25-G08  [Model or alternative wording]
+  Class note    a trail for people to climb/hike
+  Practice      a hiking trail / hike along the trail
+  Guidance      Call the path a hiking trail. For the activity, say hike along the trail. Climb a steep section describes the uphill part.
+  Example       There's a hiking trail behind the village that follows the river for about a mile.
+
+S25-G09  [Depends on context]
+  Class note    avoid the (crowds) crowd
+  Practice      avoid the crowd / avoid the crowds
+  Guidance      The crowd can be one group in a particular spot. Avoid crowds can describe a general preference. Avoid the crowds also works for the usual crowds at a busy place.
+  Example       We used the side entrance to avoid the crowd waiting at the main gate.
+
+S25-G10  [Verb patterns and forms]
+  Class note    My apartment *is conveniently located in...
+  Practice      My apartment is conveniently located in …
+  Guidance      Supply is before conveniently located. Follow in with the name of an area, such as the city centre.
+  Example       My apartment is conveniently located in the city centre, a short walk from the station.
+
+S25-G11  [Word choice and collocation]
+  Class note    during (peak time) rush hour
+  Practice      during rush hour
+  Guidance      Use during rush hour for commuter traffic. At peak times also works for the busiest hours at a gym or shop.
+  Example       I leave home before seven because the buses get packed during rush hour.
+
+S25-G12  [Verb patterns and forms]
+  Class note    which (nears) is near my flat
+  Practice      which is near my flat
+  Guidance      For a fixed location, use is near followed by the place. Near can also be a verb for movement, as in “The train is nearing the station.”
+  Example       I get my bread at the Saturday market, which is near my flat.
+
+S25-G13  [Parts of speech and word formation]
+  Class note    my job is not that (excited) exciting
+  Practice      My job isn't that exciting.
+  Guidance      Exciting describes the job. Excited describes how you feel about something. Isn't that exciting means it isn't especially exciting.
+  Example       My job isn't that exciting most days, but I was excited when I got to lead my first project.
+
+S25-G14  [Word choice and collocation]
+  Class note    Workers are asked to (be overworked) work overtime.
+  Practice      Workers are asked to work overtime.
+  Guidance      Work overtime means working beyond normal hours. Be overworked describes someone with too much work to do. Keep are asked to when someone else makes the request.
+  Example       When the hotel is full, staff are sometimes asked to work overtime.
+
+S25-G15  [Quantity, number and agreement]
+  Class note    If students (doesn't) don't
+  Practice      If students don’t …
+  Guidance      The plural subject students takes don’t, followed by the base form of the verb. With a singular subject, say If a student doesn’t have …
+  Example       If students don’t have a quiet place to study, they can use the library after school.
+
+S25-G16  [Parts of speech and word formation]
+  Class note    (innovation) innovative idea
+  Practice      an innovative idea
+  Guidance      Innovative is the adjective describing the idea. Use an before innovative idea. Innovation itself is a noun, as in a useful innovation.
+  Example       Turning an empty shop into a neighbourhood reading room was an innovative idea.
+
+S25-G17  [Word choice and collocation]
+  Class note    (repractice) practice again
+  Practice      practice again (US) / practise again (UK)
+  Guidance      For another attempt, say practice again. The verb is spelled practice in US English and practise in UK English. Both sound the same. To name the skill, try practise giving directions.
+  Example       Can we practise giving directions again before I try it without the map?
+
+S25-G18  [Depends on context]
+  Class note    I have (almost visited a lot)
+  Practice      I’ve visited a lot of parks. / I almost visited the park.
+  Guidance      The screenshot stops at a fragment. These examples illustrate possible meanings. I’ve visited a lot of parks counts actual visits. I almost visited the park describes a visit that nearly happened. For nearly all the parks, say I’ve visited almost all of them.
+  Example       I’ve visited a lot of parks since I moved here. I almost visited the riverside park on Sunday, but I changed my plans.
+
+S25-G19  [Model or alternative wording]
+  Class note    The parks are very different from the ones where I live.
+  Practice      The parks are very different from the ones where I live.
+  Guidance      The teacher highlighted the whole sentence as a model. The ones refers back to the plural parks. To identify the comparison area explicitly, try the ones in my neighbourhood.
+  Example       The parks here are much larger than the ones in my neighbourhood.
+
+S25-G20  [Word choice and collocation]
+  Class note    Universal (Studio) Studios
+  Practice      Universal Studios
+  Guidance      Learn the proper name Universal Studios with its final s. A studio is the singular common noun for an individual studio.
+  Example       Universal Studios was the first stop on our family trip.
+
+S25-G21  [Prepositions and fixed patterns]
+  Class note    a place *where I'm staying/a place I'm staying at
+  Practice      a place where I’m staying / a place I’m staying at
+  Guidance      In a place where I’m staying, where supplies the location. In a place I’m staying at, the preposition at belongs at the end. I’m staying presents the arrangement as temporary.
+  Example       The place I’m staying at is just across the river from a museum.
+
+S25-G22  [Prepositions and fixed patterns]
+  Class note    They're stone's *throw away from my flat.
+  Practice      They’re a stone’s throw away from my flat.
+  Guidance      The teacher marked throw. The complete idiom also needs a before stone’s. Both a stone’s throw from and a stone’s throw away from describe a very short distance.
+  Example       The park and the footbridge are only a stone’s throw from my flat.
+
+S25-G23  [Word choice and collocation]
+  Class note    (funny) fun places
+  Practice      fun places to visit
+  Guidance      Fun describes an enjoyable place or experience. Funny can describe something amusing or odd. Choose the word that matches the feeling you mean.
+  Example       There are a few fun places to visit by the river, including a tiny board-game café.
+
+S25-G24  [Verb patterns and forms]
+  Class note    easily (to get) gets dirty
+  Practice      It gets dirty easily.
+  Guidance      The subject is absent from the note. For a usual event, use gets dirty with it or the floor and get dirty with the windows. Easily fits naturally at the end.
+  Example       The pale kitchen floor gets dirty easily, especially on rainy days.
+
+S25-G25  [Prepositions and fixed patterns]
+  Class note    (during/in) on most occasions/ in most cases
+  Practice      on most occasions / in most cases
+  Guidance      On most occasions refers to the times when something happens. In most cases refers to the usual situations or instances. Learn each preposition with its noun.
+  Example       On most occasions, we walk to the park after dinner.
+
+S25-G26  [Prepositions and fixed patterns]
+  Class note    (during the) while driving
+  Practice      while driving
+  Guidance      While driving means while I was driving in this example. The main subject names the driver. During takes a noun phrase, as in during the drive.
+  Example       I noticed the new footbridge while driving through the village.
+
+S25-G27  [Comparison and degree]
+  Class note    be ~~more~~ easier
+  Practice      be easier
+  Guidance      The teacher crossed out more. Easy already has the comparative form easier. For a larger difference, say much easier.
+  Example       Taking the footbridge would be much easier than crossing the main road.
+
+
+Vocabulary review
+S25-W01  [Vocabulary]
+  Class note    brunch
+  Practice      have brunch with someone
+  Guidance      Brunch is a late-morning meal combining breakfast and lunch. Try “meet for brunch” or “have brunch with a friend”.
+  Example       We often have brunch together after a walk by the river.
+
+S25-W02  [Vocabulary]
+  Class note    footbridge
+  Practice      cross a footbridge
+  Guidance      A footbridge is a bridge for people on foot. Say “cross a footbridge” when describing a route.
+  Example       I cross a footbridge on my way to the station.
+
+S25-W03  [Vocabulary]
+  Class note    sticky rice dumpling
+  Practice      a sticky rice dumpling
+  Guidance      A sticky rice dumpling is made with glutinous rice. When describing zongzi, you can mention the leaf wrapper or the filling.
+  Example       It’s a sticky rice dumpling wrapped in bamboo leaves.
+
+S25-W04  [Vocabulary]
+  Class note    commemorate
+  Practice      commemorate a person or an event
+  Guidance      To commemorate a person or event is to honour their memory. Memorise or memorize means to learn something so you can recall it.
+  Example       The town holds a ceremony to commemorate the opening of its first railway.
+
+S25-W05  [Vocabulary]
+  Class note    haggle
+  Practice      haggle with someone over the price
+  Guidance      Haggle means to bargain. Name the other person after with and the point you negotiate after over.
+  Example       I haggled with the stallholder over the price of a second-hand lamp.
+
+S25-W06  [Vocabulary]
+  Class note    lockdown
+  Practice      during lockdown
+  Guidance      Lockdown can refer to a period of restrictions. “During lockdown” is common in British English. “During the lockdown” points to a particular period.
+  Example       Our local café started doing deliveries during lockdown.
+
+====================================================================
 Index by teaching focus
 Search for an ID to jump to the original entry and its practice version.
 
-Word choice and collocation  |  74 notes
+Word choice and collocation  |  85 notes
 S02-G05   S02-G11   S02-G13   S02-G16   S03-G02   S03-G08   S03-G12
 S03-G13   S04-G01   S04-G02   S04-G05   S04-G08   S04-G12   S06-G01
 S06-G09   S06-G16   S07-G02   S07-G06   S07-G07   S07-G16   S08-G09
@@ -2277,9 +2637,11 @@ S14-G13   S14-G18   S15-G01   S15-G07   S15-G12   S15-G14   S15-G17
 S16-G08   S17-G05   S17-G14   S17-G17   S17-G23   S18-G03   S18-G17
 S18-G23   S18-G24   S19-G02   S19-G03   S19-G11   S19-G16   S19-G18
 S19-G20   S20-G02   S20-G10   S21-G10   S21-G18   S21-G21   S21-G28
-S21-G29   S22-G07   S22-G27   S23-G01
+S21-G29   S22-G07   S22-G27   S23-G01   S24-G07   S24-G08   S25-G02
+S25-G03   S25-G05   S25-G07   S25-G11   S25-G14   S25-G17   S25-G20
+S25-G23
 
-Verb patterns and forms  |  71 notes
+Verb patterns and forms  |  77 notes
 S03-G03   S04-G07   S04-G15   S04-G17   S06-G04   S06-G05   S06-G12
 S06-G13   S06-G14   S06-G18   S06-G24   S08-G01   S08-G02   S08-G08
 S08-G10   S08-G11   S08-G20   S08-G29   S09-G03   S09-G17   S09-G18
@@ -2290,9 +2652,9 @@ S16-G02   S16-G07   S17-G04   S17-G09   S17-G10   S18-G04   S18-G05
 S18-G06   S18-G10   S18-G11   S19-G04   S19-G06   S19-G07   S20-G05
 S20-G09   S20-G11   S20-G12   S21-G05   S21-G07   S21-G17   S21-G23
 S21-G26   S21-G30   S22-G04   S22-G11   S22-G14   S22-G29   S23-G02
-S23-G07
+S23-G07   S24-G11   S24-G12   S24-G18   S25-G10   S25-G12   S25-G24
 
-Parts of speech and word formation  |  53 notes
+Parts of speech and word formation  |  58 notes
 S01-G03   S01-G06   S01-G09   S02-G04   S02-G07   S02-G21   S04-G19
 S06-G22   S07-G14   S08-G13   S08-G21   S09-G01   S09-G15   S09-G22
 S10-G03   S10-G15   S10-G23   S10-G35   S11-G12   S12-G05   S12-G09
@@ -2300,45 +2662,47 @@ S12-G23   S14-G04   S14-G11   S14-G14   S14-G21   S15-G10   S15-G11
 S15-G16   S16-G01   S16-G03   S16-G04   S17-G03   S17-G08   S17-G27
 S18-G01   S18-G18   S19-G22   S20-G07   S20-G13   S21-G04   S21-G06
 S21-G08   S21-G15   S21-G20   S21-G25   S21-G27   S22-G03   S22-G05
-S22-G06   S22-G12   S22-G23   S23-G11
+S22-G06   S22-G12   S22-G23   S23-G11   S24-G17   S25-G01   S25-G04
+S25-G13   S25-G16
 
-Prepositions and fixed patterns  |  47 notes
+Prepositions and fixed patterns  |  56 notes
 S02-G02   S02-G06   S03-G01   S03-G07   S03-G14   S04-G03   S04-G14
 S06-G07   S06-G25   S06-G26   S07-G04   S07-G05   S08-G07   S08-G12
 S08-G18   S08-G23   S08-G24   S09-G05   S09-G09   S10-G06   S10-G12
 S10-G18   S10-G33   S11-G04   S11-G11   S12-G12   S12-G14   S13-G08
 S14-G09   S15-G04   S15-G13   S17-G26   S18-G07   S18-G22   S19-G13
 S20-G04   S21-G01   S21-G02   S21-G16   S22-G02   S22-G09   S22-G10
-S22-G15   S22-G17   S23-G08   S23-G10   S23-G12
+S22-G15   S22-G17   S23-G08   S23-G10   S23-G12   S24-G01   S24-G02
+S24-G09   S24-G10   S25-G06   S25-G21   S25-G22   S25-G25   S25-G26
 
-Word order, reference and repetition  |  46 notes
+Word order, reference and repetition  |  47 notes
 S01-G07   S01-G08   S02-G01   S02-G08   S03-G09   S06-G10   S06-G20
 S06-G21   S07-G18   S08-G03   S08-G17   S10-G05   S12-G08   S12-G28
 S13-G01   S13-G07   S14-G01   S14-G05   S14-G12   S14-G17   S15-G08
 S15-G15   S15-G21   S16-G09   S17-G01   S17-G06   S17-G11   S17-G15
 S17-G18   S17-G24   S18-G09   S18-G12   S18-G14   S18-G19   S18-G20
 S18-G21   S19-G15   S20-G01   S21-G09   S21-G11   S21-G19   S21-G22
-S22-G08   S22-G18   S22-G21   S23-G09
+S22-G08   S22-G18   S22-G21   S23-G09   S24-G15
 
-Quantity, number and agreement  |  39 notes
+Quantity, number and agreement  |  42 notes
 S01-G04   S02-G12   S03-G10   S03-G11   S04-G06   S05-G01   S05-G03
 S06-G27   S07-G10   S09-G04   S09-G27   S10-G07   S10-G08   S10-G09
 S10-G30   S11-G01   S12-G01   S12-G06   S12-G07   S12-G13   S12-G25
 S14-G08   S16-G10   S17-G02   S17-G07   S17-G12   S17-G16   S17-G19
 S18-G13   S19-G09   S19-G10   S19-G23   S20-G08   S21-G03   S21-G14
-S22-G13   S22-G24   S22-G26   S23-G06
+S22-G13   S22-G24   S22-G26   S23-G06   S24-G03   S24-G16   S25-G15
 
-Tense and time reference  |  34 notes
+Tense and time reference  |  35 notes
 S01-G02   S02-G03   S02-G09   S02-G15   S04-G04   S04-G18   S06-G08
 S06-G19   S06-G23   S07-G17   S08-G04   S08-G16   S08-G25   S09-G06
 S09-G07   S09-G08   S09-G10   S09-G11   S09-G13   S10-G25   S12-G27
 S13-G02   S13-G03   S13-G11   S14-G06   S14-G07   S14-G19   S15-G03
-S15-G19   S20-G06   S22-G01   S22-G19   S22-G22   S22-G28
+S15-G19   S20-G06   S22-G01   S22-G19   S22-G22   S22-G28   S24-G13
 
-Comparison and degree  |  6 notes
-S01-G01   S10-G04   S15-G20   S17-G29   S19-G01   S19-G17
+Comparison and degree  |  7 notes
+S01-G01   S10-G04   S15-G20   S17-G29   S19-G01   S19-G17   S25-G27
 
-Model or alternative wording  |  57 notes
+Model or alternative wording  |  59 notes
 S01-G05   S01-G10   S02-G14   S02-G17   S02-G18   S02-G20   S03-G05
 S04-G10   S04-G13   S06-G11   S06-G15   S06-G17   S07-G01   S07-G03
 S07-G09   S07-G11   S08-G22   S08-G27   S08-G28   S09-G02   S09-G12
@@ -2347,15 +2711,16 @@ S10-G27   S10-G31   S11-G02   S12-G15   S12-G20   S12-G21   S13-G10
 S14-G16   S14-G22   S15-G02   S15-G06   S15-G09   S16-G05   S17-G20
 S17-G22   S17-G28   S18-G08   S18-G15   S18-G16   S19-G12   S19-G14
 S20-G03   S21-G12   S21-G13   S21-G24   S22-G16   S22-G25   S23-G03
-S23-G04
+S23-G04   S25-G08   S25-G19
 
-Depends on context  |  42 notes
+Depends on context  |  48 notes
 S02-G10   S02-G19   S03-G04   S03-G06   S04-G09   S04-G11   S05-G02
 S05-G04   S06-G02   S06-G03   S06-G06   S07-G08   S07-G12   S07-G13
 S07-G15   S08-G05   S08-G06   S09-G24   S10-G02   S10-G19   S10-G21
 S10-G26   S10-G34   S11-G05   S11-G09   S12-G02   S12-G16   S12-G18
 S12-G22   S14-G02   S15-G18   S16-G06   S17-G13   S17-G21   S17-G25
 S18-G02   S19-G05   S19-G08   S19-G19   S19-G21   S22-G20   S23-G05
+S24-G04   S24-G05   S24-G06   S24-G14   S25-G09   S25-G18
 
-Repeat on the same screenshot  |  1 notes
+Repeat on the same screenshot  |  1 note
 S04-G16
