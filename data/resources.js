@@ -38,5 +38,6 @@ const resourceFiles = {
   "36": "task2-contrast.docx",
   "37": "task2-objective.docx",
   "38": "writing-task1-zh.pdf",
-  "39": "writing-task1-en.pdf"
+  "39": "writing-task1-en.pdf",
+  "40": "time-review-20261222.txt"
 };

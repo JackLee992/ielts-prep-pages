@@ -96,6 +96,7 @@ function openLesson(){
     if(dest==="oral" && view==="place")Place.open(url.searchParams);
     if(dest==="writing")WritingWorkshop.open(view,url.searchParams);
     if(dest==="reading" && modes.reading==="recall")ReadingRecall.open(url.searchParams);
+    if(dest==="calendar" && modes.calendar==="times")CalendarPractice.selectDay(url.searchParams.get("day"));
     if(dest==="shadow")ShadowReview.open(url.searchParams);
   }
   render();
@@ -114,6 +115,7 @@ async function copyLesson(key){
   if(tab==="oral" && modes.oral==="place" && !key)Place.link(url.searchParams);
   if(tab==="writing" && ["workshop","letters"].includes(modes.writing))WritingWorkshop.share(url.searchParams,key);
   if(tab==="reading" && modes.reading==="recall")ReadingRecall.share(url.searchParams);
+  if(tab==="calendar" && modes.calendar==="times")url.searchParams.set("day",CalendarPractice.reviewDay);
   if(questionByKey.has(key))url.searchParams.set("question",key);
   try {
     await navigator.clipboard.writeText(url.href);

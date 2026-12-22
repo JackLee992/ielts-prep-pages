@@ -160,7 +160,7 @@ function showSession(id){
   const score=spelling||r.entries.every(e=>e.key.startsWith("e:"))?" · "+r.entries.filter(passed).length+"/"+r.entries.length+
     (r.entries.every(e=>/^[ay]:/.test(e.key))?" · "+Towns.letterScore(r.entries):""):"";
   popup(safe(displayLabel(r.label)),`<p>${r.date}${score}</p>`+Towns.blindSummary(r)+CalendarPractice.summary(r)+DateReview.summary(r)+Towns.soundReport(r.entries)+r.entries.map(e=>`<p class="entry ${passed(e)?"":"retry"}">${safe(entryText(e))}</p>`).join(""),
-    (DateReview.history.includes(r)?action("openDateReview",localise("日期复盘","Date review")):CalendarPractice.history.includes(r)?action("openTimeReview",localise("时间复盘","Time review")):Towns.history.includes(r)?tabLink("towns",tr("地名拼写")):[wordReview,wordRetest].includes(r)?tabLink("words",tr("逐词对照")):action("eraseSession",tr("删除记录"),id,"link bad"))+
+    (DateReview.history.includes(r)?action("openDateReview",localise("日期复盘","Date review")):CalendarPractice.history.includes(r)?action("openTimeReview",localise("时间复盘","Time review"),r.date):Towns.history.includes(r)?tabLink("towns",tr("地名拼写")):[wordReview,wordRetest].includes(r)?tabLink("words",tr("逐词对照")):action("eraseSession",tr("删除记录"),id,"link bad"))+
     (keys[0]?.startsWith("z:")?action("place",localise("回到这题","Open this exercise"),keys[0],"primary"):shadow?tabLink("shadow",localise("继续跟读","Continue shadowing"),"primary"):keys.length?offer(tr("再次练习"),keys,tr("再练这一组"),"primary"):""),"wide");
 }
 function library(items,filters={},placeholder=tr("搜索题目或关键词"),tools=""){
@@ -424,7 +424,7 @@ function clickStudy(a,v){
     case "townPaste":return Towns.paste();
     case "townGrade":return Towns.grade();
     case "openDateReview":if(modal.open)modal.close();modes.calendar="datereview";return navigate("calendar");
-    case "openTimeReview":if(modal.open)modal.close();modes.calendar="times";return navigate("calendar");
+    case "openTimeReview":if(modal.open)modal.close();CalendarPractice.selectDay(v);modes.calendar="times";return navigate("calendar");
     case "calendarSubmit":return CalendarPractice.submit(v);
     case "townSubmitBlind":return Towns.grade(true);
     case "wordPaste":return wordPaste();

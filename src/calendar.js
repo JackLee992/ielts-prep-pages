@@ -8,9 +8,14 @@ const CalendarPractice = (() => {
   const keyFor = (pack, item) => kindFor(pack) + ":" + item.n;
   const draft = {clocktime: "", calendardates: ""};
   const history = calendarData.timePasses.map((pass,index) => ({
-    ...pass,
+    ...pass, passNumber:index+1,
     entries: time.items.map(item => ({key: keyFor(time,item), value: item.original[index], note: ""}))
   }));
+  const reviewDays = [...new Set(history.map(r=>r.date))].sort().reverse();
+  let reviewDay = reviewDays[0];
+  function selectDay(day) {
+    reviewDay = reviewDays.includes(day) ? day : reviewDays[0];
+  }
   const monthNames = "January February March April May June July August September October November December".toLowerCase().split(" ");
   const ordinals = "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth twenty-first twenty-second twenty-third twenty-fourth twenty-fifth twenty-sixth twenty-seventh twenty-eighth twenty-ninth thirtieth thirty-first".split(" ");
   const suffixFor = day => [11,12,13].includes(day % 100) ? "th" : ({1:"st",2:"nd",3:"rd"}[day % 10] || "th");
@@ -69,7 +74,7 @@ const CalendarPractice = (() => {
     return {present,month,day,monthDay:month&&day,year,complete,suffixOnly,issues};
   }
   function extractClock(text) {
-    const match = /^(\d{1,2})(?:[:.](\d{2}))?\s*(.*)$/.exec(text);
+    const match = /^(\d{1,2})(?:[:.,](\d{2}))?\s*(.*)$/.exec(text);
     if (!match) return null;
     const suffix = match[3].replace(/\./g,"").trim();
     const period = ({"am":"am","morning":"am","in the morning":"am","pm":"pm","evening":"pm","in the evening":"pm","in the afternoon":"pm"})[suffix] || suffix;
@@ -120,50 +125,69 @@ const CalendarPractice = (() => {
     }
     return totals;
   }
-  function recentTargets() {
-    const recent = history.slice(-2);
+  function recentTargets(records = history) {
+    const recent = records.slice(-2);
     const blanks = [], incomplete = [];
     if (recent.length === 2) {
       for (const [index,item] of time.items.entries()) {
         const scores = recent.map(pass => timeScore(item,pass.entries[index].value));
         if (scores.every(score => !score.complete)) incomplete.push(keyFor(time,item));
-        if (scores.every(score => !score.present)) blanks.push(keyFor(time,item));
+        if (scores.every(score => !score.present) && recent.every(pass=>!pass.provisional?.includes(item.n))) blanks.push(keyFor(time,item));
       }
     }
     return {blanks,incomplete};
   }
   function timeReview() {
-    const tallies = history.map(pass => timeTally(pass.entries));
-    const lastPass = tallies.at(-1);
-    const {blanks,incomplete} = recentTargets();
-    const heading = l("12 月 21 日 · 时间听写","21 December · Time dictation");
+    const records = history.filter(r=>r.date===reviewDay);
+    const latest = records.at(-1);
+    const {blanks,incomplete} = recentTargets(records);
+    const count = time.items.length;
+    const label = l("练习日期","Practice date");
+    const picker = choices("timeReviewDay",reviewDays.map(day=>[day,day]),reviewDay,label);
     const columns = [l("遍次","Pass"),l("有作答","Attempted"),l("数值正确","Number"),l("完整写对","Complete")];
-    const tableRows = history.map((pass,i) => {
-      const stats = tallies[i];
-      const open = action("session",l("第 "+(i+1)+" 遍","Pass "+(i+1)),pass.id);
-      return `<tr><th scope="row">${open}</th><td>${stats.present}/37</td><td>${stats.number}/37</td><td>${stats.complete}/37</td></tr>`;
+    const passLabel = r=>l("第 "+r.passNumber+" 遍","Pass "+r.passNumber);
+    const tableRows = records.map(pass => {
+      const stats = timeTally(pass.entries);
+      const open = action("session",passLabel(pass),pass.id);
+      return `<tr><th scope="row">${open}</th><td>${stats.present}/${count}</td><td>${stats.number}/${count}</td><td><b>${stats.complete}/${count}</b> · ${(100*stats.complete/count).toFixed(1)}%</td></tr>`;
     }).join("");
     const table = `<table class="calScores"><thead><tr>${columns.map(label=>`<th scope="col">${label}</th>`).join("")}</tr></thead><tbody>${tableRows}</tbody></table>`;
+    const play = item=>action("hear",icon("play",16)+shortTime(item.start),time.id+":"+(item.n-1),"outline");
     const rows = time.items.map(item => {
-      const answers = item.original.map((value,i) => {
-        const result = timeScore(item,value).complete ? "✓" : tr(calendarData.reasons[item.diagnoses[i]]);
-        return `<span class="calAttempt">${l("第 "+(i+1)+" 遍","Pass "+(i+1))}　${safe(value || l("未写","Blank"))}　<strong>${safe(result)}</strong></span>`;
+      const answers = records.map(pass => {
+        const i = pass.passNumber-1, value = item.original[i];
+        let result = timeScore(item,value).complete ? "✓" : tr(calendarData.reasons[item.diagnoses[i]]);
+        if (item.n<=18 && /^\d{1,2},\d{2}/.test(value)) result+=l(" · 建议写 "," · Write ")+item.a;
+        if (pass.provisional?.includes(item.n)) result+=l(" · 暂按此位置对齐"," · provisional alignment");
+        return `<span class="calAttempt">${passLabel(pass)}　${safe(value || l("未写","Blank"))}　<strong>${safe(result)}</strong></span>`;
       });
-      return `<li><div><b>${item.n}. ${safe(item.a)}</b>${answers.join("")}</div>${action("hear",icon("play",16)+shortTime(item.start),time.id+":"+(item.n-1),"outline")}</li>`;
+      return `<li><div><b>${item.n}. ${safe(item.a)}</b>${answers.join("")}</div>${play(item)}</li>`;
     }).join("");
-    const msCounts = history.slice(-2).map(pass => pass.entries.filter(entry => /^\d+\s*ms$/i.test(entry.value.trim())).length);
-    const times = n => n === 1 ? "once" : n+" times";
-    const summary = l("第 "+history.length+" 遍写下 "+lastPass.present+" 题，其中 "+lastPass.number+" 题的数值正确。最近两遍用 ms 记单位的次数从 "+msCounts[0]+" 次变为 "+msCounts[1]+" 次。",
-      "On pass "+history.length+", "+lastPass.number+" of the "+lastPass.present+" answers entered had the correct number. You wrote ms "+times(msCounts[0])+" on the previous pass and "+times(msCounts[1])+" on this pass.");
-    const sourceNote = l("第 5 题按原声 11:15 am 核对，讲义第 2 页印为 10:15 am。第 23 题 30 minutes 与第 24 题 a week 各算一题。第三遍的 12.50 对齐至第 9 题 12:40，11. 对齐至第 14 题 11:45。",
-      "Item 5 says 11:15 am. Page 2 of the handout prints 10:15 am. Items 23 and 24 are separate prompts. On pass 3, 12.50 is aligned with item 9 and the unfinished 11. with item 14.");
-    const criteria = l("完整分包含时段、频率和单位词形。8p 和 8.30p 计数值正确。ms 出现在分钟和月份题中，完整答案请写 mins 或 months。",
-      "Complete answers include the time of day, frequency and unit form as spoken. 8p and 8.30p count towards the number score. The notes use ms for both minutes and months. Write mins or months to make the unit clear.");
+    const splits = records.map(r=>[timeTally(r.entries.slice(0,18)).complete,timeTally(r.entries.slice(18)).complete]);
+    const breakdown = l("钟点完整","Complete clock times")+"　"+splits.map(s=>s[0]+"/18").join(" → ")+"<br>"+
+      l("时长完整","Complete durations")+"　"+splits.map(s=>s[1]+"/19").join(" → ");
+    const notes = (calendarData.timeDayNotes[reviewDay]||[]).map(pair=>`<p>${safe(l(...pair))}</p>`).join("");
+    const alignment = records.filter(r=>r.alignmentNote).map(r=>`<p class="fine">${safe(l(...r.alignmentNote))}</p>`).join("");
+    const misses = time.items.filter((item,i)=>!timeScore(item,latest.entries[i].value).complete);
+    const missedList = misses.map(item=>{
+      const raw = latest.entries[item.n-1].value || l("未写","Blank");
+      const tentative = latest.provisional?.includes(item.n) ? l(" · 暂对本题"," · provisional") : "";
+      return `<li><div><b>${item.n}. ${safe(item.a)}</b><span class="calAttempt">${l("我的记录","My answer")}　${safe(raw)}${tentative}</span></div>${play(item)}</li>`;
+    }).join("");
+    const sourceNote = l("第 5 题按原声 11:15 am 核对，讲义第 2 页印为 10:15 am。第 23 题 30 minutes 和第 24 题 a week 各算一题。",
+      "Item 5 says 11:15 am. Page 2 of the handout prints 10:15 am. Items 23 (30 minutes) and 24 (a week) are separate prompts.");
+    const criteria = l("数值分只看钟点或数量。完整分还要求听到的时段、频率和单位词形。8p 只计数值。4,30pm 和 5,30 的听力内容计对，英文书写建议用 4:30 pm 和 5:30。",
+      "The number score covers the clock time or quantity. Full credit also requires any period, frequency and unit form heard. The shorthand 8p earns number credit only. The commas in 4,30pm and 5,30 are treated as time separators for listening credit. Write 4:30 pm and 5:30 in English.");
     const drills = [];
     if (blanks.length) drills.push(offer("时间听写 · 两遍共同漏写",blanks,l("复听两遍都漏的 "+blanks.length+" 题","Replay "+blanks.length+" blanks from both passes"),"primary",blanks.length,true));
     if (incomplete.length) drills.push(offer("时间听写 · 两遍均未写全",incomplete,l("复练两遍未写全的 "+incomplete.length+" 题","Practise "+incomplete.length+" incomplete in both passes"),"outline",incomplete.length,true));
-    return box(heading,table+`<p>${summary}</p><div class="townAct">${drills.join("")}</div>
-      <details><summary>${l("37 题逐遍对照及原声点听","Review all 37 items and replay the audio")}</summary><p class="fine">${criteria}</p><p class="fine">${sourceNote}</p><ol class="calList">${rows}</ol></details>`,"","bars");
+    if (misses.length) drills.push(offer("时间听写 · 当日末遍错漏",misses.map(item=>keyFor(time,item)),l("复练当日末遍的 "+misses.length+" 题","Practise the final pass’s "+misses.length+" misses"),"outline",misses.length,true));
+    return box(l("钟点与时长复盘","Clock times and durations review"),
+      `<label for="timeReviewDay">${label}</label>${picker}`+table+`<p>${breakdown}</p>${notes}<div class="townAct">${drills.join("")}</div>
+      ${misses.length?`<details><summary>${l("当日末遍错漏与点听","Final pass misses and audio")} · ${misses.length}</summary><ul class="calList">${missedList}</ul></details>`:""}
+      ${alignment}
+      <details><summary>${l("37 题逐遍对照及原声点听","Review all 37 items and replay the audio")}</summary><p class="fine">${criteria}</p><p class="fine">${sourceNote}</p><ol class="calList">${rows}</ol></details>`,
+      latest.reportFile?resource(latest.reportFile,l("下载逐题文本","Download review (Chinese)")):"","bars");
   }
   function dateAnswers() {
     const rows = dates.items.map(item=>`<li><div><b>${item.n}. ${item.a}</b><span class="calAttempt">${safe(item.us)}${english?"":" · "+safe(item.cn)}</span><span class="calAttempt">${safe(item.phrase)}</span></div>${action("hear",icon("play",16)+shortTime(item.start),dates.id+":"+(item.n-1),"outline")}</li>`);
@@ -196,6 +220,11 @@ const CalendarPractice = (() => {
   document.addEventListener("input",e=>{
     if(e.target.id==="calendarAnswers") draft[modes.calendar==="dates"?dates.id:time.id]=e.target.value;
   });
+  document.addEventListener("change",e=>{
+    if(e.target.id==="timeReviewDay"){
+      selectDay(e.target.value);render();$("#timeReviewDay").focus({preventScroll:true});
+    }
+  });
   function submit(id) {
     const pack = id===dates.id ? dates : time;
     const answers = $("#calendarAnswers").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
@@ -213,8 +242,9 @@ const CalendarPractice = (() => {
   function summary(record) {
     if(!record.entries.every(e=>e.key.startsWith("i:"))) return "";
     const tally = timeTally(record.entries);
-    return `<p>${l("数值听对","Numbers correct")} <b>${tally.number}/${record.entries.length}</b> · ${l("完整写对","Complete answers")} <b>${tally.complete}/${record.entries.length}</b></p>`;
+    return `<p>${l("数值听对","Numbers correct")} <b>${tally.number}/${record.entries.length}</b> · ${l("完整写对","Complete answers")} <b>${tally.complete}/${record.entries.length}</b></p>`+
+      (record.alignmentNote?`<p class="fine">${safe(l(...record.alignmentNote))}</p>`:"");
   }
   const monthNumber = name => monthNumbers.get(name.toLowerCase());
-  return {homeLink,history,recentTargets,prompt,accepted,timeTally,timeScore,monthNumber,dateScore,dateMatches,instructions,page,submit,summary};
+  return {homeLink,history,recentTargets,selectDay,get reviewDay(){return reviewDay;},prompt,accepted,timeTally,timeScore,monthNumber,dateScore,dateMatches,instructions,page,submit,summary};
 })();
