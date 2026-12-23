@@ -29,8 +29,17 @@ const Shadow=(()=>{
       .replace(/\b(double|triple) (zero|one|two|three|four|five|six|seven|eight|nine)\b/g,(_,amount,digit)=>Array(amount==="double"?2:3).fill(digit).join(" "))
       .replace(/\b(?:um|uh|ah|erm)\b/g," ").match(/[a-z]+(?:'[a-z]+)*/g)?.slice(0,220)||[];
   }
-  function compare(reference,heard){
-    const a=words(reference),b=words(heard),m=a.length,n=b.length;
+  const digitWords=new Set(small.slice(0,10));
+  const phoneAtom="(?:"+[...digitWords,"oh","o","double","triple"].join("|")+")";
+  const phoneRun=new RegExp("\\b(?:"+phoneAtom+"\\s+)+"+phoneAtom+"\\b","g");
+  function phoneWords(value){
+    const tokens=Array.isArray(value)?value:words(value.replace(/\b\d(?:[\s-]*\d){4,}\b/g,n=>n.replace(/[\s-]/g,"")));
+    // In a telephone number "oh" is zero. Keep a standalone conversational "oh" as spoken.
+    return words(tokens.join(" ").replace(phoneRun,run=>run.replace(/\b(?:oh|o)\b/g,"zero")));
+  }
+  function compare(reference,heard,phone=false){
+    const parse=phone?phoneWords:words;
+    const a=parse(reference),b=parse(heard),m=a.length,n=b.length;
     const dp=Array.from({length:m+1},()=>new Uint16Array(n+1));
     for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)
       dp[i][j]=a[i]===b[j]?1+dp[i+1][j+1]:Math.max(dp[i+1][j],dp[i][j+1]);
@@ -44,8 +53,9 @@ const Shadow=(()=>{
     return {a,b,map,extra,hits:dp[0][0],miss:a.filter((w,k)=>map[k]<0)};
   }
   function exactCode(code, heard) {
-    const readCode = tokens => tokens.filter(word => /^[a-z]$/.test(word) || small.slice(0,10).includes(word)).join(" ");
-    return readCode(words(code)) === readCode(heard);
+    if(/^\d+$/.test(code))return digits(code)===phoneWords(heard).filter(word=>digitWords.has(word)).join(" ");
+    const readCode = tokens => tokens.filter(word => /^[a-z]$/.test(word) || digitWords.has(word)).join(" ");
+    return readCode(words(code)) === readCode(Array.isArray(heard)?heard:words(heard));
   }
   // Compare only shared whole words, ignoring unaligned proper names and partial ASR tokens.
   function timings(ref,heard){
@@ -69,8 +79,9 @@ const Shadow=(()=>{
       (!c.timing||Array.isArray(c.timing)&&c.timing.length<=300&&c.timing.every(x=>Array.isArray(x)&&line(x[0])&&Number.isFinite(x[1]))))))throw Error("format");
     return p;
   }
-  function loadAudio(t){
-    const embedded=t.mp3?document.getElementById("sound-shadow")?.textContent.trim():"";
+  function loadAudio(t,builtin){
+    const original=typeof shadowLibrary!=="undefined"&&t.id===shadowLibrary.track.id;
+    const embedded=t.mp3&&builtin?document.getElementById(original?"sound-shadow":"sound-shadow-"+t.id)?.textContent.trim():"";
     if(t.mp3&&!embedded)return "audio/"+t.mp3;
     if(loadedTrack!==t){
       const raw=Uint8Array.from(atob(t.audio||embedded),c=>c.charCodeAt(0));
@@ -120,12 +131,19 @@ const Shadow=(()=>{
       loader();return;
     }
     const track=sourcePack.tracks[trackId], clips=track.clips;
+    const original=typeof shadowLibrary!=="undefined"&&track.id===shadowLibrary.track.id;
+    const otherBuiltin=typeof shadowLibrary!=="undefined"&&shadowLibrary.additionalTracks?.some(t=>t.id===track.id);
     const legacyKey=i=>"ielts.shadow.v1."+track.id+"."+i;
     const key=i=>builtin?legacyKey(i):"ielts.shadow.local.v1."+track.id+"."+i;
-    const allowLegacy=!builtin&&(typeof shadowLibrary==="undefined"||track.id!==shadowLibrary.track.id);
+    const allowLegacy=!builtin&&!original&&!otherBuiltin;
     const read=i=>{try{return JSON.parse(localStorage.getItem(key(i))??(allowLegacy?localStorage.getItem(legacyKey(i)):null))||{};}catch{return {};}};
-    const filters=[["all",l("全部","All")],...(!builtin?[["star",l("重点复听","Focus")]]:[]),...labels.map((s,i)=>[String(i),s])];
-    const available=()=>clips.map((c,i)=>filter==="all"||(filter==="star"?c.star:c.focus[Number(filter)])?i:-1).filter(i=>i>=0);
+    const markStars=!builtin||clips.some(c=>c.star)&&clips.some(c=>!c.star);
+    const missed=new Set((builtin?track.errors||[]:[]).map(error=>error.clip-1));
+    const filters=[["all",l("全部","All")],...(missed.size?[["missed",l("错题片段","Missed questions")]]:[]),...(markStars?[["star",l("重点复听","Focus")]]:[]),...labels.map((s,i)=>[String(i),s])];
+    const available=()=>clips.flatMap((clip,i)=>{
+      const matches=filter==="all"||filter==="star"&&clip.star||filter==="missed"&&missed.has(i)||clip.focus[Number(filter)];
+      return matches?[i]:[];
+    });
     if(!available().length)filter="all";
     if(!available().includes(index))index=available().find(i=>clips[i].star)??available()[0];
     Object.assign(nav,{index,filter});
@@ -137,25 +155,30 @@ const Shadow=(()=>{
     const startRec=l("跟读并录音","Record shadowing");
     const titleFor=(pair,fallback)=>Array.isArray(pair)&&typeof pair[en?1:0]==="string"&&pair[en?1:0]||fallback;
     const clipName=titleFor(c.title,c.q),trackName=titleFor(track.title,track.name);
+    const trackOptions=sourcePack.tracks.map((t,i)=>{
+      const date=t.date||(builtin&&typeof shadowLibrary!=="undefined"?shadowLibrary.reports.find(r=>r.track===t.id)?.date:"");
+      return [i,[date,titleFor(t.title,t.name)].filter(Boolean).join(" · ")];
+    });
+    const shareURL=options.clipURL?.(track,index);
     const nativeHint=builtin?
       l("在 App 内跟读并录音。将转写送回本段后，可以先改稿，再点「核对跟读」记录覆盖率。","Record in the app and send the transcript back to this clip. Edit it, then choose Check shadowing to log coverage."):
       l("在 App 内跟读并录音。可在下方输入或粘贴本段文字稿，再点「核对跟读」记录覆盖率。","Record in the app. Type or paste this clip’s transcript below, then choose Check shadowing to log coverage.");
     const columns=labels.map((label,k)=>`<label>${label}<input id="sh-note${k}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="220" value="${esc(saved.notes?.[k]||"")}"></label>`).join("");
     root.innerHTML=`<section class="panel sh-desk">
       <div class="sh-toolbar">
-        ${builtin?`<strong>${esc(trackName)}</strong>`:`<select aria-label="${l("选择篇目","Recording")}" id="sh-title">${opts(sourcePack.tracks.map((t,i)=>[i,seq(i)+"　"+t.name]),trackId)}</select>`}
+        ${builtin&&sourcePack.tracks.length===1?`<strong>${esc(trackName)}</strong>`:`<select aria-label="${l("选择篇目","Recording")}" id="sh-title">${opts(trackOptions,trackId)}</select>`}
         <select aria-label="${l("筛选片段","Filter clips")}" id="sh-filter">${opts(filters,filter)}</select>
         ${local||builtin?"":file}
       </div>
       <div class="sh-screen">
-        <div><div class="sh-cap">${c.star&&!builtin?"★　":""}${l("片段","CLIP")} ${seq(index)} / ${count(clips.length)}　 ${esc(clipName)}</div>
-          <div class="sh-time">${builtin?time(c.source)+" "+l("原音","in source"):time(c.s)+" – "+time(c.e)}</div>
+        <div><div class="sh-cap">${c.star&&markStars?"★　":""}${l("片段","CLIP")} ${seq(index)} / ${count(clips.length)}　 ${esc(clipName)}</div>
+          <div class="sh-time">${builtin?time(c.source??c.s)+" "+l("原音","in source"):time(c.s)+" – "+time(c.e)}</div>
           <div class="sh-sub">1.0×　·　${l("原速","Original speed")}　·　${(c.e-c.s).toFixed(1)} s</div></div>
         <div class="sh-buttons">${button("play","▶　"+letgo,"primary") + button("loop",l("循环","Loop")) + button("rec",startRec,"outline")}</div>
         <progress id="sh-progress" value="0" max="1"></progress>
       </div>
-      <div class="sh-strip">${button("prev","‹","outline")}<div class="sh-numbers">${nums.map(i=>`<button type="button" data-clip="${i}" class="${index===i?"primary":"outline"}" aria-pressed="${i===index}" ${builtin?'aria-label="'+esc(seq(i)+" "+clips[i].title[en?1:0])+'"':""}>${clips[i].star&&!builtin?"★ ":""}${seq(i)}${read(i).history?.length?" ✓":""}</button>`).join("")}</div>${button("next","›","outline")}</div>
-      <div class="sh-whole">${builtin?button("playall",l("从头连播 9 段","Play all nine"),"link"):`<b>${l("整篇原音","Full recording")}</b>`}<audio id="sh-audio" preload="none" controls></audio><a id="sh-src" download="${esc(track.mp3||track.name+".mp3")}">${l("保存 MP3","Save MP3")}</a></div>
+      <div class="sh-strip">${button("prev","‹","outline")}<div class="sh-numbers">${nums.map(i=>`<button type="button" data-clip="${i}" class="${index===i?"primary":"outline"}" aria-pressed="${i===index}" ${builtin?'aria-label="'+esc(seq(i)+" "+titleFor(clips[i].title,clips[i].q))+'"':""}>${clips[i].star&&markStars?"★ ":""}${seq(i)}${read(i).history?.length?" ✓":""}</button>`).join("")}</div>${button("next","›","outline")}</div>
+      <div class="sh-whole">${builtin?button("playall",original?l("从头连播 9 段","Play all nine"):l("从头播放整篇原音","Play full recording from the start"),"link"):`<b>${l("整篇原音","Full recording")}</b>`}<audio id="sh-audio" preload="none" controls></audio><a id="sh-src" download="${esc(track.mp3||track.name+".mp3")}">${l("保存 MP3","Save MP3")}</a>${shareURL?`<a id="sh-link" href="${esc(shareURL)}">${l("本段链接","Link to this clip")}</a>`:""}</div>
       <p class="fine" id="sh-status" role="status">${native?nativeHint:l("戴耳机，先点听记词。跟读时只听原音，落后半拍，录音会在片段结束约 1.5 秒后停止。","Use headphones. Note keywords first. Shadow half a beat behind. Recording stops 1.5 seconds after the clip.")}</p>
       ${builtin?`<details class="sh-notes"><summary>${l("点听分类笔记","Keyword notes")}</summary><div class="sh-grid">${columns}</div></details>`:`<div class="sh-grid">${columns}</div>`}
       <div id="sh-take" hidden><div class="sh-whole"><b>${l("我的跟读","My recording")}</b><audio controls id="sh-mine"></audio><a id="sh-save">${l("保存录音","Save take")}</a></div></div>
@@ -169,7 +192,7 @@ const Shadow=(()=>{
       </div></section>`;
     loader();
     const player=$("audio"),mine=$("mine");
-    player.src=$("src").href=loadAudio(track);
+    player.src=$("src").href=loadAudio(track,builtin);
     const status=s=>$("status").textContent=s;
     const showHistory=()=>{$("history").textContent=saved.history?.length?l("最近跟读 · 词序匹配率　","Recent word matches　")+saved.history.slice(-8).map(h=>h.pct+"%").join("  →  "):"";};
     showHistory();
@@ -180,7 +203,7 @@ const Shadow=(()=>{
     }
     root.querySelectorAll('input[type="text"],.sh-grid input,textarea').forEach(x=>x.oninput=persist);
     function select(i){persist();nav.index=i;remount();}
-    if($("title"))$("title").onchange=e=>{persist();nav.trackId=Number(e.target.value);nav.index=-1;remount();};
+    if($("title"))$("title").onchange=e=>{persist();nav.trackId=Number(e.target.value);nav.index=builtin?0:-1;nav.filter="all";remount();};
     $("filter").onchange=e=>{nav.filter=e.target.value;select(index);};
     root.querySelectorAll("[data-clip]").forEach(b=>b.onclick=()=>select(Number(b.dataset.clip)));
     $("prev").onclick=()=>select(nums[(nums.indexOf(index)+nums.length-1)%nums.length]);
@@ -189,6 +212,20 @@ const Shadow=(()=>{
 
     let loop=false,clipped=false,tickId,tail,stream,rec,blobUrl="",active=true,present=true,busy=false,asr=null,serial=0;
     const isHere=()=>active&&present&&root.isConnected;
+    const link=$("link");
+    if(link&&navigator.clipboard?.writeText){
+      link.textContent=l("复制本段链接","Copy clip link");
+      link.onclick=async event=>{
+        if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+        event.preventDefault();
+        try{
+          await navigator.clipboard.writeText(link.href);
+          if(isHere())status(l("本段链接已复制。","Clip link copied."));
+        }catch{
+          if(isHere())status(l("可长按或右键此链接复制，也可以直接复制地址栏。","Press and hold or right-click the clip link to copy it, or copy the address bar."));
+        }
+      };
+    }
     function setLoop(on){loop=on;$("loop").setAttribute("aria-pressed",String(on));$("loop").textContent=on?l("关闭循环","Stop loop"):l("循环","Loop");}
     function stopMic(){stream?.getTracks().forEach(t=>t.stop());stream=null;}
     function endRecording(){
@@ -292,8 +329,7 @@ const Shadow=(()=>{
       $("review").hidden=false;
       let html="";
       if(score&&text){
-        const spoken=c.code&&/^\d+$/.test(c.code)?text.replace(/\b\d(?:[\s-]*\d){4,}\b/g,n=>n.replace(/[\s-]/g,"")):text;
-        const r=compare(c.ref,spoken);
+        const r=compare(c.ref,text,/^\d+$/.test(c.code||""));
         if(!r.a.length||!r.b.length){
           $("review").hidden=true;
           status(l("请用英文输入跟读稿，也可以直接输入数字。","Enter an English transcript. Digits are supported."));
@@ -405,6 +441,7 @@ const Shadow=(()=>{
       if(blobUrl)URL.revokeObjectURL(blobUrl);
     };
     isBusy=()=>busy||$("rec").disabled;
+    options.onSelect?.();
   }
   return {mount,dispose,isBusy:()=>isBusy(),current:()=>current(),compare,exactCode,timings,validate};
 })();

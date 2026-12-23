@@ -1592,5 +1592,324 @@ const shadowLibrary = {
         }
       }
     }
+  ],
+  "additionalTracks": [
+    {
+      "id": "a6e65e21c1220001",
+      "name": "Wedding travel booking",
+      "title": [
+        "婚礼出行预订",
+        "Wedding travel booking"
+      ],
+      "mp3": "listen-20261222-wedding.mp3",
+      "duration": 332.789333,
+      "date": "2026-12-22",
+      "score": {
+        "correct": 9,
+        "total": 10
+      },
+      "resultUrl": "https://www.yaquan.site/listening-result?paperId=21601a5f-7472-4c73-a18a-aede42b0aaec&isDiagnosing=true&useStream=true",
+      "errors": [
+        {
+          "question": 7,
+          "given": "Egypty India",
+          "answer": "India",
+          "clip": 4
+        }
+      ],
+      "clips": [
+        {
+          "s": 117.6,
+          "e": 125.98,
+          "source": 117.6,
+          "title": [
+            "联系电话",
+            "Contact number"
+          ],
+          "q": "Contact number",
+          "review": [],
+          "ref": "And can I take a contact phone number? 07958847222.",
+          "focus": [
+            "",
+            "07958 | 847222",
+            "contact phone number"
+          ],
+          "tip": [
+            "先写完整号码，再对照末尾连续的三个 2。",
+            "Write the whole phone number, then check that it ends in three twos."
+          ],
+          "star": true,
+          "code": "07958847222"
+        },
+        {
+          "s": 131.02,
+          "e": 136.42,
+          "source": 131.02,
+          "title": [
+            "回电日期和时限",
+            "When to call back"
+          ],
+          "q": "When to call back",
+          "review": [],
+          "ref": "Uh, I work on Wednesdays. Uh, can you call me back on Thursday before twelve?",
+          "focus": [
+            "",
+            "Thursday before twelve",
+            "Wednesdays | Thursday"
+          ],
+          "tip": [
+            "先跟读 work on Wednesdays，再听回电请求。把 before 连同时间写下。",
+            "Separate the work day from the requested callback. Keep before with the time."
+          ],
+          "star": false
+        },
+        {
+          "s": 149.42,
+          "e": 165.64,
+          "source": 149.42,
+          "title": [
+            "出发日期与月份更正",
+            "Departure date and month correction"
+          ],
+          "q": "Departure date and month correction",
+          "review": [],
+          "ref": "Which date do you wish to travel on? Well, uh, we definitely need to be there for the twenty-fourth. So if we leave the UK on the twenty-second, we’ll have time to recover on the twenty-third. So the twenty-second of October? Not this month. Next month, November.",
+          "focus": [
+            "",
+            "twenty-fourth | twenty-second | twenty-third",
+            "UK | October | November"
+          ],
+          "tip": [
+            "用 arrive、leave、recover 给三个日期分工，再根据最后一次更正写下 22 November。",
+            "Label the dates arrive, leave and recover. Apply the final month correction to get 22 November."
+          ],
+          "star": true
+        },
+        {
+          "s": 252.56,
+          "e": 259.46,
+          "source": 252.56,
+          "title": [
+            "错题 Q7 · 最近一次旅行",
+            "Q7 review · Most recent trip"
+          ],
+          "q": "Q7 review · Most recent trip",
+          "review": [],
+          "ref": "And where was your last foreign trip? Well, I was in Egypt in May. Then most recently, India.",
+          "focus": [
+            "last | foreign",
+            "May",
+            "Egypt | India"
+          ],
+          "tip": [
+            "听到 Egypt 先记作候选。最晚一次由 most recently 标出，交卷时只留 India。",
+            "Hold Egypt as a candidate. Most recently identifies the single answer, India."
+          ],
+          "star": true
+        },
+        {
+          "s": 284.76,
+          "e": 293.4,
+          "source": 284.76,
+          "title": [
+            "语气与放弃的原因",
+            "An evaluation and its consequence"
+          ],
+          "q": "An evaluation and its consequence",
+          "review": [],
+          "ref": "Oh, right. Uh, uh, okay. Well, I have to say I found it terribly slow, so I just gave up and thought I’d give you a call.",
+          "focus": [
+            "slow",
+            "",
+            "call"
+          ],
+          "tip": [
+            "跟读时把 terribly slow 连在一起，再用 so 把评价接到 gave up。",
+            "Keep terribly slow together, then link the consequence gave up with so."
+          ],
+          "star": false
+        },
+        {
+          "s": 304.38,
+          "e": 317.88,
+          "source": 304.38,
+          "title": [
+            "电子邮箱与域名拼写",
+            "Email address and spelling"
+          ],
+          "q": "Email address and spelling",
+          "review": [],
+          "ref": "I suppose so. Well, okay. Uh, my address is Carter dot S at Speedtech dot com. Is that S P double E D T E C H?",
+          "focus": [
+            "",
+            "S P double E D T E C H",
+            "address | Speedtech"
+          ],
+          "tip": [
+            "逐字核对 speedtech.com。double E 写成两个 e，tech 的末尾保留 ch。",
+            "Check speedtech.com letter by letter. Write both e’s in double E and keep ch at the end of tech."
+          ],
+          "star": false
+        }
+      ]
+    },
+    {
+      "id": "a6e65e21c1220002",
+      "name": "Weekend break in Velleya",
+      "title": [
+        "韦莱亚周末游",
+        "Weekend break in Velleya"
+      ],
+      "mp3": "listen-20261222-velleya.mp3",
+      "duration": 185,
+      "date": "2026-12-22",
+      "score": {
+        "correct": 9,
+        "total": 10
+      },
+      "resultUrl": "https://www.yaquan.site/listening-result?paperId=0cba89ae-45a2-4b1d-bc72-ee3928dd6408&isDiagnosing=true&useStream=true",
+      "errors": [
+        {
+          "question": 7,
+          "given": "",
+          "answer": "opera",
+          "clip": 3
+        }
+      ],
+      "clips": [
+        {
+          "s": 70.18,
+          "e": 83.04,
+          "source": 70.18,
+          "title": [
+            "晚餐后的两个选项",
+            "Two after-dinner options"
+          ],
+          "q": "Two after-dinner options",
+          "review": [],
+          "ref": "Certainly. After dinner, you have two options. You can either join a lively dance session, which is popular among energetic young people, or attend a talk by a specialist.",
+          "focus": [
+            "lively | energetic",
+            "two",
+            "dance session | specialist"
+          ],
+          "tip": [
+            "用 either … or … 把两项活动分开，听见 talk 再记下讲者 specialist。",
+            "Follow either … or … to separate the activities. After talk, listen for specialist."
+          ],
+          "star": false
+        },
+        {
+          "s": 93.02,
+          "e": 103.74,
+          "source": 93.02,
+          "title": [
+            "上午的参观",
+            "Morning museum visit"
+          ],
+          "q": "Morning museum visit",
+          "review": [],
+          "ref": "In the morning, we have a private tour to a museum with a knowledgeable guide. It’s a fantastic opportunity to immerse yourself in the local culture.",
+          "focus": [
+            "private | knowledgeable | local",
+            "",
+            "museum | guide | culture"
+          ],
+          "tip": [
+            "听 tour to 和 with 后各跟哪个名词，再影子跟读整句。",
+            "Listen for the noun after tour to and the person after with, then shadow the whole sentence."
+          ],
+          "star": false
+        },
+        {
+          "s": 107.82,
+          "e": 126.31,
+          "source": 107.82,
+          "title": [
+            "错题 Q7 · 乘大巴去看什么",
+            "Q7 review · The coach trip"
+          ],
+          "q": "Q7 review · The coach trip",
+          "review": [],
+          "ref": "Actually, in the morning, we also pay a visit to a studio, which is renowned for using glass to make an array of ornaments. It is a one-hour trip. Then after lunch, in the afternoon, we’ve arranged a coach trip to watch an opera. It will be a delightful cultural experience.",
+          "focus": [
+            "renowned | delightful",
+            "one-hour",
+            "studio | ornaments | coach trip | opera"
+          ],
+          "tip": [
+            "题面写 Evening，录音说 after lunch, in the afternoon。用两边都有的 coach 定位，再把 watch an opera 跟完整。",
+            "The prompt says evening while the speaker says afternoon. Anchor on coach, then follow the phrase watch an opera."
+          ],
+          "star": true
+        },
+        {
+          "s": 129.66,
+          "e": 140.74,
+          "source": 129.66,
+          "title": [
+            "免费按摩",
+            "A complimentary massage"
+          ],
+          "q": "A complimentary massage",
+          "review": [],
+          "ref": "You have the option to take a leisurely walk nearby, or you can book a complimentary massage to relax and unwind. It’s a service that the hotel specialises in.",
+          "focus": [
+            "leisurely | complimentary",
+            "",
+            "walk | massage | hotel"
+          ],
+          "tip": [
+            "把 complimentary massage 当作一个意群，第二遍再跟 relax and unwind。",
+            "Shadow complimentary massage as one chunk, then add relax and unwind."
+          ],
+          "star": false
+        },
+        {
+          "s": 146.16,
+          "e": 155.84,
+          "source": 146.16,
+          "title": [
+            "山间活动",
+            "A hill-climbing trip"
+          ],
+          "q": "A hill-climbing trip",
+          "review": [],
+          "ref": "On Sunday afternoon, we have an exciting hill climbing trip planned. You’ll have the opportunity to ride a donkey and enjoy the breathtaking views.",
+          "focus": [
+            "exciting | breathtaking",
+            "",
+            "hill | donkey | views"
+          ],
+          "tip": [
+            "先听活动，再跟 ride a donkey。留意 donkey 是单数，views 是复数。",
+            "Catch the activity, then shadow ride a donkey. Notice singular donkey and plural views."
+          ],
+          "star": false
+        },
+        {
+          "s": 160.36,
+          "e": 170.2,
+          "source": 160.36,
+          "title": [
+            "周日晚餐的招牌菜",
+            "The Sunday dinner speciality"
+          ],
+          "q": "The Sunday dinner speciality",
+          "review": [],
+          "ref": "Sunday evening, we’ll have a barbecue dinner at a restaurant located at the top of the hill. Our speciality is grilled lamb. It’s a must-try dish.",
+          "focus": [
+            "grilled | must-try",
+            "",
+            "barbecue dinner | speciality | lamb"
+          ],
+          "tip": [
+            "把 restaurant、hill 和 lamb 分别标成场所、位置和菜名。最后一句用来复述。",
+            "Separate the venue, location and dish: restaurant, hill and lamb. Retell the last sentence."
+          ],
+          "star": false
+        }
+      ]
+    }
   ]
 };

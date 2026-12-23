@@ -42,7 +42,7 @@ function overview(){
   const rate60=a.byVoice["60"];
   const priority = speaking.routes[target.route];
   const g = locationsBank.clues, readings=reading.filter(t=>t.relation_label==="同义改写").map(t=>"b:"+t.id);
-  const marked = [...last].filter(([k,v])=>!k.startsWith("p:") && !k.startsWith("z:") && !k.startsWith("h:") && !passed(v)).map(([k])=>k);
+  const marked = [...last].filter(([k,v])=>!k.startsWith("p:") && !k.startsWith("z:") && !k.startsWith("h:") && !k.startsWith("rd:") && !passed(v)).map(([k])=>k);
   const rKeys = g.filter(t=>["信息未给","题文相反","反向表达"].includes(t.relation)).map(t=>"g:"+t.id);
   const result = (summary,msg)=>`<div class="weakText"><b>${summary}</b><p>${msg}</p></div>`;
   const allCards = writingAll.items.map(t=>"u:"+t.id);
@@ -67,14 +67,14 @@ function overview(){
       Place.links()+sideLinks(action("startFix",tr("先改一句，再练两题 ")+icon("next",16),target.id)+action("oralPlan",localise("第 ","Day ")+day[0]+tr(" 天计划"))),tabLink("oral",tr("查看全部 ")+icon("next",16)),"wave")+
     box(tr("听力 · 数字和单词"),
       result(rate60.m?`${tr("60 组合漏写 ")}${rate60.m} / ${rate60.n}${tr(" 次")}`:safe(a.name),`${safe(a.name)}${localise("，",", ")}${a.items.length-a.correct}${tr(" 题未写对。101 项复练有 11 项连续错漏、8 项回错。")}`)+
-      showRows(drows)+sideLinks(offer(tr("数字错题"),pools[0],tr("数字错题复练"))+offer(tr("错词巩固"),pools[1],tr("错词听写"))+tabLink("words",tr("11 项音频"))+tabLink("towns",Towns.link())+action("openTimeReview",CalendarPractice.homeLink())+action("openDateReview",DateReview.homeLink())+tabLink("shadow",localise("影子跟读复盘 · 9 段原速","Shadowing reviews · Nine clips"))+archiveLink("listen",tr("套题复盘"))),tabLink("words",tr("逐词批改 ")+icon("next",16)),"phones")+
+      showRows(drows)+sideLinks(offer(tr("数字错题"),pools[0],tr("数字错题复练"))+offer(tr("错词巩固"),pools[1],tr("错词听写"))+tabLink("words",tr("11 项音频"))+tabLink("towns",Towns.link())+action("openTimeReview",CalendarPractice.homeLink())+action("openDateReview",DateReview.homeLink())+tabLink("shadow",localise("听力原音与跟读记录","Listening audio and shadowing records"))+shadowLibrary.additionalTracks.map(t=>action("listenReview",localise(t.title[0],t.title[1])+" · Q7",t.id)).join("")+archiveLink("listen",tr("套题复盘"))),tabLink("words",tr("逐词批改 ")+icon("next",16)),"phones")+
     box(tr("写作 · 拼写和搭配"),
       result(tr("44 篇原稿 · 33 个反复拼错的目标"),tr("exercise、because、definitely 各有 4 张纠错卡。"))+
       showRows(write)+sideLinks(action("fullWriting",localise("321 项完整听写","All 321 items"))+offer(tr("写作全量听写"),allCards,tr("听写 10 项"))+action("writingMethod",localise("Task 2 课堂讲义","Task 2 handouts"))+action("writingMethod",localise("Task 1 书信讲义","Task 1 letters"),"letters")+archiveLink("write",tr("原稿与范文"))),tabLink("writing",tr("写作训练 ")+icon("next",16)),"list")+
     box(localise("阅读 · 同义替换背诵","Reading · Paraphrase recall"),
       result(localise("1,301 组表达 · 144 个主题","1,301 expression pairs · 144 topics"),localise("先回忆另一种说法，再用两句英文核对语义和用法。","Recall the other expression, then compare its meaning and use in the two sentences."))+
       showRows([["同义改写",readings],[tr("固定翻法"),translation.map((_,i)=>"l:"+i)],[tr("反向与未给"),rKeys]])+
-      sideLinks(action("openRecall",localise("进入背诵与到期复习","Open flashcards and reviews"))+action("related",tr("从历史错题重做"),"read")+archiveLink("read",tr("原文与作答"))),tabLink("reading",tr("阅读题库 ")+icon("next",16)),"bars")+
+      sideLinks(action("openReadingReview",localise("12 月 22 日 · 两篇原测与 11 道错题","22 December · Two passages and 11 missed questions"))+action("openRecall",localise("进入背诵与到期复习","Open flashcards and reviews"))+action("related",tr("从历史错题重做"),"read")+archiveLink("read",tr("原文与作答"))),tabLink("reading",tr("阅读题库 ")+icon("next",16)),"bars")+
     `</div><p class="fine">${tr("单词按每词最近一次作答合并，未复测的沿用首轮。数字取最新有录音的轮次，不同错因可能重叠。条形长度表示组内待练题量。阅读题量来自练习库，个人错题分开记录。")}</p>`+
     box(tr("今日口语任务"),dayLine(day)+`<p class="fine">${tr("先说再看范例。把首答和重答的文字稿留在题目下，回看自己修正了哪一句。")}</p>`,action("oralPlan",tr("30 天计划 ")+icon("next",16)),"target")+
     studyHistory(true);
@@ -131,6 +131,7 @@ function displayNote(e){
   return e.note;
 }
 function entryText(e){
+  if(e.key.startsWith("rd:"))return ReadingReview.entryText(e);
   if(e.key.startsWith("b:"))return ReadingRecall.entryText(e);
   if(/^[kyaie]:/.test(e.key)){
     const item=promptFor(e.key);
@@ -161,7 +162,7 @@ function showSession(id){
     (r.entries.every(e=>/^[ay]:/.test(e.key))?" · "+Towns.letterScore(r.entries):""):"";
   popup(safe(displayLabel(r.label)),`<p>${r.date}${score}</p>`+Towns.blindSummary(r)+CalendarPractice.summary(r)+DateReview.summary(r)+Towns.soundReport(r.entries)+r.entries.map(e=>`<p class="entry ${passed(e)?"":"retry"}">${safe(entryText(e))}</p>`).join(""),
     (DateReview.history.includes(r)?action("openDateReview",localise("日期复盘","Date review")):CalendarPractice.history.includes(r)?action("openTimeReview",localise("时间复盘","Time review"),r.date):Towns.history.includes(r)?tabLink("towns",tr("地名拼写")):[wordReview,wordRetest].includes(r)?tabLink("words",tr("逐词对照")):action("eraseSession",tr("删除记录"),id,"link bad"))+
-    (keys[0]?.startsWith("z:")?action("place",localise("回到这题","Open this exercise"),keys[0],"primary"):shadow?tabLink("shadow",localise("继续跟读","Continue shadowing"),"primary"):keys.length?offer(tr("再次练习"),keys,tr("再练这一组"),"primary"):""),"wide");
+    (keys[0]?.startsWith("rd:")?action("readingReviewQuestion",localise("重做这题","Retry question"),keys[0],"primary"):keys[0]?.startsWith("z:")?action("place",localise("回到这题","Open this exercise"),keys[0],"primary"):shadow?tabLink("shadow",localise("继续跟读","Continue shadowing"),"primary"):keys.length?offer(tr("再次练习"),keys,tr("再练这一组"),"primary"):""),"wide");
 }
 function library(items,filters={},placeholder=tr("搜索题目或关键词"),tools=""){
   const key=tab+"-"+(modes[tab]||"main");
@@ -408,6 +409,13 @@ function clickStudy(a,v){
     case "chooseOral":case "chooseWriting":
       modal.close();modes.oral="questions";return navigate(a==="chooseOral"?"oral":"writing");
     case "view":modes[tab]=v;return render(true);
+    case "listenReview":{
+      const t=shadowLibrary.additionalTracks.find(item=>item.id===v);
+      if(t){ShadowReview.open(new URLSearchParams({view:"practice",track:t.id,clip:t.errors[0].clip}));return navigate("shadow");}
+      return;
+    }
+    case "openReadingReview":
+      modes.reading="review";ReadingReview.open(new URLSearchParams());return navigate("reading");
     case "openRecall":modes.reading="recall";return navigate("reading");
     case "recallTrain":return ReadingRecall.start(v);
     case "revealReading":return ReadingRecall.reveal();

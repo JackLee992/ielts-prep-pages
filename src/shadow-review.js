@@ -3,7 +3,9 @@
 const ShadowReview = (() => {
   const { track, reports } = shadowLibrary;
   const navigation = { trackId: 0, index: 0, filter: "all" };
-  const builtIn = { tracks: [track] };
+  const additionalTracks = shadowLibrary.additionalTracks || [];
+  const builtIn = { tracks: [track, ...additionalTracks] };
+  const tracksById = new Map(builtIn.tracks.map(source => [source.id, source]));
   const modeNames = ["review", "practice", "import"];
   let mode = "review";
   let selectedDate = "";
@@ -31,8 +33,36 @@ const ShadowReview = (() => {
     })).sort((a, b) => b.date.localeCompare(a.date) || b.at - a.at);
   }
 
-  function practiceLinks(indices, text = localise("练这段", "Practise")) {
-    return indices.map(index => `<button type="button" class="link" data-shadow-clip="${index}">${text}${indices.length > 1 ? " " + (index + 1) : ""}</button>`).join("");
+  function practiceParams(params, source, index) {
+    params.set("view", "practice");
+    if (source === track) params.delete("track");
+    else params.set("track", source.id);
+    params.set("clip", String(index + 1));
+  }
+
+  function pageURL(params) {
+    const base = ["https:", "http:"].includes(location.protocol) ? new URL(location.pathname, location.origin) :
+      new URL("https://jacklee992.github.io/ielts-prep-pages/");
+    base.search = params.toString();
+    return base.href;
+  }
+
+  function clipURL(source, index) {
+    const params = new URLSearchParams({lang: localise("zh", "en"), tab: "shadow"});
+    practiceParams(params, source, index);
+    return pageURL(params);
+  }
+
+  function updateURL() {
+    if (!["http:", "https:"].includes(location.protocol)) return;
+    const params = new URLSearchParams({lang: localise("zh", "en"), tab: "shadow"});
+    share(params);
+    const url = pageURL(params);
+    if (url !== location.href) history.replaceState(history.state, "", url);
+  }
+
+  function practiceLinks(indices, text = localise("练这段", "Practise"), source = track) {
+    return indices.map(index => `<a class="link" href="${safe(clipURL(source, index))}" data-shadow-track="${safe(source.id)}" data-shadow-clip="${index}">${safe(text)}${indices.length > 1 ? " " + (index + 1) : ""}</a>`).join(" ");
   }
 
   function clipIndices(row) {
@@ -42,20 +72,20 @@ const ShadowReview = (() => {
   function archiveSamples(report) {
     return report.rows.flatMap(row => row.marks.map(marks => ({
       key: report.track + "/source/" + row.id, words: row.words, marks,
-      title: label(row.name), source: row.source, clips: clipIndices(row)
+      title: label(row.name), source: row.source, track: report.track, clips: clipIndices(row)
     })));
   }
 
   function practiceSamples(log) {
     return log.map(item => {
-      const clip = item.track === track.id ? track.clips[item.clip] : null;
-      const row = clip?.review.length === 1 ? reports.find(report => report.track === item.track)?.rows.find(
+      const clip = tracksById.get(item.track)?.clips[item.clip];
+      const row = clip?.review?.length === 1 ? reports.find(report => report.track === item.track)?.rows.find(
         row => row.id === clip.review[0] && row.words.join(" ") === item.words.join(" ")
       ) : null;
       if (row) return { key: item.track + "/source/" + row.id, words: row.words, marks: item.marks,
-        title: label(row.name), source: row.source, clips: clipIndices(row) };
+        title: label(row.name), source: row.source, track: item.track, clips: clipIndices(row) };
       return { key: item.track + "/clip/" + item.clip, words: item.words, marks: item.marks,
-        title: clip ? label(clip.title) : item.title, source: clip?.source, clips: clip ? [item.clip] : [] };
+        title: clip ? label(clip.title) : item.title, source: clip?.source ?? clip?.s, track: item.track, clips: clip ? [item.clip] : [] };
     });
   }
 
@@ -116,16 +146,17 @@ const ShadowReview = (() => {
 
   function practiceLog(log) {
     const rows = log.map(attempt => {
-      const clip = attempt.track === track.id ? track.clips[attempt.clip] : null;
+      const source = tracksById.get(attempt.track);
+      const clip = source?.clips[attempt.clip];
       const time = new Date(attempt.at).toLocaleTimeString(english ? "en-GB" : "zh-CN", { hour: "2-digit", minute: "2-digit" });
       const missing = ShadowProgress.spans(attempt.words, i => attempt.marks[i] === "0");
       return `<details class="shr-record"><summary>
         <span><time>${safe(time)}</time>　${safe(clip ? label(clip.title) : attempt.title)}</span>
         <strong>${rate(attempt.hits, attempt.total)}</strong></summary>
-        <p>${localise("匹配", "Matched")} ${attempt.hits}/${attempt.total} · ${safe(clip ? label(track.title) : attempt.name)}</p>
+        <p>${localise("匹配", "Matched")} ${attempt.hits}/${attempt.total} · ${safe(clip ? label(source.title) : attempt.name)}</p>
         <p>${localise("未匹配词句", "Unmatched phrases")}　<span lang="en">${safe(missing.map(gap => gap.text).join(" / ") || "—")}</span></p>
         ${attempt.code === null ? "" : `<p>${localise("整串核对", "Exact code match")}　${attempt.code ? localise("正确", "Correct") : localise("待复练", "Practise again")}</p>`}
-        ${clip ? practiceLinks([attempt.clip]) : ""}
+        ${clip ? practiceLinks([attempt.clip], undefined, source) : ""}
       </details>`;
     }).join("");
     return `<section class="panel shr-panel"><h2>${localise("本日分段练习", "Clip attempts on this date")}</h2>
@@ -138,7 +169,7 @@ const ShadowReview = (() => {
     const row = item => `<li><div><b lang="en">${safe(item.text)}</b>
       <small>${item.sample.source == null ? "" : clock(item.sample.source) + " · "}${safe(item.sample.title)}</small></div>
       <span>${localise("未匹配", "Unmatched")} ${item.count}/${item.total}</span>
-      ${practiceLinks(item.sample.clips)}</li>`;
+      ${practiceLinks(item.sample.clips, undefined, tracksById.get(item.sample.track))}</li>`;
     return `<section class="panel shr-panel"><div class="shr-line">
       <h2>${localise("反复漏跟的词句", "Recurring gaps")}</h2>
       <label><span class="shr-sr">${localise("漏跟统计范围", "Count gaps over")}</span>
@@ -152,11 +183,29 @@ const ShadowReview = (() => {
   }
 
   function reviewDates(log) {
-    return [...new Set([...reports.map(row => row.date), ...log.map(item => item.date)])].sort().reverse();
+    return [...new Set([...reports, ...additionalTracks, ...log].map(item => item.date).filter(Boolean))].sort().reverse();
   }
 
   function visibleDate(dates) {
     return dates.includes(selectedDate) ? selectedDate : dates[0];
+  }
+
+  function listeningResults(date) {
+    return additionalTracks.filter(source => source.date === date).map(source => {
+      const score = source.score;
+      const errors = (source.errors || []).map(error => {
+        const index = error.clip - 1;
+        if (!source.clips[index]) return "";
+        const given = error.given ? `<span lang="en">${safe(error.given)}</span>` : localise("未填写", "No answer");
+        return `<p><b>Q${safe(error.question)}</b> · ${localise("你的答案", "Your answer")}　${given}　·　${localise("正确答案", "Correct answer")}　<b lang="en">${safe(error.answer)}</b></p>
+          ${practiceLinks([index], localise("精听第 " + error.question + " 题", "Practise question " + error.question), source)}`;
+      }).join("");
+      return `<article class="shr-segment" data-shadow-paper="${safe(source.id)}"><div class="shr-line"><h3>${safe(label(source.title))}</h3>
+        ${score ? `<strong>${localise("听力答题", "Listening score")} ${safe(score.correct)}/${safe(score.total)}</strong>` : ""}</div>
+        <p><time datetime="${safe(date)}">${safe(date)}</time> · ${clock(source.duration)} · ${source.clips.length} ${localise("段", "clips")}</p>${errors}
+        <div class="sh-buttons">${practiceLinks([0], localise("打开原速练习", "Open recording"), source)}
+          ${/^https?:\/\//i.test(source.resultUrl || "") ? `<a class="link" href="${safe(source.resultUrl)}" target="_blank" rel="noopener noreferrer">${localise("查看原始答题记录", "View original result")}</a>` : ""}</div></article>`;
+    }).join("");
   }
 
   function reviewView() {
@@ -171,7 +220,7 @@ const ShadowReview = (() => {
       <div class="shr-line"><h2>${localise("日期复盘", "Dated reviews")}</h2>
       <label for="sh-date">${localise("复盘日期", "Review date")}
         <select id="sh-date">${dates.map(value => option(value, value, value === date)).join("")}</select></label></div>
-      ${report ? recap(report) : ""}
+      ${listeningResults(date)}${report ? recap(report) : ""}
     </section>${practiceLog(current)}${repeatedList(samples)}`;
   }
 
@@ -192,9 +241,11 @@ const ShadowReview = (() => {
     if (modeNames.includes(view)) mode = view;
     const date = params.get("date");
     if (date && /^\d{4}-\d\d-\d\d$/.test(date)) selectedDate = date;
-    const clip = Number(params.get("clip"));
-    if (params.has("clip") && Number.isInteger(clip) && clip >= 1 && clip <= track.clips.length) {
-      navigation.index = clip - 1;
+    if (view === "practice" || params.has("clip") || params.has("track")) {
+      const source = tracksById.get(params.get("track")) || track;
+      const clip = Number(params.get("clip"));
+      navigation.trackId = builtIn.tracks.indexOf(source);
+      navigation.index = Number.isInteger(clip) && clip >= 1 && clip <= source.clips.length ? clip - 1 : 0;
       navigation.filter = "all";
     }
   }
@@ -203,7 +254,8 @@ const ShadowReview = (() => {
     params.set("view", mode);
     params.delete("date");
     params.delete("clip");
-    if (mode === "practice") params.set("clip", String(navigation.index + 1));
+    params.delete("track");
+    if (mode === "practice") practiceParams(params, builtIn.tracks[navigation.trackId], navigation.index);
     if (mode === "review") {
       const date = visibleDate(reviewDates(attempts()));
       if (date) params.set("date", date);
@@ -213,7 +265,7 @@ const ShadowReview = (() => {
   function mount(root) {
     const opts = [
       ["review", localise("日期复盘", "Dated reviews")],
-      ["practice", localise("9 段原速练习", "Nine clips at original speed")],
+      ["practice", localise("原速点听与跟读", "Listen and shadow")],
       ["import", localise("导入其他篇目", "Load another recording")]
     ];
 
@@ -229,19 +281,26 @@ const ShadowReview = (() => {
         if (details) details.ontoggle = () => { expanded = details.open; };
       } else {
         Shadow.mount(body, english, null, mode === "practice" ?
-          { pack: builtIn, nav: navigation, onAttempt: saveAttempt } : { onAttempt: saveAttempt });
+          { pack: builtIn, nav: navigation, onAttempt: saveAttempt, onSelect: updateURL, clipURL } : { onAttempt: saveAttempt });
       }
+      if (mode !== "practice") updateURL();
       if (!Shadow.current() && window.webkit?.messageHandlers?.ieltsPractice && typeof OralContext !== "undefined")
         queueMicrotask(() => { if (body.isConnected) OralContext.notify(); });
     }
 
     root.onclick = event => {
       const button = event.target.closest("[data-shadow-mode],[data-shadow-clip],[data-shadow-take]");
-      if (!button || Shadow.isBusy()) return;
+      if (!button) return;
+      if (button.tagName === "A") {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+      }
+      if (Shadow.isBusy()) return;
       if (button.dataset.shadowMode) {
         mode = button.dataset.shadowMode;
       } else if (button.dataset.shadowClip !== undefined) {
         mode = "practice";
+        navigation.trackId = builtIn.tracks.indexOf(tracksById.get(button.dataset.shadowTrack) || track);
         navigation.index = Number(button.dataset.shadowClip);
         navigation.filter = "all";
         draw();

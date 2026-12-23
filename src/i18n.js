@@ -88,7 +88,7 @@ function switchLanguage(){
   window.scrollTo({top:mainY,behavior:"instant"});
   $(inDrill?"#modal .languageBtn":"#nav .languageBtn").focus({preventScroll:true});
 }
-const lessonTabs={calendar:["times","dates","datereview"],towns:["contrast","alphabet","townretry","townfocus","townblind","towns"],oral:["fix","placelesson","classaudio","place","questions","bank","plan"],writing:["cards","workshop","letters","audio","quick","teacher","stems","tasks","plan"],reading:["recall","g","b","l","j","c","index","history"],words:["latest","stubborn","recent","all","retest","second","final","errors","original"]};
+const lessonTabs={calendar:["times","dates","datereview"],towns:["contrast","alphabet","townretry","townfocus","townblind","towns"],oral:["fix","placelesson","classaudio","place","questions","bank","plan"],writing:["cards","workshop","letters","audio","quick","teacher","stems","tasks","plan"],reading:["recall","review","g","b","l","j","c","index","history"],words:["latest","stubborn","recent","all","retest","second","final","errors","original"]};
 function openLesson(){
   const url=new URL(location.href),dest=url.searchParams.get("tab"),view=url.searchParams.get("view");
   if(Object.hasOwn(pages,dest)||dest==="words"||dest==="towns"||dest==="calendar"||dest==="errors"||dest==="shadow"){
@@ -99,6 +99,7 @@ function openLesson(){
     if(dest==="oral" && view==="classaudio")ClassShadow.open(url.searchParams);
     if(dest==="writing")WritingWorkshop.open(view,url.searchParams);
     if(dest==="reading" && modes.reading==="recall")ReadingRecall.open(url.searchParams);
+    if(dest==="reading" && modes.reading==="review")ReadingReview.open(url.searchParams);
     if(dest==="calendar" && modes.calendar==="times")CalendarPractice.selectDay(url.searchParams.get("day"));
     if(dest==="shadow")ShadowReview.open(url.searchParams);
   }
@@ -122,6 +123,7 @@ async function copyLesson(key){
   if(tab==="oral" && modes.oral==="classaudio")ClassShadow.share(url.searchParams);
   if(tab==="writing" && ["workshop","letters"].includes(modes.writing))WritingWorkshop.share(url.searchParams,key);
   if(tab==="reading" && modes.reading==="recall")ReadingRecall.share(url.searchParams);
+  if(tab==="reading" && modes.reading==="review")ReadingReview.share(url.searchParams);
   if(tab==="calendar" && modes.calendar==="times")url.searchParams.set("day",CalendarPractice.reviewDay);
   if(tab==="shadow")ShadowReview.share(url.searchParams);
   if(questionByKey.has(key))url.searchParams.set("question",key);

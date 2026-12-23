@@ -57,14 +57,20 @@ function readingPractice(){
 
 const emphasize=t=>safe(t).replace(/\{([^{}]+)\}/g,"<mark>$1</mark>");
 const readModes=[["recall","同义替换背诵"],["b","1,301 组替换"],["g","3,000 条定位"],["l","固定翻法"],["j","三项判断"],["c","出题思路"],["index","题组索引"],["history","历次失分"]];
+function readingNavigation(mode){
+  const review=["review",localise("12/22 错题复盘","22 Dec · Missed questions")];
+  return setMode([readModes[0],review,...readModes.slice(1)],mode);
+}
 const indexFor=ref=>locationsBank.index.find(x=>ref.startsWith(x.ref+" "));
 const attemptsOf=kind=>[...last].filter(([k])=>k.startsWith(kind+":"));
 function readingPage(){
   const mode=modes.reading;
+  if(mode==="review")return intro(localise("12 月 22 日阅读复盘","22 December reading review"),
+    "Rubber · Desertification",lessonButton())+'<div class="rrNav">'+readingNavigation(mode)+'</div>'+ReadingReview.page();
   if(mode==="recall"){
     const practised=ReadingRecall.coverage(last);
     return intro(tr("阅读练习"),localise("背过的表达　","Pairs practised　")+practised+" / 1,301 · "+localise("144 个主题","144 topics"),lessonButton())+
-      '<div class="rrNav">'+setMode(readModes,mode)+'</div>'+ReadingRecall.page();
+      '<div class="rrNav">'+readingNavigation(mode)+'</div>'+ReadingRecall.page();
   }
   const keys=readingKeys;
   const repeat=keys.filter(k=>last.has(k)&&!passed(last.get(k)));
@@ -82,7 +88,7 @@ function readingPage(){
       return `<p>${label}　${done} / ${total}</p>${bar(done,total)}`;
     }).join("")}
     <p>${tr("按课件第 14 页，先辨认词性变化、近义或反义、大类与细分、整句解释。做题时先顺译题目，预测答案，再定位原句，找原文证据。看到反义词要连同否定一起判断。")}</p>
-    <p>${tr("对比例句中的两个词未必同义。先判断整句是否等义，再记下成立的条件。")}</p></details></div>`,"","target")+setMode(readModes,mode);
+    <p>${tr("对比例句中的两个词未必同义。先判断整句是否等义，再记下成立的条件。")}</p></details></div>`,"","target")+readingNavigation(mode);
   if(mode==="j")return h+readingPractice();
   const common={status:statusChoices};
   if(mode==="g"){
@@ -195,6 +201,7 @@ function literacyCard(key){
   return main+`<p class="fine">${tr("顺句翻译后复核三项。片段没有明示的信息留待回原文核对。")}</p><div class="checks">${readChecks.map(x=>`<label><input type="checkbox" value="${x}">${tr(x)}</label>`).join("")}</div>`;
 }
 function literacyAction(a,v){
+  if(a==="readingReviewQuestion"||a==="rdReveal"||a==="rdRetry")return ReadingReview.handle(a,v);
   if(a==="writingCase")return WritingWorkshop.visit(v);
   if(a==="writingMethod"){modes.writing=v==="letters"?"letters":"workshop";navigate("writing");}
   if(a==="related"){modes.reading="history";navigate("reading");}
@@ -208,5 +215,6 @@ function literacyAction(a,v){
 }
 document.addEventListener("change",e=>{
   if(e.target.id==="essayTitle"){practiceTopic=+e.target.value;render();}
+  else if(["rdType","rdItem","rdAnswer"].includes(e.target.id))ReadingReview.change(e.target);
   else ReadingRecall.change(e.target);
 });
