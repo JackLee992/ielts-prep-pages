@@ -49,11 +49,19 @@ const PlaceLesson = (() => {
       ${source(item)}<div class="inline">${action("one",l("开口重说","Say it again"),key,"outline")}${media}${dictionary}${ClassShadow.itemLink(id)}</div></details>`;
   }
   function transfer(){
-    return selected.transfer.map(({chapter,key,hint})=>{
+    return selected.transfer.map(({chapter,question,key,hint})=>{
+      const drill=key?action("one",l("到题库重答并存文字稿","Answer a bank question and save a transcript"),key):"";
+      if(question){
+        const [part,prompt]=classShadowBank.questions[question];
+        const session=idsFor(selected)[0].split("-")[0];
+        return `<article class="lessonPrompt"><h3 lang="en">Part ${part} · ${safe(prompt)}</h3>
+          <p>${safe(l(...hint))}</p><div class="inline">${action("classShadow",l("听题目与本课示范","Hear the question and class examples"),session+"/"+question,"outline")}
+          ${drill||`<a href="${safe(ClassShadow.bankUrl(question))}" class="link" target="_blank" rel="noopener">${l("打开题库原题","Open the bank question")}</a>`}</div></article>`;
+      }
       const i=placePack.chapters.findIndex(c=>c.id===chapter), sample=placePack.chapters[i];
       return `<article class="lessonPrompt"><h3 lang="en">Part ${chapter[0]} · ${safe(sample.question)}</h3>
         <p>${safe(l(...hint))}</p><div class="inline">${action("place",l("听原速回答","Hear the sample"),"z:place:"+(i+1),"outline")}
-        ${key?action("one",l("到题库重答并存文字稿","Answer a bank question and save a transcript"),key):""}</div></article>`;
+        ${drill}</div></article>`;
     }).join("");
   }
   function page(){

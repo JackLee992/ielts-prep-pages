@@ -1,7 +1,7 @@
 IELTS Speaking | Complete Class Feedback
 English edition for the learner and tutor
 
-25 screenshots   |   515 sentence and expression notes   |   37 pronunciation entries   |   73 vocabulary entries
+26 screenshots   |   534 sentence and expression notes   |   39 pronunciation entries   |   79 vocabulary entries
 
 Finding a note
 S04-G16 means sentence note 16 on screenshot 04. P identifies a pronunciation item and W identifies a vocabulary item. The first 23 screenshots are ordered by filename. Later entries are appended by classroom date. The same IDs appear in the learner’s other edition.
@@ -9,22 +9,22 @@ Each “Class note” reproduces the tutor’s written wording, including fragme
 “Practice” gives a usable form, an example or a distinction to discuss. Some class notes already give a good sentence. When two meanings are possible, ask the learner which one they wanted to express.
 
 Recurring patterns
-Of the 515 sentence notes, 407 each have one main language issue. The remaining entries comprise 59 models or alternative expressions, 48 context-dependent notes and one repeated line on the same screenshot. Pronunciation and vocabulary are counted separately.
+Of the 534 sentence notes, 425 each have one main language issue. The remaining entries comprise 59 models or alternative expressions, 49 context-dependent notes and one repeated line on the same screenshot. Pronunciation and vocabulary are counted separately.
 The focus label records the main change. A verb that needs an auxiliary, a participle or an infinitive is coded under verb patterns. A change of time reference is coded under tense. Changes to a preposition have their own category. Examples may also repair a secondary issue.
-  Word choice and collocation  |  85 notes across 23 screenshots
-  Verb patterns and forms  |  77 notes across 21 screenshots
-  Parts of speech and word formation  |  58 notes across 22 screenshots
-  Prepositions and fixed patterns  |  56 notes across 22 screenshots
-  Word order, reference and repetition  |  47 notes across 20 screenshots
-  Quantity, number and agreement  |  42 notes across 22 screenshots
-  Tense and time reference  |  35 notes across 15 screenshots
+  Word choice and collocation  |  90 notes across 24 screenshots
+  Verb patterns and forms  |  81 notes across 22 screenshots
+  Parts of speech and word formation  |  60 notes across 23 screenshots
+  Prepositions and fixed patterns  |  58 notes across 23 screenshots
+  Word order, reference and repetition  |  48 notes across 21 screenshots
+  Quantity, number and agreement  |  45 notes across 23 screenshots
+  Tense and time reference  |  36 notes across 16 screenshots
   Comparison and degree  |  7 notes across 6 screenshots
 
 Three ways to start a lesson
 1. Ask what a pair of shoes cost. Elicit the same fact with “I spent … on …” and “The shoes cost me …”.
 2. Ask about learning to cycle. Listen for “he taught me,” “he didn’t teach me” and “I could ride.”
 3. Ask about a concert or a long day. Elicit an event and a feeling, as in “It was exhausting, so I was exhausted.”
-The pronunciation list contains 34 distinct whole words or phrases. “Determined” appears three times and “smile” twice. “Jot” also appears inside a longer phrase. Listen to a current recording to identify which sounds still need practice.
+The pronunciation list contains 36 distinct whole words or phrases. “Determined” appears three times and “smile” twice. “Jot” also appears inside a longer phrase. Listen to a current recording to identify which sounds still need practice.
 
 Full record
 
@@ -2623,10 +2623,182 @@ S25-W06  [Vocabulary]
   Example       Our local café started doing deliveries during lockdown.
 
 ====================================================================
+S26   2026-12-23   Driving and travel, places, festivals and spending
+19 sentence and expression notes   |   2 pronunciation entries   |   6 vocabulary entries
+
+Pronunciation flagged in class
+
+S26-P01  [Pronunciation]
+  Class note    drop
+  Practice      drop /drɒp/ (UK)
+  Guidance      For the British model, use /ɒ/ in drop. Keep the /dr/ together, finish with /p/, and practise the whole phrase drop me off.
+  Example       I usually ask the driver to drop me off by the station.
+
+S26-P02  [Pronunciation]
+  Class note    right season
+  Practice      in the right SEASON
+  Guidance      Keep /aɪ/ in right and stress the first syllable of season, with a voiced /z/. Say in the right season as one phrase.
+  Example       If you go in the right season, you can see the cherry blossoms.
+
+Sentences and expressions
+
+S26-G01  [Prepositions and fixed patterns]
+  Class note    skilled to ~~driving to~~ park
+  Practice      skilled at parking / good at parking
+  Guidance      Use a noun or an -ing form after skilled at or good at. A skilled driver is another way to describe the person.
+  Example       I'm quite good at parking, even in tight spaces.
+
+S26-G02  [Quantity, number and agreement]
+  Class note    Most parking lots have a really tight parking (space) spaces.
+  Practice      Most parking lots have really tight parking spaces.
+  Guidance      Use tight parking spaces for several spaces. For one space, use a tight parking space. Car park is a common British term.
+  Example       Most parking lots near my flat have really tight spaces.
+
+S26-G03  [Quantity, number and agreement]
+  Class note    It always (give) gives me smooth rides.
+  Practice      It always gives me a smooth ride.
+  Guidance      After it or my car, use gives. Learn a smooth ride as a phrase for a comfortable journey.
+  Example       My car always gives me a smooth ride, even on rough roads.
+
+S26-G04  [Parts of speech and word formation]
+  Class note    (unregular) irregular
+  Practice      irregular / run at irregular intervals
+  Guidance      The opposite of regular is irregular. Runs at irregular intervals describes a service without a consistent gap between departures.
+  Example       The shuttle runs at irregular intervals, so I never know how long I'll have to wait.
+
+S26-G05  [Word choice and collocation]
+  Class note    We have arranged *a really early *time.
+  Practice      We arranged an early pickup. / We've arranged to leave early.
+  Guidance      Arranged an early pickup fits a story about a past trip. We've arranged to leave early fits a plan that is still current.
+  Example       We arranged an early pickup because we wanted to beat the traffic.
+
+S26-G06  [Word order, reference and repetition]
+  Class note    He dropped me off at first.
+  Practice      He dropped me off first.
+  Guidance      First gives the order. At first means initially and often sets up a change. Use drop me off at the station to name the place.
+  Example       The driver dropped me off first because my office was closer.
+
+S26-G07  [Word choice and collocation]
+  Class note    I (reserved) booked his car first.
+  Practice      I booked a ride in advance.
+  Guidance      Use book a ride in advance for a prearranged lift or taxi. Reserve a car and book a rental car both work for car hire. Use first when the order matters.
+  Example       I booked a ride in advance because there aren't many drivers around that early.
+
+S26-G08  [Verb patterns and forms]
+  Class note    We (didn't) weren't held up in traffic.
+  Practice      We weren't held up in traffic.
+  Guidance      Use were not plus held up for the past passive. We didn't get held up in traffic is also natural.
+  Example       We left before rush hour, so we weren't held up in traffic.
+
+S26-G09  [Word choice and collocation]
+  Class note    This trip only (cost) took me less than an hour.
+  Practice      The trip took me less than an hour.
+  Guidance      Use take for duration and took in a past story. It cost me about twenty yuan gives the price. Less than an hour already gives the upper limit.
+  Example       The trip took me less than an hour, even with the detour.
+
+S26-G10  [Parts of speech and word formation]
+  Class note    Spring Festival is (delighted) delightful for children.
+  Practice      Spring Festival is delightful for children.
+  Guidance      Delightful describes something that gives pleasure. Delighted describes how someone feels, as in Children are delighted to receive red envelopes.
+  Example       Spring Festival is a delightful time for children, especially when they get to open their red envelopes.
+
+S26-G11  [Word choice and collocation]
+  Class note    (consumption) compulsive spending
+  Practice      compulsive spending
+  Guidance      Compulsive spending refers to a repeated urge to spend that is hard to control. Use an impulse purchase or impulse buying for a spontaneous purchase.
+  Example       For some people, compulsive spending makes it really hard to save.
+
+S26-G12  [Quantity, number and agreement]
+  Class note    These unnecessities (eats) eat into
+  Practice      These unnecessary purchases eat into my budget.
+  Guidance      “These unnecessary purchases” is a plural subject, so use eat. With the singular subject spending, say Spending on non-essentials eats into my savings.
+  Example       These unnecessary purchases eat into my budget over time.
+
+S26-G13  [Depends on context]
+  Class note    making my sentences grammatically correct is still...
+  Practice      I still find it hard to make my sentences grammatically correct.
+  Guidance      The note ends at is still. I still find it hard to… is one complete way to express the idea.
+  Example       I still find it hard to make my sentences grammatically correct when I speak quickly.
+
+S26-G14  [Word choice and collocation]
+  Class note    to (achieve) get there (supermarket)
+  Practice      get to the supermarket
+  Guidance      Use get to plus a named destination. Use get there once the place has been mentioned. Achieve goes with something like a goal or target.
+  Example       We took the bus to get to the supermarket that morning.
+
+S26-G15  [Tense and time reference]
+  Class note    when we (achieved) got there,
+  Practice      When we got there, …
+  Guidance      Use got there to place the arrival in the past. Follow the comma with a complete main clause describing what happened next.
+  Example       When we got there, a staff member showed us where to find what we needed.
+
+S26-G16  [Prepositions and fixed patterns]
+  Class note    disappointed (about) with this park
+  Practice      I was disappointed with the park.
+  Guidance      Use disappointed with for an experience or place. Disappointed about the cancellation and disappointed that it closed early also work for an event.
+  Example       I was disappointed with the park because most of the walking trails were closed.
+
+S26-G17  [Verb patterns and forms]
+  Class note    We *were charged about 20 rmb per person.
+  Practice      We were charged about twenty yuan per person.
+  Guidance      Were charged is past passive. Use per person to give the price for each visitor. Twenty yuan is natural in speech.
+  Example       We were charged about twenty yuan per person to get in.
+
+S26-G18  [Verb patterns and forms]
+  Class note    It (totally doesn't) was totally not worth it.
+  Practice      It really wasn't worth it.
+  Guidance      Use It wasn't worth it to evaluate a past experience. It wasn't worth the money specifies what you paid.
+  Example       It really wasn't worth it, considering how little there was to see.
+
+S26-G19  [Verb patterns and forms]
+  Class note    It (didn't) wasn't cramped with people.
+  Practice      It wasn't crowded. / It wasn't cramped inside.
+  Guidance      Crowded refers to there being many people. Cramped refers to there being little room. It wasn't crowded inside says there were few enough people.
+  Example       Although the entrance was packed with people, it wasn't cramped inside.
+
+Vocabulary review
+
+S26-W01  [Vocabulary]
+  Class note    bumpy ride
+  Practice      a bumpy ride
+  Guidance      A bumpy ride feels uneven. Practise it alongside a smooth ride.
+  Example       It's usually a bumpy ride because the road is full of potholes.
+
+S26-W02  [Vocabulary]
+  Class note    shuttle
+  Practice      take the shuttle / a shuttle bus
+  Guidance      A shuttle runs between places on a regular route. Try take the shuttle or take a shuttle bus.
+  Example       I take a shuttle bus from the metro station to the office park.
+
+S26-W03  [Vocabulary]
+  Class note    detour
+  Practice      take a short detour
+  Guidance      Detour means a different, often longer route. The example practises both take a detour and the second conditional.
+  Example       If the main road were blocked, I'd take a short detour through the side streets.
+
+S26-W04  [Vocabulary]
+  Class note    held up in traffic
+  Practice      get held up in traffic
+  Guidance      Get held up in traffic means to be delayed by congestion. Use got held up or was held up for one past journey.
+  Example       I usually put on a podcast if I get held up in traffic.
+
+S26-W05  [Vocabulary]
+  Class note    eat into (something)
+  Practice      eat into my budget / savings
+  Guidance      Eat into means gradually use up money or time you intended to keep. Common objects include budget, savings and free time.
+  Example       Eating out several times a week can really eat into my savings.
+
+S26-W06  [Vocabulary]
+  Class note    offseason
+  Practice      in the off-season
+  Guidance      The off-season is the quieter time of year for travel or tourism. Use in the off-season, and add a reason such as fewer crowds or lower prices.
+  Example       I'd go in the off-season, when it's quieter and the rooms are a bit cheaper.
+
+====================================================================
 Index by teaching focus
 Search for an ID to jump to the original entry and its practice version.
 
-Word choice and collocation  |  85 notes
+Word choice and collocation  |  90 notes
 S02-G05   S02-G11   S02-G13   S02-G16   S03-G02   S03-G08   S03-G12
 S03-G13   S04-G01   S04-G02   S04-G05   S04-G08   S04-G12   S06-G01
 S06-G09   S06-G16   S07-G02   S07-G06   S07-G07   S07-G16   S08-G09
@@ -2639,9 +2811,9 @@ S18-G23   S18-G24   S19-G02   S19-G03   S19-G11   S19-G16   S19-G18
 S19-G20   S20-G02   S20-G10   S21-G10   S21-G18   S21-G21   S21-G28
 S21-G29   S22-G07   S22-G27   S23-G01   S24-G07   S24-G08   S25-G02
 S25-G03   S25-G05   S25-G07   S25-G11   S25-G14   S25-G17   S25-G20
-S25-G23
+S25-G23   S26-G05   S26-G07   S26-G09   S26-G11   S26-G14
 
-Verb patterns and forms  |  77 notes
+Verb patterns and forms  |  81 notes
 S03-G03   S04-G07   S04-G15   S04-G17   S06-G04   S06-G05   S06-G12
 S06-G13   S06-G14   S06-G18   S06-G24   S08-G01   S08-G02   S08-G08
 S08-G10   S08-G11   S08-G20   S08-G29   S09-G03   S09-G17   S09-G18
@@ -2653,8 +2825,9 @@ S18-G06   S18-G10   S18-G11   S19-G04   S19-G06   S19-G07   S20-G05
 S20-G09   S20-G11   S20-G12   S21-G05   S21-G07   S21-G17   S21-G23
 S21-G26   S21-G30   S22-G04   S22-G11   S22-G14   S22-G29   S23-G02
 S23-G07   S24-G11   S24-G12   S24-G18   S25-G10   S25-G12   S25-G24
+S26-G08   S26-G17   S26-G18   S26-G19
 
-Parts of speech and word formation  |  58 notes
+Parts of speech and word formation  |  60 notes
 S01-G03   S01-G06   S01-G09   S02-G04   S02-G07   S02-G21   S04-G19
 S06-G22   S07-G14   S08-G13   S08-G21   S09-G01   S09-G15   S09-G22
 S10-G03   S10-G15   S10-G23   S10-G35   S11-G12   S12-G05   S12-G09
@@ -2663,9 +2836,9 @@ S15-G16   S16-G01   S16-G03   S16-G04   S17-G03   S17-G08   S17-G27
 S18-G01   S18-G18   S19-G22   S20-G07   S20-G13   S21-G04   S21-G06
 S21-G08   S21-G15   S21-G20   S21-G25   S21-G27   S22-G03   S22-G05
 S22-G06   S22-G12   S22-G23   S23-G11   S24-G17   S25-G01   S25-G04
-S25-G13   S25-G16
+S25-G13   S25-G16   S26-G04   S26-G10
 
-Prepositions and fixed patterns  |  56 notes
+Prepositions and fixed patterns  |  58 notes
 S02-G02   S02-G06   S03-G01   S03-G07   S03-G14   S04-G03   S04-G14
 S06-G07   S06-G25   S06-G26   S07-G04   S07-G05   S08-G07   S08-G12
 S08-G18   S08-G23   S08-G24   S09-G05   S09-G09   S10-G06   S10-G12
@@ -2674,30 +2847,33 @@ S14-G09   S15-G04   S15-G13   S17-G26   S18-G07   S18-G22   S19-G13
 S20-G04   S21-G01   S21-G02   S21-G16   S22-G02   S22-G09   S22-G10
 S22-G15   S22-G17   S23-G08   S23-G10   S23-G12   S24-G01   S24-G02
 S24-G09   S24-G10   S25-G06   S25-G21   S25-G22   S25-G25   S25-G26
+S26-G01   S26-G16
 
-Word order, reference and repetition  |  47 notes
+Word order, reference and repetition  |  48 notes
 S01-G07   S01-G08   S02-G01   S02-G08   S03-G09   S06-G10   S06-G20
 S06-G21   S07-G18   S08-G03   S08-G17   S10-G05   S12-G08   S12-G28
 S13-G01   S13-G07   S14-G01   S14-G05   S14-G12   S14-G17   S15-G08
 S15-G15   S15-G21   S16-G09   S17-G01   S17-G06   S17-G11   S17-G15
 S17-G18   S17-G24   S18-G09   S18-G12   S18-G14   S18-G19   S18-G20
 S18-G21   S19-G15   S20-G01   S21-G09   S21-G11   S21-G19   S21-G22
-S22-G08   S22-G18   S22-G21   S23-G09   S24-G15
+S22-G08   S22-G18   S22-G21   S23-G09   S24-G15   S26-G06
 
-Quantity, number and agreement  |  42 notes
+Quantity, number and agreement  |  45 notes
 S01-G04   S02-G12   S03-G10   S03-G11   S04-G06   S05-G01   S05-G03
 S06-G27   S07-G10   S09-G04   S09-G27   S10-G07   S10-G08   S10-G09
 S10-G30   S11-G01   S12-G01   S12-G06   S12-G07   S12-G13   S12-G25
 S14-G08   S16-G10   S17-G02   S17-G07   S17-G12   S17-G16   S17-G19
 S18-G13   S19-G09   S19-G10   S19-G23   S20-G08   S21-G03   S21-G14
 S22-G13   S22-G24   S22-G26   S23-G06   S24-G03   S24-G16   S25-G15
+S26-G02   S26-G03   S26-G12
 
-Tense and time reference  |  35 notes
+Tense and time reference  |  36 notes
 S01-G02   S02-G03   S02-G09   S02-G15   S04-G04   S04-G18   S06-G08
 S06-G19   S06-G23   S07-G17   S08-G04   S08-G16   S08-G25   S09-G06
 S09-G07   S09-G08   S09-G10   S09-G11   S09-G13   S10-G25   S12-G27
 S13-G02   S13-G03   S13-G11   S14-G06   S14-G07   S14-G19   S15-G03
 S15-G19   S20-G06   S22-G01   S22-G19   S22-G22   S22-G28   S24-G13
+S26-G15
 
 Comparison and degree  |  7 notes
 S01-G01   S10-G04   S15-G20   S17-G29   S19-G01   S19-G17   S25-G27
@@ -2713,14 +2889,14 @@ S17-G22   S17-G28   S18-G08   S18-G15   S18-G16   S19-G12   S19-G14
 S20-G03   S21-G12   S21-G13   S21-G24   S22-G16   S22-G25   S23-G03
 S23-G04   S25-G08   S25-G19
 
-Depends on context  |  48 notes
+Depends on context  |  49 notes
 S02-G10   S02-G19   S03-G04   S03-G06   S04-G09   S04-G11   S05-G02
 S05-G04   S06-G02   S06-G03   S06-G06   S07-G08   S07-G12   S07-G13
 S07-G15   S08-G05   S08-G06   S09-G24   S10-G02   S10-G19   S10-G21
 S10-G26   S10-G34   S11-G05   S11-G09   S12-G02   S12-G16   S12-G18
 S12-G22   S14-G02   S15-G18   S16-G06   S17-G13   S17-G21   S17-G25
 S18-G02   S19-G05   S19-G08   S19-G19   S19-G21   S22-G20   S23-G05
-S24-G04   S24-G05   S24-G06   S24-G14   S25-G09   S25-G18
+S24-G04   S24-G05   S24-G06   S24-G14   S25-G09   S25-G18   S26-G13
 
 Repeat on the same screenshot  |  1 note
 S04-G16

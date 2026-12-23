@@ -41,5 +41,7 @@ const resourceFiles = {
   "39": "writing-task1-en.pdf",
   "40": "time-review-20261222.txt",
   "41": "class-shadow-625.txt",
-  "42": "class-shadow-625.lrc"
+  "42": "class-shadow-625.lrc",
+  "43": "class-shadow-20261223.txt",
+  "44": "class-shadow-20261223.lrc"
 };

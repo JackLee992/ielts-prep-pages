@@ -1,5 +1,5 @@
 雅思口语课堂反馈完整文字版
-25 张课堂截图  ·  515 条句子与表达  ·  37 条发音记录  ·  73 条词汇复习
+26 张课堂截图  ·  534 条句子与表达  ·  39 条发音记录  ·  79 条词汇复习
 
 怎么查
 前 23 张截图按文件名编号，后续记录按收到的课堂日期追加。S04-G16 表示第 4 张图的第 16 条句子。P 表示发音，W 表示词汇。编号用于定位，不代表课次或上课日期。
@@ -7,20 +7,20 @@
 「复习用法」是另行校读的自然说法、用法区分或示例。例句补出的主语、场景和细节可以换成自己的真实经历。
 
 高频问题索引
-515 条中有 407 条可归入一项主要问题。另有 59 条范句或可选表达、48 条需结合语境，以及 1 条同图内逐字重复的记录。这三类均保留原文。发音、词汇另算。
+534 条中有 425 条可归入一项主要问题。另有 59 条范句或可选表达、49 条需结合语境，以及 1 条同图内逐字重复的记录。这三类均保留原文。发音、词汇另算。
 每条只取一个主要改动。介词或支配结构单列，替换实词或词组归选词。缺助动词、被动和非谓语归动词形式，时间参照改变归时态。同一句内的其他问题仍在复习用法中处理。不同截图分别计数，截图数也不等同于课次数。
-  选词与词语搭配  ·  85 条  ·  见于 23 张截图
-  谓语结构与动词形式  ·  77 条  ·  见于 21 张截图
-  词性与派生词  ·  58 条  ·  见于 22 张截图
-  介词与固定结构  ·  56 条  ·  见于 22 张截图
-  语序、指代与重复  ·  47 条  ·  见于 20 张截图
-  数量、单复数与主谓一致  ·  42 条  ·  见于 22 张截图
-  时态与时间线  ·  35 条  ·  见于 15 张截图
+  选词与词语搭配  ·  90 条  ·  见于 24 张截图
+  谓语结构与动词形式  ·  81 条  ·  见于 22 张截图
+  词性与派生词  ·  60 条  ·  见于 23 张截图
+  介词与固定结构  ·  58 条  ·  见于 23 张截图
+  语序、指代与重复  ·  48 条  ·  见于 21 张截图
+  数量、单复数与主谓一致  ·  45 条  ·  见于 23 张截图
+  时态与时间线  ·  36 条  ·  见于 16 张截图
   比较与程度  ·  7 条  ·  见于 6 张截图
 
 从记录里选三个先练
 买鞋时把 spend money on 和 cost me 放在同一对话里。讲学骑车时交替用 taught me、didn’t teach 和 could ride。说感受时一口气说出 It was exhausting, so I was exhausted.
-发音栏按完整词或短语归并后有 34 项。determined 出现 3 次，smile 出现 2 次。jot 还出现在较长的短语里。截图反映老师圈出的练习点，实际发音需要结合录音。
+发音栏按完整词或短语归并后有 36 项。determined 出现 3 次，smile 出现 2 次。jot 还出现在较长的短语里。截图反映老师圈出的练习点，实际发音需要结合录音。
 
 
 逐图全文
@@ -2556,10 +2556,182 @@ S25-W06  〔词汇〕
   换题例句  Our local café started doing deliveries during lockdown.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S26    2026-12-23    开车与出行、地点体验、过节与消费
+本图有 19 条句子与表达、2 条发音记录、6 条复习词汇。
+
+课堂发音
+
+S26-P01  〔发音〕
+  课堂原记  drop
+  复习用法  drop /drɒp/ (UK)
+  练习提示  英式 drop 的元音可按 /ɒ/ 练。把 /dr/ 连起来，词尾收住 /p/，再连读 drop me off。
+  换题例句  I usually ask the driver to drop me off by the station.
+
+S26-P02  〔发音〕
+  课堂原记  right season
+  复习用法  in the right SEASON
+  练习提示  right 保留 /aɪ/，season 重读第一音节，其中间是浊音 /z/。连成 in the right season 练。
+  换题例句  If you go in the right season, you can see the cherry blossoms.
+
+句子与表达
+
+S26-G01  〔介词与固定结构〕
+  课堂原记  skilled to ~~driving to~~ park
+  复习用法  skilled at parking / good at parking
+  练习提示  skilled at 和 good at 后接名词或动名词。也可以用 a skilled driver 形容人。
+  换题例句  I'm quite good at parking, even in tight spaces.
+
+S26-G02  〔数量、单复数与主谓一致〕
+  课堂原记  Most parking lots have a really tight parking (space) spaces.
+  复习用法  Most parking lots have really tight parking spaces.
+  练习提示  多数停车场有多个车位，直接用 tight parking spaces。说单个才用 a tight parking space。英式也常说 car park。
+  换题例句  Most parking lots near my flat have really tight spaces.
+
+S26-G03  〔数量、单复数与主谓一致〕
+  课堂原记  It always (give) gives me smooth rides.
+  复习用法  It always gives me a smooth ride.
+  练习提示  主语 it 或 my car 用 gives。a smooth ride 可以整体记，描述坐车体验时很自然。
+  换题例句  My car always gives me a smooth ride, even on rough roads.
+
+S26-G04  〔词性与派生词〕
+  课堂原记  (unregular) irregular
+  复习用法  irregular / run at irregular intervals
+  练习提示  regular 的反义词是 irregular。班车间隔不固定可以说 runs at irregular intervals。
+  换题例句  The shuttle runs at irregular intervals, so I never know how long I'll have to wait.
+
+S26-G05  〔选词与词语搭配〕
+  课堂原记  We have arranged *a really early *time.
+  复习用法  We arranged an early pickup. / We've arranged to leave early.
+  练习提示  讲过去一次安排，可以说 arranged an early pickup。说现在已经约好的计划，可以说 we've arranged to leave early。
+  换题例句  We arranged an early pickup because we wanted to beat the traffic.
+
+S26-G06  〔语序、指代与重复〕
+  课堂原记  He dropped me off at first.
+  复习用法  He dropped me off first.
+  练习提示  first 表示顺序。at first 表示起初，常接后续变化。地点可以说 drop me off at the station。
+  换题例句  The driver dropped me off first because my office was closer.
+
+S26-G07  〔选词与词语搭配〕
+  课堂原记  I (reserved) booked his car first.
+  复习用法  I booked a ride in advance.
+  练习提示  提前叫车用 book a ride in advance。租车场景也可以说 reserve a car 或 book a rental car。first 用于表达明确的先后顺序。
+  换题例句  I booked a ride in advance because there aren't many drivers around that early.
+
+S26-G08  〔谓语结构与动词形式〕
+  课堂原记  We (didn't) weren't held up in traffic.
+  复习用法  We weren't held up in traffic.
+  练习提示  过去时被动用 were not + held up。口语里的另一种说法是 we didn't get held up in traffic。
+  换题例句  We left before rush hour, so we weren't held up in traffic.
+
+S26-G09  〔选词与词语搭配〕
+  课堂原记  This trip only (cost) took me less than an hour.
+  复习用法  The trip took me less than an hour.
+  练习提示  耗时用 take，过去时是 took。说花费可以用 It cost me about twenty yuan。less than an hour 已经说明不到一小时。
+  换题例句  The trip took me less than an hour, even with the detour.
+
+S26-G10  〔词性与派生词〕
+  课堂原记  Spring Festival is (delighted) delightful for children.
+  复习用法  Spring Festival is delightful for children.
+  练习提示  delightful 描述让人开心的事。delighted 描述人的感受，比如 Children are delighted to receive red envelopes。
+  换题例句  Spring Festival is a delightful time for children, especially when they get to open their red envelopes.
+
+S26-G11  〔选词与词语搭配〕
+  课堂原记  (consumption) compulsive spending
+  复习用法  compulsive spending
+  练习提示  compulsive spending 指反复购物且难以控制。临时起意买了一样东西，可以说 an impulse purchase 或 impulse buying。
+  换题例句  For some people, compulsive spending makes it really hard to save.
+
+S26-G12  〔数量、单复数与主谓一致〕
+  课堂原记  These unnecessities (eats) eat into
+  复习用法  These unnecessary purchases eat into my budget.
+  练习提示  These unnecessary purchases 是复数，所以接 eat。用 spending 作主语时说 Spending on non-essentials eats into my savings。
+  换题例句  These unnecessary purchases eat into my budget over time.
+
+S26-G13  〔需结合语境〕
+  课堂原记  making my sentences grammatically correct is still...
+  复习用法  I still find it hard to make my sentences grammatically correct.
+  练习提示  批注只保留到 is still。这里用 I still find it hard to… 补成可以直接开口的示范。
+  换题例句  I still find it hard to make my sentences grammatically correct when I speak quickly.
+
+S26-G14  〔选词与词语搭配〕
+  课堂原记  to (achieve) get there (supermarket)
+  复习用法  get to the supermarket
+  练习提示  get to + 具体地点。地点已说过时用 get there。achieve 可以搭配 goal 或 target。
+  换题例句  We took the bus to get to the supermarket that morning.
+
+S26-G15  〔时态与时间线〕
+  课堂原记  when we (achieved) got there,
+  复习用法  When we got there, …
+  练习提示  用 got there 交代抵达。逗号后接完整主句，把你到达之后发生的事一并讲出来。
+  换题例句  When we got there, a staff member showed us where to find what we needed.
+
+S26-G16  〔介词与固定结构〕
+  课堂原记  disappointed (about) with this park
+  复习用法  I was disappointed with the park.
+  练习提示  评价体验或地点用 disappointed with。说某件事令人失望时，disappointed about the cancellation 和 disappointed that it closed early 也自然。
+  换题例句  I was disappointed with the park because most of the walking trails were closed.
+
+S26-G17  〔谓语结构与动词形式〕
+  课堂原记  We *were charged about 20 rmb per person.
+  复习用法  We were charged about twenty yuan per person.
+  练习提示  were charged 是过去时被动。用 per person 报每人价格，口头说 twenty yuan 很自然。
+  换题例句  We were charged about twenty yuan per person to get in.
+
+S26-G18  〔谓语结构与动词形式〕
+  课堂原记  It (totally doesn't) was totally not worth it.
+  复习用法  It really wasn't worth it.
+  练习提示  过去的体验用 It wasn't worth it。也可以明确说 It wasn't worth the money。
+  换题例句  It really wasn't worth it, considering how little there was to see.
+
+S26-G19  〔谓语结构与动词形式〕
+  课堂原记  It (didn't) wasn't cramped with people.
+  复习用法  It wasn't crowded. / It wasn't cramped inside.
+  练习提示  crowded 描述人多，cramped 描述活动空间小。要说里面人不多，可以用 It wasn't crowded inside。
+  换题例句  Although the entrance was packed with people, it wasn't cramped inside.
+
+复习词汇
+
+S26-W01  〔词汇〕
+  课堂原记  bumpy ride
+  复习用法  a bumpy ride
+  练习提示  a bumpy ride 是颠簸的一程，可和 a smooth ride 一起练。
+  换题例句  It's usually a bumpy ride because the road is full of potholes.
+
+S26-W02  〔词汇〕
+  课堂原记  shuttle
+  复习用法  take the shuttle / a shuttle bus
+  练习提示  shuttle 可指往返接驳交通。口语里说 take the shuttle 或 take a shuttle bus。
+  换题例句  I take a shuttle bus from the metro station to the office park.
+
+S26-W03  〔词汇〕
+  课堂原记  detour
+  复习用法  take a short detour
+  练习提示  detour 是绕行，常用 take a detour。这句也顺带练 If … were …, I'd …。
+  换题例句  If the main road were blocked, I'd take a short detour through the side streets.
+
+S26-W04  〔词汇〕
+  课堂原记  held up in traffic
+  复习用法  get held up in traffic
+  练习提示  get held up in traffic 是路上被堵耽搁。说过去的一次，用 got held up 或 was held up。
+  换题例句  I usually put on a podcast if I get held up in traffic.
+
+S26-W05  〔词汇〕
+  课堂原记  eat into (something)
+  复习用法  eat into my budget / savings
+  练习提示  eat into 表示占掉原本想保留的钱或时间，可以接 budget、savings 或 free time。
+  换题例句  Eating out several times a week can really eat into my savings.
+
+S26-W06  〔词汇〕
+  课堂原记  offseason
+  复习用法  in the off-season
+  练习提示  off-season 是淡季。建议出行时间时，用 in the off-season，补一个人少或便宜的理由。
+  换题例句  I'd go in the off-season, when it's quieter and the rooms are a bit cheaper.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 按问题反查全部条目
 用编号搜索，可直接跳到相应原句。
 
-选词与词语搭配  ·  85 条
+选词与词语搭配  ·  90 条
 S02-G05   S02-G11   S02-G13   S02-G16   S03-G02   S03-G08   S03-G12
 S03-G13   S04-G01   S04-G02   S04-G05   S04-G08   S04-G12   S06-G01
 S06-G09   S06-G16   S07-G02   S07-G06   S07-G07   S07-G16   S08-G09
@@ -2572,9 +2744,9 @@ S18-G23   S18-G24   S19-G02   S19-G03   S19-G11   S19-G16   S19-G18
 S19-G20   S20-G02   S20-G10   S21-G10   S21-G18   S21-G21   S21-G28
 S21-G29   S22-G07   S22-G27   S23-G01   S24-G07   S24-G08   S25-G02
 S25-G03   S25-G05   S25-G07   S25-G11   S25-G14   S25-G17   S25-G20
-S25-G23
+S25-G23   S26-G05   S26-G07   S26-G09   S26-G11   S26-G14
 
-谓语结构与动词形式  ·  77 条
+谓语结构与动词形式  ·  81 条
 S03-G03   S04-G07   S04-G15   S04-G17   S06-G04   S06-G05   S06-G12
 S06-G13   S06-G14   S06-G18   S06-G24   S08-G01   S08-G02   S08-G08
 S08-G10   S08-G11   S08-G20   S08-G29   S09-G03   S09-G17   S09-G18
@@ -2586,8 +2758,9 @@ S18-G06   S18-G10   S18-G11   S19-G04   S19-G06   S19-G07   S20-G05
 S20-G09   S20-G11   S20-G12   S21-G05   S21-G07   S21-G17   S21-G23
 S21-G26   S21-G30   S22-G04   S22-G11   S22-G14   S22-G29   S23-G02
 S23-G07   S24-G11   S24-G12   S24-G18   S25-G10   S25-G12   S25-G24
+S26-G08   S26-G17   S26-G18   S26-G19
 
-词性与派生词  ·  58 条
+词性与派生词  ·  60 条
 S01-G03   S01-G06   S01-G09   S02-G04   S02-G07   S02-G21   S04-G19
 S06-G22   S07-G14   S08-G13   S08-G21   S09-G01   S09-G15   S09-G22
 S10-G03   S10-G15   S10-G23   S10-G35   S11-G12   S12-G05   S12-G09
@@ -2596,9 +2769,9 @@ S15-G16   S16-G01   S16-G03   S16-G04   S17-G03   S17-G08   S17-G27
 S18-G01   S18-G18   S19-G22   S20-G07   S20-G13   S21-G04   S21-G06
 S21-G08   S21-G15   S21-G20   S21-G25   S21-G27   S22-G03   S22-G05
 S22-G06   S22-G12   S22-G23   S23-G11   S24-G17   S25-G01   S25-G04
-S25-G13   S25-G16
+S25-G13   S25-G16   S26-G04   S26-G10
 
-介词与固定结构  ·  56 条
+介词与固定结构  ·  58 条
 S02-G02   S02-G06   S03-G01   S03-G07   S03-G14   S04-G03   S04-G14
 S06-G07   S06-G25   S06-G26   S07-G04   S07-G05   S08-G07   S08-G12
 S08-G18   S08-G23   S08-G24   S09-G05   S09-G09   S10-G06   S10-G12
@@ -2607,30 +2780,33 @@ S14-G09   S15-G04   S15-G13   S17-G26   S18-G07   S18-G22   S19-G13
 S20-G04   S21-G01   S21-G02   S21-G16   S22-G02   S22-G09   S22-G10
 S22-G15   S22-G17   S23-G08   S23-G10   S23-G12   S24-G01   S24-G02
 S24-G09   S24-G10   S25-G06   S25-G21   S25-G22   S25-G25   S25-G26
+S26-G01   S26-G16
 
-语序、指代与重复  ·  47 条
+语序、指代与重复  ·  48 条
 S01-G07   S01-G08   S02-G01   S02-G08   S03-G09   S06-G10   S06-G20
 S06-G21   S07-G18   S08-G03   S08-G17   S10-G05   S12-G08   S12-G28
 S13-G01   S13-G07   S14-G01   S14-G05   S14-G12   S14-G17   S15-G08
 S15-G15   S15-G21   S16-G09   S17-G01   S17-G06   S17-G11   S17-G15
 S17-G18   S17-G24   S18-G09   S18-G12   S18-G14   S18-G19   S18-G20
 S18-G21   S19-G15   S20-G01   S21-G09   S21-G11   S21-G19   S21-G22
-S22-G08   S22-G18   S22-G21   S23-G09   S24-G15
+S22-G08   S22-G18   S22-G21   S23-G09   S24-G15   S26-G06
 
-数量、单复数与主谓一致  ·  42 条
+数量、单复数与主谓一致  ·  45 条
 S01-G04   S02-G12   S03-G10   S03-G11   S04-G06   S05-G01   S05-G03
 S06-G27   S07-G10   S09-G04   S09-G27   S10-G07   S10-G08   S10-G09
 S10-G30   S11-G01   S12-G01   S12-G06   S12-G07   S12-G13   S12-G25
 S14-G08   S16-G10   S17-G02   S17-G07   S17-G12   S17-G16   S17-G19
 S18-G13   S19-G09   S19-G10   S19-G23   S20-G08   S21-G03   S21-G14
 S22-G13   S22-G24   S22-G26   S23-G06   S24-G03   S24-G16   S25-G15
+S26-G02   S26-G03   S26-G12
 
-时态与时间线  ·  35 条
+时态与时间线  ·  36 条
 S01-G02   S02-G03   S02-G09   S02-G15   S04-G04   S04-G18   S06-G08
 S06-G19   S06-G23   S07-G17   S08-G04   S08-G16   S08-G25   S09-G06
 S09-G07   S09-G08   S09-G10   S09-G11   S09-G13   S10-G25   S12-G27
 S13-G02   S13-G03   S13-G11   S14-G06   S14-G07   S14-G19   S15-G03
 S15-G19   S20-G06   S22-G01   S22-G19   S22-G22   S22-G28   S24-G13
+S26-G15
 
 比较与程度  ·  7 条
 S01-G01   S10-G04   S15-G20   S17-G29   S19-G01   S19-G17   S25-G27
@@ -2646,14 +2822,14 @@ S17-G22   S17-G28   S18-G08   S18-G15   S18-G16   S19-G12   S19-G14
 S20-G03   S21-G12   S21-G13   S21-G24   S22-G16   S22-G25   S23-G03
 S23-G04   S25-G08   S25-G19
 
-需结合语境  ·  48 条
+需结合语境  ·  49 条
 S02-G10   S02-G19   S03-G04   S03-G06   S04-G09   S04-G11   S05-G02
 S05-G04   S06-G02   S06-G03   S06-G06   S07-G08   S07-G12   S07-G13
 S07-G15   S08-G05   S08-G06   S09-G24   S10-G02   S10-G19   S10-G21
 S10-G26   S10-G34   S11-G05   S11-G09   S12-G02   S12-G16   S12-G18
 S12-G22   S14-G02   S15-G18   S16-G06   S17-G13   S17-G21   S17-G25
 S18-G02   S19-G05   S19-G08   S19-G19   S19-G21   S22-G20   S23-G05
-S24-G04   S24-G05   S24-G06   S24-G14   S25-G09   S25-G18
+S24-G04   S24-G05   S24-G06   S24-G14   S25-G09   S25-G18   S26-G13
 
 同图重复  ·  1 条
 S04-G16

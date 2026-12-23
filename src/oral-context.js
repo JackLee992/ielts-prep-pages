@@ -1,7 +1,7 @@
 "use strict";
 
 const OralContext=(()=>{
-  let sent="",exampleAudio=null,exampleEnd=0;
+  let sent="",exampleAudio=null,exampleTrack="",exampleEnd=0;
   function pageURL(params){
     const address=["http:","https:"].includes(location.protocol)
       ?new URL(location.pathname,location.origin):new URL("https://jacklee992.github.io/ielts-prep-pages/");
@@ -54,8 +54,12 @@ const OralContext=(()=>{
       const part=ClassShadow.referenceFor(ctx.key.slice(2));
       if(!part)return;
       if(!exampleAudio){
-        exampleAudio=new Audio();exampleAudio.src=getSound(classShadowBank.track);
+        exampleAudio=new Audio();
         exampleAudio.ontimeupdate=()=>{if(!exampleAudio.seeking&&exampleAudio.currentTime>=exampleEnd)exampleAudio.pause();};
+      }
+      if(exampleTrack!==part.track.id){
+        exampleAudio.src=getSound(part.track);
+        exampleTrack=part.track.id;
       }
       exampleEnd=part.end;exampleAudio.currentTime=part.start;exampleAudio.play().catch(()=>{});return;
     }
