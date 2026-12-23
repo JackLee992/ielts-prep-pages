@@ -3,11 +3,17 @@
 const ReadingReview=(()=>{
   const l=localise,reviews=[...readingReviewData].sort((a,b)=>b.day.localeCompare(a.day));
   let active=reviews[0],current=active.items[0],filter="all",draft="",revealed=false,attempt=null;
+  let causeScope="day",causeFilter="all";
   const paperFor=(item,session=active)=>session.papers[item.id[0]];
   const name=(item,session=active)=>paperFor(item,session).title+" · Q"+item.id.slice(1);
   const keyFor=(item,session=active)=>"rd:"+session.day+":"+item.id;
   const byKey=new Map(reviews.flatMap(session=>session.items.map(item=>[keyFor(item,session),{item,session}])));
   const labelled=pair=>safe(l(...pair));
+  const pick=(id,label,opts,v)=>`<div><label for="${id}">${label}</label>${choices(id,opts,v,label)}</div>`;
+  const causeRows=()=>[...byKey].filter(([,record])=>causeScope==="all"||record.session===active);
+  function selectCause(value){
+    causeFilter=causeRows().some(([,record])=>record.item.cause===value)?value:"all";
+  }
   const options=item=>item.type==="match"?["A","B","C","D","E","F","G"]:
     item.type==="judge"?(paperFor(item).judgement==="yesNo"?["YES","NO","NOT GIVEN"]:["TRUE","FALSE","NOT GIVEN"]):[];
   const rows=()=>active.items.filter(item=>filter==="all"||item.type===filter);
@@ -24,18 +30,22 @@ const ReadingReview=(()=>{
     const day=params.get("day"),requested=params.get("item"),kind=params.get("type");
     active=reviews.find(r=>r.day===day)||(!day&&reviews.find(r=>r.items.some(item=>item.id===requested)))||reviews[0];
     filter=Object.hasOwn(active.types,kind)?kind:"all";
+    causeScope=params.get("causeScope")==="all"?"all":"day";
+    selectCause(params.get("cause"));
     select(rows().find(item=>item.id===requested)||rows()[0]);
   }
   function share(params){
     params.set("day",active.day);
     if(filter!=="all")params.set("type",filter);else params.delete("type");
     params.set("item",current.id);
+    if(causeScope==="all")params.set("causeScope","all");else params.delete("causeScope");
+    if(causeFilter!=="all")params.set("cause",causeFilter);else params.delete("cause");
   }
-  function updateURL(){
+  function updateURL(anchor=""){
     if(!["http:","https:"].includes(location.protocol))return;
     const url=new URL(location.pathname,location.origin);
     url.search=new URLSearchParams({lang:l("zh","en"),tab:"reading",view:"review"});
-    share(url.searchParams);history.replaceState(null,"",url);
+    share(url.searchParams);url.hash=anchor;history.replaceState(null,"",url);
   }
   function scorePanel(){
     const {papers,types,items,note,priorities}=active;
@@ -91,26 +101,44 @@ const ReadingReview=(()=>{
     const available=rows(),i=available.indexOf(current),paper=paperFor(current);
     const total=active.items.length;
     const optionsForKind=[["all",l("全部 "+total+" 题","All "+total+" items")],...Object.entries(active.types).map(([k,t])=>[k,l(...t.label)])];
-    const pick=(id,label,opts,v)=>`<div><label for="${id}">${label}</label>${choices(id,opts,v,label)}</div>`;
     const buttons=[i>0?action("readingReviewQuestion",l("上一题","Previous"),keyFor(available[i-1]),"outline"):"",
       i<available.length-1?action("readingReviewQuestion",l("下一题","Next"),keyFor(available[i+1]),"outline"):""].join("");
     return box(l("遮答案重做","Redo with the answer hidden"),
       `<p>${l("下面的题干和证据均为简短改写。先按意群翻译，再用替换、时间、动作对象或数量作答。","These short prompts and evidence notes are practice adaptations. Read in chunks, then compare wording, time, actor or quantity.")}</p>
       <div class="rrFilters">${pick("rdType",l("题型","Question type"),optionsForKind,filter)}
       ${pick("rdItem",l("错题","Missed item"),available.map(q=>[q.id,name(q)]),current.id)}</div>
-      <article id="rdCard" data-item="${current.id}"><h3 lang="en">${safe(paper.title)} · Q${current.id.slice(1)}</h3>
+      <article id="rdCard" data-item="${current.id}"><h3 id="rdQuestionTitle" tabindex="-1" lang="en">${safe(name(current))}</h3>
       ${originalLink(paper,originalLabel())}
       <p class="fine">${l("证据卡 · 改写","Evidence card · adapted")}</p><p lang="en">${safe(current.evidence)}</p>
       <p class="prompt" lang="en">${safe(current.prompt)}</p>
       ${revealed?diagnosis(current):answerField(current)}
       <div class="rrActions">${buttons}</div></article><p class="fine">${progress()}</p>`,"","target");
   }
+  function causeTable(){
+    const entries=causeRows(),counts=new Map();
+    for(const [, {item}] of entries)counts.set(item.cause,(counts.get(item.cause)||0)+1);
+    const kinds=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a));
+    const opts=[["all",l("全部错因","All causes")+" ("+entries.length+")"],
+      ...kinds.map(kind=>[kind,l(...readingErrorCauses[kind])+" ("+counts.get(kind)+")"])];
+    const shown=entries.filter(([, {item}])=>causeFilter==="all"||item.cause===causeFilter);
+    const rows=shown.map(([key,{item,session}])=>`<tr data-reading-cause="${item.cause}">
+      <th scope="row">${action("rdCauseQuestion",safe(name(item,session)),key)}
+      ${causeScope==="all"?`<time datetime="${session.day}">${session.day}</time>`:""}</th>
+      <td>${labelled(readingErrorCauses[item.cause])}</td><td>${labelled(item.cue)}</td></tr>`);
+    const headers=[l("题目","Question"),l("主要错因","Main cause"),l("复练时检查","What to check")];
+    return box(l("错因与题目","Causes and questions"),
+      `<div class="rrFilters">${pick("rdCauseScope",l("表格范围","Table scope"),[["day",active.day],["all",l("全部日期","All dates")]],causeScope)}
+      ${pick("rdCause",l("错因","Error cause"),opts,causeFilter)}</div>
+      <p class="fine" role="status">${l("显示 "+shown.length+" / "+entries.length+" 道错题","Showing "+shown.length+" of "+entries.length+" missed questions")}</p>
+      <div class="tablewrap"><table class="rrCauseTable"><thead><tr>${headers.map(header=>`<th scope="col">${header}</th>`).join("")}</tr></thead>
+      <tbody>${rows.join("")}</tbody></table></div>`,"","bars");
+  }
   function caption(){return active.day+" · "+Object.values(active.papers).map(p=>p.title).join(" · ");}
   function page(){
     const label=l("复盘日期","Review date");
-    return '<div class="rrFilters"><div><label for="rdDay">'+label+'</label>'+
-      choices("rdDay",reviews.map(session=>[session.day,session.day]),active.day,label)+'</div></div>'+
-      scorePanel()+'<div id="rdPractice">'+practice()+'</div>';
+    return `<div class="rrFilters">${pick("rdDay",label,reviews.map(session=>[session.day,session.day]),active.day)}
+      <div class="rrActions"><a class="link" href="#rdCauses">${l("查错因表","View causes and questions")}</a></div></div>`+
+      scorePanel()+'<div id="rdPractice">'+practice()+'</div><div id="rdCauses">'+causeTable()+'</div>';
   }
   function refresh(focus=""){
     const slot=$("#rdPractice");
@@ -118,22 +146,33 @@ const ReadingReview=(()=>{
     slot.innerHTML=practice();
     if(focus){const target=$(focus);target?.focus({preventScroll:true});}
   }
-  function choose(key){
+  function choose(key,fromTable=false){
     const record=byKey.get(key);
     if(!record)return;
     const {item,session}=record,changedDate=active!==session;
     active=session;
+    if(changedDate)selectCause(causeFilter);
     if(changedDate||filter!=="all"&&filter!==item.type)filter="all";
     select(item);
     const entering=tab!=="reading"||modes.reading!=="review";
     if(modal.open)modal.close();
-    if(entering||changedDate){modes.reading="review";navigate("reading");}else refresh("#rdAnswer");
+    if(entering||changedDate){modes.reading="review";navigate("reading");}else refresh(fromTable?"":"#rdAnswer");
     updateURL();
+    if(fromTable){
+      $("#rdQuestionTitle")?.focus({preventScroll:true});
+      $("#rdCard")?.scrollIntoView({block:"start"});
+    }
   }
   function change(node){
     if(node.id==="rdDay"){
-      open(new URLSearchParams({day:node.value}));
+      open(new URLSearchParams({day:node.value,causeScope,cause:causeFilter}));
       navigate("reading");updateURL();
+    }else if(node.id==="rdCauseScope"||node.id==="rdCause"){
+      if(node.id==="rdCauseScope")causeScope=node.value==="all"?"all":"day";
+      selectCause(node.id==="rdCause"?node.value:causeFilter);
+      $("#rdCauses").innerHTML=causeTable();
+      $("#"+node.id)?.focus({preventScroll:true});
+      updateURL("rdCauses");
     }else if(node.id==="rdType"){
       filter=Object.hasOwn(active.types,node.value)?node.value:"all";
       select(rows().find(q=>q.id===current.id)||rows()[0]);
@@ -153,6 +192,7 @@ const ReadingReview=(()=>{
   }
   function handle(a,v){
     if(a==="readingReviewQuestion")choose(v);
+    if(a==="rdCauseQuestion")choose(v,true);
     if(a==="rdReveal"){revealed=true;refresh("#rdResult");}
     if(a==="rdRetry"){select(current);refresh("#rdAnswer");}
   }

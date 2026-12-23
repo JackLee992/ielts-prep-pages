@@ -201,7 +201,7 @@ function literacyCard(key){
   return main+`<p class="fine">${tr("顺句翻译后复核三项。片段没有明示的信息留待回原文核对。")}</p><div class="checks">${readChecks.map(x=>`<label><input type="checkbox" value="${x}">${tr(x)}</label>`).join("")}</div>`;
 }
 function literacyAction(a,v){
-  if(a==="readingReviewQuestion"||a==="rdReveal"||a==="rdRetry")return ReadingReview.handle(a,v);
+  if(["readingReviewQuestion","rdCauseQuestion","rdReveal","rdRetry"].includes(a))return ReadingReview.handle(a,v);
   if(a==="writingCase")return WritingWorkshop.visit(v);
   if(a==="writingMethod"){modes.writing=v==="letters"?"letters":"workshop";navigate("writing");}
   if(a==="related"){modes.reading="history";navigate("reading");}
@@ -215,6 +215,6 @@ function literacyAction(a,v){
 }
 document.addEventListener("change",e=>{
   if(e.target.id==="essayTitle"){practiceTopic=+e.target.value;render();}
-  else if(["rdDay","rdType","rdItem","rdAnswer"].includes(e.target.id))ReadingReview.change(e.target);
+  else if(["rdDay","rdType","rdItem","rdAnswer","rdCauseScope","rdCause"].includes(e.target.id))ReadingReview.change(e.target);
   else ReadingRecall.change(e.target);
 });

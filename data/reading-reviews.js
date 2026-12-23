@@ -1,5 +1,14 @@
 "use strict";
 
+const readingErrorCauses = {
+  locate:["定位对象与答案类型","Evidence and answer target"],
+  comparison:["比较方向与趋势","Comparison direction and trends"],
+  form:["词形与拼写","Word form and spelling"],
+  scope:["限定范围","Scope and qualifiers"],
+  missing:["信息未给","Information not given"],
+  time:["时间归属","Time reference"]
+};
+
 const readingReviewData = [{
   day:"2026-12-22",
   papers:{
@@ -14,6 +23,7 @@ const readingReviewData = [{
   // These short practice prompts and evidence summaries are adaptations.
   items:[
     {id:"R5",type:"judge",paragraph:"D",original:"FALSE",answer:"NOT GIVEN",
+      cause:"missing",cue:["分开核对「用了什么方法」和「发现是否偶然」。","Check the method and whether the discovery was accidental as separate claims."],
       evidence:"Goodyear used heat and sulphur to make the rubber more stable.",
       prompt:"Goodyear discovered this treatment by accident.",
       pair:["by accident","how the discovery happened"],
@@ -21,6 +31,7 @@ const readingReviewData = [{
       check:["used 是过去发生的动作。圈出 by accident，再问原文有没有说明他是否有意为之。","The past tense establishes what he did. Look separately for evidence about whether he meant to discover it."],
       why:["原文交代了方法，意外还是有意都说不准。选 FALSE 需要找到与「偶然」相反的证据。","The method is described. How intentional the discovery was remains unknown. FALSE would require evidence that it was deliberate."]},
     {id:"R6",type:"judge",paragraph:"F",original:"NG",answer:"FALSE",
+      cause:"comparison",cue:["把同一组进口量按年份排好，再判断是上升还是下降。","Put the import figures in chronological order, then check the direction of change."],
       evidence:"Britain imported 211 kg in 1830 and 10,000 kg in 1857. By 1874 the quantity was nearly six times the 1857 figure.",
       prompt:"British rubber imports fell between 1830 and 1874.",
       pair:["fell","declined"],
@@ -28,6 +39,7 @@ const readingReviewData = [{
       check:["先圈日期，把量与日期一一对应，再检查 fell 的方向。","Line up each quantity with its year before deciding what direction fell describes."],
       why:["题干说下降，按同一单位排好的数据却明确上升，已经有足够证据作相反判断。","The figures rise over the stated period. That directly contradicts the claim that imports fell."]},
     {id:"R7",type:"fill",paragraph:"C",original:"water proof cloth",answer:"waterproof cloth",spelling:true,
+      cause:"form",cue:["按空格数词，核对修饰 cloth 的形容词是否连写。","Count words by spaces and check whether the adjective before cloth is one word."],
       evidence:"The treated fabric could keep rain from soaking through.",
       prompt:"What two-word material could be made this way? ______",
       pair:["fabric that keeps water out","waterproof cloth"],
@@ -35,6 +47,7 @@ const readingReviewData = [{
       check:["cloth 在这里作材料名词。修饰它的形容词 waterproof 写成一个词。","Cloth names a material here. Its adjective, waterproof, is a single word."],
       why:["water proof cloth 把形容词拆开，多写了一个词。书写后按空格数一次，答案正好是两个词。","Splitting waterproof produces three words. Write the adjective as one word and keep cloth as the separate noun."]},
     {id:"R10",type:"fill",paragraph:"D",original:"stablilise",answer:"stabilise",spelling:true,
+      cause:"form",cue:["在 to 后找动词原形。抄写后按音节逐段核对字母。","Find the base verb after to and check the copied letters one syllable at a time."],
       evidence:"The treatment helped the material stay stable.",
       prompt:"Complete with one verb. The purpose of the treatment was to ______ the rubber.",
       pair:["make something stable","stabilise it"],
@@ -42,6 +55,7 @@ const readingReviewData = [{
       check:["to 后接动词原形。按 sta-bi-lise 分块检查字母，再与原文的英式拼写核对。","Use the base verb after to. Check sta-bi-lise against the British spelling used in the passage."],
       why:["stablilise 多了一个 l。这里需要表示「使稳定」的动词 stabilise。","Stablilise has an extra l. The verb needed here is stabilise, meaning to make something stable."]},
     {id:"D29",type:"match",paragraph:"D",original:"A",answer:"D",
+      cause:"locate",cue:["先圈题目问的是哪个过程，再找使它难以描述的原因。","Identify the process in the question, then locate reasons it is difficult to describe."],
       evidence:"A covers the history of naturally occurring deserts. D explains that changes can be erratic and that observations from the early stages are scarce.",
       prompt:"Which paragraph explains why the course of desertification is difficult to describe?",
       pair:["difficult to describe how it develops","an irregular course and gaps in early records"],
@@ -49,6 +63,7 @@ const readingReviewData = [{
       check:["先找题目问的对象：一个过程及描述它的困难。A 谈天然沙漠的历史，是另一个对象。","Identify the object of describe. The question asks about a process and the difficulty of describing it. A deals with the history of natural deserts."],
       why:["D 段同时提供了困难及原因。A 段虽然也谈时间，但没有解释为何难以描述荒漠化的发展。","D gives reasons for the difficulty. A also refers to time, but it does not explain the difficulty of describing desertification."]},
     {id:"D32",type:"match",paragraph:"D",original:"B",answer:"D",
+      cause:"scope",cue:["标出 only after 对应的时间节点，再判断早期是否容易察觉。","Mark the time boundary after only after, then check what that implies for the early stage."],
       evidence:"D says that visible signs often emerge only once the change is already well advanced. G describes ways of slowing wind at the ground.",
       prompt:"Which paragraph explains why the early stages may pass unnoticed?",
       pair:["hard to notice early","recognised only after substantial change"],
@@ -56,6 +71,7 @@ const readingReviewData = [{
       check:["only after 给发现的时间设了下限。先发生变化，之后才容易察觉。","Only after sets a time boundary. The process develops first and becomes easy to see later."],
       why:["D 段的关键是发现得晚，和「早期难以察觉」表达同一层时间关系。","D links recognition to a later stage. That timing explains why early changes are easily missed."]},
     {id:"D33",type:"match",paragraph:"G",original:"B",answer:"G",
+      cause:"locate",cue:["找具体措施，再核对它减慢的对象是地表风。","Find the specific method and confirm it slows the wind at ground level."],
       evidence:"D discusses how hard the changes are to track. G describes placing straw in grids to slow the air moving just above the soil.",
       prompt:"Which paragraph describes a way to diminish the swiftness of the wind?",
       pair:["diminish the swiftness","decrease the surface wind velocity"],
@@ -63,6 +79,7 @@ const readingReviewData = [{
       check:["问的是谁或什么被减速。velocity 与 swiftness 都指风速，稻草方格才是使用的方法。","Check what is being slowed. Velocity and swiftness refer to the wind. The straw grids supply the method."],
       why:["G 段同时满足「方法」和「风速下降」。只找到有关土地退化的段落还不够。","G identifies both the method and its effect on wind speed. A general reference to damaged land does not establish this match."]},
     {id:"D35",type:"judge",paragraph:"D",original:"NO",answer:"NOT GIVEN",
+      cause:"missing",cue:["看到 whether 就去核对后文，找作者是否给出了明确立场。","When you see whether, check if the writer subsequently takes a definite position."],
       evidence:"Scientists still question whether the process can be reversed.",
       prompt:"The writer presents desertification as a process that can be reversed.",
       pair:["can be reversed","whether reversal is possible"],
@@ -70,6 +87,7 @@ const readingReviewData = [{
       check:["whether 引出未决问题；can be reversed 是被动，承受变化的是这个过程。","Whether leaves the outcome open. Can be reversed is passive and refers to the process."],
       why:["这句话既没有肯定可逆，也没有断言不可逆。选 NO 需要作者明确给出相反立场。","An open question gives no settled view either way. NO would require an explicit position that reversal is impossible."]},
     {id:"D36",type:"judge",paragraph:"E",original:"YES",answer:"NO",
+      cause:"time",cue:["把两个年代分别标到「事件发生」和「术语开始使用」。","Attach each date to its event: the physical change or the first use of the term."],
       evidence:"Part of the Great Plains was a Dust Bowl in the 1930s. The term for the wider process came into use around 1950.",
       prompt:"It was close to 1950 when part of the Great Plains first became a Dust Bowl.",
       pair:["became a Dust Bowl","the event in the 1930s"],
@@ -77,6 +95,7 @@ const readingReviewData = [{
       check:["题干的主语是部分大平原，became 说的是地区发生的变化。回到原文，接近 1950 年限制的是 term 的使用时间。","The subject of became is part of the Great Plains. In the passage, the date around 1950 belongs to the use of the term."],
       why:["大平原上的事件在 30 年代就已发生。题干却把这次变化推迟到接近 1950 年，与原文直接冲突。","The change in the Great Plains had already happened in the 1930s. Dating that event to around 1950 directly contradicts the passage."]},
     {id:"D39",type:"fill",paragraph:"I",original:"snow fences",answer:"salinization",
+      cause:"locate",cue:["顺着水资源管理那句找被预防的现象。","Follow the water-management sentence to the process being prevented."],
       evidence:"The water-management passage links efficient water use with controlling the build-up of salt. An earlier comparison mentions snow fences.",
       prompt:"Complete with one noun from the passage. Water management includes making efficient use of water and preventing ______.",
       pair:["prevention of","control of"],
@@ -84,6 +103,7 @@ const readingReviewData = [{
       check:["of 后面需要被控制的现象。and 连接的这两项都属于水资源管理。","After of, look for the process being controlled. Both elements joined by and belong to water management."],
       why:["salinization 是盐渍化。snow fences 属于前文的比喻，无法完成「水资源管理与预防……」的意思。","Salinization is the build-up of salts. Snow fences occur in an earlier comparison and do not name the process being prevented."]},
     {id:"D40",type:"fill",paragraph:"I",original:"new ways",answer:"proper crop rotation",
+      cause:"locate",cue:["先圈 fragile soil，再找同句的措施。核对答案的三个词。","Locate fragile soil and its measure in the same sentence. Check all three words of the answer."],
       evidence:"One sentence discusses new ways to use water. A different sentence links the planned alternation of crops to the care of vulnerable soil.",
       prompt:"Which three-word farming practice is appropriate for fragile soil? ______",
       pair:["soil that is easily damaged","fragile soil"],
@@ -113,6 +133,7 @@ const readingReviewData = [{
   // The prompts and evidence are short adaptations for redo practice.
   items:[
     {id:"A3",type:"fill",paragraph:"C",original:"climbs",answer:"limbs",
+      cause:"form",cue:["根据 movable 预测身体部位，再逐字核对原词及复数词尾。","Use movable to predict a body part. Check the exact letters and plural ending."],
       evidence:"Dolls dating back to 600 BC had removable clothes and body parts that could be moved.",
       prompt:"Around 600 BC, lifelike dolls had removable clothes and ______ that could be repositioned. Write one word.",
       pair:["can be put in different positions","movable"],
@@ -120,6 +141,7 @@ const readingReviewData = [{
       check:["that could be put in different positions 修饰空格中的部件。用原文的复数形式，保留词尾 -s。","That could be put in different positions describes the missing body parts. Copy the plural form, including the final -s."],
       why:["C 段把可活动的部位称为 limbs，指手臂和腿。抄成 climbs 后，空格就失去了「身体部位」的意思。","Paragraph C names the movable parts limbs, meaning arms and legs. Climbs does not name a body part."]},
     {id:"A5",type:"fill",paragraph:"F",original:"mixtures",answer:"plaster",
+      cause:"locate",cue:["分别标记头部模型、外层模具和倒进去的材料。","Label the head model, the outer mould and the material poured into it."],
       evidence:"A maker first shaped a head in wax or clay. A different substance was spread over the model to form the mould. Melted wax was then poured into it.",
       prompt:"During this process, the material used to make the mould was ______. Write one word.",
       pair:["the material used to make the mould","cover the model with plaster"],
@@ -127,6 +149,7 @@ const readingReviewData = [{
       check:["made of 修饰 moulds。顺着加工动作找「用什么覆在模型外面」，材料名词 plaster 在这里不加复数。","Made of modifies moulds. Look for what covered the model. Plaster is a material noun here and takes no plural ending."],
       why:["F 段的外层材料才是模具的材料。wax 或 clay 做头部模型，plaster 做模具。mixtures 指 E 段的另一种材料体系。","The outer coating in F forms the mould. Wax or clay shapes the original model, and plaster forms the mould. Mixtures belongs to the material described in E."]},
     {id:"A6",type:"fill",paragraph:"E",original:"clothespin",answer:"composition",
+      cause:"locate",cue:["用 known as 定位原文命名结构，空格填材料类别名。","Use known as to locate the naming phrase. The blank asks for the name of a class of material."],
       evidence:"Mixtures of pulped wood or paper used for doll heads and bodies had one collective name. Some manufacturers kept their recipes secret.",
       prompt:"The mixtures used to mould doll heads and bodies were collectively known as ______. Write one word.",
       pair:["known as","a collective term for"],
@@ -134,6 +157,7 @@ const readingReviewData = [{
       check:["known as 是命名信号，空格填一类材料的名称。沿 E 段第一句找术语并逐字抄录。","Known as signals a name. Locate the term at the start of E and copy its spelling exactly."],
       why:["原文称这一类混合物为 composition。clothespin 的意思是晾衣夹。","The passage calls this class of mixtures composition. A clothespin is a peg for hanging laundry."]},
     {id:"A7",type:"judge",paragraph:"G",original:"TRUE",answer:"FALSE",
+      cause:"comparison",cue:["给 bisque 和 china 固定 A、B，分别标出题干和原文的方向。","Assign A and B to bisque and china, then mark the direction in both texts."],
       evidence:"Bisque heads looked more like human skin than heads made of china.",
       prompt:"Bisque dolls looked less lifelike than china dolls.",
       pair:["more lifelike","looked more like skin"],
@@ -141,6 +165,7 @@ const readingReviewData = [{
       check:["先给双方排序，A = bisque，B = china。题干是 A < B，原文是 A > B。china 在这段指上釉瓷。","Set A = bisque and B = china. The statement ranks A below B and the passage ranks A above B. China refers to glazed porcelain here."],
       why:["题干说素瓷玩偶较不逼真。G 段以皮肤质感比较外观，明确给出相反方向，所以选 FALSE。","The statement makes bisque less lifelike. G says it looked closer to human skin, reversing the comparison. The answer is FALSE."]},
     {id:"A10",type:"judge",paragraph:"I",original:"FALSE",answer:"TRUE",
+      cause:"scope",cue:["先把 only 翻成「只有……才……」，再用原文定义核对类别范围。","Turn only into a condition, then check the boundaries of the category in the passage."],
       evidence:"Rag dolls can be made of any fabric. The label cloth doll applies to the smaller group made of cotton or linen.",
       prompt:"Under the passage’s definition, only dolls made from cotton or linen count as cloth dolls.",
       pair:["only … count as","a subset made of linen or cotton"],
@@ -148,6 +173,7 @@ const readingReviewData = [{
       check:["固定翻译 only X count as Y 为「只有 X 才算 Y」。写成 cloth doll → 棉或亚麻，逐项和 I 段分类核对。","Read only X count as Y as a necessary condition. A cloth doll must be made of cotton or linen under the passage’s definition."],
       why:["I 段说明 rag dolls 是大类，cloth dolls 是棉或亚麻制作的子类。正是这个定义支持题干的 only，所以选 TRUE。","I puts cloth dolls in the cotton-or-linen subset of rag dolls. That definition supports the condition stated by only, so the answer is TRUE."]},
     {id:"A12",type:"judge",paragraph:"K",original:"TRUE",answer:"FALSE",
+      cause:"comparison",cue:["先找 they 指哪种玩偶，再比较两种材料的耐用程度。","Identify which dolls they refers to, then compare the durability of the two materials."],
       evidence:"Hard plastic dolls produced in the 1940s resembled composition dolls in appearance and held up considerably better over time.",
       prompt:"Composition dolls lasted longer than the hard plastic dolls made in the 1940s.",
       pair:["lasted longer","were more durable"],

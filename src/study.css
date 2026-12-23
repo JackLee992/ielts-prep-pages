@@ -313,5 +313,13 @@ details[open] summary{margin-bottom:9px}
 .rrAnswer{border-top:1px solid var(--line);margin-top:1rem;padding-top:.5rem;line-height:1.65}
 .rrAnswer[hidden]{display:none}
 .rrAnswer h3{color:#243b83;margin:.35rem 0}
+#rdCauses,#rdCard{scroll-margin-top:5rem}
+.rrCauseTable{table-layout:fixed;white-space:normal;font-size:.9rem}
+.rrCauseTable :is(th,td){padding:.65rem .45rem;vertical-align:top;overflow-wrap:anywhere}
+.rrCauseTable thead th:first-child{width:29%}
+.rrCauseTable thead th:nth-child(2){width:25%}
+.rrCauseTable tbody th{background:transparent}
+.rrCauseTable th button{max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.rrCauseTable time{display:block;margin-top:.25rem;color:var(--muted);font-size:.78rem;font-weight:400}
 @media(max-width:650px){.rrFilters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rrFilters>div:last-child{grid-column:1/-1}.rrStats{grid-template-columns:repeat(2,minmax(0,1fr))}.rrActions button{min-height:44px}}
 @media(max-width:650px){.rrNav .sectionTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.rrNav .sectionTabs button{flex:none;white-space:nowrap}}
