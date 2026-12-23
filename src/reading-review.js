@@ -133,7 +133,7 @@ const ReadingReview=(()=>{
   function change(node){
     if(node.id==="rdDay"){
       open(new URLSearchParams({day:node.value}));
-      navigate("reading");
+      navigate("reading");updateURL();
     }else if(node.id==="rdType"){
       filter=Object.hasOwn(active.types,node.value)?node.value:"all";
       select(rows().find(q=>q.id===current.id)||rows()[0]);
