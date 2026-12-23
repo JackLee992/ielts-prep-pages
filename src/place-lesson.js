@@ -46,7 +46,7 @@ const PlaceLesson = (() => {
     const dictionary=(selected.dictionaryLinks[id]||[]).map(([word,url])=>
       `<a class="link" href="${safe(url)}" target="_blank" rel="noopener noreferrer">${l("词典原声","Dictionary audio")} · ${safe(word)}</a>`).join("");
     return `<details class="usage" data-lesson-item="${id}"><summary><span lang="en">${safe(item.fix)}</span><small>${status}</small></summary>
-      ${source(item)}<div class="inline">${action("one",l("开口重说","Say it again"),key,"outline")}${media}${dictionary}</div></details>`;
+      ${source(item)}<div class="inline">${action("one",l("开口重说","Say it again"),key,"outline")}${media}${dictionary}${ClassShadow.itemLink(id)}</div></details>`;
   }
   function transfer(){
     return selected.transfer.map(({chapter,key,hint})=>{
@@ -72,7 +72,7 @@ const PlaceLesson = (() => {
     return `<nav class="resourceLinks" aria-label="${l("课堂日期","Lesson dates")}">${dates}</nav>`+
       box(l("这次课练了什么","What came up in class"),
         `<p><time datetime="${selected.date}">${selected.date}</time> · ${safe(l(...selected.scope))}</p>
-        <p>${safe(l(...selected.summary))}</p><h3>${l("和之前的课堂对照","Connections with earlier lessons")}</h3>
+        <p>${safe(l(...selected.summary))}</p>${action("classShadow",l("听本课题目与纠错示范","Hear this lesson’s questions and corrections"),idsFor(selected)[0].split("-")[0],"outline")}<h3>${l("和之前的课堂对照","Connections with earlier lessons")}</h3>
         <ul>${repeats}</ul><div class="inline">${offer("口语课堂 · 重复表达",keys(selected.drill),l("先练这 "+selected.drill.length+" 项","Practise these "+selected.drill.length+" targets"),"primary",selected.drill.length,true)}</div>`,"","wave")+
       box(l("老师的 "+all.length+" 条批注",all.length+" notes from the teacher"),
         `<p class="fine">${l("自己重说并标记掌握","Self-rated as mastered")} <b>${completed}/${all.length}</b></p>${groups}`,

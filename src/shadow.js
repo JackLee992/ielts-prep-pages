@@ -1,7 +1,7 @@
 "use strict";
 // Keep draft transcripts, recordings and imported audio in the browser.
 const Shadow=(()=>{
-  let pack,cleanup=()=>{},isBusy=()=>false,url="",loadedTrack;
+  let pack,cleanup=()=>{},isBusy=()=>false,current=()=>null,url="",loadedTrack;
   const imported={trackId:0,index:-1,filter:"all"};
   const esc=s=>String(s).replace(/[<>&"']/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"}[c]));
   const time=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(Math.floor(n%60)).padStart(2,"0");
@@ -79,11 +79,12 @@ const Shadow=(()=>{
     }
     return url;
   }
-  function dispose(){cleanup();cleanup=()=>{};isBusy=()=>false;}
+  function dispose(){cleanup();cleanup=()=>{};isBusy=()=>false;current=()=>null;}
   function mount(root,en=false,local=null,options={}){
     dispose();
     const l=(zh,eng)=>en?eng:zh;
     const self=!!local&&location.hostname==="127.0.0.1"&&location.protocol==="http:";
+    const native=!!window.webkit?.messageHandlers?.ieltsPractice?.postMessage;
     if(local&&!pack)pack=validate(local);
     const sourcePack=options.pack||pack, nav=options.nav||imported;
     const builtin=!!options.pack;
@@ -115,12 +116,14 @@ const Shadow=(()=>{
       root.innerHTML=`<section class="panel sh-empty"><div class="sh-cap">IELTS　/　SHADOWING</div>
         <h2>${l("先听，再跟，最后核对","Listen, shadow, then check")}</h2>
         <p>${l("选择「三篇原速听力-网站导入.json」。三篇录音共 36 段，每篇有 3 个重点片段。","Select the supplied JSON practice pack to open 36 excerpts from three recordings, including nine focus clips.")}</p>
-        ${file}${note}<p class="fine">${l("在线版可录音、回放，并粘贴文字稿比对。Mac 本机版支持离线自动转写。","On the web, record, replay and paste a transcript. The Mac local edition also transcribes offline.")}</p></section>`;
+        ${file}${note}<p class="fine">${native?l("导入后，选择片段即可在 App 内跟读录音，再回来核对这段的文字稿。","After importing, select a clip to record in the app. Return here to check your transcript."):l("在线版可录音、回放，并粘贴文字稿比对。Mac 本机版支持离线自动转写。","On the web, record, replay and paste a transcript. The Mac local edition also transcribes offline.")}</p></section>`;
       loader();return;
     }
     const track=sourcePack.tracks[trackId], clips=track.clips;
-    const key=i=>"ielts.shadow.v1."+track.id+"."+i;
-    const read=i=>{try{return JSON.parse(localStorage.getItem(key(i)))||{};}catch{return {};}};
+    const legacyKey=i=>"ielts.shadow.v1."+track.id+"."+i;
+    const key=i=>builtin?legacyKey(i):"ielts.shadow.local.v1."+track.id+"."+i;
+    const allowLegacy=!builtin&&(typeof shadowLibrary==="undefined"||track.id!==shadowLibrary.track.id);
+    const read=i=>{try{return JSON.parse(localStorage.getItem(key(i))??(allowLegacy?localStorage.getItem(legacyKey(i)):null))||{};}catch{return {};}};
     const filters=[["all",l("全部","All")],...(!builtin?[["star",l("重点复听","Focus")]]:[]),...labels.map((s,i)=>[String(i),s])];
     const available=()=>clips.map((c,i)=>filter==="all"||(filter==="star"?c.star:c.focus[Number(filter)])?i:-1).filter(i=>i>=0);
     if(!available().length)filter="all";
@@ -132,11 +135,15 @@ const Shadow=(()=>{
     const opts=(arr,v)=>arr.map(([x,s])=>`<option value="${x}" ${String(v)===String(x)?"selected":""}>${esc(s)}</option>`).join("");
     const letgo=l("重听本段","Play clip");
     const startRec=l("跟读并录音","Record shadowing");
-    const clipName=c.title?.[en?1:0]||c.q;
+    const titleFor=(pair,fallback)=>Array.isArray(pair)&&typeof pair[en?1:0]==="string"&&pair[en?1:0]||fallback;
+    const clipName=titleFor(c.title,c.q),trackName=titleFor(track.title,track.name);
+    const nativeHint=builtin?
+      l("在 App 内跟读并录音。将转写送回本段后，可以先改稿，再点「核对跟读」记录覆盖率。","Record in the app and send the transcript back to this clip. Edit it, then choose Check shadowing to log coverage."):
+      l("在 App 内跟读并录音。可在下方输入或粘贴本段文字稿，再点「核对跟读」记录覆盖率。","Record in the app. Type or paste this clip’s transcript below, then choose Check shadowing to log coverage.");
     const columns=labels.map((label,k)=>`<label>${label}<input id="sh-note${k}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="220" value="${esc(saved.notes?.[k]||"")}"></label>`).join("");
     root.innerHTML=`<section class="panel sh-desk">
       <div class="sh-toolbar">
-        ${builtin?`<strong>${esc(track.title[en?1:0])}</strong>`:`<select aria-label="${l("选择篇目","Recording")}" id="sh-title">${opts(sourcePack.tracks.map((t,i)=>[i,seq(i)+"　"+t.name]),trackId)}</select>`}
+        ${builtin?`<strong>${esc(trackName)}</strong>`:`<select aria-label="${l("选择篇目","Recording")}" id="sh-title">${opts(sourcePack.tracks.map((t,i)=>[i,seq(i)+"　"+t.name]),trackId)}</select>`}
         <select aria-label="${l("筛选片段","Filter clips")}" id="sh-filter">${opts(filters,filter)}</select>
         ${local||builtin?"":file}
       </div>
@@ -149,15 +156,16 @@ const Shadow=(()=>{
       </div>
       <div class="sh-strip">${button("prev","‹","outline")}<div class="sh-numbers">${nums.map(i=>`<button type="button" data-clip="${i}" class="${index===i?"primary":"outline"}" aria-pressed="${i===index}" ${builtin?'aria-label="'+esc(seq(i)+" "+clips[i].title[en?1:0])+'"':""}>${clips[i].star&&!builtin?"★ ":""}${seq(i)}${read(i).history?.length?" ✓":""}</button>`).join("")}</div>${button("next","›","outline")}</div>
       <div class="sh-whole">${builtin?button("playall",l("从头连播 9 段","Play all nine"),"link"):`<b>${l("整篇原音","Full recording")}</b>`}<audio id="sh-audio" preload="none" controls></audio><a id="sh-src" download="${esc(track.mp3||track.name+".mp3")}">${l("保存 MP3","Save MP3")}</a></div>
-      <p class="fine" id="sh-status" role="status">${l("戴耳机，先点听记词。跟读时只听原音，落后半拍，录音会在片段结束约 1.5 秒后停止。","Use headphones. Note keywords first. Shadow half a beat behind. Recording stops 1.5 seconds after the clip.")}</p>
+      <p class="fine" id="sh-status" role="status">${native?nativeHint:l("戴耳机，先点听记词。跟读时只听原音，落后半拍，录音会在片段结束约 1.5 秒后停止。","Use headphones. Note keywords first. Shadow half a beat behind. Recording stops 1.5 seconds after the clip.")}</p>
       ${builtin?`<details class="sh-notes"><summary>${l("点听分类笔记","Keyword notes")}</summary><div class="sh-grid">${columns}</div></details>`:`<div class="sh-grid">${columns}</div>`}
       <div id="sh-take" hidden><div class="sh-whole"><b>${l("我的跟读","My recording")}</b><audio controls id="sh-mine"></audio><a id="sh-save">${l("保存录音","Save take")}</a></div></div>
       <div id="sh-work">
-      <label class="sh-transcript">${l("我的跟读文字稿","My transcript")}<textarea rows="3" id="sh-text" spellcheck="false" maxlength="1500" placeholder="${self?l("录完后在本机自动转写，可手动修订","Transcribed locally after recording. Edit as needed."):l("在此粘贴或输入你的跟读文字稿","Paste or type what you said")}">${esc(saved.text||"")}</textarea></label>
+      <label class="sh-transcript">${l("我的跟读文字稿","My transcript")}<textarea rows="3" id="sh-text" spellcheck="false" ${native?"":'maxlength="1500"'} placeholder="${native&&builtin?l("在此编辑 App 送回的转写，也可直接输入","Edit the transcript from the app, or type here"):self?l("录完后在本机自动转写，可手动修订","Transcribed locally after recording. Edit as needed."):l("在此粘贴或输入你的跟读文字稿","Paste or type what you said")}">${esc(saved.text||"")}</textarea></label>
+      ${native?`<div id="sh-replacement" hidden><p>${l("本段已有草稿。要用下面的录音转写替换它吗？","This clip already has a draft. Replace it with the transcript below?")}</p><blockquote id="sh-candidate" lang="en"></blockquote><div class="sh-buttons">${button("keep",l("保留现有草稿","Keep current draft"))+button("replace",l("使用新转写","Use new transcript"))}</div></div>`:""}
       <div class="sh-buttons">${button("check",l("核对跟读","Check shadowing"),"primary") + button("reveal",l("查看参考与点听重点","Reveal transcript and cues"))+button("log",l("导出复盘","Export review"),"link")}</div>
       <div id="sh-review" hidden></div>
       <div id="sh-history" class="fine"></div>
-      ${note}<p class="fine">${self?l("使用本机 Whisper。时间为近似值，专名、字母、数字请用原音复核。","Local Whisper. Timings are estimates. Verify names, letters and numbers against the source."):l("录音只保留到下一次录制或离开本段，请及时保存。Mac 本机版支持自动转写。","Download your take before recording again or leaving. Automatic transcription is available in the Mac local edition.")}</p>
+      ${note}<p class="fine">${native?l("录音可在 App 的录音记录中回放。专名、字母和数字建议对照原音复核。","Replay saved takes in the app. Check names, letters and numbers against the original audio."):self?l("使用本机 Whisper。时间为近似值，专名、字母、数字请用原音复核。","Local Whisper. Timings are estimates. Verify names, letters and numbers against the source."):l("录音只保留到下一次录制或离开本段，请及时保存。Mac 本机版支持自动转写。","Download your take before recording again or leaving. Automatic transcription is available in the Mac local edition.")}</p>
       </div></section>`;
     loader();
     const player=$("audio"),mine=$("mine");
@@ -179,7 +187,8 @@ const Shadow=(()=>{
     $("next").onclick=()=>select(nums[(nums.indexOf(index)+1)%nums.length]);
     $("prev").ariaLabel=l("上一段","Previous clip");$("next").ariaLabel=l("下一段","Next clip");
 
-    let loop=false,clipped=false,stopAt=0,tickId,tail,stream,rec,blobUrl="",active=true,busy=false,asr=null,serial=0;
+    let loop=false,clipped=false,tickId,tail,stream,rec,blobUrl="",active=true,present=true,busy=false,asr=null,serial=0;
+    const isHere=()=>active&&present&&root.isConnected;
     function setLoop(on){loop=on;$("loop").setAttribute("aria-pressed",String(on));$("loop").textContent=on?l("关闭循环","Stop loop"):l("循环","Loop");}
     function stopMic(){stream?.getTracks().forEach(t=>t.stop());stream=null;}
     function endRecording(){
@@ -197,7 +206,11 @@ const Shadow=(()=>{
       halt();$("progress").value=1;
       if(rec?.state==="recording")tail=setTimeout(endRecording,1500);
     }
-    function failed(){halt();endRecording();status(l("无法播放，请先点整篇播放器载入音轨，再试一次。","Press play on the full track to load the audio, then retry."));}
+    function failed(error){
+      if(!isHere()||error?.name==="AbortError")return;
+      halt();endRecording();
+      status(l("无法播放，请先点整篇播放器载入音轨，再试一次。","Press play on the full track to load the audio, then retry."));
+    }
     function play(){
       mine.pause();clearInterval(tickId);player.playbackRate=1;
       player.currentTime=c.s;clipped=true;$("play").textContent=l("停止播放","Stop clip");
@@ -221,6 +234,52 @@ const Shadow=(()=>{
     mine.onplay=()=>haltOriginal();
     function haltOriginal(){clearInterval(tickId);clipped=false;player.pause();setLoop(false);$("play").textContent="▶　"+letgo;}
     player.onplay=()=>mine.pause();
+    const clipContext={
+      key:(builtin?"listen:":"local-listen:")+track.id+":"+(index+1),
+      title:[trackName,l("片段 "+(index+1),"Clip "+(index+1)),clipName].join(" · "),
+      hasReference:true,
+      play:()=>{if(isHere()){setLoop(false);play();}},
+      pause:()=>{if(isHere())haltOriginal();}
+    };
+    current=()=>isHere()?clipContext:null;
+
+    function showCandidate(){
+      $("candidate").textContent=saved.nativeCandidate||"";
+      $("replacement").hidden=!saved.nativeCandidate;
+    }
+    function applyTranscript(text){
+      delete saved.nativeCandidate;
+      $("text").value=text;
+      saved.take=Date.now();
+      asr=null;
+      $("review").hidden=true;
+      showCandidate();persist();
+      status(l("转写已存入本段草稿。编辑后点「核对跟读」即可记录覆盖率。","Transcript saved to this clip’s draft. Edit it, then choose Check shadowing to log coverage."));
+    }
+    function receiveTranscript(event){
+      if(!isHere()||event.detail?.key!==clipContext.key||typeof event.detail.text!=="string")return;
+      const incoming=event.detail.text.trim(),draft=$("text").value.trim();
+      if(!incoming)return;
+      if(!draft){applyTranscript(incoming);return;}
+      if(draft===incoming){
+        delete saved.nativeCandidate;
+        showCandidate();persist();
+        status(l("这份转写已在本段草稿中。","This transcript is already in this clip’s draft."));
+        return;
+      }
+      saved.nativeCandidate=incoming;showCandidate();persist();
+      status(l("收到新转写。请选择保留草稿或使用新转写。","New transcript received. Choose whether to keep the draft or use the new transcript."));
+    }
+    if(native){
+      showCandidate();
+      $("keep").onclick=()=>{
+        delete saved.nativeCandidate;showCandidate();persist();
+        status(l("已保留现有草稿。","Current draft kept."));
+      };
+      $("replace").onclick=()=>{if(saved.nativeCandidate)applyTranscript(saved.nativeCandidate);};
+      document.addEventListener("ielts-shadow-transcript",receiveTranscript);
+      if(typeof OralContext!=="undefined")queueMicrotask(()=>{if(isHere())OralContext.notify();});
+    }
     function lock(on){
       busy=on;
       root.querySelectorAll("select,button,input[type=file]").forEach(el=>{if(el!==$("rec"))el.disabled=on;});
@@ -282,12 +341,14 @@ const Shadow=(()=>{
         if(!data.text?.trim())throw Error("empty");
         asr=data;
         if(!$("text").value.trim()){
-          $("text").value=data.text;review(true);
-          status(l("转写完成。可修正识别错误后重新核对。换段前请保存录音。","Transcribed. Edit misheard words and check again. Save the take before moving on."));
+          $("text").value=data.text;persist();
+          if(!options.onAttempt)review(true);
+          status(l("转写完成。可修订后点「核对跟读」。换段前请保存录音。","Transcribed. Edit misheard words and choose Check shadowing. Save the take before moving on."));
         }else status(l("已保留你输入的文字稿。","Your manually entered transcript has been retained."));
       }catch{if(active&&token===serial)status(l("未获得有效的转写。可保存录音、手动输入或重新录制。","No transcript was available. Save the take, type it in or try again."));}
     }
     $("rec").onclick=async()=>{
+      if(native){halt();OralRecorder.open(OralContext.get());return;}
       if(busy){halt();endRecording();return;}
       if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status(l("此环境不支持录音，请使用本机启动器或 HTTPS 浏览器。","Use the local launcher or an HTTPS browser to record."));return;}
       halt();$("rec").disabled=true;status(l("等待麦克风许可…","Waiting for microphone access…"));
@@ -324,10 +385,26 @@ const Shadow=(()=>{
       });
       const a=document.createElement("a");a.download=track.name+"-review.txt";a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
     };
-    const leave=()=>{if(busy){halt();endRecording();}};
+    const leave=()=>{
+      present=false;
+      if(native){document.removeEventListener("ielts-shadow-transcript",receiveTranscript);haltOriginal();}
+      if(busy){halt();endRecording();}
+    };
+    const resume=()=>{
+      present=true;
+      if(native)document.addEventListener("ielts-shadow-transcript",receiveTranscript);
+    };
     window.addEventListener("pagehide",leave);
-    cleanup=()=>{active=false;window.removeEventListener("pagehide",leave);halt();endRecording();if(blobUrl)URL.revokeObjectURL(blobUrl);};
+    window.addEventListener("pageshow",resume);
+    cleanup=()=>{
+      active=false;
+      window.removeEventListener("pagehide",leave);
+      window.removeEventListener("pageshow",resume);
+      if(native)document.removeEventListener("ielts-shadow-transcript",receiveTranscript);
+      halt();endRecording();
+      if(blobUrl)URL.revokeObjectURL(blobUrl);
+    };
     isBusy=()=>busy||$("rec").disabled;
   }
-  return {mount,dispose,isBusy:()=>isBusy(),compare,exactCode,timings,validate};
+  return {mount,dispose,isBusy:()=>isBusy(),current:()=>current(),compare,exactCode,timings,validate};
 })();

@@ -123,6 +123,7 @@ function refresh() {
 }
 function render(reset = false) {
   Place.dispose();
+  ClassShadow.dispose();
   Shadow.dispose();
   refresh();
   $("#tip").hidden = true;
@@ -146,7 +147,7 @@ function render(reset = false) {
     "</div>";
   updateStudy();
   if (tab==="shadow") {
-    $("#main").innerHTML=intro(localise("点听与影子跟读","Listening and shadowing"),localise("第一遍只听原音，第二遍跟读，最后核对漏词。","Listen first. Shadow on the second pass, then check the gaps."))+digitLinks()+Place.links()+'<div id="shadow"></div>';
+    $("#main").innerHTML=intro(localise("点听与影子跟读","Listening and shadowing"),localise("第一遍只听原音，第二遍跟读，最后核对漏词。","Listen first. Shadow on the second pass, then check the gaps."),OralRecorder.button())+digitLinks()+Place.links()+'<div id="shadow"></div>';
     ShadowReview.mount($("#shadow"));
     if(reset)window.scrollTo({top:0,behavior:"instant"});
     return;
@@ -154,6 +155,7 @@ function render(reset = false) {
   if (["start", "words", "towns", "calendar", "oral", "writing", "reading"].includes(tab)) {
     $("#main").innerHTML = tab === "start" ? overview() : tab === "words" ? wordPage() : tab === "towns" ? Towns.page() : tab === "calendar" ? CalendarPractice.page() : tab === "writing" ? writingPage() : tab === "reading" ? readingPage() : oralPage();
     if ($("#placeLab")) Place.mount();
+    if ($("#classAudioLab")) ClassShadow.mount();
     updatePlayButtons();
     if (reset) window.scrollTo({top:0, behavior:"instant"});
     return;
@@ -1236,6 +1238,7 @@ document.addEventListener("click", (e) => {
   if (!b || b.disabled) return;
   const { a, id, i } = b.dataset;
   if (a === "language") return switchLanguage();
+  if (a === "oralRecord") return OralRecorder.open(OralContext.get());
   if (a === "copyLesson") return copyLesson(b.dataset.val);
   if (a === "tab") navigate(b.dataset.tab);
   if (a === "choose") navigate("home", id);

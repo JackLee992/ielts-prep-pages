@@ -1,0 +1,76 @@
+#oralRecorder {
+  width: min(94vw, 40rem);
+  max-height: min(92vh, 50rem);
+  max-height: min(92dvh, 50rem);
+  padding: 0;
+  color: var(--ink, #182542);
+  background: white;
+  border: 1px solid #cad5e6;
+  border-radius: 1rem;
+  box-shadow: 0 18px 64px #172e5233;
+}
+#oralRecorder[open] { display: flex; flex-direction: column; }
+#oralRecorder::backdrop { background: #17284975; }
+#oralRecorder [hidden] { display: none !important; }
+#oralRecorder .orHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #d7dfed;
+}
+#oralRecorder .orHead h2 { font-size: 1.25rem; line-height: 1.35; }
+#oralRecorder .orHead p, #oralRecorder #orTakeTitle { overflow-wrap: anywhere; }
+#oralRecorder .orHead p { margin: .35rem 0 0; color: #4a5b75; }
+#oralRecorder .orBody {
+  padding: 0 1.25rem 1.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+#oralRecorder section { margin: 0; padding: 1rem 0 0; }
+#oralRecorder .orHistory { margin-top: 1rem; border-top: 1px solid #d7dfed; }
+#oralRecorder h3 { font-size: 1.08rem; margin: 0 0 .65rem; }
+#oralRecorder label { display: block; margin-bottom: .25rem; color: #30415e; font-weight: 550; }
+#oralRecorder select, #oralRecorder textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.65rem;
+  margin: .25rem 0;
+  padding: .45rem .6rem;
+  color: #162444;
+  background: white;
+  border: 1px solid #b7c4d7;
+  border-radius: .5rem;
+  font: inherit;
+}
+#oralRecorder textarea { resize: vertical; }
+#oralRecorder .orControls { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: .65rem; }
+#oralRecorder button {
+  flex: 0 0 auto;
+  min-height: 2.65rem;
+  padding: .45rem .8rem;
+  color: #203e8b;
+  background: #f2f5ff;
+  border: 1px solid #d1dbef;
+  border-radius: .55rem;
+  font: inherit;
+}
+#oralRecorder button.orPrimary { background: #2845cc; color: #fff; border-color: #2845cc; }
+#oralRecorder button:disabled { opacity: .52; cursor: default; }
+#oralRecorder .orFields { display: grid; grid-template-columns: minmax(7rem,1fr) minmax(0,2fr); gap: .7rem; align-items: end; }
+#oralRecorder #orTakeTitle { font-weight: 650; margin: .65rem 0 .15rem; }
+#oralRecorder .orFine { font-size: .9rem; line-height: 1.45; color: #50607a; margin: .45rem 0; }
+#oralRecorder #orNotice { margin: .35rem 0 0; color: #273d69; font-size: .95rem; }
+#oralRecorder #orTimer { font-variant-numeric: tabular-nums; color: #77312f; font-weight: 650; }
+#oralRecorder #orPlayer { display: block; width: 100%; margin: .65rem 0; }
+#oralRecorder #orLink { padding: .6rem 0; }
+@media (max-width: 480px) {
+  #oralRecorder { width: 96vw; }
+  #oralRecorder .orHead { padding: .8rem; }
+  #oralRecorder .orBody { padding: 0 .8rem calc(.85rem + env(safe-area-inset-bottom)); }
+  #oralRecorder .orFields { grid-template-columns: 1fr; gap: .35rem; }
+  #oralRecorder .orFields label { min-width: 0; }
+}

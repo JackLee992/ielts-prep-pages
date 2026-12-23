@@ -32,6 +32,7 @@ function updateLanguage(){
   notice.innerHTML="<span>"+localise("访客 · 仅保存在本机","Guest · Saved locally")+"</span>"+
     '<a href="https://ielts-prep-lab-7.s419505080.chatgpt.site/?lang='+localise("zh","en")+'" rel="noopener noreferrer">'+localise("前往同步主站","Go to the main site")+' ↗</a>';
   document.title=localise("雅思备考 · 听说读写","IELTS Prep · Listening, Reading, Speaking and Writing");
+  $("footer [data-a=oralRecord]").textContent=localise("录音复盘","Record and review");
   $("footer [data-a=help]").textContent=tr("统计说明");
   $("footer [data-a=manage]").textContent=localise("本机数据与备份","Local data and backups");
 }
@@ -87,7 +88,7 @@ function switchLanguage(){
   window.scrollTo({top:mainY,behavior:"instant"});
   $(inDrill?"#modal .languageBtn":"#nav .languageBtn").focus({preventScroll:true});
 }
-const lessonTabs={calendar:["times","dates","datereview"],towns:["contrast","alphabet","townretry","townfocus","townblind","towns"],oral:["fix","placelesson","place","questions","bank","plan"],writing:["cards","workshop","letters","audio","quick","teacher","stems","tasks","plan"],reading:["recall","g","b","l","j","c","index","history"],words:["latest","stubborn","recent","all","retest","second","final","errors","original"]};
+const lessonTabs={calendar:["times","dates","datereview"],towns:["contrast","alphabet","townretry","townfocus","townblind","towns"],oral:["fix","placelesson","classaudio","place","questions","bank","plan"],writing:["cards","workshop","letters","audio","quick","teacher","stems","tasks","plan"],reading:["recall","g","b","l","j","c","index","history"],words:["latest","stubborn","recent","all","retest","second","final","errors","original"]};
 function openLesson(){
   const url=new URL(location.href),dest=url.searchParams.get("tab"),view=url.searchParams.get("view");
   if(Object.hasOwn(pages,dest)||dest==="words"||dest==="towns"||dest==="calendar"||dest==="errors"||dest==="shadow"){
@@ -95,6 +96,7 @@ function openLesson(){
     if(lessonTabs[dest]?.includes(view))modes[dest]=view;
     if(dest==="oral" && view==="place")Place.open(url.searchParams);
     if(dest==="oral" && view==="placelesson")PlaceLesson.selectDay(url.searchParams.get("day"));
+    if(dest==="oral" && view==="classaudio")ClassShadow.open(url.searchParams);
     if(dest==="writing")WritingWorkshop.open(view,url.searchParams);
     if(dest==="reading" && modes.reading==="recall")ReadingRecall.open(url.searchParams);
     if(dest==="calendar" && modes.calendar==="times")CalendarPractice.selectDay(url.searchParams.get("day"));
@@ -102,7 +104,9 @@ function openLesson(){
   }
   render();
   const question=url.searchParams.get("question");
+  const correction=url.searchParams.get("correction");
   if(tab==="oral" && questionByKey.has(question))startQueue(tr("口语题库"),[question],1,true);
+  else if(tab==="oral"&&modes.oral==="fix"&&feedbackById.has(correction))startQueue(tr("课堂纠错"),["f:"+correction],1,true);
 }
 function lessonButton(key=""){
   if(!["http:","https:"].includes(location.protocol))return "";
@@ -115,9 +119,11 @@ async function copyLesson(key){
   if(modes[tab])url.searchParams.set("view",modes[tab]);
   if(tab==="oral" && modes.oral==="place" && !key)Place.link(url.searchParams);
   if(tab==="oral" && modes.oral==="placelesson")url.searchParams.set("day",PlaceLesson.day);
+  if(tab==="oral" && modes.oral==="classaudio")ClassShadow.share(url.searchParams);
   if(tab==="writing" && ["workshop","letters"].includes(modes.writing))WritingWorkshop.share(url.searchParams,key);
   if(tab==="reading" && modes.reading==="recall")ReadingRecall.share(url.searchParams);
   if(tab==="calendar" && modes.calendar==="times")url.searchParams.set("day",CalendarPractice.reviewDay);
+  if(tab==="shadow")ShadowReview.share(url.searchParams);
   if(questionByKey.has(key))url.searchParams.set("question",key);
   try {
     await navigator.clipboard.writeText(url.href);

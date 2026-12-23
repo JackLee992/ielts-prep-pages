@@ -386,7 +386,7 @@ function selfPractice(head,key){
   if(kind==="b")return popup(head,ReadingRecall.card(key,last.get(key)),
     action("revealReading",localise("翻卡核对","Reveal answer"),"","primary"),"wide practiceDialog");
   const card=kind==="s"||kind==="f"?oralCard(key):literacyCard(key);
-  popup(head,card+
+  popup(head,card+((kind==="f"||kind==="s")?OralRecorder.button():"")+
     (kind==="q"?WritingWorkshop.field(key,previousNote):kind==="s"?transcriptArea(key):`<label for="selfNote">${kind==="t"||kind==="x"?tr("我的改写"):tr("练习笔记（选填）")}</label><textarea id="selfNote" maxlength="12000" rows="${kind==="t"||kind==="x"?5:2}" placeholder="${tr("记录原话、改法或回忆线索")}"></textarea>${previousNote?`<details><summary>${tr("上次记录")}</summary><p class="entry">${safe(displayNote(last.get(key)))}</p></details>`:""}`),
     action("reviewItem",tr("还要练"),"again","outline")+action("reviewItem",(kind==="s"||kind==="q")?tr("保存本次练习"):tr("已完成"),"ok","primary"),"wide practiceDialog");
 }

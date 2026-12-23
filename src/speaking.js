@@ -26,8 +26,8 @@ let catId="L";
 const groupChoices = speaking.order.map(k=>[k,speaking.cats[k].en+" · "+speaking.cats[k].cn]);
 const topicPhrases=t=>t.extra.map(x=>x.replace(/[\u3400-\u9fff].*$/,"").trim()).filter(Boolean).join(" · ");
 function atlasLink(place=false,cl="outline"){
-  const text=place ? localise("地点串题 · 54 + 55 题","Place · 54 core + 55 related") :
-    localise("九大类题单 · 682 题","All 682 speaking prompts");
+  const text=place ? localise("地点题库跟读 · 54 + 55 题","Place shadowing · 54 core + 55 related") :
+    localise("九大类跟读 · 682 题","Shadow all 682 questions");
   if(document.getElementById("file-29"))return resource(29,text);
   const suffix=place?"&amp;cat=L&amp;all=1":"";
   return '<a class="'+cl+'" href="resources/speaking-atlas.html?lang='+localise("zh","en")+suffix+'" style="text-decoration:none">'+text+' ↗</a>';
@@ -47,11 +47,12 @@ function feedbackTotals(){
 }
 function oralPage(){
   const mode=modes.oral, d=nextDay(), done=speaking.plan.filter(t=>passed(last.get("p:"+t[0]))).length;
-  let html=(mode==="placelesson" ? intro(PlaceLesson.title(),localise("口语 · 老师反馈","Speaking · Teacher feedback"),lessonButton()) : mode==="place" ? intro(localise("Place · 地点口语","Place practice"),
+  let html=(mode==="classaudio"?intro(localise("课堂纠错跟读","Class correction shadowing"),localise("跟读题库问题和课堂订正示范句","Shadow question-bank prompts and corrected example sentences"),lessonButton()) : mode==="placelesson" ? intro(PlaceLesson.title(),localise("口语 · 老师反馈","Speaking · Teacher feedback"),lessonButton()) : mode==="place" ? intro(localise("Place · 地点口语","Place practice"),
       localise("15 段连续跟读 · 90 项分类听写","15 sample answers · 90 dictation prompts"),atlasLink(true)+categoryChartLink()+lessonButton()) :
-    intro(tr("口语训练"),localise("682 道分类题 · 15 组串题 · "+mainFixes.length+" 条重点纠错","682 prompts · 15 story sets · "+mainFixes.length+" priority corrections"),atlasLink()+categoryChartLink()+lessonButton()+action("transcripts",tr("文字稿对照"),"","outline")))+
-    setMode([["fix",tr("课堂纠错")],["placelesson",localise("按日课堂复盘","Class reviews by date")],["place",localise("Place 跟读与听写","Place audio")],["questions","Part 1 / 2"],["bank",tr("分类语料")],["plan",tr("30 天计划")]],mode);
+    intro(tr("口语训练"),localise("682 道分类题 · 15 组串题 · "+mainFixes.length+" 条重点纠错","682 prompts · 15 story sets · "+mainFixes.length+" priority corrections"),atlasLink()+categoryChartLink()+lessonButton()+OralRecorder.button()+action("transcripts",tr("文字稿对照"),"","outline")))+
+    setMode([["fix",tr("课堂纠错")],["placelesson",localise("按日课堂复盘","Class reviews by date")],["classaudio",localise("纠错跟读","Correction audio")],["place",localise("Place 跟读与听写","Place audio")],["questions","Part 1 / 2"],["bank",tr("分类语料")],["plan",tr("30 天计划")]],mode);
   if(mode==="placelesson")return html+PlaceLesson.page();
+  if(mode==="classaudio")return html+ClassShadow.page();
   if(mode==="place")return html+Place.page();
   if(mode==="plan"){
     html+=box(tr("每天 45 分钟 · 已完成 ")+done+" / 30",
@@ -99,7 +100,7 @@ function bankDialog(g){
 function oralCard(key){
   if(key.startsWith("f:")){
     const f=feedbackById.get(key.slice(2)), r=speaking.routes[f.route];
-    if(f.cue)return PlaceLesson.practiceCard(f);
+    if(f.cue)return PlaceLesson.practiceCard(f)+ClassShadow.itemLink(f.id);
     const instruct=({"选词与词语搭配":tr("说出动词和它搭配的对象，连成一句，再换对象。"),"谓语结构与动词形式":tr("找主语和谓语，检查情态动词、助动词之后的形式。"),
       "词性与派生词":tr("先判断空位需要哪种词性，再用同一词族换一句。"),
       "介词与固定结构":tr("把介词和前后的词一起说，再换一个名词。"),
@@ -111,7 +112,7 @@ function oralCard(key){
       "词汇":tr("先想含义，再用自己的经历造句。")})[f.group]||tr("说出适用的语境，再核对课堂复习说法。");
     return `<p class="fine">${f.id} · ${tr(f.group)}${tr(" · 课堂原记")}</p><div class="prompt">${safe(f.raw)}</div><p>${instruct}</p>
       <details><summary>${tr("核对复习用法")}</summary><p class="keyLine">${safe(english?tutorFeedback[f.id]:f.fix)}</p></details>
-      ${r?`<p><b>${tr(r.title)}</b>　${safe(tr(r.task))}</p>${drill.keys.length===1?sideLinks(action("extendFix",tr("保存后继续练 Part 1 和 Part 2"),f.id)):""}`:""}`;
+      ${ClassShadow.itemLink(f.id)}${r?`<p><b>${tr(r.title)}</b>　${safe(tr(r.task))}</p>${drill.keys.length===1?sideLinks(action("extendFix",tr("保存后继续练 Part 1 和 Part 2"),f.id)):""}`:""}`;
   }
   const {t,q,i}=questionByKey.get(key),c=speaking.cats[t.c];
   const first=drill.keys[0].startsWith("f:")?feedbackById.get(drill.keys[0].slice(2)):null;
@@ -148,6 +149,7 @@ function manuscripts(){
 }
 function oralAction(a,v){
   if(a==="placeLesson")return PlaceLesson.visit(v);
+  if(a==="classShadow")return ClassShadow.visit(v);
   if(a==="extendFix"){
     const r=speaking.routes[feedbackById.get(v).route];
     drill.label=r.title;

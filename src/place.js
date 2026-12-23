@@ -11,7 +11,7 @@ const Place = (() => {
   let player, clip, timer;
   const key = ()=>mode==="words" ? wordKey(n) : chapterKey(chapter);
   function links(){
-    return sideLinks(action("placeLesson",PlaceLesson.title(PlaceLesson.latest),PlaceLesson.latest.date)+atlasLink(false,"link")+categoryChartLink("link")+action("place",icon("phones",17)+localise("Place · 15 段跟读","Place · 15 answers"),"answers")+
+    return sideLinks(action("placeLesson",PlaceLesson.title(PlaceLesson.latest),PlaceLesson.latest.date)+action("classShadow",localise("课堂纠错跟读","Shadow class corrections"))+atlasLink(false,"link")+categoryChartLink("link")+action("place",icon("phones",17)+localise("Place · 15 段跟读","Place · 15 answers"),"answers")+
       action("place",localise("90 项听写","90 dictations"),"words")+
       action("place",localise("超市加练 · 英美表达","Grocery shopping · UK & US"),"shop"));
   }
@@ -84,7 +84,7 @@ const Place = (() => {
     return `<details class="panel plFiles"><summary>${localise("下载音频、同步字幕和讲义","Download audio, lyrics and study sheets")}</summary>
       ${sideLinks(resource(28,localise("完整语料 · 15 段 + 90 项 TXT","All 15 answers & 90 prompts · TXT"))+resource(27,localise("超市专题 TXT","Shopping notes · TXT")))}
       ${sideLinks(mp3(2,localise("超市原速跟读 MP3","Shopping at original speed · MP3"))+resource(26,localise("超市字幕 LRC","Shopping captions · LRC"))+mp3(3,localise("购物 15 项 MP3","Shopping dictation · MP3")))}
-      ${sideLinks(mp3(0,localise("地点原速跟读 MP3","Places at original speed · MP3"))+resource(20,localise("原文 TXT","Script · TXT"))+resource(21,localise("字幕 LRC","Captions · LRC")))}
+      ${sideLinks(mp3(0,localise("地点题目与回答 MP3","Place questions and answers · MP3"))+resource(20,localise("原文 TXT","Script · TXT"))+resource(21,localise("字幕 LRC","Captions · LRC")))}
       ${sideLinks(mp3(1,localise("原版 75 项 MP3","Original 75 · MP3"))+resource(22,localise("答案 TXT","Key · TXT"))+resource(23,localise("词表 TSV","Phrases · TSV"))+resource(24,localise("讲义 PDF","Workbook · PDF"))+resource(25,localise("原版 75 项离线包 ZIP","Offline set of 75 · ZIP")))}
       <p class="plMeta">${localise("音频由 AI 合成。跟读和听写英文均使用英式男声，听写附普通话释义。","AI-generated speech. British male voice for English, with Mandarin glosses on dictation tracks.")}</p></details>`;
   }
@@ -119,15 +119,18 @@ const Place = (() => {
         <span>${c.id}</span><b>${safe(name(c))}</b><small>${mark==="ok"?"✓ ":mark==="again"?"↻ ":""}${clock(c.end-c.start+.5)}</small></button>`;
     }).join("");
   }
+  function cues(c){
+    return tracks[mode==="shop"?2:0].spokenQuestions ? [[c.start,c.question],...c.lines] : c.lines;
+  }
   function answer(){
     const c=chapters[chapter];
     return `<div class="plKicker">PART ${c.id}　·　${safe(name(c))}</div>
       <h2 lang="en">${safe(c.question)}</h2>
       <div class="plTools">${button("start",icon("play",19)+localise("从这题跟读","Play from here"),"primary")}
        ${button("text",icon("eye",17)+(transcript?localise("隐藏原文","Hide script"):localise("显示原文","Show script")),"outline")}
-       ${button("repeat",localise("重听本句","Replay sentence"))}</div>
-      <div id="plLines" ${transcript?"":"hidden"}>${c.lines.map(([t,text],i)=>
-        `<button lang="en" type="button" data-pl="line:${i}"><small>${clock(t)}</small><span>${safe(text)}</span></button>`).join("")}</div>
+       ${button("repeat",localise("重听本句","Replay sentence"))}${OralRecorder.button()}</div>
+      <div id="plLines" ${transcript?"":"hidden"}>${cues(c).map(([t,text],i)=>
+        `<button lang="en" type="button" data-pl="line:${i}"><small>${clock(t)}</small><span>${i===0&&tracks[mode==="shop"?2:0].spokenQuestions?`<b>${localise("题目","Question")} · </b>`:""}${safe(text)}</span></button>`).join("")}</div>
       <p class="plMeta">${localise("复述时选一两组","Pick one or two for your retelling")}</p><p lang="en" class="plPhrases">${safe(c.phrases.join("  /  "))}</p>
       <div id="plScore">${score()}</div>
       <div class="plRefs"><strong>${localise("相关听写","Related dictation")}</strong>${c.refs.map(id=>pill(byNumber[id-1])).join("")}</div>`;
@@ -135,7 +138,7 @@ const Place = (() => {
   function shadow(){
     return `<div class="plGrid"><div class="panel plMain">
       <div class="plAudio"><audio id="plTrack" controls preload="metadata" aria-label="${localise("英文连续跟读","English shadowing")}"></audio>
-      <p class="plMeta">${localise("按录制原速连续播放英文回答，保留自然停顿。点原文中的句子可跳转。","English answers at their original pace, with natural pauses. Tap a sentence to jump to it.")}</p></div>
+      <p class="plMeta">${mode==="answers"?localise("每题先听英文题目，再跟读原速示范回答。点目录从题目开始，点原文可重听单句。","Hear each question first, followed by the sample at its recorded pace. Select a topic to hear the question or tap a line to replay it."):localise("按录制原速连续播放英文回答。点原文中的句子可跳转。","English answers play at their recorded pace. Tap a sentence to jump to it.")}</p></div>
       <div id="plAnswer">${answer()}</div></div>
       <aside class="panel plMenu"><h3>${mode==="shop"?localise("超市加练","Grocery shopping"):localise("跟读目录","Answer list")}</h3><div id="plList">${chapterList()}</div></aside></div>
       ${mode==="shop"?shopping():""}`;
@@ -222,7 +225,7 @@ const Place = (() => {
     },30);
   }
   function currentLine(){
-    const lines=chapters[chapter].lines;
+    const lines=cues(chapters[chapter]);
     let i=lines.length-1;
     while(i>0 && lines[i][0]>player.currentTime)i--;
     return i;
@@ -273,8 +276,8 @@ const Place = (() => {
         playAt(chapters[arg].start);
         if(matchMedia("(max-width: 850px)").matches)$(".plAudio").scrollIntoView({block:"start"});
         return;
-      case "line":return playAt(chapters[chapter].lines[arg][0]);
-      case "repeat":return playAt(chapters[chapter].lines[currentLine()][0]);
+      case "line":return playAt(cues(chapters[chapter])[arg][0]);
+      case "repeat":return playAt(cues(chapters[chapter])[currentLine()][0]);
       case "text":
         transcript=!transcript;
         $("#plAnswer").innerHTML=answer();
@@ -317,5 +320,15 @@ const Place = (() => {
       follow();
     }
   }
-  return {page,mount,open,link,dispose,entry,visit,links};
+  function recordingContext(){
+    return {key:key(),title:mode==="words"?byNumber[n-1].en:chapters[chapter].question};
+  }
+  function pauseReference(){stopClip();player?.pause();}
+  function playReference(){
+    if(!player)return;
+    if(mode==="words")return playSegment(false);
+    if(player.ended)player.currentTime=chapters[chapter].start;
+    player.play().catch(handleError);
+  }
+  return {page,mount,open,link,dispose,entry,visit,links,recordingContext,pauseReference,playReference};
 })();

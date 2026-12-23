@@ -151,10 +151,18 @@ const ShadowReview = (() => {
         <ul class="shr-gaps">${items.slice(10).map(row).join("")}</ul></details>` : ""}</section>`;
   }
 
+  function reviewDates(log) {
+    return [...new Set([...reports.map(row => row.date), ...log.map(item => item.date)])].sort().reverse();
+  }
+
+  function visibleDate(dates) {
+    return dates.includes(selectedDate) ? selectedDate : dates[0];
+  }
+
   function reviewView() {
     const log = attempts();
-    const dates = [...new Set([...reports.map(row => row.date), ...log.map(item => item.date)])].sort().reverse();
-    const date = dates.includes(selectedDate) ? selectedDate : dates[0];
+    const dates = reviewDates(log);
+    const date = visibleDate(dates);
     const report = reports.find(row => row.date === date);
     const current = log.filter(item => item.date === date);
     const samples = scope === "all" ? [...reports.flatMap(archiveSamples), ...practiceSamples(log)] :
@@ -185,8 +193,21 @@ const ShadowReview = (() => {
     const date = params.get("date");
     if (date && /^\d{4}-\d\d-\d\d$/.test(date)) selectedDate = date;
     const clip = Number(params.get("clip"));
-    if (params.has("clip") && Number.isInteger(clip) && clip >= 1 && clip <= track.clips.length)
+    if (params.has("clip") && Number.isInteger(clip) && clip >= 1 && clip <= track.clips.length) {
       navigation.index = clip - 1;
+      navigation.filter = "all";
+    }
+  }
+
+  function share(params) {
+    params.set("view", mode);
+    params.delete("date");
+    params.delete("clip");
+    if (mode === "practice") params.set("clip", String(navigation.index + 1));
+    if (mode === "review") {
+      const date = visibleDate(reviewDates(attempts()));
+      if (date) params.set("date", date);
+    }
   }
 
   function mount(root) {
@@ -198,9 +219,9 @@ const ShadowReview = (() => {
 
     function draw() {
       Shadow.dispose();
-      root.innerHTML = `<nav class="sectionTabs shr-tabs" aria-label="${localise("跟读功能", "Shadowing tools")}">
+      root.innerHTML = `<div role="navigation" class="sectionTabs shr-tabs" aria-label="${localise("跟读功能", "Shadowing tools")}">
         ${opts.map(([id, text]) => `<button type="button" data-shadow-mode="${id}" class="link ${mode === id ? "sel" : ""}" aria-pressed="${mode === id}">${text}</button>`).join("")}
-        </nav><div id="sh-body"></div>`;
+        </div><div id="sh-body"></div>`;
       const body = root.querySelector("#sh-body");
       if (mode === "review") {
         body.innerHTML = reviewView();
@@ -210,6 +231,8 @@ const ShadowReview = (() => {
         Shadow.mount(body, english, null, mode === "practice" ?
           { pack: builtIn, nav: navigation, onAttempt: saveAttempt } : { onAttempt: saveAttempt });
       }
+      if (!Shadow.current() && window.webkit?.messageHandlers?.ieltsPractice && typeof OralContext !== "undefined")
+        queueMicrotask(() => { if (body.isConnected) OralContext.notify(); });
     }
 
     root.onclick = event => {
@@ -247,5 +270,5 @@ const ShadowReview = (() => {
     draw();
   }
 
-  return { open, mount, isSession, summaries, rate };
+  return { open, share, mount, isSession, summaries, rate };
 })();

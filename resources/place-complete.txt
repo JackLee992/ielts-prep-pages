@@ -1,8 +1,8 @@
 ﻿IELTS SPEAKING   /   PLACE   ·   地点主题完整练习
 
 先只听英文跟读一遍，再看原文回听。选一两组搭配，换成自己常去的地方复述。
-跟读按录制原速连续播放，每题一次录完，只读英文回答。英中听写每项英文读一遍，随后给出中文。
-AI 生成语音 · GPT-Live 1.1 · Ballad / Cedar
+原版 12 道题先读英文题目，再接原速示范回答。超市加练连续播放示范回答。英中听写每项英文读一遍，随后给出中文。
+AI 生成语音 · 原回答 Ballad，原版题干 Kokoro 英式男声，听写释义 Cedar
 
 ▸ place-shadowing.mp3
 
@@ -14,7 +14,7 @@ There's a little park just a stone's throw from my flat. I often go there to win
 可复用  a stone's throw from my flat  /  wind down after work  /  there's a bench by the river where
 听写联练  #3  #42  #21
 
-00:17   1.2   常去的咖啡馆 / A favourite café
+00:20   1.2   常去的咖啡馆 / A favourite café
 Where do you like to meet your friends?
 
 My go-to place is a low-key café near the station. There's a cosy corner at the back with two old armchairs. A friend and I go there most Fridays. We always say we'll just pop in for a coffee, and somehow we're still there when the staff start putting the chairs away.
@@ -22,7 +22,7 @@ My go-to place is a low-key café near the station. There's a cosy corner at the
 可复用  my go-to place  /  a low-key café  /  a cosy corner
 听写联练  #18  #57  #14  #33
 
-00:35   1.3   周末买菜 / Food shopping
+00:40   1.3   周末买菜 / Food shopping
 Where do you usually do your food shopping?
 
 There's a bustling market within walking distance of my flat, so I go there on Saturday mornings to stock up on groceries. I usually take a list, but I never quite stick to it. Last week I went in for some tomatoes and ran out of space in my bag before I even got to the fruit stall.
@@ -30,7 +30,7 @@ There's a bustling market within walking distance of my flat, so I go there on S
 可复用  within walking distance  /  stock up on groceries  /  ran out of space
 听写联练  #12  #59  #49  #70
 
-00:57   1.4   街区的变化 / A changing neighbourhood
+01:05   1.4   街区的变化 / A changing neighbourhood
 Has your neighbourhood changed much in recent years?
 
 It has, actually. It's gradually getting busier, especially in the evenings. The old cinema in my neighbourhood was turned into a live music venue last year. I sometimes drop by after work. Even if I don't go in, I can hear the band warming up as I walk past.
@@ -38,7 +38,7 @@ It has, actually. It's gradually getting busier, especially in the evenings. The
 可复用  gradually getting busier  /  a live music venue  /  drop by after work
 听写联练  #11  #27  #15  #46
 
-01:14   1.5   家里最喜欢的地方 / A balcony at home
+01:25   1.5   家里最喜欢的地方 / A balcony at home
 What's your favourite part of your home?
 
 Probably the balcony off the kitchen. It looks out over an inner courtyard, so it's surprisingly quiet, even during the morning rush hour. There's one little corner that gets the morning sun. My cat and I have a bit of a competition to see who gets there first.
@@ -46,7 +46,7 @@ Probably the balcony off the kitchen. It looks out over an inner courtyard, so i
 可复用  an inner courtyard  /  surprisingly quiet  /  the morning sun
 听写联练  #58  #74  #34
 
-01:31   1.6   住处与通勤 / Moving somewhere quieter
+01:44   1.6   住处与通勤 / Moving somewhere quieter
 Would you like to move to a quieter area?
 
 Only if I could stay fairly close to the city centre. My flat is handy for the station, but the first train wakes me up most mornings. If I had the choice, I'd move a couple of streets back. I'd still be within walking distance of work, and I'd get a bit more sleep.
@@ -54,7 +54,7 @@ Only if I could stay fairly close to the city centre. My flat is handy for the s
 可复用  handy for the station  /  if I had the choice  /  within walking distance
 听写联练  #53  #66  #59
 
-01:50   2.1   喜欢去的建筑 · 运河边的图书馆 / The library by the canal
+02:06   2.1   喜欢去的建筑 · 运河边的图书馆 / The library by the canal
 Describe a building you enjoy visiting.
 
 There's a public library by the canal that's only a stone's throw from my flat. You could easily walk past it, and for months I did. All you can see from the street is a long red brick wall with a pair of enormous green doors. I first went in to take shelter from the rain. I was standing there trying to dry my glasses on my sleeve when a woman at the desk handed me a tissue. We got chatting, and she told me the building used to be a factory. Upstairs, there's a spacious reading room with these huge windows overlooking the water. That's where I spend most of my time. One Saturday I came across an old map of the neighbourhood, and I thought I'd see if I could find my street. Well, there was no street. There was just a little drawing of a boatyard, right where my block of flats is now. I took a photo of the map and showed it to my neighbour, who actually remembered the place. We've been going back together ever since. If I hadn't gone in that afternoon, I'd probably still be walking straight past those green doors.
@@ -62,7 +62,7 @@ There's a public library by the canal that's only a stone's throw from my flat. 
 可复用  a stone's throw from my flat  /  take shelter from the rain  /  a spacious reading room  /  if I hadn't gone in
 听写联练  #3  #17  #60  #69  #64
 
-02:52   2.2   城市里的自然去处 · 跟爸爸看鸟 / Birdwatching with Dad
+03:11   2.2   城市里的自然去处 · 跟爸爸看鸟 / Birdwatching with Dad
 Describe a natural place in your city that you enjoy visiting.
 
 The most peaceful place I know is actually about ten minutes from a rather busy railway station. There's a little park there, and if you follow the path along the waterfront, you come to a bend in the river where the trees almost touch the water. I go there with my dad most Sundays. He's really into birds, so he always brings his binoculars. I used to find the whole thing a bit slow, to be honest. We'd sit on the same bench for ages, and nothing much would happen. Then one evening, just as we were about to leave, I saw this flash of blue. A tiny bird had landed on a branch right in front of us. Dad quietly passed me the binoculars, and for once I knew exactly where to look. It's particularly beautiful at dusk, when you can see the last bit of sunlight on the river. But I think what really helps me wind down is sitting next to my dad without either of us feeling we have to say anything. These days, I'm usually the one who suggests we stay a bit longer.
@@ -70,7 +70,7 @@ The most peaceful place I know is actually about ten minutes from a rather busy 
 可复用  along the waterfront  /  particularly beautiful at dusk  /  the most peaceful place I know  /  wind down
 听写联练  #43  #20  #73  #42
 
-03:55   2.3   去过的拥挤场所 · 夜市里的红伞 / A red umbrella in the market
+04:18   2.3   去过的拥挤场所 · 夜市里的红伞 / A red umbrella in the market
 Describe a crowded place you went to.
 
 Last Saturday, a friend and I went to a night market near the station. We'd heard about it through word of mouth. Apparently, there was a man there who made fresh noodles by hand, and you could watch him pull the dough into these incredibly thin strands. We got there at about seven, which turned out to be the worst possible time. The place was packed with people. The queue for the noodles stretched right across a narrow aisle, and everyone was trying to squeeze past with bowls of hot soup. I stepped aside to let two children through, and when I turned round, my friend had disappeared. I tried calling him, but I couldn't hear a word he was saying. Then I spotted a bright red umbrella bobbing up and down above the crowd. It was his. I was so relieved. We decided to stick around for a while, and eventually we got our noodles. We ended up eating them on a step by the river, where we had plenty of room. I'd happily go back for the food, but next time I'll get there before six.
@@ -78,7 +78,7 @@ Last Saturday, a friend and I went to a night market near the station. We'd hear
 可复用  through word of mouth  /  packed with people  /  a narrow aisle  /  stick around for a while
 听写联练  #61  #26  #63
 
-04:59   3.1   公共空间 · 谁真正用得上 / Useful public spaces
+05:25   3.1   公共空间 · 谁真正用得上 / Useful public spaces
 What makes a public space useful to the local community?
 
 I think it comes down to whether people can use it on a regular basis. Take a park near a station. It might look lovely, but if there's nowhere to sit in the shade, hardly anyone will stay for long in summer. Put a few benches under the trees, though, and suddenly people have a peaceful spot to eat their lunch. Small changes like that can make a real difference to the local community.
@@ -86,7 +86,7 @@ I think it comes down to whether people can use it on a regular basis. Take a pa
 可复用  the local community  /  a peaceful spot  /  on a regular basis
 听写联练  #40  #39  #24
 
-05:24   3.2   旧建筑 · 留下什么，改造什么 / A second life for old buildings
+05:54   3.2   旧建筑 · 留下什么，改造什么 / A second life for old buildings
 Should cities keep old buildings even when they are no longer used?
 
 It depends on the building. If an old factory is a local landmark, I'd try to find a new use for it first. There's one near me that was turned into a library, and the huge windows make it a lovely place to read. I wouldn't insist on keeping every detail, though. If the doors are too narrow for a wheelchair, I'd much rather see them widened so everyone can get in.
@@ -94,7 +94,7 @@ It depends on the building. If an old factory is a local landmark, I'd try to fi
 可复用  a local landmark  /  turned into a library  /  if the doors are too narrow
 听写联练  #72  #69
 
-05:48   3.3   旅游业 · 游客和居民的需要 / Tourism and local shops
+06:22   3.3   旅游业 · 游客和居民的需要 / Tourism and local shops
 How can tourism change a neighbourhood?
 
 Well, it can be a real boost for a place that's a bit off the beaten track. A few more customers might be enough to keep the local market going. The problem starts when every stall sells souvenirs because there's more money in them. Imagine living within walking distance of a market and still having to catch a bus to buy fresh vegetables. I think that's when residents start to feel left out.

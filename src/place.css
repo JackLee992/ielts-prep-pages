@@ -79,3 +79,14 @@
 .lessonGroup h3{margin-bottom:.5rem}
 [data-lesson-item] blockquote,.practiceDialog blockquote{margin:.4rem 0 .9rem;padding-left:.85rem;border-left:3px solid #a6b7d7;overflow-wrap:anywhere}
 .lessonGroup summary small{color:#445572}
+
+#classAudioLab audio{display:block;width:100%;height:48px;margin:.6rem 0 1rem}
+.csQuestion{padding:1rem 0;border-top:1px solid var(--line)}
+.csQuestion header{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.csQuestion header a{color:#304d84}
+.csQuestion button{display:grid;grid-template-columns:5rem 1fr;gap:.55rem;align-items:baseline;text-align:left;width:100%;height:auto;white-space:normal;padding:.55rem .45rem}
+.csQuestion button small{color:#485c79;font-size:.82rem}
+.csQuestion .csPrompt{margin:.3rem 0;border:1px solid var(--line);background:#f5f7fc}
+.csQuestion .csLine{border:0;border-bottom:1px solid var(--line);border-radius:0}
+.csQuestion button[aria-current]{background:#e9edff}
+@media(max-width:570px){.csQuestion button{grid-template-columns:4.4rem 1fr}}
