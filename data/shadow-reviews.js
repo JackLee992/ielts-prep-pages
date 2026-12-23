@@ -2848,6 +2848,265 @@ const shadowLibrary = {
           "clipMp3": "0cf66ca6849e25e0bdd5.mp3"
         }
       ]
+    },
+    {
+      "id": "c7026e89f25e0e1d",
+      "name": "Birthday party arrangement",
+      "title": [
+        "生日派对安排",
+        "Birthday party arrangement"
+      ],
+      "mp3": "listen-yaquan-birthday.mp3",
+      "duration": 405.24,
+      "score": {
+        "correct": 9,
+        "total": 10
+      },
+      "resultUrl": "https://www.yaquan.site/listening-result?paperId=97d0be11-7b10-4645-a33d-f932a9695551",
+      "errors": [
+        {
+          "question": 3,
+          "given": "A. Royal Hotel",
+          "answer": "C. Winchester Hotel",
+          "clip": 3,
+          "tag": [
+            "匹配题 · 场地线索",
+            "Matching · Venue clues"
+          ]
+        }
+      ],
+      "clips": [
+        {
+          "s": 155.27,
+          "e": 169.27,
+          "title": [
+            "海景与酒店位置",
+            "Sea view and hotel locations"
+          ],
+          "q": "Q1 · sea view",
+          "ref": "I'm not sure. They're all fairly suitable, and they're in really nice locations. The Star looks right out over the bay. It's on a cliff top. Then the Winchester is in lovely countryside too.",
+          "focus": [
+            "fairly suitable | lovely",
+            "",
+            "bay | cliff top | countryside"
+          ],
+          "tip": [
+            "听到 looks right out over the bay，把海景和 Star Hotel 连起来。",
+            "Link looks right out over the bay to the Star Hotel."
+          ],
+          "source": 155.27,
+          "review": [],
+          "star": false,
+          "clipMp3": "c0599dad0269a3609285.mp3"
+        },
+        {
+          "s": 179.13,
+          "e": 197.62,
+          "title": [
+            "轮椅通道与坡道",
+            "Wheelchair access and ramps"
+          ],
+          "q": "Q2 · disabled access",
+          "ref": "Well, I know that the Winchester would be fine, and the Star, because I've been there with her before. I wasn't sure about the Royal, because I seemed to remember it had a lot of steps, so I checked. And apparently it's had ramps installed recently, so there wouldn't be any problem there either.",
+          "focus": [
+            "would be fine",
+            "",
+            "steps | ramps"
+          ],
+          "tip": [
+            "前两家先得到确认，听完 Royal 最近装了坡道的补充，再判断三家是否都符合。",
+            "Two hotels are confirmed first. Listen for the newly installed ramps at the Royal before deciding whether all three qualify."
+          ],
+          "source": 179.13,
+          "review": [],
+          "star": false,
+          "clipMp3": "7e0bbe78696c82f0e897.mp3"
+        },
+        {
+          "s": 206.49,
+          "e": 220.62,
+          "title": [
+            "室内游乐区",
+            "Indoor play area"
+          ],
+          "q": "Q3 · indoor play area",
+          "ref": "The Royal haven't got anything, but the Winchester has one. It's on the ground floor, they said, not far from the dining room. The Star's got one too, but it isn't under cover, and we don't know what the weather will be like, do we?",
+          "focus": [
+            "on the ground floor | isn't under cover",
+            "",
+            "Royal | Winchester | Star"
+          ],
+          "tip": [
+            "按酒店记三个线索：Royal 没有游乐区，Winchester 的在一楼，Star 的没有遮盖。题目要求室内。",
+            "Track each hotel: the Royal has no play area, the Winchester's is on the ground floor, and the Star's is uncovered. The question asks for an indoor play area."
+          ],
+          "source": 206.49,
+          "review": [],
+          "star": true,
+          "clipMp3": "5f319e36b12e12c42fcc.mp3"
+        },
+        {
+          "s": 221.7,
+          "e": 235.55,
+          "title": [
+            "餐点选择与固定菜单",
+            "Food choices and set menus"
+          ],
+          "q": "Q4 · choice of food",
+          "ref": "Then there's the birthday meal itself. The Royal's the only one where there'd be a choice. The other two have a set menu at lunchtime. Mind you, they all do very good food, apparently, so the quality should be fine.",
+          "focus": [
+            "the only one | set",
+            "",
+            "choice | set menu | quality"
+          ],
+          "tip": [
+            "把 a choice 和 a set menu 记在各自的酒店名下，再留意题目问的是能否选择餐点。",
+            "Link a choice and a set menu to the relevant hotels. The question asks whether diners can choose their food."
+          ],
+          "source": 221.7,
+          "review": [],
+          "star": false,
+          "clipMp3": "c5884f32fddc7dfd0086.mp3"
+        },
+        {
+          "s": 235.67,
+          "e": 254.79,
+          "title": [
+            "独立包间与分区",
+            "Private dining room and separate seating"
+          ],
+          "q": "Q5 · private dining room",
+          "ref": "I don't think it really matters whether there's a variety or not, but I think we need to have our own room, don't you? The only one that can provide that is the Royal. The Winchester and the Star only have one dining room, so we'd just be sitting with the other guests, but in a separate area of the room.",
+          "focus": [
+            "our own | separate",
+            "",
+            "dining room | guests | area"
+          ],
+          "tip": [
+            "给 our own room 和 a separate area of the room 各做一个标记，核对哪家能提供独立包间。",
+            "Mark our own room and a separate area of the room. Check which hotel can provide a private room."
+          ],
+          "source": 235.67,
+          "review": [],
+          "star": false,
+          "clipMp3": "daa082143121c7cf8663.mp3"
+        },
+        {
+          "s": 257.64,
+          "e": 276.94,
+          "title": [
+            "团体折扣与标准价",
+            "Group discount and standard rates"
+          ],
+          "q": "Q6 · group discount",
+          "ref": "No. But the other thing to consider is the price. Normally there's not much difference between them. Perhaps the Star's slightly cheaper than the other two, but the Winchester is offering quite a good reduction because there's so many of us. The Star and the Royal would just charge their standard rates.",
+          "focus": [
+            "slightly cheaper | standard",
+            "",
+            "price | reduction | rates"
+          ],
+          "tip": [
+            "听到 reduction 后继续抓原因 because there's so many of us，把优惠和团体人数对应起来。",
+            "Listen after reduction for because there's so many of us. That reason identifies the group discount."
+          ],
+          "source": 257.64,
+          "review": [],
+          "star": false,
+          "clipMp3": "819844b6fe6b3936a900.mp3"
+        },
+        {
+          "s": 340.65,
+          "e": 353.06,
+          "title": [
+            "先付订金",
+            "Paying a deposit"
+          ],
+          "q": "Q7 · deposit",
+          "ref": "Of course. Do they want the whole amount in advance? Just a deposit. I'll find out how much and let you know. Then if you could send that straight away to secure the booking...",
+          "focus": [
+            "in advance | straight away",
+            "",
+            "amount | deposit | booking"
+          ],
+          "tip": [
+            "听问句里的 whole amount，再写下回复里实际要交的钱 deposit。",
+            "Hear whole amount in the question, then write deposit from the reply."
+          ],
+          "source": 340.65,
+          "review": [],
+          "star": false,
+          "clipMp3": "e7f3d5e8e704c64494b6.mp3"
+        },
+        {
+          "s": 353.06,
+          "e": 362.48,
+          "title": [
+            "准备邀请函",
+            "Making the invitations"
+          ],
+          "q": "Q8 · invitations",
+          "ref": "Fine. And I'll go and buy some invitations. Oh, don't do that. I can produce them. I've got a program on my computer. It's easy.",
+          "focus": [
+            "easy",
+            "",
+            "invitations | program | computer"
+          ],
+          "tip": [
+            "邀请函出现在一方的提议里，另一方改了制作方式。写下 invitations，保留复数。",
+            "One speaker proposes buying the invitations and the other offers to make them. Keep the plural in invitations."
+          ],
+          "source": 353.06,
+          "review": [],
+          "star": false,
+          "clipMp3": "4cbce38e7a96efbee587.mp3"
+        },
+        {
+          "s": 364.11,
+          "e": 375.53,
+          "title": [
+            "确认交通与车站接人",
+            "Checking transport and station pickup"
+          ],
+          "q": "Q9 · transport",
+          "ref": "Then, once we've had the replies, I'll call everyone who's coming to find out if they want transport. Great. I can help out with that. Pick people up from the station or whatever.",
+          "focus": [
+            "once we've had the replies",
+            "",
+            "replies | transport | station"
+          ],
+          "tip": [
+            "先抓交通安排的总称 transport，再听 pick people up from the station 这个具体例子。",
+            "Catch the category transport, then listen for the station pickup as an example."
+          ],
+          "source": 364.11,
+          "review": [],
+          "star": false,
+          "clipMp3": "c68d59d2747743ee3e02.mp3"
+        },
+        {
+          "s": 376.18,
+          "e": 385.83,
+          "title": [
+            "转告不用带礼物",
+            "Passing on the request about presents"
+          ],
+          "q": "Q10 · presents",
+          "ref": "Oh, yes. And could you stress that Dad doesn't want presents? He keeps reminding me. He says there's nothing he really needs.",
+          "focus": [
+            "doesn't want",
+            "",
+            "Dad | presents"
+          ],
+          "tip": [
+            "跟读 doesn't want presents，连同否定和名词复数一起记。",
+            "Shadow doesn't want presents and keep both the negative and the plural ending."
+          ],
+          "source": 376.18,
+          "review": [],
+          "star": false,
+          "clipMp3": "13998fdf9dcc2c58c477.mp3"
+        }
+      ]
     }
   ]
 };

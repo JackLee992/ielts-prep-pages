@@ -19,6 +19,5 @@ const yaquanHistoryData = [
   {subject:"listening", paper:"06636818-6e24-4027-985d-06756c18b2fa", track:"6b13c6a9a0f5b474", score:{percent:80}},
   {subject:"listening", paper:"977d400f-2722-46c1-8ba8-da96ea12e99f", track:"dfeef32d27584c2d", score:{percent:80}},
   {subject:"listening", paper:"7c11f74f-75ec-4aaf-bbde-652fb42a1d84", track:"6db3a24a7b5435ba"},
-  {subject:"listening", paper:"97d0be11-7b10-4645-a33d-f932a9695551", title:["生日派对安排","Birthday party arrangement"], score:{percent:90},
-    resultUrl:"https://www.yaquan.site/listening-result?paperId=97d0be11-7b10-4645-a33d-f932a9695551"}
+  {subject:"listening", paper:"97d0be11-7b10-4645-a33d-f932a9695551", track:"c7026e89f25e0e1d"}
 ];
