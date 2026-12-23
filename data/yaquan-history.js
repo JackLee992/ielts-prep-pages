@@ -1,6 +1,7 @@
 "use strict";
 
 const yaquanHistoryData = [
+  {subject:"reading", date:"2026-12-23", review:"A"},
   {subject:"listening", date:"2026-12-22", paper:"21601a5f-7472-4c73-a18a-aede42b0aaec", track:"a6e65e21c1220001"},
   {subject:"listening", date:"2026-12-22", paper:"0cba89ae-45a2-4b1d-bc72-ee3928dd6408", track:"a6e65e21c1220002"},
   {subject:"reading", date:"2026-12-22", review:"R"},

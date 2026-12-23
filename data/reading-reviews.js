@@ -1,10 +1,10 @@
 "use strict";
 
-const readingReviewData = {
+const readingReviewData = [{
   day:"2026-12-22",
   papers:{
     R:{title:"Rubber",paperId:"8879a1f0-f26b-4c6f-8499-b1dbb3487a75",correct:9,total:13,seconds:699},
-    D:{title:"Desertification",paperId:"086e3ee2-b445-4665-bbdc-f5ae5929e98f",correct:6,total:13,seconds:1235}
+    D:{title:"Desertification",paperId:"086e3ee2-b445-4665-bbdc-f5ae5929e98f",correct:6,total:13,seconds:1235,judgement:"yesNo"}
   },
   types:{
     judge:{label:["判断","Judgement"],correct:6,total:10},
@@ -91,4 +91,68 @@ const readingReviewData = {
       check:["先锁定 fragile soil，再沿同一句找耕作做法。确认答案包括修饰语与中心词。","Locate fragile soil before looking for a farming practice in that sentence. Keep the modifier and the full noun phrase."],
       why:["new ways 与用水相连。与脆弱土壤相连的具体措施是 proper crop rotation，三个词都要保留。","New ways belongs with water use. The specific soil-management practice is proper crop rotation, including its modifier."]}
   ]
-};
+}, {
+  day:"2026-12-23",
+  note:["2026-12-23 是本站复盘归档日。","23 December 2026 is the date of this review."],
+  papers:{
+    A:{
+      title:"Dolls through the ages",paperId:"17e13d78-3553-4d20-80fc-c89d2e69e661",
+      resultUrl:"https://www.yaquan.site/result?shareId=90a80a8a-ffd8-48e9-9c5c-14ade123615b",
+      correct:7,total:13,seconds:1237
+    }
+  },
+  types:{
+    fill:{label:["填空","Gap fill"],correct:3,total:6},
+    judge:{label:["判断","Judgement"],correct:4,total:7}
+  },
+  priorities:[
+    ["先做 Q7、Q12。抄下题干和原文各自的比较双方、比较属性与方向，再判 TRUE / FALSE。","Start with Q7 and Q12. Write down both objects, the quality compared, and the direction in the statement and the passage before judging."],
+    ["重做 Q3、Q5、Q6 时，先说出空格要填的是「身体部位」「材料」还是「名称」，然后定位并抄原词。","For Q3, Q5 and Q6, name the role of the missing word first: a body part, a material or a label. Locate and copy the exact word."],
+    ["Q10 先圈 only，再用箭头写原文给出的分类条件。","Circle only in Q10 and use an arrow to write the classification condition in the passage."]
+  ],
+  // The prompts and evidence are short adaptations for redo practice.
+  items:[
+    {id:"A3",type:"fill",paragraph:"C",original:"climbs",answer:"limbs",
+      evidence:"Dolls dating back to 600 BC had removable clothes and body parts that could be moved.",
+      prompt:"Around 600 BC, lifelike dolls had removable clothes and ______ that could be repositioned. Write one word.",
+      pair:["can be put in different positions","movable"],
+      meaning:["公元前 600 年的玩偶／有可以活动的肢体／和可以脱下的衣服。","Dolls from 600 BC / had body parts that could move / and clothes that could be removed."],
+      check:["that could be put in different positions 修饰空格中的部件。用原文的复数形式，保留词尾 -s。","That could be put in different positions describes the missing body parts. Copy the plural form, including the final -s."],
+      why:["C 段把可活动的部位称为 limbs，指手臂和腿。抄成 climbs 后，空格就失去了「身体部位」的意思。","Paragraph C names the movable parts limbs, meaning arms and legs. Climbs does not name a body part."]},
+    {id:"A5",type:"fill",paragraph:"F",original:"mixtures",answer:"plaster",
+      evidence:"A maker first shaped a head in wax or clay. A different substance was spread over the model to form the mould. Melted wax was then poured into it.",
+      prompt:"During this process, the material used to make the mould was ______. Write one word.",
+      pair:["the material used to make the mould","cover the model with plaster"],
+      meaning:["先用蜡或黏土塑出头部模型／再在外面覆上石膏／做成模具。","The head was modelled in wax or clay / then coated in plaster / to form the mould."],
+      check:["made of 修饰 moulds。顺着加工动作找「用什么覆在模型外面」，材料名词 plaster 在这里不加复数。","Made of modifies moulds. Look for what covered the model. Plaster is a material noun here and takes no plural ending."],
+      why:["F 段的外层材料才是模具的材料。wax 或 clay 做头部模型，plaster 做模具。mixtures 指 E 段的另一种材料体系。","The outer coating in F forms the mould. Wax or clay shapes the original model, and plaster forms the mould. Mixtures belongs to the material described in E."]},
+    {id:"A6",type:"fill",paragraph:"E",original:"clothespin",answer:"composition",
+      evidence:"Mixtures of pulped wood or paper used for doll heads and bodies had one collective name. Some manufacturers kept their recipes secret.",
+      prompt:"The mixtures used to mould doll heads and bodies were collectively known as ______. Write one word.",
+      pair:["known as","a collective term for"],
+      meaning:["一种统称／指用木浆或纸浆调成的混合材料／这些材料用来制作玩偶头部和身体。","One collective term / covers mixtures of pulped wood or paper / used for doll heads and bodies."],
+      check:["known as 是命名信号，空格填一类材料的名称。沿 E 段第一句找术语并逐字抄录。","Known as signals a name. Locate the term at the start of E and copy its spelling exactly."],
+      why:["原文称这一类混合物为 composition。clothespin 的意思是晾衣夹。","The passage calls this class of mixtures composition. A clothespin is a peg for hanging laundry."]},
+    {id:"A7",type:"judge",paragraph:"G",original:"TRUE",answer:"FALSE",
+      evidence:"Bisque heads looked more like human skin than heads made of china.",
+      prompt:"Bisque dolls looked less lifelike than china dolls.",
+      pair:["more lifelike","looked more like skin"],
+      meaning:["素瓷玩偶的外观／比上釉瓷玩偶更接近人的皮肤。","Bisque dolls / looked more like human skin / than china dolls did."],
+      check:["先给双方排序，A = bisque，B = china。题干是 A < B，原文是 A > B。china 在这段指上釉瓷。","Set A = bisque and B = china. The statement ranks A below B and the passage ranks A above B. China refers to glazed porcelain here."],
+      why:["题干说素瓷玩偶较不逼真。G 段以皮肤质感比较外观，明确给出相反方向，所以选 FALSE。","The statement makes bisque less lifelike. G says it looked closer to human skin, reversing the comparison. The answer is FALSE."]},
+    {id:"A10",type:"judge",paragraph:"I",original:"FALSE",answer:"TRUE",
+      evidence:"Rag dolls can be made of any fabric. The label cloth doll applies to the smaller group made of cotton or linen.",
+      prompt:"Under the passage’s definition, only dolls made from cotton or linen count as cloth dolls.",
+      pair:["only … count as","a subset made of linen or cotton"],
+      meaning:["rag dolls 泛指所有布料做的玩偶／其中用棉或亚麻做的这一小类／称为 cloth dolls。","Rag doll covers dolls made of any fabric / and cloth doll names the cotton-or-linen subset."],
+      check:["固定翻译 only X count as Y 为「只有 X 才算 Y」。写成 cloth doll → 棉或亚麻，逐项和 I 段分类核对。","Read only X count as Y as a necessary condition. A cloth doll must be made of cotton or linen under the passage’s definition."],
+      why:["I 段说明 rag dolls 是大类，cloth dolls 是棉或亚麻制作的子类。正是这个定义支持题干的 only，所以选 TRUE。","I puts cloth dolls in the cotton-or-linen subset of rag dolls. That definition supports the condition stated by only, so the answer is TRUE."]},
+    {id:"A12",type:"judge",paragraph:"K",original:"TRUE",answer:"FALSE",
+      evidence:"Hard plastic dolls produced in the 1940s resembled composition dolls in appearance and held up considerably better over time.",
+      prompt:"Composition dolls lasted longer than the hard plastic dolls made in the 1940s.",
+      pair:["lasted longer","were more durable"],
+      meaning:["20 世纪 40 年代的硬塑料玩偶／外形类似合成材料玩偶／耐用程度更高。","Hard plastic dolls from the 1940s / resembled composition dolls / and were much more durable."],
+      check:["回指 they 时先读上一句主语，它指 1940 年代硬塑料玩偶。把外形相似和耐用程度分开检查。","Find the subject in the previous sentence to resolve they. It refers to the 1940s hard plastic dolls. Separate appearance from durability."],
+      why:["K 段把硬塑料玩偶列为更耐用的一方。题干把合成材料玩偶放在前面，并说它更耐用，关系相反，所以选 FALSE。","K makes the hard plastic dolls more durable. The statement makes the composition dolls last longer. That reverses the relationship, so the answer is FALSE."]}
+  ]
+}];

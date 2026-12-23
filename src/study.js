@@ -74,7 +74,7 @@ function overview(){
     box(localise("阅读 · 同义替换背诵","Reading · Paraphrase recall"),
       result(localise("1,301 组表达 · 144 个主题","1,301 expression pairs · 144 topics"),localise("先回忆另一种说法，再用两句英文核对语义和用法。","Recall the other expression, then compare its meaning and use in the two sentences."))+
       showRows([["同义改写",readings],[tr("固定翻法"),translation.map((_,i)=>"l:"+i)],[tr("反向与未给"),rKeys]])+
-      sideLinks(YaquanHistory.link(undefined,{subject:"reading"})+action("openReadingReview",localise("12 月 22 日 · 两篇原测与 11 道错题","22 December · Two passages and 11 missed questions"))+action("openRecall",localise("进入背诵与到期复习","Open flashcards and reviews"))+action("related",tr("从历史错题重做"),"read")+archiveLink("read",tr("原文与作答"))),tabLink("reading",tr("阅读题库 ")+icon("next",16)),"bars")+
+      sideLinks(YaquanHistory.link(undefined,{subject:"reading"})+action("openReadingReview",localise("最新阅读错题复盘","Latest reading error review"))+action("openRecall",localise("进入背诵与到期复习","Open flashcards and reviews"))+action("related",tr("从历史错题重做"),"read")+archiveLink("read",tr("原文与作答"))),tabLink("reading",tr("阅读题库 ")+icon("next",16)),"bars")+
     `</div><p class="fine">${tr("单词按每词最近一次作答合并，未复测的沿用首轮。数字取最新有录音的轮次，不同错因可能重叠。条形长度表示组内待练题量。阅读题量来自练习库，个人错题分开记录。")}</p>`+
     box(tr("今日口语任务"),dayLine(day)+`<p class="fine">${tr("先说再看范例。把首答和重答的文字稿留在题目下，回看自己修正了哪一句。")}</p>`,action("oralPlan",tr("30 天计划 ")+icon("next",16)),"target")+
     studyHistory(true);

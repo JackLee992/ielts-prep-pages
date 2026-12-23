@@ -58,15 +58,15 @@ function readingPractice(){
 const emphasize=t=>safe(t).replace(/\{([^{}]+)\}/g,"<mark>$1</mark>");
 const readModes=[["recall","同义替换背诵"],["b","1,301 组替换"],["g","3,000 条定位"],["l","固定翻法"],["j","三项判断"],["c","出题思路"],["index","题组索引"],["history","历次失分"]];
 function readingNavigation(mode){
-  const review=["review",localise("12/22 错题复盘","22 Dec · Missed questions")];
+  const review=["review",localise("错题复盘","Missed questions")];
   return setMode([readModes[0],review,...readModes.slice(1)],mode);
 }
 const indexFor=ref=>locationsBank.index.find(x=>ref.startsWith(x.ref+" "));
 const attemptsOf=kind=>[...last].filter(([k])=>k.startsWith(kind+":"));
 function readingPage(){
   const mode=modes.reading;
-  if(mode==="review")return intro(localise("12 月 22 日阅读复盘","22 December reading review"),
-    "Rubber · Desertification",lessonButton())+'<div class="rrNav">'+readingNavigation(mode)+'</div>'+ReadingReview.page();
+  if(mode==="review")return intro(localise("阅读错题复盘","Reading error review"),
+    ReadingReview.caption(),lessonButton())+'<div class="rrNav">'+readingNavigation(mode)+'</div>'+ReadingReview.page();
   if(mode==="recall"){
     const practised=ReadingRecall.coverage(last);
     return intro(tr("阅读练习"),localise("背过的表达　","Pairs practised　")+practised+" / 1,301 · "+localise("144 个主题","144 topics"),lessonButton())+
@@ -215,6 +215,6 @@ function literacyAction(a,v){
 }
 document.addEventListener("change",e=>{
   if(e.target.id==="essayTitle"){practiceTopic=+e.target.value;render();}
-  else if(["rdType","rdItem","rdAnswer"].includes(e.target.id))ReadingReview.change(e.target);
+  else if(["rdDay","rdType","rdItem","rdAnswer"].includes(e.target.id))ReadingReview.change(e.target);
   else ReadingRecall.change(e.target);
 });

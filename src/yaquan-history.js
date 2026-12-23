@@ -10,12 +10,14 @@ const YaquanHistory=(()=>{
   const tracks=new Map(shadowLibrary.additionalTracks.map(track=>[track.id,track]));
   const records=yaquanHistoryData.map(record=>{
     const track=tracks.get(record.track);
-    const review=readingReviewData.papers[record.review];
-    const reading=review?readingReviewData.items.filter(item=>item.id.startsWith(record.review)):[];
+    const session=record.review&&readingReviewData.find(day=>day.day===record.date);
+    const review=session?.papers[record.review];
+    const reading=review?session.items.filter(item=>item.id.startsWith(record.review)):[];
     return {
       ...record, track, reading,
       paper:record.paper||review?.paperId,
       title:record.title||track?.title||[review?.title,review?.title],
+      resultUrl:record.resultUrl||review?.resultUrl,
       score:record.score||track?.score||review,
       duration:record.duration||track?.duration||review?.seconds,
       errors:record.errors||track?.errors||[]
@@ -90,7 +92,8 @@ const YaquanHistory=(()=>{
     const search=query.trim().toLowerCase();
     return records.filter(record=>(subject==="all"||record.subject===subject)&&
       (date==="all"||date==="unknown"&&!record.date||record.date===date)&&
-      (!search||[...record.title,record.paper,...record.errors.flatMap(e=>[e.given,e.answer])].join(" ").toLowerCase().includes(search)));
+      (!search||[...record.title,record.paper,...record.errors.flatMap(e=>[e.given,e.answer]),
+        ...record.reading.flatMap(item=>[item.original,item.answer])].join(" ").toLowerCase().includes(search)));
   }
   function results(){
     const matches=matching();

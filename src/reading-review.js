@@ -1,33 +1,33 @@
 "use strict";
 
 const ReadingReview=(()=>{
-  const l=localise,{day,papers,types,items}=readingReviewData;
-  const byId=new Map(items.map(item=>[item.id,item]));
-  const keyPrefix="rd:"+day+":";
-  let current=items[0],filter="all",draft="",revealed=false,attempt=null;
-  const paperFor=item=>papers[item.id[0]];
-  const name=item=>paperFor(item).title+" · Q"+item.id.slice(1);
-  const keyFor=item=>keyPrefix+item.id;
+  const l=localise,reviews=[...readingReviewData].sort((a,b)=>b.day.localeCompare(a.day));
+  let active=reviews[0],current=active.items[0],filter="all",draft="",revealed=false,attempt=null;
+  const paperFor=(item,session=active)=>session.papers[item.id[0]];
+  const name=(item,session=active)=>paperFor(item,session).title+" · Q"+item.id.slice(1);
+  const keyFor=(item,session=active)=>"rd:"+session.day+":"+item.id;
+  const byKey=new Map(reviews.flatMap(session=>session.items.map(item=>[keyFor(item,session),{item,session}])));
   const labelled=pair=>safe(l(...pair));
   const options=item=>item.type==="match"?["A","B","C","D","E","F","G"]:
-    item.type==="judge"?(item.id[0]==="R"?["TRUE","FALSE","NOT GIVEN"]:["YES","NO","NOT GIVEN"]):[];
-  const rows=()=>items.filter(item=>filter==="all"||item.type===filter);
+    item.type==="judge"?(paperFor(item).judgement==="yesNo"?["YES","NO","NOT GIVEN"]:["TRUE","FALSE","NOT GIVEN"]):[];
+  const rows=()=>active.items.filter(item=>filter==="all"||item.type===filter);
   const normal=value=>String(value).trim().replace(/\s+/g," ").toLowerCase();
   const grade=(item,value)=>normal(value)===normal(item.answer);
   const duration=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
   const originalLabel=()=>l("鸭圈原文与作答","Original passage and answers on Yaquan");
-  const originalLink=(paper,label)=>`<a class="link" href="https://www.yaquan.site/result?paperId=${encodeURIComponent(paper.paperId)}" target="_blank" rel="noopener noreferrer">${safe(label)} ↗</a>`;
-  function resolve(key){return typeof key==="string"&&key.startsWith(keyPrefix)?byId.get(key.slice(keyPrefix.length)):undefined;}
+  const originalLink=(paper,label)=>`<a class="link" href="${safe(paper.resultUrl||"https://www.yaquan.site/result?paperId="+encodeURIComponent(paper.paperId))}" target="_blank" rel="noopener noreferrer">${safe(label)} ↗</a>`;
+  function resolve(key){return byKey.get(key)?.item;}
   function select(item){
     current=item;draft="";revealed=false;attempt=null;
   }
   function open(params){
-    const requested=params.get("item"),kind=params.get("type");
-    filter=Object.hasOwn(types,kind)?kind:"all";
+    const day=params.get("day"),requested=params.get("item"),kind=params.get("type");
+    active=reviews.find(r=>r.day===day)||(!day&&reviews.find(r=>r.items.some(item=>item.id===requested)))||reviews[0];
+    filter=Object.hasOwn(active.types,kind)?kind:"all";
     select(rows().find(item=>item.id===requested)||rows()[0]);
   }
   function share(params){
-    params.set("day",day);
+    params.set("day",active.day);
     if(filter!=="all")params.set("type",filter);else params.delete("type");
     params.set("item",current.id);
   }
@@ -38,19 +38,24 @@ const ReadingReview=(()=>{
     share(url.searchParams);history.replaceState(null,"",url);
   }
   function scorePanel(){
+    const {papers,types,items,note,priorities}=active;
     const scores=Object.values(papers),correct=scores.reduce((n,p)=>n+p.correct,0);
     const total=scores.reduce((n,p)=>n+p.total,0),seconds=scores.reduce((n,p)=>n+p.seconds,0);
     const spelling=items.filter(q=>q.spelling).length,possible=correct+spelling;
     const byType=Object.values(types).map(t=>labelled(t.label)+" "+t.correct+"/"+t.total).join("　·　");
     const header=[l("原测","Original attempt"),l("正确","Correct"),l("用时","Time")];
     const trRow=(label,value,time)=>`<tr><th scope="row">${safe(label)}</th><td>${value}</td><td>${time}</td></tr>`;
-    return box(l("两篇原测成绩","Original results"),
+    const score=correct+"/"+total+" · "+(100*correct/total).toFixed(1)+"%";
+    const multi=scores.length>1;
+    return box(l("原测成绩","Original results"),
       `<div class="tablewrap"><table class="calScores"><thead><tr>${header.map(c=>"<th scope='col'>"+c+"</th>").join("")}</tr></thead><tbody>
-      ${scores.map(p=>trRow(p.title,p.correct+"/"+p.total,duration(p.seconds))).join("")}
-      ${trRow(l("合计","Total"),correct+"/"+total+" · "+(100*correct/total).toFixed(1)+"%",duration(seconds))}</tbody></table></div>
+      ${scores.map(p=>trRow(p.title,multi?p.correct+"/"+p.total:score,duration(p.seconds))).join("")}
+      ${multi?trRow(l("合计","Total"),score,duration(seconds)):""}</tbody></table></div>
       <div class="resourceLinks">${scores.map(p=>originalLink(p,p.title+" · "+originalLabel())).join("")}</div>
-      <p>${byType}</p><details><summary>${l("如果订正两道拼写题","What if the two spelling answers had been correct?")}</summary>
-      <p>${l("只把两处拼写都改对，其他答案照旧，假设得分是 ","With both spelling errors fixed and all other original answers unchanged, the hypothetical result is ")}${possible}/${total} (${(100*possible/total).toFixed(1)}%)${l("。本页重做单独记录。",". Redo attempts are recorded separately.")}</p></details>`,"","bars");
+      <p>${byType}</p>${note?`<p class="fine">${labelled(note)}</p>`:""}
+      ${priorities?`<h3>${l("本篇复练重点","Practice priorities")}</h3><ul>${priorities.map(p=>"<li>"+labelled(p)+"</li>").join("")}</ul>`:""}
+      ${spelling?`<details><summary>${l("订正拼写后的假设得分","Hypothetical score with spelling fixed")}</summary>
+      <p>${l("仅订正拼写项，原测可得 ","Correcting the spelling items alone would give ")}${possible}/${total} (${(100*possible/total).toFixed(1)}%)${l("。",".")}</p></details>`:""}`,"","bars");
   }
   function answerField(item){
     const values=options(item),label=l("你的答案","Your answer");
@@ -76,6 +81,7 @@ const ReadingReview=(()=>{
       ${action("rdRetry",l("遮住答案，再做一次","Hide the answer and retry"),"","outline")}</section>`;
   }
   function progress(){
+    const {items}=active;
     const attempted=items.filter(item=>last.has(keyFor(item)));
     const correct=attempted.filter(item=>last.get(keyFor(item)).value==="ok");
     return l("错题重做 ","Redone ")+attempted.length+"/"+items.length+" · "+
@@ -83,7 +89,8 @@ const ReadingReview=(()=>{
   }
   function practice(){
     const available=rows(),i=available.indexOf(current),paper=paperFor(current);
-    const optionsForKind=[["all",l("全部 11 题","All 11 items")],...Object.entries(types).map(([k,t])=>[k,l(...t.label)])];
+    const total=active.items.length;
+    const optionsForKind=[["all",l("全部 "+total+" 题","All "+total+" items")],...Object.entries(active.types).map(([k,t])=>[k,l(...t.label)])];
     const pick=(id,label,opts,v)=>`<div><label for="${id}">${label}</label>${choices(id,opts,v,label)}</div>`;
     const buttons=[i>0?action("readingReviewQuestion",l("上一题","Previous"),keyFor(available[i-1]),"outline"):"",
       i<available.length-1?action("readingReviewQuestion",l("下一题","Next"),keyFor(available[i+1]),"outline"):""].join("");
@@ -98,7 +105,13 @@ const ReadingReview=(()=>{
       ${revealed?diagnosis(current):answerField(current)}
       <div class="rrActions">${buttons}</div></article><p class="fine">${progress()}</p>`,"","target");
   }
-  function page(){return scorePanel()+'<div id="rdPractice">'+practice()+'</div>';}
+  function caption(){return active.day+" · "+Object.values(active.papers).map(p=>p.title).join(" · ");}
+  function page(){
+    const label=l("复盘日期","Review date");
+    return '<div class="rrFilters"><div><label for="rdDay">'+label+'</label>'+
+      choices("rdDay",reviews.map(session=>[session.day,session.day]),active.day,label)+'</div></div>'+
+      scorePanel()+'<div id="rdPractice">'+practice()+'</div>';
+  }
   function refresh(focus=""){
     const slot=$("#rdPractice");
     if(!slot)return;
@@ -106,21 +119,26 @@ const ReadingReview=(()=>{
     if(focus){const target=$(focus);target?.focus({preventScroll:true});}
   }
   function choose(key){
-    const item=resolve(key);
-    if(!item)return;
-    if(filter!=="all"&&filter!==item.type)filter="all";
+    const record=byKey.get(key);
+    if(!record)return;
+    const {item,session}=record,changedDate=active!==session;
+    active=session;
+    if(changedDate||filter!=="all"&&filter!==item.type)filter="all";
     select(item);
     const entering=tab!=="reading"||modes.reading!=="review";
     if(modal.open)modal.close();
-    if(entering){modes.reading="review";navigate("reading");}else refresh("#rdAnswer");
+    if(entering||changedDate){modes.reading="review";navigate("reading");}else refresh("#rdAnswer");
     updateURL();
   }
   function change(node){
-    if(node.id==="rdType"){
-      filter=Object.hasOwn(types,node.value)?node.value:"all";
+    if(node.id==="rdDay"){
+      open(new URLSearchParams({day:node.value}));
+      navigate("reading");
+    }else if(node.id==="rdType"){
+      filter=Object.hasOwn(active.types,node.value)?node.value:"all";
       select(rows().find(q=>q.id===current.id)||rows()[0]);
       updateURL();refresh("#rdType");
-    }else if(node.id==="rdItem")choose(keyPrefix+node.value);
+    }else if(node.id==="rdItem")choose("rd:"+active.day+":"+node.value);
     else if(node.id==="rdAnswer")draft=node.value;
   }
   function submit(form){
@@ -139,13 +157,13 @@ const ReadingReview=(()=>{
     if(a==="rdRetry"){select(current);refresh("#rdAnswer");}
   }
   function entryText(entry){
-    const item=resolve(entry.key);
-    if(!item)return "";
-    return [name(item),entry.note||"",entry.value==="ok"?l("答对","Correct"):l("还要练","Practise again")].filter(Boolean).join(" · ");
+    const record=byKey.get(entry.key);
+    if(!record)return "";
+    return [name(record.item,record.session),entry.note||"",entry.value==="ok"?l("答对","Correct"):l("还要练","Practise again")].filter(Boolean).join(" · ");
   }
   document.addEventListener("submit",e=>{
     if(e.target.id==="rdPracticeForm"){e.preventDefault();submit(e.target);}
   });
   document.addEventListener("input",e=>{if(e.target.id==="rdAnswer")draft=e.target.value;});
-  return {open,share,resolve,grade,entryText,handle,change,page};
+  return {open,share,resolve,grade,entryText,handle,change,page,caption};
 })();
