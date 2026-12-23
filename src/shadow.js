@@ -198,16 +198,17 @@ const Shadow=(()=>{
     $("src").href=fullAudio;
     let clipAudio=builtin&&!fullAudio.startsWith("blob:")&&/^[a-f0-9]{20}\.mp3$/.test(c.clipMp3||"")
       ? "audio/shadow-clips/"+c.clipMp3 : "";
-    let clipStart=c.s,clipEnd=c.e;
+    let clipStart=c.s,clipEnd=c.e,usingClip=false,loop=false;
     function setAudio(src){
-      const isClip=Boolean(clipAudio)&&src===clipAudio;
-      clipStart=isClip?0:c.s;
-      clipEnd=isClip?c.e-c.s:c.e;
+      usingClip=Boolean(clipAudio)&&src===clipAudio;
+      clipStart=usingClip?0:c.s;
+      clipEnd=usingClip?c.e-c.s:c.e;
       if(player.getAttribute("src")!==src){
-        player.preload=isClip?"auto":"none";
-        player.setAttribute("aria-label",isClip?l("当前片段音频","Current clip audio"):l("整篇原音","Full recording"));
+        player.preload=usingClip?"auto":"none";
+        player.setAttribute("aria-label",usingClip?l("当前片段音频","Current clip audio"):l("整篇原音","Full recording"));
         player.src=src;
       }
+      player.loop=usingClip&&loop;
     }
     setAudio(clipAudio||fullAudio);
     const status=s=>$("status").textContent=s;
@@ -227,7 +228,7 @@ const Shadow=(()=>{
     $("next").onclick=()=>select(nums[(nums.indexOf(index)+1)%nums.length]);
     $("prev").ariaLabel=l("上一段","Previous clip");$("next").ariaLabel=l("下一段","Next clip");
 
-    let loop=false,clipped=false,tickId,tail,stream,rec,blobUrl="",active=true,present=true,busy=false,asr=null,serial=0;
+    let clipped=false,tickId,tail,stream,rec,blobUrl="",active=true,present=true,busy=false,asr=null,serial=0;
     const isHere=()=>active&&present&&root.isConnected;
     const link=$("link");
     if(link&&navigator.clipboard?.writeText){
@@ -243,7 +244,10 @@ const Shadow=(()=>{
         }
       };
     }
-    function setLoop(on){loop=on;$("loop").setAttribute("aria-pressed",String(on));$("loop").textContent=on?l("关闭循环","Stop loop"):l("循环","Loop");}
+    function setLoop(on){
+      loop=on;player.loop=usingClip&&on;
+      $("loop").setAttribute("aria-pressed",String(on));$("loop").textContent=on?l("关闭循环","Stop loop"):l("循环","Loop");
+    }
     function stopMic(){stream?.getTracks().forEach(t=>t.stop());stream=null;}
     function endRecording(){
       clearTimeout(tail);
@@ -288,7 +292,7 @@ const Shadow=(()=>{
       tickId=setInterval(()=>{
         if(player.seeking||!clipped)return;
         $("progress").value=Math.max(0,Math.min(1,(player.currentTime-clipStart)/(clipEnd-clipStart)));
-        if(player.currentTime>=clipEnd||player.ended)finish();
+        if(!usingClip&&player.currentTime>=clipEnd)finish();
       },20);
     }
     player.onerror=()=>{if(isHere()&&!fallBackToFull()&&clipped)failed(player.error);};
