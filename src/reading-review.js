@@ -15,6 +15,8 @@ const ReadingReview=(()=>{
   const normal=value=>String(value).trim().replace(/\s+/g," ").toLowerCase();
   const grade=(item,value)=>normal(value)===normal(item.answer);
   const duration=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+  const originalLabel=()=>l("鸭圈原文与作答","Original passage and answers on Yaquan");
+  const originalLink=(paper,label)=>`<a class="link" href="https://www.yaquan.site/result?paperId=${encodeURIComponent(paper.paperId)}" target="_blank" rel="noopener noreferrer">${safe(label)} ↗</a>`;
   function resolve(key){return typeof key==="string"&&key.startsWith(keyPrefix)?byId.get(key.slice(keyPrefix.length)):undefined;}
   function select(item){
     current=item;draft="";revealed=false;attempt=null;
@@ -46,9 +48,9 @@ const ReadingReview=(()=>{
       `<div class="tablewrap"><table class="calScores"><thead><tr>${header.map(c=>"<th scope='col'>"+c+"</th>").join("")}</tr></thead><tbody>
       ${scores.map(p=>trRow(p.title,p.correct+"/"+p.total,duration(p.seconds))).join("")}
       ${trRow(l("合计","Total"),correct+"/"+total+" · "+(100*correct/total).toFixed(1)+"%",duration(seconds))}</tbody></table></div>
+      <div class="resourceLinks">${scores.map(p=>originalLink(p,p.title+" · "+originalLabel())).join("")}</div>
       <p>${byType}</p><details><summary>${l("如果订正两道拼写题","What if the two spelling answers had been correct?")}</summary>
-      <p>${l("只把两处拼写都改对，其他答案照旧，假设得分是 ","With both spelling errors fixed and all other original answers unchanged, the hypothetical result is ")}${possible}/${total} (${(100*possible/total).toFixed(1)}%)${l("。本页重做单独记录。",". Redo attempts are recorded separately.")}</p></details>
-      <div class="resourceLinks">${scores.map(p=>`<a href="https://www.yaquan.site/result?paperId=${encodeURIComponent(p.paperId)}" target="_blank" rel="noopener noreferrer">${safe(p.title)} · ${l("原测记录","Original result")} ↗</a>`).join("")}</div>`,"","bars");
+      <p>${l("只把两处拼写都改对，其他答案照旧，假设得分是 ","With both spelling errors fixed and all other original answers unchanged, the hypothetical result is ")}${possible}/${total} (${(100*possible/total).toFixed(1)}%)${l("。本页重做单独记录。",". Redo attempts are recorded separately.")}</p></details>`,"","bars");
   }
   function answerField(item){
     const values=options(item),label=l("你的答案","Your answer");
@@ -86,10 +88,11 @@ const ReadingReview=(()=>{
     const buttons=[i>0?action("readingReviewQuestion",l("上一题","Previous"),keyFor(available[i-1]),"outline"):"",
       i<available.length-1?action("readingReviewQuestion",l("下一题","Next"),keyFor(available[i+1]),"outline"):""].join("");
     return box(l("遮答案重做","Redo with the answer hidden"),
-      `<p>${l("下面的题干和证据均为简短改写。先按意群翻译，再用替换、时间、动作对象或数量作答。可打开原测记录查看完整段落。","These short prompts and evidence notes are practice adaptations. Read in chunks, then compare wording, time, actor or quantity. The source results link to the original passages.")}</p>
+      `<p>${l("下面的题干和证据均为简短改写。先按意群翻译，再用替换、时间、动作对象或数量作答。","These short prompts and evidence notes are practice adaptations. Read in chunks, then compare wording, time, actor or quantity.")}</p>
       <div class="rrFilters">${pick("rdType",l("题型","Question type"),optionsForKind,filter)}
       ${pick("rdItem",l("错题","Missed item"),available.map(q=>[q.id,name(q)]),current.id)}</div>
       <article id="rdCard" data-item="${current.id}"><h3 lang="en">${safe(paper.title)} · Q${current.id.slice(1)}</h3>
+      ${originalLink(paper,originalLabel())}
       <p class="fine">${l("证据卡 · 改写","Evidence card · adapted")}</p><p lang="en">${safe(current.evidence)}</p>
       <p class="prompt" lang="en">${safe(current.prompt)}</p>
       ${revealed?diagnosis(current):answerField(current)}

@@ -160,6 +160,7 @@ const Shadow=(()=>{
       return [i,[date,titleFor(t.title,t.name)].filter(Boolean).join(" · ")];
     });
     const shareURL=options.clipURL?.(track,index);
+    const originalLinks=options.originalLinks?.(track);
     const nativeHint=builtin?
       l("在 App 内跟读并录音。将转写送回本段后，可以先改稿，再点「核对跟读」记录覆盖率。","Record in the app and send the transcript back to this clip. Edit it, then choose Check shadowing to log coverage."):
       l("在 App 内跟读并录音。可在下方输入或粘贴本段文字稿，再点「核对跟读」记录覆盖率。","Record in the app. Type or paste this clip’s transcript below, then choose Check shadowing to log coverage.");
@@ -179,6 +180,7 @@ const Shadow=(()=>{
       </div>
       <div class="sh-strip">${button("prev","‹","outline")}<div class="sh-numbers">${nums.map(i=>`<button type="button" data-clip="${i}" class="${index===i?"primary":"outline"}" aria-pressed="${i===index}" ${builtin?'aria-label="'+esc(seq(i)+" "+titleFor(clips[i].title,clips[i].q))+'"':""}>${clips[i].star&&markStars?"★ ":""}${seq(i)}${read(i).history?.length?" ✓":""}</button>`).join("")}</div>${button("next","›","outline")}</div>
       <div class="sh-whole">${builtin?button("playall",original?l("从头连播 9 段","Play all nine"):l("从头播放整篇原音","Play full recording from the start"),"link"):`<b>${l("整篇原音","Full recording")}</b>`}<audio id="sh-audio" preload="none" controls></audio><a id="sh-src" download="${esc(track.mp3||track.name+".mp3")}">${l("保存 MP3","Save MP3")}</a>${shareURL?`<a id="sh-link" href="${esc(shareURL)}">${l("本段链接","Link to this clip")}</a>`:""}</div>
+      ${originalLinks?`<div class="sh-buttons">${originalLinks}</div>`:""}
       <p class="fine" id="sh-status" role="status">${native?nativeHint:l("戴耳机，先点听记词。跟读时只听原音，落后半拍，录音会在片段结束约 1.5 秒后停止。","Use headphones. Note keywords first. Shadow half a beat behind. Recording stops 1.5 seconds after the clip.")}</p>
       ${builtin?`<details class="sh-notes"><summary>${l("点听分类笔记","Keyword notes")}</summary><div class="sh-grid">${columns}</div></details>`:`<div class="sh-grid">${columns}</div>`}
       <div id="sh-take" hidden><div class="sh-whole"><b>${l("我的跟读","My recording")}</b><audio controls id="sh-mine"></audio><a id="sh-save">${l("保存录音","Save take")}</a></div></div>

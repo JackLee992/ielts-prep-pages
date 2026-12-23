@@ -58,7 +58,9 @@ const ShadowReview = (() => {
     const params = new URLSearchParams({lang: localise("zh", "en"), tab: "shadow"});
     share(params);
     const url = pageURL(params);
-    if (url !== location.href) history.replaceState(history.state, "", url);
+    if (url !== location.href) {
+      try { history.replaceState(history.state, "", url); } catch {} // Explicit clip links also work in embedded browsers.
+    }
   }
 
   function practiceLinks(indices, text = localise("练这段", "Practise"), source = track) {
@@ -190,6 +192,15 @@ const ShadowReview = (() => {
     return dates.includes(selectedDate) ? selectedDate : dates[0];
   }
 
+  function originalLinks(source) {
+    const links = [
+      [source.resultUrl, localise("鸭圈原题与作答", "Original questions and answers on Yaquan")],
+      [source.practiceUrl, localise("鸭圈原题练习", "Take the original test on Yaquan")]
+    ];
+    return links.filter(([url]) => /^https?:\/\//i.test(url || "")).map(([url, text]) =>
+      `<a class="link" href="${safe(url)}" target="_blank" rel="noopener noreferrer">${text} ↗</a>`).join(" ");
+  }
+
   function listeningResults(date) {
     return additionalTracks.filter(source => source.date === date).map(source => {
       const score = source.score;
@@ -202,9 +213,8 @@ const ShadowReview = (() => {
       }).join("");
       return `<article class="shr-segment" data-shadow-paper="${safe(source.id)}"><div class="shr-line"><h3>${safe(label(source.title))}</h3>
         ${score ? `<strong>${localise("听力答题", "Listening score")} ${safe(score.correct)}/${safe(score.total)}</strong>` : ""}</div>
-        <p><time datetime="${safe(date)}">${safe(date)}</time> · ${clock(source.duration)} · ${source.clips.length} ${localise("段", "clips")}</p>${errors}
-        <div class="sh-buttons">${practiceLinks([0], localise("打开原速练习", "Open recording"), source)}
-          ${/^https?:\/\//i.test(source.resultUrl || "") ? `<a class="link" href="${safe(source.resultUrl)}" target="_blank" rel="noopener noreferrer">${localise("查看原始答题记录", "View original result")}</a>` : ""}</div></article>`;
+        <p><time datetime="${safe(date)}">${safe(date)}</time> · ${clock(source.duration)} · ${source.clips.length} ${localise("段", "clips")}</p>
+        <div class="sh-buttons">${originalLinks(source)} ${practiceLinks([0], localise("打开原速练习", "Open recording"), source)}</div>${errors}</article>`;
     }).join("");
   }
 
@@ -281,7 +291,7 @@ const ShadowReview = (() => {
         if (details) details.ontoggle = () => { expanded = details.open; };
       } else {
         Shadow.mount(body, english, null, mode === "practice" ?
-          { pack: builtIn, nav: navigation, onAttempt: saveAttempt, onSelect: updateURL, clipURL } : { onAttempt: saveAttempt });
+          { pack: builtIn, nav: navigation, onAttempt: saveAttempt, onSelect: updateURL, clipURL, originalLinks } : { onAttempt: saveAttempt });
       }
       if (mode !== "practice") updateURL();
       if (!Shadow.current() && window.webkit?.messageHandlers?.ieltsPractice && typeof OralContext !== "undefined")

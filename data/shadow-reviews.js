@@ -1609,6 +1609,7 @@ const shadowLibrary = {
         "total": 10
       },
       "resultUrl": "https://www.yaquan.site/listening-result?paperId=21601a5f-7472-4c73-a18a-aede42b0aaec&isDiagnosing=true&useStream=true",
+      "practiceUrl": "https://www.yaquan.site/listening-test?id=21601a5f-7472-4c73-a18a-aede42b0aaec&redo=1",
       "errors": [
         {
           "question": 7,

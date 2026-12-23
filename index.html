@@ -13848,6 +13848,7 @@ const shadowLibrary = {
         "total": 10
       },
       "resultUrl": "https://www.yaquan.site/listening-result?paperId=21601a5f-7472-4c73-a18a-aede42b0aaec&isDiagnosing=true&useStream=true",
+      "practiceUrl": "https://www.yaquan.site/listening-test?id=21601a5f-7472-4c73-a18a-aede42b0aaec&redo=1",
       "errors": [
         {
           "question": 7,
@@ -18451,6 +18452,8 @@ const ReadingReview=(()=>{
   const normal=value=>String(value).trim().replace(/\s+/g," ").toLowerCase();
   const grade=(item,value)=>normal(value)===normal(item.answer);
   const duration=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+  const originalLabel=()=>l("鸭圈原文与作答","Original passage and answers on Yaquan");
+  const originalLink=(paper,label)=>`<a class="link" href="https://www.yaquan.site/result?paperId=${encodeURIComponent(paper.paperId)}" target="_blank" rel="noopener noreferrer">${safe(label)} ↗</a>`;
   function resolve(key){return typeof key==="string"&&key.startsWith(keyPrefix)?byId.get(key.slice(keyPrefix.length)):undefined;}
   function select(item){
     current=item;draft="";revealed=false;attempt=null;
@@ -18482,9 +18485,9 @@ const ReadingReview=(()=>{
       `<div class="tablewrap"><table class="calScores"><thead><tr>${header.map(c=>"<th scope='col'>"+c+"</th>").join("")}</tr></thead><tbody>
       ${scores.map(p=>trRow(p.title,p.correct+"/"+p.total,duration(p.seconds))).join("")}
       ${trRow(l("合计","Total"),correct+"/"+total+" · "+(100*correct/total).toFixed(1)+"%",duration(seconds))}</tbody></table></div>
+      <div class="resourceLinks">${scores.map(p=>originalLink(p,p.title+" · "+originalLabel())).join("")}</div>
       <p>${byType}</p><details><summary>${l("如果订正两道拼写题","What if the two spelling answers had been correct?")}</summary>
-      <p>${l("只把两处拼写都改对，其他答案照旧，假设得分是 ","With both spelling errors fixed and all other original answers unchanged, the hypothetical result is ")}${possible}/${total} (${(100*possible/total).toFixed(1)}%)${l("。本页重做单独记录。",". Redo attempts are recorded separately.")}</p></details>
-      <div class="resourceLinks">${scores.map(p=>`<a href="https://www.yaquan.site/result?paperId=${encodeURIComponent(p.paperId)}" target="_blank" rel="noopener noreferrer">${safe(p.title)} · ${l("原测记录","Original result")} ↗</a>`).join("")}</div>`,"","bars");
+      <p>${l("只把两处拼写都改对，其他答案照旧，假设得分是 ","With both spelling errors fixed and all other original answers unchanged, the hypothetical result is ")}${possible}/${total} (${(100*possible/total).toFixed(1)}%)${l("。本页重做单独记录。",". Redo attempts are recorded separately.")}</p></details>`,"","bars");
   }
   function answerField(item){
     const values=options(item),label=l("你的答案","Your answer");
@@ -18522,10 +18525,11 @@ const ReadingReview=(()=>{
     const buttons=[i>0?action("readingReviewQuestion",l("上一题","Previous"),keyFor(available[i-1]),"outline"):"",
       i<available.length-1?action("readingReviewQuestion",l("下一题","Next"),keyFor(available[i+1]),"outline"):""].join("");
     return box(l("遮答案重做","Redo with the answer hidden"),
-      `<p>${l("下面的题干和证据均为简短改写。先按意群翻译，再用替换、时间、动作对象或数量作答。可打开原测记录查看完整段落。","These short prompts and evidence notes are practice adaptations. Read in chunks, then compare wording, time, actor or quantity. The source results link to the original passages.")}</p>
+      `<p>${l("下面的题干和证据均为简短改写。先按意群翻译，再用替换、时间、动作对象或数量作答。","These short prompts and evidence notes are practice adaptations. Read in chunks, then compare wording, time, actor or quantity.")}</p>
       <div class="rrFilters">${pick("rdType",l("题型","Question type"),optionsForKind,filter)}
       ${pick("rdItem",l("错题","Missed item"),available.map(q=>[q.id,name(q)]),current.id)}</div>
       <article id="rdCard" data-item="${current.id}"><h3 lang="en">${safe(paper.title)} · Q${current.id.slice(1)}</h3>
+      ${originalLink(paper,originalLabel())}
       <p class="fine">${l("证据卡 · 改写","Evidence card · adapted")}</p><p lang="en">${safe(current.evidence)}</p>
       <p class="prompt" lang="en">${safe(current.prompt)}</p>
       ${revealed?diagnosis(current):answerField(current)}
@@ -19252,6 +19256,7 @@ const Shadow=(()=>{
       return [i,[date,titleFor(t.title,t.name)].filter(Boolean).join(" · ")];
     });
     const shareURL=options.clipURL?.(track,index);
+    const originalLinks=options.originalLinks?.(track);
     const nativeHint=builtin?
       l("在 App 内跟读并录音。将转写送回本段后，可以先改稿，再点「核对跟读」记录覆盖率。","Record in the app and send the transcript back to this clip. Edit it, then choose Check shadowing to log coverage."):
       l("在 App 内跟读并录音。可在下方输入或粘贴本段文字稿，再点「核对跟读」记录覆盖率。","Record in the app. Type or paste this clip’s transcript below, then choose Check shadowing to log coverage.");
@@ -19271,6 +19276,7 @@ const Shadow=(()=>{
       </div>
       <div class="sh-strip">${button("prev","‹","outline")}<div class="sh-numbers">${nums.map(i=>`<button type="button" data-clip="${i}" class="${index===i?"primary":"outline"}" aria-pressed="${i===index}" ${builtin?'aria-label="'+esc(seq(i)+" "+titleFor(clips[i].title,clips[i].q))+'"':""}>${clips[i].star&&markStars?"★ ":""}${seq(i)}${read(i).history?.length?" ✓":""}</button>`).join("")}</div>${button("next","›","outline")}</div>
       <div class="sh-whole">${builtin?button("playall",original?l("从头连播 9 段","Play all nine"):l("从头播放整篇原音","Play full recording from the start"),"link"):`<b>${l("整篇原音","Full recording")}</b>`}<audio id="sh-audio" preload="none" controls></audio><a id="sh-src" download="${esc(track.mp3||track.name+".mp3")}">${l("保存 MP3","Save MP3")}</a>${shareURL?`<a id="sh-link" href="${esc(shareURL)}">${l("本段链接","Link to this clip")}</a>`:""}</div>
+      ${originalLinks?`<div class="sh-buttons">${originalLinks}</div>`:""}
       <p class="fine" id="sh-status" role="status">${native?nativeHint:l("戴耳机，先点听记词。跟读时只听原音，落后半拍，录音会在片段结束约 1.5 秒后停止。","Use headphones. Note keywords first. Shadow half a beat behind. Recording stops 1.5 seconds after the clip.")}</p>
       ${builtin?`<details class="sh-notes"><summary>${l("点听分类笔记","Keyword notes")}</summary><div class="sh-grid">${columns}</div></details>`:`<div class="sh-grid">${columns}</div>`}
       <div id="sh-take" hidden><div class="sh-whole"><b>${l("我的跟读","My recording")}</b><audio controls id="sh-mine"></audio><a id="sh-save">${l("保存录音","Save take")}</a></div></div>
@@ -19600,7 +19606,9 @@ const ShadowReview = (() => {
     const params = new URLSearchParams({lang: localise("zh", "en"), tab: "shadow"});
     share(params);
     const url = pageURL(params);
-    if (url !== location.href) history.replaceState(history.state, "", url);
+    if (url !== location.href) {
+      try { history.replaceState(history.state, "", url); } catch {} // Explicit clip links also work in embedded browsers.
+    }
   }
 
   function practiceLinks(indices, text = localise("练这段", "Practise"), source = track) {
@@ -19732,6 +19740,15 @@ const ShadowReview = (() => {
     return dates.includes(selectedDate) ? selectedDate : dates[0];
   }
 
+  function originalLinks(source) {
+    const links = [
+      [source.resultUrl, localise("鸭圈原题与作答", "Original questions and answers on Yaquan")],
+      [source.practiceUrl, localise("鸭圈原题练习", "Take the original test on Yaquan")]
+    ];
+    return links.filter(([url]) => /^https?:\/\//i.test(url || "")).map(([url, text]) =>
+      `<a class="link" href="${safe(url)}" target="_blank" rel="noopener noreferrer">${text} ↗</a>`).join(" ");
+  }
+
   function listeningResults(date) {
     return additionalTracks.filter(source => source.date === date).map(source => {
       const score = source.score;
@@ -19744,9 +19761,8 @@ const ShadowReview = (() => {
       }).join("");
       return `<article class="shr-segment" data-shadow-paper="${safe(source.id)}"><div class="shr-line"><h3>${safe(label(source.title))}</h3>
         ${score ? `<strong>${localise("听力答题", "Listening score")} ${safe(score.correct)}/${safe(score.total)}</strong>` : ""}</div>
-        <p><time datetime="${safe(date)}">${safe(date)}</time> · ${clock(source.duration)} · ${source.clips.length} ${localise("段", "clips")}</p>${errors}
-        <div class="sh-buttons">${practiceLinks([0], localise("打开原速练习", "Open recording"), source)}
-          ${/^https?:\/\//i.test(source.resultUrl || "") ? `<a class="link" href="${safe(source.resultUrl)}" target="_blank" rel="noopener noreferrer">${localise("查看原始答题记录", "View original result")}</a>` : ""}</div></article>`;
+        <p><time datetime="${safe(date)}">${safe(date)}</time> · ${clock(source.duration)} · ${source.clips.length} ${localise("段", "clips")}</p>
+        <div class="sh-buttons">${originalLinks(source)} ${practiceLinks([0], localise("打开原速练习", "Open recording"), source)}</div>${errors}</article>`;
     }).join("");
   }
 
@@ -19823,7 +19839,7 @@ const ShadowReview = (() => {
         if (details) details.ontoggle = () => { expanded = details.open; };
       } else {
         Shadow.mount(body, english, null, mode === "practice" ?
-          { pack: builtIn, nav: navigation, onAttempt: saveAttempt, onSelect: updateURL, clipURL } : { onAttempt: saveAttempt });
+          { pack: builtIn, nav: navigation, onAttempt: saveAttempt, onSelect: updateURL, clipURL, originalLinks } : { onAttempt: saveAttempt });
       }
       if (mode !== "practice") updateURL();
       if (!Shadow.current() && window.webkit?.messageHandlers?.ieltsPractice && typeof OralContext !== "undefined")
