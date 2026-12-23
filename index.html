@@ -15120,7 +15120,8 @@ const yaquanHistoryData = [
   {subject:"listening", paper:"06636818-6e24-4027-985d-06756c18b2fa", track:"6b13c6a9a0f5b474", score:{percent:80}},
   {subject:"listening", paper:"977d400f-2722-46c1-8ba8-da96ea12e99f", track:"dfeef32d27584c2d", score:{percent:80}},
   {subject:"listening", paper:"7c11f74f-75ec-4aaf-bbde-652fb42a1d84", track:"6db3a24a7b5435ba"},
-  {subject:"listening", paper:"97d0be11-7b10-4645-a33d-f932a9695551", title:["生日派对安排","Birthday party arrangement"], score:{percent:90}, paperLink:true}
+  {subject:"listening", paper:"97d0be11-7b10-4645-a33d-f932a9695551", title:["生日派对安排","Birthday party arrangement"], score:{percent:90},
+    resultUrl:"https://www.yaquan.site/listening-result?paperId=97d0be11-7b10-4645-a33d-f932a9695551"}
 ];
 
 </script>
@@ -20951,12 +20952,11 @@ const YaquanHistory=(()=>{
   }
   function originalLink(item){
     const id=encodeURIComponent(item.paper);
-    const route=item.paperLink?"paper/"+id:item.subject==="listening"
+    const route=item.subject==="listening"
       ?"listening-result?paperId="+id+"&isDiagnosing=true&useStream=true"
       :"result?paperId="+id;
-    const label=item.paperLink?l("鸭圈原题","Original exercise on Yaquan"):
-      item.subject==="listening"?l("鸭圈原音与作答","Audio and answers on Yaquan"):l("鸭圈原文与作答","Passage and answers on Yaquan");
-    return `<a class="link" href="${safe("https://www.yaquan.site/"+route)}" target="_blank" rel="noopener noreferrer">${safe(label)} ↗</a>`;
+    const label=item.subject==="listening"?l("鸭圈原音与作答","Audio and answers on Yaquan"):l("鸭圈原文与作答","Passage and answers on Yaquan");
+    return `<a class="link" href="${safe(item.resultUrl||"https://www.yaquan.site/"+route)}" target="_blank" rel="noopener noreferrer">${safe(label)} ↗</a>`;
   }
   function listeningLink(track,clip,label){
     const href=url({tab:"shadow",view:"practice",track:track.id,clip});

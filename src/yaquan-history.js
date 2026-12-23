@@ -43,12 +43,11 @@ const YaquanHistory=(()=>{
   }
   function originalLink(item){
     const id=encodeURIComponent(item.paper);
-    const route=item.paperLink?"paper/"+id:item.subject==="listening"
+    const route=item.subject==="listening"
       ?"listening-result?paperId="+id+"&isDiagnosing=true&useStream=true"
       :"result?paperId="+id;
-    const label=item.paperLink?l("鸭圈原题","Original exercise on Yaquan"):
-      item.subject==="listening"?l("鸭圈原音与作答","Audio and answers on Yaquan"):l("鸭圈原文与作答","Passage and answers on Yaquan");
-    return `<a class="link" href="${safe("https://www.yaquan.site/"+route)}" target="_blank" rel="noopener noreferrer">${safe(label)} ↗</a>`;
+    const label=item.subject==="listening"?l("鸭圈原音与作答","Audio and answers on Yaquan"):l("鸭圈原文与作答","Passage and answers on Yaquan");
+    return `<a class="link" href="${safe(item.resultUrl||"https://www.yaquan.site/"+route)}" target="_blank" rel="noopener noreferrer">${safe(label)} ↗</a>`;
   }
   function listeningLink(track,clip,label){
     const href=url({tab:"shadow",view:"practice",track:track.id,clip});
