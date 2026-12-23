@@ -67,21 +67,21 @@ function overview(){
       Place.links()+sideLinks(action("startFix",tr("先改一句，再练两题 ")+icon("next",16),target.id)+action("oralPlan",localise("第 ","Day ")+day[0]+tr(" 天计划"))),tabLink("oral",tr("查看全部 ")+icon("next",16)),"wave")+
     box(tr("听力 · 数字和单词"),
       result(rate60.m?`${tr("60 组合漏写 ")}${rate60.m} / ${rate60.n}${tr(" 次")}`:safe(a.name),`${safe(a.name)}${localise("，",", ")}${a.items.length-a.correct}${tr(" 题未写对。101 项复练有 11 项连续错漏、8 项回错。")}`)+
-      showRows(drows)+sideLinks(offer(tr("数字错题"),pools[0],tr("数字错题复练"))+offer(tr("错词巩固"),pools[1],tr("错词听写"))+tabLink("words",tr("11 项音频"))+tabLink("towns",Towns.link())+action("openTimeReview",CalendarPractice.homeLink())+action("openDateReview",DateReview.homeLink())+tabLink("shadow",localise("听力原音与跟读记录","Listening audio and shadowing records"))+shadowLibrary.additionalTracks.map(t=>action("listenReview",localise(t.title[0],t.title[1])+" · Q7",t.id)).join("")+archiveLink("listen",tr("套题复盘"))),tabLink("words",tr("逐词批改 ")+icon("next",16)),"phones")+
+      showRows(drows)+sideLinks(YaquanHistory.link(undefined,{subject:"listening"})+offer(tr("数字错题"),pools[0],tr("数字错题复练"))+offer(tr("错词巩固"),pools[1],tr("错词听写"))+tabLink("words",tr("11 项音频"))+tabLink("towns",Towns.link())+action("openTimeReview",CalendarPractice.homeLink())+action("openDateReview",DateReview.homeLink())+tabLink("shadow",localise("听力原音与跟读记录","Listening audio and shadowing records"))+shadowLibrary.additionalTracks.filter(t=>t.date&&t.errors?.length).map(t=>action("listenReview",localise(t.title[0],t.title[1])+" · Q"+t.errors[0].question,t.id)).join("")+archiveLink("listen",tr("套题复盘"))),tabLink("words",tr("逐词批改 ")+icon("next",16)),"phones")+
     box(tr("写作 · 拼写和搭配"),
       result(tr("44 篇原稿 · 33 个反复拼错的目标"),tr("exercise、because、definitely 各有 4 张纠错卡。"))+
       showRows(write)+sideLinks(action("fullWriting",localise("321 项完整听写","All 321 items"))+offer(tr("写作全量听写"),allCards,tr("听写 10 项"))+action("writingMethod",localise("Task 2 课堂讲义","Task 2 handouts"))+action("writingMethod",localise("Task 1 书信讲义","Task 1 letters"),"letters")+archiveLink("write",tr("原稿与范文"))),tabLink("writing",tr("写作训练 ")+icon("next",16)),"list")+
     box(localise("阅读 · 同义替换背诵","Reading · Paraphrase recall"),
       result(localise("1,301 组表达 · 144 个主题","1,301 expression pairs · 144 topics"),localise("先回忆另一种说法，再用两句英文核对语义和用法。","Recall the other expression, then compare its meaning and use in the two sentences."))+
       showRows([["同义改写",readings],[tr("固定翻法"),translation.map((_,i)=>"l:"+i)],[tr("反向与未给"),rKeys]])+
-      sideLinks(action("openReadingReview",localise("12 月 22 日 · 两篇原测与 11 道错题","22 December · Two passages and 11 missed questions"))+action("openRecall",localise("进入背诵与到期复习","Open flashcards and reviews"))+action("related",tr("从历史错题重做"),"read")+archiveLink("read",tr("原文与作答"))),tabLink("reading",tr("阅读题库 ")+icon("next",16)),"bars")+
+      sideLinks(YaquanHistory.link(undefined,{subject:"reading"})+action("openReadingReview",localise("12 月 22 日 · 两篇原测与 11 道错题","22 December · Two passages and 11 missed questions"))+action("openRecall",localise("进入背诵与到期复习","Open flashcards and reviews"))+action("related",tr("从历史错题重做"),"read")+archiveLink("read",tr("原文与作答"))),tabLink("reading",tr("阅读题库 ")+icon("next",16)),"bars")+
     `</div><p class="fine">${tr("单词按每词最近一次作答合并，未复测的沿用首轮。数字取最新有录音的轮次，不同错因可能重叠。条形长度表示组内待练题量。阅读题量来自练习库，个人错题分开记录。")}</p>`+
     box(tr("今日口语任务"),dayLine(day)+`<p class="fine">${tr("先说再看范例。把首答和重答的文字稿留在题目下，回看自己修正了哪一句。")}</p>`,action("oralPlan",tr("30 天计划 ")+icon("next",16)),"target")+
     studyHistory(true);
 }
 function digitLinks(){
   return `<div class="sectionTabs">${[["home",tr("数字听写")],["errors",tr("错题复听")],["words",tr("单词听写")],["towns",tr("地名拼写")],["calendar",localise("时间与日期","Times and dates")],["shadow",localise("点听与跟读","Shadowing")]].map(([k,t])=>tabLink(k,t,k===tab?"sel":"")).join("")}
-  ${archiveLink("listen",tr("听力整卷复盘"))}</div>`;
+  ${YaquanHistory.link(undefined,{subject:"listening"})}${archiveLink("listen",tr("听力整卷复盘"))}</div>`;
 }
 function openLocal(href,name){
   const a=document.createElement("a");a.download=name;a.href=href;
@@ -172,7 +172,7 @@ function library(items,filters={},placeholder=tr("搜索题目或关键词"),too
   return `<section class="panel module library"><div class="filters"><input id="lookup" type="search" aria-label="${placeholder}" placeholder="${placeholder}" value="${safe(state.q)}">${controls}${tools}</div><div id="matches">${listBody()}</div></section>`;
 }
 let activeList;
-const modes={calendar:"times",towns:"townfocus",oral:"fix",reading:"recall",writing:"cards",words:"latest"};
+const modes={calendar:"times",towns:"townfocus",oral:"fix",reading:"recall",writing:"cards",words:"latest",history:"all"};
 const textKey=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\s/g,"");
 function listBody(){
   const {state:s,items,filters}=activeList;

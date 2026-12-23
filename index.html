@@ -1809,6 +1809,10 @@ main{overflow-wrap:anywhere}
 .module p,.fine,.coach,.modalbody p{line-height:1.72}
 .fine,.weakText p,.rowSub,.module small,.dayLine p,.audioBar small,.methodGrid p{color:var(--muted);font-size:14px}
 .fine{margin:8px 2px 16px}
+.yaquanDay{margin:24px 0}
+.yaquanDay h2{margin:0 0 12px}
+.yaquanCard details{margin-top:14px}
+.yaquanCard li+li{margin-top:10px}
 .inline,.rowTools,.pages,.filters,.hits,.resourceLinks,.checks,.timer,.sectionTabs,.labels{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .quickStats{display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 var(--gap);padding:19px 0}
 .quickStat{flex-direction:column;align-items:start;gap:4px;padding:0 12%;border-radius:0;border-right:1px solid var(--line)}
@@ -7430,7 +7434,7 @@ function switchLanguage(){
   window.scrollTo({top:mainY,behavior:"instant"});
   $(inDrill?"#modal .languageBtn":"#nav .languageBtn").focus({preventScroll:true});
 }
-const lessonTabs={calendar:["times","dates","datereview"],towns:["contrast","alphabet","townretry","townfocus","townblind","towns"],oral:["fix","placelesson","classaudio","place","questions","bank","plan"],writing:["cards","workshop","letters","audio","quick","teacher","stems","tasks","plan"],reading:["recall","review","g","b","l","j","c","index","history"],words:["latest","stubborn","recent","all","retest","second","final","errors","original"]};
+const lessonTabs={calendar:["times","dates","datereview"],towns:["contrast","alphabet","townretry","townfocus","townblind","towns"],oral:["fix","placelesson","classaudio","place","questions","bank","plan"],writing:["cards","workshop","letters","audio","quick","teacher","stems","tasks","plan"],reading:["recall","review","g","b","l","j","c","index","history"],words:["latest","stubborn","recent","all","retest","second","final","errors","original"],history:["all","yaquan"]};
 function openLesson(){
   const url=new URL(location.href),dest=url.searchParams.get("tab"),view=url.searchParams.get("view");
   if(Object.hasOwn(pages,dest)||dest==="words"||dest==="towns"||dest==="calendar"||dest==="errors"||dest==="shadow"){
@@ -7444,6 +7448,7 @@ function openLesson(){
     if(dest==="reading" && modes.reading==="review")ReadingReview.open(url.searchParams);
     if(dest==="calendar" && modes.calendar==="times")CalendarPractice.selectDay(url.searchParams.get("day"));
     if(dest==="shadow")ShadowReview.open(url.searchParams);
+    if(dest==="history"&&modes.history==="yaquan")YaquanHistory.open(url.searchParams);
   }
   render();
   const question=url.searchParams.get("question");
@@ -7468,6 +7473,7 @@ async function copyLesson(key){
   if(tab==="reading" && modes.reading==="review")ReadingReview.share(url.searchParams);
   if(tab==="calendar" && modes.calendar==="times")url.searchParams.set("day",CalendarPractice.reviewDay);
   if(tab==="shadow")ShadowReview.share(url.searchParams);
+  if(tab==="history"&&modes.history==="yaquan")YaquanHistory.share(url.searchParams);
   if(questionByKey.has(key))url.searchParams.set("question",key);
   try {
     await navigator.clipboard.writeText(url.href);
@@ -12241,6 +12247,7 @@ const shadowLibrary = {
   "track": {
     "id": "66914f170595d7d8",
     "name": "Western train incident report",
+    "fullTrack": "6b13c6a9a0f5b474",
     "title": [
       "火车失物报案",
       "Western train incident report"
@@ -14171,14 +14178,958 @@ const shadowLibrary = {
           "clipMp3": "a0fe37b2832bde342fab.mp3"
         }
       ]
+    },
+    {
+      "id": "6b13c6a9a0f5b474",
+      "name": "Western train incident report",
+      "title": [
+        "火车失物报案 · 整篇",
+        "Western train incident report"
+      ],
+      "mp3": "listen-20261217-western.mp3",
+      "duration": 191.125333,
+      "resultUrl": "https://www.yaquan.site/listening-result?paperId=06636818-6e24-4027-985d-06756c18b2fa&isDiagnosing=true&useStream=true",
+      "errors": [
+        {
+          "question": 8,
+          "given": "door",
+          "answer": "rack",
+          "clip": 9
+        },
+        {
+          "question": 10,
+          "given": "GW2A3HA",
+          "answer": "GW4 32HA",
+          "clip": 12
+        }
+      ],
+      "clips": [
+        {
+          "s": 12.19,
+          "e": 19.5,
+          "source": 12.19,
+          "title": [
+            "姓名拼写",
+            "Spelling the surname"
+          ],
+          "q": "Q1",
+          "review": [],
+          "ref": "My name is Paul Smithers. Smithers, could you please spell it? Paul Smithers, S-M-I-T-H-E-R-S. All right.",
+          "focus": [
+            "",
+            "",
+            "Paul Smithers / S-M-I-T-H-E-R-S"
+          ],
+          "tip": [
+            "记下姓氏，再用拼出的八个字母核对。",
+            "Check the surname against all eight letters."
+          ],
+          "star": false,
+          "clipMp3": "a2ff9c373a2e40be0b2a.mp3"
+        },
+        {
+          "s": 21.84,
+          "e": 28.52,
+          "source": 21.84,
+          "title": [
+            "失物前的经历",
+            "Before the item was lost"
+          ],
+          "q": "Before the item was lost",
+          "review": [],
+          "ref": "Yesterday evening, I just finished a whole day's paperwork and took the train to return home. I was completely exhausted.",
+          "focus": [
+            "exhausted",
+            "",
+            "paperwork / train"
+          ],
+          "tip": [
+            "先抓状态词，再补 completely 和时态。",
+            "Catch the state, then restore the intensifier and tense."
+          ],
+          "star": false,
+          "clipMp3": "577e7568423cbc36d7b6.mp3"
+        },
+        {
+          "s": 29.77,
+          "e": 33.8,
+          "source": 29.77,
+          "title": [
+            "丢失日期",
+            "Date of the loss"
+          ],
+          "q": "Q2",
+          "review": [],
+          "ref": "Today is the 15th of July, so it's the 14th.",
+          "focus": [
+            "",
+            "15th / 14th",
+            "July"
+          ],
+          "tip": [
+            "先说今天，再倒推丢失日。两次日期都要听到。",
+            "Separate today’s date from the day of the loss."
+          ],
+          "star": false,
+          "clipMp3": "ace3d31409b848b803c6.mp3"
+        },
+        {
+          "s": 57.94,
+          "e": 65.32,
+          "source": 57.94,
+          "title": [
+            "咖啡与餐车",
+            "Coffee and the buffet car"
+          ],
+          "q": "Q3",
+          "review": [],
+          "ref": "I don't remember the exact letter, but I do recall that I was trying to relax my brain with a cup of coffee, so it must be the buffet car.",
+          "focus": [
+            "exact",
+            "",
+            "letter / cup of coffee / buffet car"
+          ],
+          "tip": [
+            "咖啡是线索，用它定位餐车。",
+            "Use the coffee clue to identify the type of carriage."
+          ],
+          "star": false,
+          "clipMp3": "a2d7018d5d5011afb7d1.mp3"
+        },
+        {
+          "s": 67.62,
+          "e": 70.78,
+          "source": 67.62,
+          "title": [
+            "车厢字母",
+            "Coach letter"
+          ],
+          "q": "Q3",
+          "review": [],
+          "ref": "You mean the buffet car? That's the coach E.",
+          "focus": [
+            "",
+            "",
+            "buffet car / Coach E"
+          ],
+          "tip": [
+            "最后一个字母是车厢号，前文的 A 和 B 只是举例。",
+            "Distinguish the actual coach from the earlier examples."
+          ],
+          "star": false,
+          "clipMp3": "fbf9483d1adff1d01743.mp3"
+        },
+        {
+          "s": 75.52,
+          "e": 80.14,
+          "source": 75.52,
+          "title": [
+            "颜色与图案",
+            "Colour and design"
+          ],
+          "q": "Colour and design",
+          "review": [],
+          "ref": "It is a brown one with a small blue carton race car image at the bottom in the left hand corner.",
+          "focus": [
+            "brown / small / blue",
+            "",
+            "image / bottom / corner"
+          ],
+          "tip": [
+            "分开记录包和图案的颜色。页面题干和音频在此处有出入。",
+            "Separate the colour of the bag from the image. The printed prompt differs here."
+          ],
+          "star": false,
+          "clipMp3": "801b080a3ec6a5cf390e.mp3"
+        },
+        {
+          "s": 91.56,
+          "e": 98.74,
+          "source": 91.56,
+          "title": [
+            "口袋和行李架",
+            "Pockets and rack"
+          ],
+          "q": "Q4+8",
+          "review": [],
+          "ref": "Well, it's a soft one on the rack. What's more, there are two pockets at the front. They have long straps and are made by nylon.",
+          "focus": [
+            "soft / long",
+            "two",
+            "rack / pockets / straps / nylon"
+          ],
+          "tip": [
+            "你写了 2 pocket。听 two 先预判复数，再捕捉 pockets 的结尾 /ts/。记下 on the rack。",
+            "After two, listen for the final /ts/ in pockets. Note the first location."
+          ],
+          "star": true,
+          "clipMp3": "7500c8d41fa470b1a680.mp3"
+        },
+        {
+          "s": 103.06,
+          "e": 107.18,
+          "source": 103.06,
+          "title": [
+            "皮夹克和笔记本",
+            "Jacket and notebook"
+          ],
+          "q": "Q5+6",
+          "review": [],
+          "ref": "Uh, my jacket, which is made up of leather, and my notebook were in it.",
+          "focus": [
+            "",
+            "",
+            "jacket / leather / notebook"
+          ],
+          "tip": [
+            "先记材质和衣物，再追第二件物品。",
+            "Pair the material with the item, then catch the other object."
+          ],
+          "star": false,
+          "clipMp3": "ba9f96cc5f0a0c2b3258.mp3"
+        },
+        {
+          "s": 117.45,
+          "e": 124.4,
+          "source": 117.45,
+          "title": [
+            "失物位置",
+            "Where the bag was left"
+          ],
+          "q": "Q8",
+          "review": [],
+          "ref": "I found there was not enough space to put my stuff. So, I put them by the door. And I forgot to take them when I leave.",
+          "focus": [
+            "enough",
+            "",
+            "space / stuff / door"
+          ],
+          "tip": [
+            "你写了 door。这里确实说 by the door，前面有 on the rack。平台给 rack，题干 next to 与两处都不完全吻合，单独标记为歧义。",
+            "The recording says by the door here and on the rack earlier. The key gives rack. Neither phrase is an exact match for next to. Keep this flagged."
+          ],
+          "star": true,
+          "clipMp3": "80690d357e739453f73e.mp3"
+        },
+        {
+          "s": 127.96,
+          "e": 140.7,
+          "source": 127.96,
+          "title": [
+            "费用与物品",
+            "Costs and belongings"
+          ],
+          "q": "Q7",
+          "review": [],
+          "ref": "Well, my travel bag was about £100, but the leather jacket cost me £345, and the notebook. It is not worth much itself, but it contains all the contact I need. It's so frustrating.",
+          "focus": [
+            "frustrating",
+            "£100 / £345",
+            "travel bag / leather jacket / notebook"
+          ],
+          "tip": [
+            "先写两个原始金额，再算 £445。别把计算结果当作原话跟读。",
+            "Note both prices first. The total of £445 is calculated, not spoken."
+          ],
+          "star": false,
+          "clipMp3": "9d8ac7338767885cd6d0.mp3"
+        },
+        {
+          "s": 145.45,
+          "e": 150.25,
+          "source": 145.45,
+          "title": [
+            "街道拼写",
+            "Street spelling"
+          ],
+          "q": "Q9",
+          "review": [],
+          "ref": "21 Kierke Street. K-I-E-R-K-E Street, Canterbury.",
+          "focus": [
+            "",
+            "21",
+            "Kierke Street / Canterbury"
+          ],
+          "tip": [
+            "把门牌号、街道拼写和城市分三栏。",
+            "Separate the house number, spelling and town."
+          ],
+          "star": false,
+          "clipMp3": "8707d5675549ff7f34e3.mp3"
+        },
+        {
+          "s": 173.37,
+          "e": 180.4,
+          "source": 173.37,
+          "title": [
+            "邮编与电话号码",
+            "Postcode and telephone number"
+          ],
+          "q": "Q10",
+          "review": [],
+          "ref": "Oh yes, your postcode. GW432HA. Phone number? 3218892.",
+          "focus": [
+            "",
+            "GW4 32HA / 3218892",
+            "postcode / phone number"
+          ],
+          "tip": [
+            "你写了 GW2A3HA。分成 GW4 和 32HA 两块。电话另起一行，按原音核对 H 和 8。",
+            "Group the code as GW4 and 32HA. Start a fresh line for the phone number and check H against eight."
+          ],
+          "star": true,
+          "clipMp3": "538462221f2e7627c543.mp3"
+        }
+      ]
+    },
+    {
+      "id": "6db3a24a7b5435ba",
+      "name": "Student Part-time job",
+      "title": [
+        "学生兼职咨询",
+        "Student Part-time job"
+      ],
+      "mp3": "listen-20261217-student.mp3",
+      "duration": 311.36,
+      "resultUrl": "https://www.yaquan.site/listening-result?paperId=7c11f74f-75ec-4aaf-bbde-652fb42a1d84&isDiagnosing=true&useStream=true",
+      "errors": [
+        {
+          "question": 4,
+          "given": "van",
+          "answer": "furniture",
+          "clip": 8
+        },
+        {
+          "question": 6,
+          "given": "payment",
+          "answer": "hours",
+          "clip": 10
+        },
+        {
+          "question": 7,
+          "given": "driverlicense",
+          "answer": "reliable",
+          "clip": 11
+        }
+      ],
+      "clips": [
+        {
+          "s": 48.39,
+          "e": 53.5,
+          "source": 48.39,
+          "title": [
+            "房间号",
+            "Room number"
+          ],
+          "q": "Room number",
+          "review": [],
+          "ref": "Oh, good morning. Is this room number 316?",
+          "focus": [
+            "",
+            "316",
+            "room number"
+          ],
+          "tip": [
+            "依次写房间号，保持位数。",
+            "Write the room number in order."
+          ],
+          "star": false,
+          "clipMp3": "c1e14bbfd697f3ce560b.mp3"
+        },
+        {
+          "s": 67.65,
+          "e": 75.26,
+          "source": 67.65,
+          "title": [
+            "全日制限制",
+            "Full-time requirement"
+          ],
+          "q": "Full-time requirement",
+          "review": [],
+          "ref": "Ah yes, are you a registered student? I'm afraid this service is only available to full-time students.",
+          "focus": [
+            "registered / full-time",
+            "",
+            "student / service"
+          ],
+          "tip": [
+            "听清身份和限制词 only。",
+            "Identify the eligibility rule and the word only."
+          ],
+          "star": false,
+          "clipMp3": "cc310a752d30db45911d.mp3"
+        },
+        {
+          "s": 95.59,
+          "e": 105.92,
+          "source": 95.59,
+          "title": [
+            "时薪和培训时长",
+            "Pay and training"
+          ],
+          "q": "Q1",
+          "review": [],
+          "ref": "You'll have to work every day and the payment is $9 per hour. However, the skills required are not very basic, so three days of training is needed.",
+          "focus": [
+            "basic",
+            "$9 / three days",
+            "payment / hour / training"
+          ],
+          "tip": [
+            "区分每小时金额和培训时长，training 不加 s。",
+            "Keep the hourly rate apart from the length of training."
+          ],
+          "star": false,
+          "clipMp3": "09358b26546faf81f07a.mp3"
+        },
+        {
+          "s": 124.41,
+          "e": 130.02,
+          "source": 124.41,
+          "title": [
+            "岗位与工作地点",
+            "Role and workplace"
+          ],
+          "q": "Q2",
+          "review": [],
+          "ref": "Here, there is one for security guards in the supermarket. What about the pay?",
+          "focus": [
+            "",
+            "",
+            "security guards / supermarket / pay"
+          ],
+          "tip": [
+            "听清岗位、地点和转问薪资。地点写 supermarket，制服属于下一空。",
+            "Separate the role and workplace from the next question about clothing."
+          ],
+          "star": false,
+          "clipMp3": "ab3957e13a8d5016f7e9.mp3"
+        },
+        {
+          "s": 130.02,
+          "e": 135.09,
+          "source": 130.02,
+          "title": [
+            "标准时薪",
+            "Standard hourly pay"
+          ],
+          "q": "Standard hourly pay",
+          "review": [],
+          "ref": "The salary is pretty standard for this one. It's $25 per hour.",
+          "focus": [
+            "standard",
+            "$25",
+            "salary / hour"
+          ],
+          "tip": [
+            "先记数字，再补 per hour。",
+            "Add the unit after the amount."
+          ],
+          "star": false,
+          "clipMp3": "1c67d7c4b75d697d4a3f.mp3"
+        },
+        {
+          "s": 143.04,
+          "e": 150.59,
+          "source": 143.04,
+          "title": [
+            "制服要求",
+            "Uniform requirement"
+          ],
+          "q": "Q3",
+          "review": [],
+          "ref": "Um... there's almost no requirement for this job except that you must wear a uniform which is provided.",
+          "focus": [
+            "",
+            "",
+            "requirement / uniform"
+          ],
+          "tip": [
+            "定位 must wear，留心后面的被动语态。",
+            "Listen for must wear and the passive clause that follows."
+          ],
+          "star": false,
+          "clipMp3": "603822530f07da0ca546.mp3"
+        },
+        {
+          "s": 156.81,
+          "e": 164.47,
+          "source": 156.81,
+          "title": [
+            "工作时间",
+            "Working hours"
+          ],
+          "q": "Working hours",
+          "review": [],
+          "ref": "The working time is from 9am to 5pm and you only need to work 3 days each week.",
+          "focus": [
+            "",
+            "9 am / 5 pm / three days",
+            "working time / week"
+          ],
+          "tip": [
+            "将上下班时刻与每周工作天数分开。",
+            "Separate start time, finish time and days per week."
+          ],
+          "star": false,
+          "clipMp3": "118462df7feaedca626c.mp3"
+        },
+        {
+          "s": 213.31,
+          "e": 220.05,
+          "source": 213.31,
+          "title": [
+            "行业和岗位区分",
+            "Industry and job title"
+          ],
+          "q": "Q4",
+          "review": [],
+          "ref": "Yes, here it is. There is a vacancy for a van driving position in a furniture company that might suit you.",
+          "focus": [
+            "",
+            "",
+            "vacancy / van / furniture / company"
+          ],
+          "tip": [
+            "你写了 van。先抓 position 对应岗位，再听 in a … company 里的行业词。",
+            "Van identifies the role. Listen for the industry immediately before company."
+          ],
+          "star": true,
+          "clipMp3": "e6818821b0f587b1c085.mp3"
+        },
+        {
+          "s": 220.05,
+          "e": 225,
+          "source": 220.05,
+          "title": [
+            "工作时段更正",
+            "Corrected shift"
+          ],
+          "q": "Q5",
+          "review": [],
+          "ref": "What is the working time for this one? On the weekends? No, it's night work.",
+          "focus": [
+            "",
+            "",
+            "weekends / night work"
+          ],
+          "tip": [
+            "周末是提问，等 No 之后再落笔。",
+            "Wait for the answer after the proposed weekend schedule."
+          ],
+          "star": false,
+          "clipMp3": "b2039f2b89cd41bd8487.mp3"
+        },
+        {
+          "s": 229.13,
+          "e": 235.63,
+          "source": 229.13,
+          "title": [
+            "弹性工时",
+            "Variable hours"
+          ],
+          "q": "Q6",
+          "review": [],
+          "ref": "And the good thing for this is that you've got variable hours to choose from, though the payment is fixed.",
+          "focus": [
+            "variable / fixed",
+            "",
+            "hours / payment"
+          ],
+          "tip": [
+            "你写了 payment。把 variable 和 hours 配对，再把 fixed 和 payment 配对。",
+            "Match variable with hours, then fixed with payment."
+          ],
+          "star": true,
+          "clipMp3": "eb8b506458a927b23ab7.mp3"
+        },
+        {
+          "s": 237.78,
+          "e": 248.25,
+          "source": 237.78,
+          "title": [
+            "驾驶技能要求",
+            "Driving skills"
+          ],
+          "q": "Q7",
+          "review": [],
+          "ref": "Yeah, it requires the driver to have reliable driving skills. You know, in case of unnecessary damage or any unwanted possibilities of accidents.",
+          "focus": [
+            "reliable / unnecessary / unwanted",
+            "",
+            "driver / driving skills / damage"
+          ],
+          "tip": [
+            "你写了 driverlicense。must be 后预判形容词。驾照是后面求职者说自己缺少的。",
+            "Predict an adjective after must be. The later comment about a licence belongs to the applicant."
+          ],
+          "star": true,
+          "clipMp3": "6684fa489bf60f721488.mp3"
+        },
+        {
+          "s": 275.24,
+          "e": 288.64,
+          "source": 275.24,
+          "title": [
+            "键盘技能与交通",
+            "Keyboarding and transport"
+          ],
+          "q": "Q9+10",
+          "review": [],
+          "ref": "Actually, you'll be working only on weekends. You get a fixed salary and you're expected to be familiar with keyboarding skills. That's not the only limit though because I'm afraid personal transport is also a must.",
+          "focus": [
+            "fixed / familiar / personal",
+            "",
+            "weekends / salary / keyboarding skills / transport"
+          ],
+          "tip": [
+            "分开听技能和自备交通工具，注意 a must 引出硬性要求。",
+            "Separate the skill and transport requirements. A must signals a condition."
+          ],
+          "star": false,
+          "clipMp3": "f0fbce29dac2974c66b1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "dfeef32d27584c2d",
+      "name": "Caller record card",
+      "title": [
+        "来电登记表",
+        "Caller record card"
+      ],
+      "mp3": "listen-20261217-caller.mp3",
+      "duration": 337.576,
+      "resultUrl": "https://www.yaquan.site/listening-result?paperId=977d400f-2722-46c1-8ba8-da96ea12e99f&isDiagnosing=true&useStream=true",
+      "errors": [
+        {
+          "question": 3,
+          "given": "25th Feburary",
+          "answer": "25th February 1975",
+          "clip": 4
+        },
+        {
+          "question": 8,
+          "given": "hot water",
+          "answer": "painkillers",
+          "clip": 10
+        }
+      ],
+      "clips": [
+        {
+          "s": 92.55,
+          "e": 103.55,
+          "source": 92.55,
+          "title": [
+            "电话号码",
+            "Telephone number"
+          ],
+          "q": "Telephone number",
+          "review": [],
+          "ref": "But first, can I have your telephone number please? It's 03786 439251. Okay.",
+          "focus": [
+            "",
+            "03786 439251",
+            "telephone number"
+          ],
+          "tip": [
+            "按 5 加 6 位分块，保留开头的 0。",
+            "Group the digits five then six. Keep the initial zero."
+          ],
+          "star": false,
+          "clipMp3": "8ce47a0710a4578b8991.mp3"
+        },
+        {
+          "s": 106.44,
+          "e": 114.9,
+          "source": 106.44,
+          "title": [
+            "姓氏拼写",
+            "Surname spelling"
+          ],
+          "q": "Q1",
+          "review": [],
+          "ref": "Robert. And your surname? Ridyard. That's R-I-D-Y-A-R-D.",
+          "focus": [
+            "",
+            "",
+            "Robert / surname / Ridyard"
+          ],
+          "tip": [
+            "听姓氏时按 R I D 和 Y A R D 两组复核。",
+            "Check the two spelling groups R I D and Y A R D."
+          ],
+          "star": false,
+          "clipMp3": "2e94e0062216768e6f8d.mp3"
+        },
+        {
+          "s": 125.34,
+          "e": 129.4,
+          "source": 125.34,
+          "title": [
+            "邮编",
+            "Postcode"
+          ],
+          "q": "Postcode",
+          "review": [],
+          "ref": "DP17 5HJ.",
+          "focus": [
+            "",
+            "DP17 5HJ",
+            ""
+          ],
+          "tip": [
+            "分开记录前四位与后三位，特别听 H 和 J。",
+            "Listen for H and J in the final group."
+          ],
+          "star": false,
+          "clipMp3": "817a6b8a6ab9d5d5dfe4.mp3"
+        },
+        {
+          "s": 129.4,
+          "e": 135.07,
+          "source": 129.4,
+          "title": [
+            "出生日期",
+            "Date of birth"
+          ],
+          "q": "Q3",
+          "review": [],
+          "ref": "And your date of birth? The 25th of February, 1975.",
+          "focus": [
+            "",
+            "25th / 1975",
+            "February / date of birth"
+          ],
+          "tip": [
+            "你写了 25th Feburary。February 在 b 后是 r，最后补全 1975。",
+            "Check the r after b in February and include the year 1975."
+          ],
+          "star": true,
+          "clipMp3": "12a1543b809b9d7f185a.mp3"
+        },
+        {
+          "s": 150.88,
+          "e": 155.36,
+          "source": 150.88,
+          "title": [
+            "背部具体位置",
+            "Area of the back"
+          ],
+          "q": "Q4",
+          "review": [],
+          "ref": "Okay, can you tell me which part of the back? Lower.",
+          "focus": [
+            "lower",
+            "",
+            "part / back"
+          ],
+          "tip": [
+            "答话很短，听完部位名词立刻追修饰词。",
+            "Catch the short reply that narrows down the location."
+          ],
+          "star": false,
+          "clipMp3": "98c8b8541e888b344a10.mp3"
+        },
+        {
+          "s": 158.56,
+          "e": 168.53,
+          "source": 158.56,
+          "title": [
+            "月份的自我更正",
+            "Corrected month"
+          ],
+          "q": "Corrected month",
+          "review": [],
+          "ref": "Yes, I had a bit of trouble last year, in June, I think, or was it July? No, we went on holiday at the beginning of July and it had cleared up by then.",
+          "focus": [
+            "",
+            "",
+            "June / July / holiday"
+          ],
+          "tip": [
+            "别在第一次听到月份时停笔。听完犹豫和自我纠正。",
+            "Follow the change of mind to the end before deciding on the month."
+          ],
+          "star": false,
+          "clipMp3": "c78f2a9923703a6e70de.mp3"
+        },
+        {
+          "s": 171.9,
+          "e": 177.92,
+          "source": 171.9,
+          "title": [
+            "症状持续时间",
+            "Duration of symptoms"
+          ],
+          "q": "Q5",
+          "review": [],
+          "ref": "No, I've had it... let's see... since Monday, so that's three days now.",
+          "focus": [
+            "",
+            "three days",
+            "Monday / days"
+          ],
+          "tip": [
+            "since 后是起点，题目需要持续时长。",
+            "Separate the starting point from the duration."
+          ],
+          "star": false,
+          "clipMp3": "5af73037c6bca3c2c592.mp3"
+        },
+        {
+          "s": 241.53,
+          "e": 250.26,
+          "source": 241.53,
+          "title": [
+            "抬箱子与比较级",
+            "Lifting a box"
+          ],
+          "q": "Q7",
+          "review": [],
+          "ref": "Well, I was tidying up my office, and I lifted a box up from the floor that was heavier than I thought, and I think that's what did it.",
+          "focus": [
+            "heavier",
+            "",
+            "office / box / floor"
+          ],
+          "tip": [
+            "先捕捉比较级，再把它和前面的物品配对。",
+            "Match the comparative back to the object."
+          ],
+          "star": false,
+          "clipMp3": "a1eaaf8176a3b6307c38.mp3"
+        },
+        {
+          "s": 254.55,
+          "e": 261.27,
+          "source": 254.55,
+          "title": [
+            "热敷的干扰项",
+            "The heat-treatment distractor"
+          ],
+          "q": "Q8",
+          "review": [],
+          "ref": "Have you tried applying heat to the back? Yes, I've got a hot water bottle. That's usually the first thing I try.",
+          "focus": [
+            "hot / first",
+            "",
+            "heat / hot water bottle"
+          ],
+          "tip": [
+            "这是前一个动作 applied heat 的做法。你写了 hot water，继续听下一句的 taken。",
+            "This explains how heat was applied. Keep listening for the separate action taken."
+          ],
+          "star": true,
+          "clipMp3": "a03ef5396fe38be322f0.mp3"
+        },
+        {
+          "s": 261.27,
+          "e": 264.12,
+          "source": 261.27,
+          "title": [
+            "服用止痛药",
+            "Taking painkillers"
+          ],
+          "q": "Q8",
+          "review": [],
+          "ref": "And have you taken any painkillers? Yes.",
+          "focus": [
+            "",
+            "",
+            "painkillers"
+          ],
+          "tip": [
+            "have you taken 和药物搭配。听清 painkillers 的复数结尾 /z/。",
+            "Match taken with the medicine and catch the final /z/."
+          ],
+          "star": true,
+          "clipMp3": "29f41011e16fa915ef89.mp3"
+        },
+        {
+          "s": 274.45,
+          "e": 280.19,
+          "source": 274.45,
+          "title": [
+            "冰敷建议",
+            "Ice recommendation"
+          ],
+          "q": "Q9",
+          "review": [],
+          "ref": "One thing you could do now is to see if ice makes any difference. That sometimes helps.",
+          "focus": [
+            "",
+            "",
+            "ice / difference"
+          ],
+          "tip": [
+            "练习从长句里抓住题目所需的名词。",
+            "Pick the target noun out of the longer sentence."
+          ],
+          "star": false,
+          "clipMp3": "191152fa4500a2f483aa.mp3"
+        },
+        {
+          "s": 310.39,
+          "e": 316.33,
+          "source": 310.39,
+          "title": [
+            "最后建议",
+            "Final recommendation"
+          ],
+          "q": "Q10",
+          "review": [],
+          "ref": "And you might get some advice from her about exercise. That's often the best way of dealing with this sort of problem.",
+          "focus": [
+            "best",
+            "",
+            "advice / exercise / problem"
+          ],
+          "tip": [
+            "注意 about 后的名词和 advice 的拼法。",
+            "Listen for the noun after about and check the spelling of advice."
+          ],
+          "star": false,
+          "clipMp3": "0cf66ca6849e25e0bdd5.mp3"
+        }
+      ]
     }
   ]
 };
 
 </script>
+<script>
+"use strict";
+
+const yaquanHistoryData = [
+  {subject:"listening", date:"2026-12-22", paper:"21601a5f-7472-4c73-a18a-aede42b0aaec", track:"a6e65e21c1220001"},
+  {subject:"listening", date:"2026-12-22", paper:"0cba89ae-45a2-4b1d-bc72-ee3928dd6408", track:"a6e65e21c1220002"},
+  {subject:"reading", date:"2026-12-22", review:"R"},
+  {subject:"reading", date:"2026-12-22", review:"D"},
+  {
+    subject:"listening", date:"2026-12-21", paper:"2ca2c4f2-8ead-425a-ac33-0c890d253c25",
+    title:["皮尔森房产中介购房登记","Pearson’s estate agency registration form for house purchase"],
+    score:{correct:8,total:10}, duration:392,
+    errors:[
+      {question:8,given:"120,000",answer:"120000",tag:["数字格式","Number format"],
+        tip:["数值听对了。鸭圈按 120000 判分，重做时用连续数字核对。","The amount was right. Yaquan marks this answer as 120000. Use consecutive digits when redoing it here."]},
+      {question:9,given:"Park Squire",answer:"Park Square",tag:["地名","Place name"],
+        tip:["回听银行网点的位置，着重辨认 square，并默写整个地名 Park Square。","Replay the bank location and listen for square. Then write the whole place name, Park Square."]}
+    ]
+  },
+  {subject:"listening", paper:"06636818-6e24-4027-985d-06756c18b2fa", track:"6b13c6a9a0f5b474", score:{percent:80}},
+  {subject:"listening", paper:"977d400f-2722-46c1-8ba8-da96ea12e99f", track:"dfeef32d27584c2d", score:{percent:80}},
+  {subject:"listening", paper:"7c11f74f-75ec-4aaf-bbde-652fb42a1d84", track:"6db3a24a7b5435ba"},
+  {subject:"listening", paper:"97d0be11-7b10-4645-a33d-f932a9695551", title:["生日派对安排","Birthday party arrangement"], score:{percent:90}, paperLink:true}
+];
+
+</script>
 <script type="application/octet-stream" id="sound-shadow"></script>
 <script type="application/octet-stream" id="sound-shadow-a6e65e21c1220001"></script>
 <script type="application/octet-stream" id="sound-shadow-a6e65e21c1220002"></script>
+<script type="application/octet-stream" id="sound-shadow-6b13c6a9a0f5b474"></script>
+<script type="application/octet-stream" id="sound-shadow-6db3a24a7b5435ba"></script>
+<script type="application/octet-stream" id="sound-shadow-dfeef32d27584c2d"></script>
 <script>
 "use strict";
 
@@ -16827,21 +17778,21 @@ function overview(){
       Place.links()+sideLinks(action("startFix",tr("先改一句，再练两题 ")+icon("next",16),target.id)+action("oralPlan",localise("第 ","Day ")+day[0]+tr(" 天计划"))),tabLink("oral",tr("查看全部 ")+icon("next",16)),"wave")+
     box(tr("听力 · 数字和单词"),
       result(rate60.m?`${tr("60 组合漏写 ")}${rate60.m} / ${rate60.n}${tr(" 次")}`:safe(a.name),`${safe(a.name)}${localise("，",", ")}${a.items.length-a.correct}${tr(" 题未写对。101 项复练有 11 项连续错漏、8 项回错。")}`)+
-      showRows(drows)+sideLinks(offer(tr("数字错题"),pools[0],tr("数字错题复练"))+offer(tr("错词巩固"),pools[1],tr("错词听写"))+tabLink("words",tr("11 项音频"))+tabLink("towns",Towns.link())+action("openTimeReview",CalendarPractice.homeLink())+action("openDateReview",DateReview.homeLink())+tabLink("shadow",localise("听力原音与跟读记录","Listening audio and shadowing records"))+shadowLibrary.additionalTracks.map(t=>action("listenReview",localise(t.title[0],t.title[1])+" · Q7",t.id)).join("")+archiveLink("listen",tr("套题复盘"))),tabLink("words",tr("逐词批改 ")+icon("next",16)),"phones")+
+      showRows(drows)+sideLinks(YaquanHistory.link(undefined,{subject:"listening"})+offer(tr("数字错题"),pools[0],tr("数字错题复练"))+offer(tr("错词巩固"),pools[1],tr("错词听写"))+tabLink("words",tr("11 项音频"))+tabLink("towns",Towns.link())+action("openTimeReview",CalendarPractice.homeLink())+action("openDateReview",DateReview.homeLink())+tabLink("shadow",localise("听力原音与跟读记录","Listening audio and shadowing records"))+shadowLibrary.additionalTracks.filter(t=>t.date&&t.errors?.length).map(t=>action("listenReview",localise(t.title[0],t.title[1])+" · Q"+t.errors[0].question,t.id)).join("")+archiveLink("listen",tr("套题复盘"))),tabLink("words",tr("逐词批改 ")+icon("next",16)),"phones")+
     box(tr("写作 · 拼写和搭配"),
       result(tr("44 篇原稿 · 33 个反复拼错的目标"),tr("exercise、because、definitely 各有 4 张纠错卡。"))+
       showRows(write)+sideLinks(action("fullWriting",localise("321 项完整听写","All 321 items"))+offer(tr("写作全量听写"),allCards,tr("听写 10 项"))+action("writingMethod",localise("Task 2 课堂讲义","Task 2 handouts"))+action("writingMethod",localise("Task 1 书信讲义","Task 1 letters"),"letters")+archiveLink("write",tr("原稿与范文"))),tabLink("writing",tr("写作训练 ")+icon("next",16)),"list")+
     box(localise("阅读 · 同义替换背诵","Reading · Paraphrase recall"),
       result(localise("1,301 组表达 · 144 个主题","1,301 expression pairs · 144 topics"),localise("先回忆另一种说法，再用两句英文核对语义和用法。","Recall the other expression, then compare its meaning and use in the two sentences."))+
       showRows([["同义改写",readings],[tr("固定翻法"),translation.map((_,i)=>"l:"+i)],[tr("反向与未给"),rKeys]])+
-      sideLinks(action("openReadingReview",localise("12 月 22 日 · 两篇原测与 11 道错题","22 December · Two passages and 11 missed questions"))+action("openRecall",localise("进入背诵与到期复习","Open flashcards and reviews"))+action("related",tr("从历史错题重做"),"read")+archiveLink("read",tr("原文与作答"))),tabLink("reading",tr("阅读题库 ")+icon("next",16)),"bars")+
+      sideLinks(YaquanHistory.link(undefined,{subject:"reading"})+action("openReadingReview",localise("12 月 22 日 · 两篇原测与 11 道错题","22 December · Two passages and 11 missed questions"))+action("openRecall",localise("进入背诵与到期复习","Open flashcards and reviews"))+action("related",tr("从历史错题重做"),"read")+archiveLink("read",tr("原文与作答"))),tabLink("reading",tr("阅读题库 ")+icon("next",16)),"bars")+
     `</div><p class="fine">${tr("单词按每词最近一次作答合并，未复测的沿用首轮。数字取最新有录音的轮次，不同错因可能重叠。条形长度表示组内待练题量。阅读题量来自练习库，个人错题分开记录。")}</p>`+
     box(tr("今日口语任务"),dayLine(day)+`<p class="fine">${tr("先说再看范例。把首答和重答的文字稿留在题目下，回看自己修正了哪一句。")}</p>`,action("oralPlan",tr("30 天计划 ")+icon("next",16)),"target")+
     studyHistory(true);
 }
 function digitLinks(){
   return `<div class="sectionTabs">${[["home",tr("数字听写")],["errors",tr("错题复听")],["words",tr("单词听写")],["towns",tr("地名拼写")],["calendar",localise("时间与日期","Times and dates")],["shadow",localise("点听与跟读","Shadowing")]].map(([k,t])=>tabLink(k,t,k===tab?"sel":"")).join("")}
-  ${archiveLink("listen",tr("听力整卷复盘"))}</div>`;
+  ${YaquanHistory.link(undefined,{subject:"listening"})}${archiveLink("listen",tr("听力整卷复盘"))}</div>`;
 }
 function openLocal(href,name){
   const a=document.createElement("a");a.download=name;a.href=href;
@@ -16932,7 +17883,7 @@ function library(items,filters={},placeholder=tr("搜索题目或关键词"),too
   return `<section class="panel module library"><div class="filters"><input id="lookup" type="search" aria-label="${placeholder}" placeholder="${placeholder}" value="${safe(state.q)}">${controls}${tools}</div><div id="matches">${listBody()}</div></section>`;
 }
 let activeList;
-const modes={calendar:"times",towns:"townfocus",oral:"fix",reading:"recall",writing:"cards",words:"latest"};
+const modes={calendar:"times",towns:"townfocus",oral:"fix",reading:"recall",writing:"cards",words:"latest",history:"all"};
 const textKey=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\s/g,"");
 function listBody(){
   const {state:s,items,filters}=activeList;
@@ -19801,12 +20752,15 @@ const ShadowReview = (() => {
   }
 
   function originalLinks(source) {
+    const full=tracksById.get(source.fullTrack);
+    const whole=full?practiceLinks([0],localise("站内完整原音","Full original recording"),full):"";
     const links = [
       [source.resultUrl, localise("鸭圈原题与作答", "Original questions and answers on Yaquan")],
       [source.practiceUrl, localise("鸭圈原题练习", "Take the original test on Yaquan")]
     ];
-    return links.filter(([url]) => /^https?:\/\//i.test(url || "")).map(([url, text]) =>
+    const external=links.filter(([url]) => /^https?:\/\//i.test(url || "")).map(([url, text]) =>
       `<a class="link" href="${safe(url)}" target="_blank" rel="noopener noreferrer">${text} ↗</a>`).join(" ");
+    return [whole,external].filter(Boolean).join(" ");
   }
 
   function listeningResults(date) {
@@ -19948,6 +20902,149 @@ const ShadowReview = (() => {
   }
 
   return { open, share, mount, isSession, summaries, rate };
+})();
+
+</script>
+<script>
+"use strict";
+
+const YaquanHistory=(()=>{
+  const l=localise;
+  const subjectLabels={
+    listening:["听力","Listening"],reading:["阅读","Reading"],writing:["写作","Writing"],
+    speaking:["口语","Speaking"],mock:["模考","Mock test"]
+  };
+  const subjects=Object.keys(subjectLabels);
+  const tracks=new Map(shadowLibrary.additionalTracks.map(track=>[track.id,track]));
+  const records=yaquanHistoryData.map(record=>{
+    const track=tracks.get(record.track);
+    const review=readingReviewData.papers[record.review];
+    const reading=review?readingReviewData.items.filter(item=>item.id.startsWith(record.review)):[];
+    return {
+      ...record, track, reading,
+      paper:record.paper||review?.paperId,
+      title:record.title||track?.title||[review?.title,review?.title],
+      score:record.score||track?.score||review,
+      duration:record.duration||track?.duration||review?.seconds,
+      errors:record.errors||track?.errors||[]
+    };
+  }).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  const dates=[...new Set(records.map(r=>r.date).filter(Boolean))];
+  let subject="all",date="all",query="";
+
+  function url(options={}){
+    return "?"+new URLSearchParams({lang:l("zh","en"),...options});
+  }
+  function link(value=l("鸭圈练习档案","Yaquan practice archive"),options={}){
+    return `<a class="link" href="${safe(url({tab:"history",view:"yaquan",...options}))}">${safe(value)}</a>`;
+  }
+  function open(params){
+    const kind=params.get("subject"),day=params.get("date");
+    subject=subjects.includes(kind)?kind:"all";
+    date=dates.includes(day)||day==="unknown"?day:"all";
+    query=(params.get("q")||"").slice(0,100);
+  }
+  function share(params){
+    if(subject!=="all")params.set("subject",subject);
+    if(date!=="all")params.set("date",date);
+    if(query.trim())params.set("q",query.trim());
+  }
+  function originalLink(item){
+    const id=encodeURIComponent(item.paper);
+    const route=item.paperLink?"paper/"+id:item.subject==="listening"
+      ?"listening-result?paperId="+id+"&isDiagnosing=true&useStream=true"
+      :"result?paperId="+id;
+    const label=item.paperLink?l("鸭圈原题","Original exercise on Yaquan"):
+      item.subject==="listening"?l("鸭圈原音与作答","Audio and answers on Yaquan"):l("鸭圈原文与作答","Passage and answers on Yaquan");
+    return `<a class="link" href="${safe("https://www.yaquan.site/"+route)}" target="_blank" rel="noopener noreferrer">${safe(label)} ↗</a>`;
+  }
+  function listeningLink(track,clip,label){
+    const href=url({tab:"shadow",view:"practice",track:track.id,clip});
+    return `<a class="link" href="${safe(href)}">${safe(label)}</a>`;
+  }
+  function scoreText(score){
+    if(Number.isInteger(score?.correct)&&score.total>0)return score.correct+"/"+score.total;
+    if(Number.isFinite(score?.percent))return score.percent+"%";
+    return l("成绩待核对","Score not verified");
+  }
+  function errorRows(item){
+    return item.errors.map(error=>{
+      const clip=item.track?.clips[error.clip-1];
+      const tip=error.tip||clip?.tip;
+      return `<li><b>Q${safe(error.question)}</b>${error.tag?" · "+safe(l(...error.tag)):""}　
+        <span lang="en">${safe(error.given||l("未填写","Blank"))}</span> → <b lang="en">${safe(error.answer)}</b>
+        ${tip?`<p class="fine">${safe(l(...tip))}</p>`:""}
+        ${clip?listeningLink(item.track,error.clip,l("点听这题","Replay this question")):""}</li>`;
+    }).join("");
+  }
+  function card(item){
+    const name=l(...item.title),kind=l(...subjectLabels[item.subject]);
+    const seconds=item.duration==null?"":Math.floor(item.duration/60)+":"+String(Math.floor(item.duration%60)).padStart(2,"0");
+    const notes=errorRows(item);
+    const internal=item.track
+      ? listeningLink(item.track,1,l("站内整篇与点听","Full recording and clips"))
+      : item.reading.length
+        ? `<a class="link" href="${safe(url({tab:"reading",view:"review",day:item.date,item:item.reading[0].id}))}">${l("站内错题复练","Redo missed questions")}</a>`
+        : "";
+    const facts=[kind,scoreText(item.score),seconds?(item.subject==="reading"?l("用时 ","Time "):l("原音 ","Audio "))+seconds:""];
+    return `<article class="panel module yaquanCard" data-paper="${safe(item.paper)}">
+      <h3 lang="${name===item.title[1]?"en":"zh"}">${safe(name)}</h3>
+      <p class="fine">${safe(facts.filter(Boolean).join(" · "))}</p>
+      <div class="rowTools">${internal}${originalLink(item)}</div>
+      ${notes?`<details><summary>${l("已核对的错题","Reviewed errors")} · ${item.errors.length}</summary><ul>${notes}</ul></details>`:""}
+      ${item.reading.length?`<p class="fine">${l("错题","Missed questions")} ${item.reading.map(q=>q.id.slice(1)).join("、")}</p>`:""}
+      </article>`;
+  }
+  function matching(){
+    const search=query.trim().toLowerCase();
+    return records.filter(record=>(subject==="all"||record.subject===subject)&&
+      (date==="all"||date==="unknown"&&!record.date||record.date===date)&&
+      (!search||[...record.title,record.paper,...record.errors.flatMap(e=>[e.given,e.answer])].join(" ").toLowerCase().includes(search)));
+  }
+  function results(){
+    const matches=matching();
+    if(!matches.length)return `<p class="panel module">${l("这个筛选下没有练习记录。","No practice records match these filters.")}</p>`;
+    const days=new Map();
+    for(const item of matches){
+      const day=item.date||"";
+      if(!days.has(day))days.set(day,[]);
+      days.get(day).push(item);
+    }
+    return [...days].map(([day,items])=>`<section class="yaquanDay"><h2>${day?safe(day):l("日期待核对","Dates to verify")}</h2>
+      <div class="subjectGrid">${items.map(card).join("")}</div></section>`).join("");
+  }
+  function page(){
+    const menu=`<a class="link" href="${safe(url({tab:"history",view:"all"}))}">${l("本站练习记录","Local practice log")}</a>`;
+    const optionRows=[["all",l("全部科目","All subjects")],...subjects.filter(k=>records.some(r=>r.subject===k)).map(k=>[k,l(...subjectLabels[k])])];
+    return intro(l("鸭圈练习档案","Yaquan practice archive"),
+      l("按日期或篇名查找已核对的练习。","Find confirmed practice by date or title."),menu)+
+      `<section class="panel module"><div class="filters">
+        <input type="search" id="yaquanSearch" aria-label="${l("搜索篇名或错词","Search titles or missed words")}" placeholder="${l("搜索篇名或错词","Search titles or missed words")}" value="${safe(query)}" maxlength="100">
+        ${choices("yaquanSubject",optionRows,subject,l("科目","Subject"))}
+        ${choices("yaquanDate",[["all",l("全部日期","All dates")],...dates.map(day=>[day,day]),["unknown",l("日期待核对","Dates to verify")]],date,l("日期","Date"))}</div>
+        <p id="yaquanCount" class="fine" aria-live="polite">${count()}</p></section>
+        <div id="yaquanResults">${results()}</div>`;
+  }
+  function count(){
+    return l("显示 ","Showing ")+matching().length+" / "+records.length+l(" 条记录"," records");
+  }
+  function mount(root){
+    const update=()=>{
+      subject=root.querySelector("#yaquanSubject").value;
+      date=root.querySelector("#yaquanDate").value;
+      query=root.querySelector("#yaquanSearch").value;
+      root.querySelector("#yaquanCount").textContent=count();
+      root.querySelector("#yaquanResults").innerHTML=results();
+      if(/^https?:$/.test(location.protocol)){
+        const params=new URLSearchParams({lang:l("zh","en"),tab:"history",view:"yaquan"});
+        share(params);history.replaceState(null,"","?"+params);
+      }
+    };
+    root.querySelector("#yaquanSearch").oninput=update;
+    root.querySelector("#yaquanSubject").onchange=update;
+    root.querySelector("#yaquanDate").onchange=update;
+  }
+  return {link,open,page,mount,share};
 })();
 
 </script>
@@ -20100,6 +21197,13 @@ function render(reset = false) {
     btn("newEntry", icon("plus", 20) + tr("记录练习"), "primary") +
     "</div>";
   updateStudy();
+  if(tab==="history"&&modes.history==="yaquan"){
+    const main=$("#main");
+    main.innerHTML=YaquanHistory.page();
+    YaquanHistory.mount(main);
+    if(reset)window.scrollTo({top:0,behavior:"instant"});
+    return;
+  }
   if (tab==="shadow") {
     $("#main").innerHTML=intro(localise("点听与影子跟读","Listening and shadowing"),localise("第一遍只听原音，第二遍跟读，最后核对漏词。","Listen first. Shadow on the second pass, then check the gaps."),OralRecorder.button())+digitLinks()+Place.links()+'<div id="shadow"></div>';
     ShadowReview.mount($("#shadow"));
@@ -20145,7 +21249,8 @@ function render(reset = false) {
           tr("选择练习轮次"),
         )) +
     "</div></div>" +
-    (tab === "home" ? digitLinks() + dashboard() : tab === "errors" ? digitLinks() + mistakes() : studyHistory() + historyPage());
+    (tab === "home" ? digitLinks() + dashboard() : tab === "errors" ? digitLinks() + mistakes() :
+      '<div class="sectionTabs">'+YaquanHistory.link()+'</div>'+studyHistory()+historyPage());
   draw();
   updatePlayButtons();
   if (reset) window.scrollTo({ top: 0, behavior: "instant" });

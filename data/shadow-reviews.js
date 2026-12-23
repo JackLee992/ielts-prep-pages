@@ -2,6 +2,7 @@ const shadowLibrary = {
   "track": {
     "id": "66914f170595d7d8",
     "name": "Western train incident report",
+    "fullTrack": "6b13c6a9a0f5b474",
     "title": [
       "火车失物报案",
       "Western train incident report"
@@ -1930,6 +1931,921 @@ const shadowLibrary = {
           ],
           "star": false,
           "clipMp3": "a0fe37b2832bde342fab.mp3"
+        }
+      ]
+    },
+    {
+      "id": "6b13c6a9a0f5b474",
+      "name": "Western train incident report",
+      "title": [
+        "火车失物报案 · 整篇",
+        "Western train incident report"
+      ],
+      "mp3": "listen-20261217-western.mp3",
+      "duration": 191.125333,
+      "resultUrl": "https://www.yaquan.site/listening-result?paperId=06636818-6e24-4027-985d-06756c18b2fa&isDiagnosing=true&useStream=true",
+      "errors": [
+        {
+          "question": 8,
+          "given": "door",
+          "answer": "rack",
+          "clip": 9
+        },
+        {
+          "question": 10,
+          "given": "GW2A3HA",
+          "answer": "GW4 32HA",
+          "clip": 12
+        }
+      ],
+      "clips": [
+        {
+          "s": 12.19,
+          "e": 19.5,
+          "source": 12.19,
+          "title": [
+            "姓名拼写",
+            "Spelling the surname"
+          ],
+          "q": "Q1",
+          "review": [],
+          "ref": "My name is Paul Smithers. Smithers, could you please spell it? Paul Smithers, S-M-I-T-H-E-R-S. All right.",
+          "focus": [
+            "",
+            "",
+            "Paul Smithers / S-M-I-T-H-E-R-S"
+          ],
+          "tip": [
+            "记下姓氏，再用拼出的八个字母核对。",
+            "Check the surname against all eight letters."
+          ],
+          "star": false,
+          "clipMp3": "a2ff9c373a2e40be0b2a.mp3"
+        },
+        {
+          "s": 21.84,
+          "e": 28.52,
+          "source": 21.84,
+          "title": [
+            "失物前的经历",
+            "Before the item was lost"
+          ],
+          "q": "Before the item was lost",
+          "review": [],
+          "ref": "Yesterday evening, I just finished a whole day's paperwork and took the train to return home. I was completely exhausted.",
+          "focus": [
+            "exhausted",
+            "",
+            "paperwork / train"
+          ],
+          "tip": [
+            "先抓状态词，再补 completely 和时态。",
+            "Catch the state, then restore the intensifier and tense."
+          ],
+          "star": false,
+          "clipMp3": "577e7568423cbc36d7b6.mp3"
+        },
+        {
+          "s": 29.77,
+          "e": 33.8,
+          "source": 29.77,
+          "title": [
+            "丢失日期",
+            "Date of the loss"
+          ],
+          "q": "Q2",
+          "review": [],
+          "ref": "Today is the 15th of July, so it's the 14th.",
+          "focus": [
+            "",
+            "15th / 14th",
+            "July"
+          ],
+          "tip": [
+            "先说今天，再倒推丢失日。两次日期都要听到。",
+            "Separate today’s date from the day of the loss."
+          ],
+          "star": false,
+          "clipMp3": "ace3d31409b848b803c6.mp3"
+        },
+        {
+          "s": 57.94,
+          "e": 65.32,
+          "source": 57.94,
+          "title": [
+            "咖啡与餐车",
+            "Coffee and the buffet car"
+          ],
+          "q": "Q3",
+          "review": [],
+          "ref": "I don't remember the exact letter, but I do recall that I was trying to relax my brain with a cup of coffee, so it must be the buffet car.",
+          "focus": [
+            "exact",
+            "",
+            "letter / cup of coffee / buffet car"
+          ],
+          "tip": [
+            "咖啡是线索，用它定位餐车。",
+            "Use the coffee clue to identify the type of carriage."
+          ],
+          "star": false,
+          "clipMp3": "a2d7018d5d5011afb7d1.mp3"
+        },
+        {
+          "s": 67.62,
+          "e": 70.78,
+          "source": 67.62,
+          "title": [
+            "车厢字母",
+            "Coach letter"
+          ],
+          "q": "Q3",
+          "review": [],
+          "ref": "You mean the buffet car? That's the coach E.",
+          "focus": [
+            "",
+            "",
+            "buffet car / Coach E"
+          ],
+          "tip": [
+            "最后一个字母是车厢号，前文的 A 和 B 只是举例。",
+            "Distinguish the actual coach from the earlier examples."
+          ],
+          "star": false,
+          "clipMp3": "fbf9483d1adff1d01743.mp3"
+        },
+        {
+          "s": 75.52,
+          "e": 80.14,
+          "source": 75.52,
+          "title": [
+            "颜色与图案",
+            "Colour and design"
+          ],
+          "q": "Colour and design",
+          "review": [],
+          "ref": "It is a brown one with a small blue carton race car image at the bottom in the left hand corner.",
+          "focus": [
+            "brown / small / blue",
+            "",
+            "image / bottom / corner"
+          ],
+          "tip": [
+            "分开记录包和图案的颜色。页面题干和音频在此处有出入。",
+            "Separate the colour of the bag from the image. The printed prompt differs here."
+          ],
+          "star": false,
+          "clipMp3": "801b080a3ec6a5cf390e.mp3"
+        },
+        {
+          "s": 91.56,
+          "e": 98.74,
+          "source": 91.56,
+          "title": [
+            "口袋和行李架",
+            "Pockets and rack"
+          ],
+          "q": "Q4+8",
+          "review": [],
+          "ref": "Well, it's a soft one on the rack. What's more, there are two pockets at the front. They have long straps and are made by nylon.",
+          "focus": [
+            "soft / long",
+            "two",
+            "rack / pockets / straps / nylon"
+          ],
+          "tip": [
+            "你写了 2 pocket。听 two 先预判复数，再捕捉 pockets 的结尾 /ts/。记下 on the rack。",
+            "After two, listen for the final /ts/ in pockets. Note the first location."
+          ],
+          "star": true,
+          "clipMp3": "7500c8d41fa470b1a680.mp3"
+        },
+        {
+          "s": 103.06,
+          "e": 107.18,
+          "source": 103.06,
+          "title": [
+            "皮夹克和笔记本",
+            "Jacket and notebook"
+          ],
+          "q": "Q5+6",
+          "review": [],
+          "ref": "Uh, my jacket, which is made up of leather, and my notebook were in it.",
+          "focus": [
+            "",
+            "",
+            "jacket / leather / notebook"
+          ],
+          "tip": [
+            "先记材质和衣物，再追第二件物品。",
+            "Pair the material with the item, then catch the other object."
+          ],
+          "star": false,
+          "clipMp3": "ba9f96cc5f0a0c2b3258.mp3"
+        },
+        {
+          "s": 117.45,
+          "e": 124.4,
+          "source": 117.45,
+          "title": [
+            "失物位置",
+            "Where the bag was left"
+          ],
+          "q": "Q8",
+          "review": [],
+          "ref": "I found there was not enough space to put my stuff. So, I put them by the door. And I forgot to take them when I leave.",
+          "focus": [
+            "enough",
+            "",
+            "space / stuff / door"
+          ],
+          "tip": [
+            "你写了 door。这里确实说 by the door，前面有 on the rack。平台给 rack，题干 next to 与两处都不完全吻合，单独标记为歧义。",
+            "The recording says by the door here and on the rack earlier. The key gives rack. Neither phrase is an exact match for next to. Keep this flagged."
+          ],
+          "star": true,
+          "clipMp3": "80690d357e739453f73e.mp3"
+        },
+        {
+          "s": 127.96,
+          "e": 140.7,
+          "source": 127.96,
+          "title": [
+            "费用与物品",
+            "Costs and belongings"
+          ],
+          "q": "Q7",
+          "review": [],
+          "ref": "Well, my travel bag was about £100, but the leather jacket cost me £345, and the notebook. It is not worth much itself, but it contains all the contact I need. It's so frustrating.",
+          "focus": [
+            "frustrating",
+            "£100 / £345",
+            "travel bag / leather jacket / notebook"
+          ],
+          "tip": [
+            "先写两个原始金额，再算 £445。别把计算结果当作原话跟读。",
+            "Note both prices first. The total of £445 is calculated, not spoken."
+          ],
+          "star": false,
+          "clipMp3": "9d8ac7338767885cd6d0.mp3"
+        },
+        {
+          "s": 145.45,
+          "e": 150.25,
+          "source": 145.45,
+          "title": [
+            "街道拼写",
+            "Street spelling"
+          ],
+          "q": "Q9",
+          "review": [],
+          "ref": "21 Kierke Street. K-I-E-R-K-E Street, Canterbury.",
+          "focus": [
+            "",
+            "21",
+            "Kierke Street / Canterbury"
+          ],
+          "tip": [
+            "把门牌号、街道拼写和城市分三栏。",
+            "Separate the house number, spelling and town."
+          ],
+          "star": false,
+          "clipMp3": "8707d5675549ff7f34e3.mp3"
+        },
+        {
+          "s": 173.37,
+          "e": 180.4,
+          "source": 173.37,
+          "title": [
+            "邮编与电话号码",
+            "Postcode and telephone number"
+          ],
+          "q": "Q10",
+          "review": [],
+          "ref": "Oh yes, your postcode. GW432HA. Phone number? 3218892.",
+          "focus": [
+            "",
+            "GW4 32HA / 3218892",
+            "postcode / phone number"
+          ],
+          "tip": [
+            "你写了 GW2A3HA。分成 GW4 和 32HA 两块。电话另起一行，按原音核对 H 和 8。",
+            "Group the code as GW4 and 32HA. Start a fresh line for the phone number and check H against eight."
+          ],
+          "star": true,
+          "clipMp3": "538462221f2e7627c543.mp3"
+        }
+      ]
+    },
+    {
+      "id": "6db3a24a7b5435ba",
+      "name": "Student Part-time job",
+      "title": [
+        "学生兼职咨询",
+        "Student Part-time job"
+      ],
+      "mp3": "listen-20261217-student.mp3",
+      "duration": 311.36,
+      "resultUrl": "https://www.yaquan.site/listening-result?paperId=7c11f74f-75ec-4aaf-bbde-652fb42a1d84&isDiagnosing=true&useStream=true",
+      "errors": [
+        {
+          "question": 4,
+          "given": "van",
+          "answer": "furniture",
+          "clip": 8
+        },
+        {
+          "question": 6,
+          "given": "payment",
+          "answer": "hours",
+          "clip": 10
+        },
+        {
+          "question": 7,
+          "given": "driverlicense",
+          "answer": "reliable",
+          "clip": 11
+        }
+      ],
+      "clips": [
+        {
+          "s": 48.39,
+          "e": 53.5,
+          "source": 48.39,
+          "title": [
+            "房间号",
+            "Room number"
+          ],
+          "q": "Room number",
+          "review": [],
+          "ref": "Oh, good morning. Is this room number 316?",
+          "focus": [
+            "",
+            "316",
+            "room number"
+          ],
+          "tip": [
+            "依次写房间号，保持位数。",
+            "Write the room number in order."
+          ],
+          "star": false,
+          "clipMp3": "c1e14bbfd697f3ce560b.mp3"
+        },
+        {
+          "s": 67.65,
+          "e": 75.26,
+          "source": 67.65,
+          "title": [
+            "全日制限制",
+            "Full-time requirement"
+          ],
+          "q": "Full-time requirement",
+          "review": [],
+          "ref": "Ah yes, are you a registered student? I'm afraid this service is only available to full-time students.",
+          "focus": [
+            "registered / full-time",
+            "",
+            "student / service"
+          ],
+          "tip": [
+            "听清身份和限制词 only。",
+            "Identify the eligibility rule and the word only."
+          ],
+          "star": false,
+          "clipMp3": "cc310a752d30db45911d.mp3"
+        },
+        {
+          "s": 95.59,
+          "e": 105.92,
+          "source": 95.59,
+          "title": [
+            "时薪和培训时长",
+            "Pay and training"
+          ],
+          "q": "Q1",
+          "review": [],
+          "ref": "You'll have to work every day and the payment is $9 per hour. However, the skills required are not very basic, so three days of training is needed.",
+          "focus": [
+            "basic",
+            "$9 / three days",
+            "payment / hour / training"
+          ],
+          "tip": [
+            "区分每小时金额和培训时长，training 不加 s。",
+            "Keep the hourly rate apart from the length of training."
+          ],
+          "star": false,
+          "clipMp3": "09358b26546faf81f07a.mp3"
+        },
+        {
+          "s": 124.41,
+          "e": 130.02,
+          "source": 124.41,
+          "title": [
+            "岗位与工作地点",
+            "Role and workplace"
+          ],
+          "q": "Q2",
+          "review": [],
+          "ref": "Here, there is one for security guards in the supermarket. What about the pay?",
+          "focus": [
+            "",
+            "",
+            "security guards / supermarket / pay"
+          ],
+          "tip": [
+            "听清岗位、地点和转问薪资。地点写 supermarket，制服属于下一空。",
+            "Separate the role and workplace from the next question about clothing."
+          ],
+          "star": false,
+          "clipMp3": "ab3957e13a8d5016f7e9.mp3"
+        },
+        {
+          "s": 130.02,
+          "e": 135.09,
+          "source": 130.02,
+          "title": [
+            "标准时薪",
+            "Standard hourly pay"
+          ],
+          "q": "Standard hourly pay",
+          "review": [],
+          "ref": "The salary is pretty standard for this one. It's $25 per hour.",
+          "focus": [
+            "standard",
+            "$25",
+            "salary / hour"
+          ],
+          "tip": [
+            "先记数字，再补 per hour。",
+            "Add the unit after the amount."
+          ],
+          "star": false,
+          "clipMp3": "1c67d7c4b75d697d4a3f.mp3"
+        },
+        {
+          "s": 143.04,
+          "e": 150.59,
+          "source": 143.04,
+          "title": [
+            "制服要求",
+            "Uniform requirement"
+          ],
+          "q": "Q3",
+          "review": [],
+          "ref": "Um... there's almost no requirement for this job except that you must wear a uniform which is provided.",
+          "focus": [
+            "",
+            "",
+            "requirement / uniform"
+          ],
+          "tip": [
+            "定位 must wear，留心后面的被动语态。",
+            "Listen for must wear and the passive clause that follows."
+          ],
+          "star": false,
+          "clipMp3": "603822530f07da0ca546.mp3"
+        },
+        {
+          "s": 156.81,
+          "e": 164.47,
+          "source": 156.81,
+          "title": [
+            "工作时间",
+            "Working hours"
+          ],
+          "q": "Working hours",
+          "review": [],
+          "ref": "The working time is from 9am to 5pm and you only need to work 3 days each week.",
+          "focus": [
+            "",
+            "9 am / 5 pm / three days",
+            "working time / week"
+          ],
+          "tip": [
+            "将上下班时刻与每周工作天数分开。",
+            "Separate start time, finish time and days per week."
+          ],
+          "star": false,
+          "clipMp3": "118462df7feaedca626c.mp3"
+        },
+        {
+          "s": 213.31,
+          "e": 220.05,
+          "source": 213.31,
+          "title": [
+            "行业和岗位区分",
+            "Industry and job title"
+          ],
+          "q": "Q4",
+          "review": [],
+          "ref": "Yes, here it is. There is a vacancy for a van driving position in a furniture company that might suit you.",
+          "focus": [
+            "",
+            "",
+            "vacancy / van / furniture / company"
+          ],
+          "tip": [
+            "你写了 van。先抓 position 对应岗位，再听 in a … company 里的行业词。",
+            "Van identifies the role. Listen for the industry immediately before company."
+          ],
+          "star": true,
+          "clipMp3": "e6818821b0f587b1c085.mp3"
+        },
+        {
+          "s": 220.05,
+          "e": 225,
+          "source": 220.05,
+          "title": [
+            "工作时段更正",
+            "Corrected shift"
+          ],
+          "q": "Q5",
+          "review": [],
+          "ref": "What is the working time for this one? On the weekends? No, it's night work.",
+          "focus": [
+            "",
+            "",
+            "weekends / night work"
+          ],
+          "tip": [
+            "周末是提问，等 No 之后再落笔。",
+            "Wait for the answer after the proposed weekend schedule."
+          ],
+          "star": false,
+          "clipMp3": "b2039f2b89cd41bd8487.mp3"
+        },
+        {
+          "s": 229.13,
+          "e": 235.63,
+          "source": 229.13,
+          "title": [
+            "弹性工时",
+            "Variable hours"
+          ],
+          "q": "Q6",
+          "review": [],
+          "ref": "And the good thing for this is that you've got variable hours to choose from, though the payment is fixed.",
+          "focus": [
+            "variable / fixed",
+            "",
+            "hours / payment"
+          ],
+          "tip": [
+            "你写了 payment。把 variable 和 hours 配对，再把 fixed 和 payment 配对。",
+            "Match variable with hours, then fixed with payment."
+          ],
+          "star": true,
+          "clipMp3": "eb8b506458a927b23ab7.mp3"
+        },
+        {
+          "s": 237.78,
+          "e": 248.25,
+          "source": 237.78,
+          "title": [
+            "驾驶技能要求",
+            "Driving skills"
+          ],
+          "q": "Q7",
+          "review": [],
+          "ref": "Yeah, it requires the driver to have reliable driving skills. You know, in case of unnecessary damage or any unwanted possibilities of accidents.",
+          "focus": [
+            "reliable / unnecessary / unwanted",
+            "",
+            "driver / driving skills / damage"
+          ],
+          "tip": [
+            "你写了 driverlicense。must be 后预判形容词。驾照是后面求职者说自己缺少的。",
+            "Predict an adjective after must be. The later comment about a licence belongs to the applicant."
+          ],
+          "star": true,
+          "clipMp3": "6684fa489bf60f721488.mp3"
+        },
+        {
+          "s": 275.24,
+          "e": 288.64,
+          "source": 275.24,
+          "title": [
+            "键盘技能与交通",
+            "Keyboarding and transport"
+          ],
+          "q": "Q9+10",
+          "review": [],
+          "ref": "Actually, you'll be working only on weekends. You get a fixed salary and you're expected to be familiar with keyboarding skills. That's not the only limit though because I'm afraid personal transport is also a must.",
+          "focus": [
+            "fixed / familiar / personal",
+            "",
+            "weekends / salary / keyboarding skills / transport"
+          ],
+          "tip": [
+            "分开听技能和自备交通工具，注意 a must 引出硬性要求。",
+            "Separate the skill and transport requirements. A must signals a condition."
+          ],
+          "star": false,
+          "clipMp3": "f0fbce29dac2974c66b1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "dfeef32d27584c2d",
+      "name": "Caller record card",
+      "title": [
+        "来电登记表",
+        "Caller record card"
+      ],
+      "mp3": "listen-20261217-caller.mp3",
+      "duration": 337.576,
+      "resultUrl": "https://www.yaquan.site/listening-result?paperId=977d400f-2722-46c1-8ba8-da96ea12e99f&isDiagnosing=true&useStream=true",
+      "errors": [
+        {
+          "question": 3,
+          "given": "25th Feburary",
+          "answer": "25th February 1975",
+          "clip": 4
+        },
+        {
+          "question": 8,
+          "given": "hot water",
+          "answer": "painkillers",
+          "clip": 10
+        }
+      ],
+      "clips": [
+        {
+          "s": 92.55,
+          "e": 103.55,
+          "source": 92.55,
+          "title": [
+            "电话号码",
+            "Telephone number"
+          ],
+          "q": "Telephone number",
+          "review": [],
+          "ref": "But first, can I have your telephone number please? It's 03786 439251. Okay.",
+          "focus": [
+            "",
+            "03786 439251",
+            "telephone number"
+          ],
+          "tip": [
+            "按 5 加 6 位分块，保留开头的 0。",
+            "Group the digits five then six. Keep the initial zero."
+          ],
+          "star": false,
+          "clipMp3": "8ce47a0710a4578b8991.mp3"
+        },
+        {
+          "s": 106.44,
+          "e": 114.9,
+          "source": 106.44,
+          "title": [
+            "姓氏拼写",
+            "Surname spelling"
+          ],
+          "q": "Q1",
+          "review": [],
+          "ref": "Robert. And your surname? Ridyard. That's R-I-D-Y-A-R-D.",
+          "focus": [
+            "",
+            "",
+            "Robert / surname / Ridyard"
+          ],
+          "tip": [
+            "听姓氏时按 R I D 和 Y A R D 两组复核。",
+            "Check the two spelling groups R I D and Y A R D."
+          ],
+          "star": false,
+          "clipMp3": "2e94e0062216768e6f8d.mp3"
+        },
+        {
+          "s": 125.34,
+          "e": 129.4,
+          "source": 125.34,
+          "title": [
+            "邮编",
+            "Postcode"
+          ],
+          "q": "Postcode",
+          "review": [],
+          "ref": "DP17 5HJ.",
+          "focus": [
+            "",
+            "DP17 5HJ",
+            ""
+          ],
+          "tip": [
+            "分开记录前四位与后三位，特别听 H 和 J。",
+            "Listen for H and J in the final group."
+          ],
+          "star": false,
+          "clipMp3": "817a6b8a6ab9d5d5dfe4.mp3"
+        },
+        {
+          "s": 129.4,
+          "e": 135.07,
+          "source": 129.4,
+          "title": [
+            "出生日期",
+            "Date of birth"
+          ],
+          "q": "Q3",
+          "review": [],
+          "ref": "And your date of birth? The 25th of February, 1975.",
+          "focus": [
+            "",
+            "25th / 1975",
+            "February / date of birth"
+          ],
+          "tip": [
+            "你写了 25th Feburary。February 在 b 后是 r，最后补全 1975。",
+            "Check the r after b in February and include the year 1975."
+          ],
+          "star": true,
+          "clipMp3": "12a1543b809b9d7f185a.mp3"
+        },
+        {
+          "s": 150.88,
+          "e": 155.36,
+          "source": 150.88,
+          "title": [
+            "背部具体位置",
+            "Area of the back"
+          ],
+          "q": "Q4",
+          "review": [],
+          "ref": "Okay, can you tell me which part of the back? Lower.",
+          "focus": [
+            "lower",
+            "",
+            "part / back"
+          ],
+          "tip": [
+            "答话很短，听完部位名词立刻追修饰词。",
+            "Catch the short reply that narrows down the location."
+          ],
+          "star": false,
+          "clipMp3": "98c8b8541e888b344a10.mp3"
+        },
+        {
+          "s": 158.56,
+          "e": 168.53,
+          "source": 158.56,
+          "title": [
+            "月份的自我更正",
+            "Corrected month"
+          ],
+          "q": "Corrected month",
+          "review": [],
+          "ref": "Yes, I had a bit of trouble last year, in June, I think, or was it July? No, we went on holiday at the beginning of July and it had cleared up by then.",
+          "focus": [
+            "",
+            "",
+            "June / July / holiday"
+          ],
+          "tip": [
+            "别在第一次听到月份时停笔。听完犹豫和自我纠正。",
+            "Follow the change of mind to the end before deciding on the month."
+          ],
+          "star": false,
+          "clipMp3": "c78f2a9923703a6e70de.mp3"
+        },
+        {
+          "s": 171.9,
+          "e": 177.92,
+          "source": 171.9,
+          "title": [
+            "症状持续时间",
+            "Duration of symptoms"
+          ],
+          "q": "Q5",
+          "review": [],
+          "ref": "No, I've had it... let's see... since Monday, so that's three days now.",
+          "focus": [
+            "",
+            "three days",
+            "Monday / days"
+          ],
+          "tip": [
+            "since 后是起点，题目需要持续时长。",
+            "Separate the starting point from the duration."
+          ],
+          "star": false,
+          "clipMp3": "5af73037c6bca3c2c592.mp3"
+        },
+        {
+          "s": 241.53,
+          "e": 250.26,
+          "source": 241.53,
+          "title": [
+            "抬箱子与比较级",
+            "Lifting a box"
+          ],
+          "q": "Q7",
+          "review": [],
+          "ref": "Well, I was tidying up my office, and I lifted a box up from the floor that was heavier than I thought, and I think that's what did it.",
+          "focus": [
+            "heavier",
+            "",
+            "office / box / floor"
+          ],
+          "tip": [
+            "先捕捉比较级，再把它和前面的物品配对。",
+            "Match the comparative back to the object."
+          ],
+          "star": false,
+          "clipMp3": "a1eaaf8176a3b6307c38.mp3"
+        },
+        {
+          "s": 254.55,
+          "e": 261.27,
+          "source": 254.55,
+          "title": [
+            "热敷的干扰项",
+            "The heat-treatment distractor"
+          ],
+          "q": "Q8",
+          "review": [],
+          "ref": "Have you tried applying heat to the back? Yes, I've got a hot water bottle. That's usually the first thing I try.",
+          "focus": [
+            "hot / first",
+            "",
+            "heat / hot water bottle"
+          ],
+          "tip": [
+            "这是前一个动作 applied heat 的做法。你写了 hot water，继续听下一句的 taken。",
+            "This explains how heat was applied. Keep listening for the separate action taken."
+          ],
+          "star": true,
+          "clipMp3": "a03ef5396fe38be322f0.mp3"
+        },
+        {
+          "s": 261.27,
+          "e": 264.12,
+          "source": 261.27,
+          "title": [
+            "服用止痛药",
+            "Taking painkillers"
+          ],
+          "q": "Q8",
+          "review": [],
+          "ref": "And have you taken any painkillers? Yes.",
+          "focus": [
+            "",
+            "",
+            "painkillers"
+          ],
+          "tip": [
+            "have you taken 和药物搭配。听清 painkillers 的复数结尾 /z/。",
+            "Match taken with the medicine and catch the final /z/."
+          ],
+          "star": true,
+          "clipMp3": "29f41011e16fa915ef89.mp3"
+        },
+        {
+          "s": 274.45,
+          "e": 280.19,
+          "source": 274.45,
+          "title": [
+            "冰敷建议",
+            "Ice recommendation"
+          ],
+          "q": "Q9",
+          "review": [],
+          "ref": "One thing you could do now is to see if ice makes any difference. That sometimes helps.",
+          "focus": [
+            "",
+            "",
+            "ice / difference"
+          ],
+          "tip": [
+            "练习从长句里抓住题目所需的名词。",
+            "Pick the target noun out of the longer sentence."
+          ],
+          "star": false,
+          "clipMp3": "191152fa4500a2f483aa.mp3"
+        },
+        {
+          "s": 310.39,
+          "e": 316.33,
+          "source": 310.39,
+          "title": [
+            "最后建议",
+            "Final recommendation"
+          ],
+          "q": "Q10",
+          "review": [],
+          "ref": "And you might get some advice from her about exercise. That's often the best way of dealing with this sort of problem.",
+          "focus": [
+            "best",
+            "",
+            "advice / exercise / problem"
+          ],
+          "tip": [
+            "注意 about 后的名词和 advice 的拼法。",
+            "Listen for the noun after about and check the spelling of advice."
+          ],
+          "star": false,
+          "clipMp3": "0cf66ca6849e25e0bdd5.mp3"
         }
       ]
     }

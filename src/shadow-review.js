@@ -193,12 +193,15 @@ const ShadowReview = (() => {
   }
 
   function originalLinks(source) {
+    const full=tracksById.get(source.fullTrack);
+    const whole=full?practiceLinks([0],localise("站内完整原音","Full original recording"),full):"";
     const links = [
       [source.resultUrl, localise("鸭圈原题与作答", "Original questions and answers on Yaquan")],
       [source.practiceUrl, localise("鸭圈原题练习", "Take the original test on Yaquan")]
     ];
-    return links.filter(([url]) => /^https?:\/\//i.test(url || "")).map(([url, text]) =>
+    const external=links.filter(([url]) => /^https?:\/\//i.test(url || "")).map(([url, text]) =>
       `<a class="link" href="${safe(url)}" target="_blank" rel="noopener noreferrer">${text} ↗</a>`).join(" ");
+    return [whole,external].filter(Boolean).join(" ");
   }
 
   function listeningResults(date) {

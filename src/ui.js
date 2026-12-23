@@ -146,6 +146,13 @@ function render(reset = false) {
     btn("newEntry", icon("plus", 20) + tr("记录练习"), "primary") +
     "</div>";
   updateStudy();
+  if(tab==="history"&&modes.history==="yaquan"){
+    const main=$("#main");
+    main.innerHTML=YaquanHistory.page();
+    YaquanHistory.mount(main);
+    if(reset)window.scrollTo({top:0,behavior:"instant"});
+    return;
+  }
   if (tab==="shadow") {
     $("#main").innerHTML=intro(localise("点听与影子跟读","Listening and shadowing"),localise("第一遍只听原音，第二遍跟读，最后核对漏词。","Listen first. Shadow on the second pass, then check the gaps."),OralRecorder.button())+digitLinks()+Place.links()+'<div id="shadow"></div>';
     ShadowReview.mount($("#shadow"));
@@ -191,7 +198,8 @@ function render(reset = false) {
           tr("选择练习轮次"),
         )) +
     "</div></div>" +
-    (tab === "home" ? digitLinks() + dashboard() : tab === "errors" ? digitLinks() + mistakes() : studyHistory() + historyPage());
+    (tab === "home" ? digitLinks() + dashboard() : tab === "errors" ? digitLinks() + mistakes() :
+      '<div class="sectionTabs">'+YaquanHistory.link()+'</div>'+studyHistory()+historyPage());
   draw();
   updatePlayButtons();
   if (reset) window.scrollTo({ top: 0, behavior: "instant" });

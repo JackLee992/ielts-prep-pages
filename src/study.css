@@ -8,6 +8,10 @@ main{overflow-wrap:anywhere}
 .module p,.fine,.coach,.modalbody p{line-height:1.72}
 .fine,.weakText p,.rowSub,.module small,.dayLine p,.audioBar small,.methodGrid p{color:var(--muted);font-size:14px}
 .fine{margin:8px 2px 16px}
+.yaquanDay{margin:24px 0}
+.yaquanDay h2{margin:0 0 12px}
+.yaquanCard details{margin-top:14px}
+.yaquanCard li+li{margin-top:10px}
 .inline,.rowTools,.pages,.filters,.hits,.resourceLinks,.checks,.timer,.sectionTabs,.labels{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .quickStats{display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 var(--gap);padding:19px 0}
 .quickStat{flex-direction:column;align-items:start;gap:4px;padding:0 12%;border-radius:0;border-right:1px solid var(--line)}
