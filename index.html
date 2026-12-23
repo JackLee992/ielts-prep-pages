@@ -18853,7 +18853,7 @@ const Shadow=(()=>{
       }catch{if(active&&token===serial)status(l("未获得有效的转写。可保存录音、手动输入或重新录制。","No transcript was available. Save the take, type it in or try again."));}
     }
     $("rec").onclick=async()=>{
-      if(native){halt();OralRecorder.open(OralContext.get());return;}
+      if(native){mine.pause();OralRecorder.open(OralContext.get());return;}
       if(busy){halt();endRecording();return;}
       if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status(l("此环境不支持录音，请使用本机启动器或 HTTPS 浏览器。","Use the local launcher or an HTTPS browser to record."));return;}
       halt();$("rec").disabled=true;status(l("等待麦克风许可…","Waiting for microphone access…"));
