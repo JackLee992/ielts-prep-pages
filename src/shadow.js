@@ -196,8 +196,9 @@ const Shadow=(()=>{
     const player=$("audio"),mine=$("mine");
     const fullAudio=loadAudio(track,builtin);
     $("src").href=fullAudio;
+    const clipDirectory=document.documentElement.hasAttribute("data-sites")?"api/shadow-clips/":"audio/shadow-clips/";
     let clipAudio=builtin&&!fullAudio.startsWith("blob:")&&/^[a-f0-9]{20}\.mp3$/.test(c.clipMp3||"")
-      ? "audio/shadow-clips/"+c.clipMp3 : "";
+      ? clipDirectory+c.clipMp3 : "";
     let clipStart=c.s,clipEnd=c.e,usingClip=false,loop=false;
     function setAudio(src){
       usingClip=Boolean(clipAudio)&&src===clipAudio;
