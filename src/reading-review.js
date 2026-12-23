@@ -2,6 +2,10 @@
 
 const ReadingReview=(()=>{
   const l=localise,reviews=[...readingReviewData].sort((a,b)=>b.day.localeCompare(a.day));
+  const causeColors={
+    locate:"#315db7",comparison:"#b33f66",form:"#6854b3",
+    scope:"#b96230",missing:"#276e85",time:"#5e687e"
+  };
   let active=reviews[0],current=active.items[0],filter="all",draft="",revealed=false,attempt=null;
   let causeScope="day",causeFilter="all";
   const paperFor=(item,session=active)=>session.papers[item.id[0]];
@@ -10,7 +14,9 @@ const ReadingReview=(()=>{
   const byKey=new Map(reviews.flatMap(session=>session.items.map(item=>[keyFor(item,session),{item,session}])));
   const labelled=pair=>safe(l(...pair));
   const pick=(id,label,opts,v)=>`<div><label for="${id}">${label}</label>${choices(id,opts,v,label)}</div>`;
-  const causeRows=()=>[...byKey].filter(([,record])=>causeScope==="all"||record.session===active);
+  const normalizeCauseScope=value=>value==="all"||reviews.some(session=>session.day===value)?value:"day";
+  const causeDate=()=>causeScope==="day"?active.day:causeScope;
+  const causeRows=()=>[...byKey].filter(([,record])=>causeScope==="all"||record.session.day===causeDate());
   function selectCause(value){
     causeFilter=causeRows().some(([,record])=>record.item.cause===value)?value:"all";
   }
@@ -30,7 +36,7 @@ const ReadingReview=(()=>{
     const day=params.get("day"),requested=params.get("item"),kind=params.get("type");
     active=reviews.find(r=>r.day===day)||(!day&&reviews.find(r=>r.items.some(item=>item.id===requested)))||reviews[0];
     filter=Object.hasOwn(active.types,kind)?kind:"all";
-    causeScope=params.get("causeScope")==="all"?"all":"day";
+    causeScope=normalizeCauseScope(params.get("causeScope"));
     selectCause(params.get("cause"));
     select(rows().find(item=>item.id===requested)||rows()[0]);
   }
@@ -38,7 +44,7 @@ const ReadingReview=(()=>{
     params.set("day",active.day);
     if(filter!=="all")params.set("type",filter);else params.delete("type");
     params.set("item",current.id);
-    if(causeScope==="all")params.set("causeScope","all");else params.delete("causeScope");
+    if(causeScope!=="day")params.set("causeScope",causeScope);else params.delete("causeScope");
     if(causeFilter!=="all")params.set("cause",causeFilter);else params.delete("cause");
   }
   function updateURL(anchor=""){
@@ -114,12 +120,48 @@ const ReadingReview=(()=>{
       ${revealed?diagnosis(current):answerField(current)}
       <div class="rrActions">${buttons}</div></article><p class="fine">${progress()}</p>`,"","target");
   }
+  function pieSector(start,end,total){
+    if(end-start===total)return "none";
+    // The wrapper supplies the circle. Keep polygon edges outside it between radial boundaries.
+    const steps=Math.ceil(12*(end-start)/total),points=["50% 50%"];
+    for(let step=0;step<=steps;step++){
+      const turn=(start+(end-start)*step/steps)/total-.25;
+      const angle=turn*2*Math.PI;
+      points.push((50+80*Math.cos(angle)).toFixed(4)+"% "+(50+80*Math.sin(angle)).toFixed(4)+"%");
+    }
+    return "polygon("+points.join(",")+")";
+  }
+  function causeChart(breakdown,total){
+    if(!total)return "";
+    const questionCount=count=>l(count+" 道",count+(count===1?" question":" questions"));
+    let offset=0;
+    const wedges=breakdown.map(({kind,label,count,percent})=>{
+      const boundary=pieSector(offset,offset+count,total);
+      offset+=count;
+      const separator=l("，",", ");
+      const name=[label,questionCount(count),percent].join(separator);
+      return `<button type="button" class="rrCauseSlice" id="rdCauseSlice-${kind}"
+        data-a="rdCauseSlice" data-val="${kind}" aria-label="${safe(name)}" title="${safe(name)}"
+        aria-pressed="${causeFilter===kind}" style="--cause-color:${causeColors[kind]};--wedge:${boundary}"></button>`;
+    });
+    const legend=breakdown.map(({kind,label,count,percent})=>`<button type="button" class="rrCauseLegendItem"
+      id="rdCauseLegend-${kind}" data-a="rdCauseLegend" data-val="${kind}" aria-pressed="${causeFilter===kind}">
+      <span class="rrCauseSwatch" aria-hidden="true" style="--cause-color:${causeColors[kind]}"></span>
+      <span>${safe(label)}</span><span class="rrCauseShare">${questionCount(count)} · <strong>${percent}</strong></span></button>`);
+    return `<figure class="rrCauseBreakdown" aria-labelledby="rdCauseChartTitle">
+      <figcaption id="rdCauseChartTitle">${l("错因占比","Share of errors by cause")} · ${questionCount(total)}</figcaption>
+      <div class="rrCauseChart"><div class="rrCausePie" data-filtered="${causeFilter!=="all"}">${wedges.join("")}</div>
+        <div class="rrCauseLegend">${legend.join("")}</div></div></figure>`;
+  }
   function causeTable(){
     const entries=causeRows(),counts=new Map();
     for(const [, {item}] of entries)counts.set(item.cause,(counts.get(item.cause)||0)+1);
-    const kinds=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a));
+    const breakdown=[...counts].sort(([,a],[,b])=>b-a).map(([kind,count])=>({
+      kind,count,label:l(...readingErrorCauses[kind]),percent:(100*count/entries.length).toFixed(1)+"%"
+    }));
     const opts=[["all",l("全部错因","All causes")+" ("+entries.length+")"],
-      ...kinds.map(kind=>[kind,l(...readingErrorCauses[kind])+" ("+counts.get(kind)+")"])];
+      ...breakdown.map(({kind,label,count})=>[kind,label+" ("+count+")"])];
+    const dates=[["all",l("全部日期","All dates")],...reviews.map(session=>[session.day,session.day])];
     const shown=entries.filter(([, {item}])=>causeFilter==="all"||item.cause===causeFilter);
     const rows=shown.map(([key,{item,session}])=>`<tr data-reading-cause="${item.cause}">
       <th scope="row">${action("rdCauseQuestion",safe(name(item,session)),key)}
@@ -127,8 +169,9 @@ const ReadingReview=(()=>{
       <td>${labelled(readingErrorCauses[item.cause])}</td><td>${labelled(item.cue)}</td></tr>`);
     const headers=[l("题目","Question"),l("主要错因","Main cause"),l("复练时检查","What to check")];
     return box(l("错因与题目","Causes and questions"),
-      `<div class="rrFilters">${pick("rdCauseScope",l("表格范围","Table scope"),[["day",active.day],["all",l("全部日期","All dates")]],causeScope)}
+      `<div class="rrFilters">${pick("rdCauseScope",l("统计日期","Chart date"),dates,causeDate())}
       ${pick("rdCause",l("错因","Error cause"),opts,causeFilter)}</div>
+      ${causeChart(breakdown,entries.length)}
       <p class="fine" role="status">${l("显示 "+shown.length+" / "+entries.length+" 道错题","Showing "+shown.length+" of "+entries.length+" missed questions")}</p>
       <div class="tablewrap"><table class="rrCauseTable"><thead><tr>${headers.map(header=>`<th scope="col">${header}</th>`).join("")}</tr></thead>
       <tbody>${rows.join("")}</tbody></table></div>`,"","bars");
@@ -163,16 +206,19 @@ const ReadingReview=(()=>{
       $("#rdCard")?.scrollIntoView({block:"start"});
     }
   }
+  function refreshCauses(focus){
+    $("#rdCauses").innerHTML=causeTable();
+    $("#"+focus)?.focus({preventScroll:true});
+    updateURL("rdCauses");
+  }
   function change(node){
     if(node.id==="rdDay"){
       open(new URLSearchParams({day:node.value,causeScope,cause:causeFilter}));
       navigate("reading");updateURL();
     }else if(node.id==="rdCauseScope"||node.id==="rdCause"){
-      if(node.id==="rdCauseScope")causeScope=node.value==="all"?"all":"day";
+      if(node.id==="rdCauseScope")causeScope=node.value===active.day?"day":normalizeCauseScope(node.value);
       selectCause(node.id==="rdCause"?node.value:causeFilter);
-      $("#rdCauses").innerHTML=causeTable();
-      $("#"+node.id)?.focus({preventScroll:true});
-      updateURL("rdCauses");
+      refreshCauses(node.id);
     }else if(node.id==="rdType"){
       filter=Object.hasOwn(active.types,node.value)?node.value:"all";
       select(rows().find(q=>q.id===current.id)||rows()[0]);
@@ -193,6 +239,10 @@ const ReadingReview=(()=>{
   function handle(a,v){
     if(a==="readingReviewQuestion")choose(v);
     if(a==="rdCauseQuestion")choose(v,true);
+    if(a==="rdCauseSlice"||a==="rdCauseLegend"){
+      selectCause(causeFilter===v?"all":v);
+      refreshCauses(a+"-"+v);
+    }
     if(a==="rdReveal"){revealed=true;refresh("#rdResult");}
     if(a==="rdRetry"){select(current);refresh("#rdAnswer");}
   }
