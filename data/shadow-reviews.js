@@ -32,7 +32,8 @@ const shadowLibrary = {
           "Listen in two groups, GW4 | 32HA. Go straight from two to H."
         ],
         "star": true,
-        "code": "GW432HA"
+        "code": "GW432HA",
+        "clipMp3": "c257582087fec7108e3a.mp3"
       },
       {
         "s": 6.169,
@@ -57,7 +58,8 @@ const shadowLibrary = {
           "Group it as 321 | double eight | 92. Finish with nine two."
         ],
         "star": true,
-        "code": "3218892"
+        "code": "3218892",
+        "clipMp3": "897e385bd7e5a94d9576.mp3"
       },
       {
         "s": 13.172,
@@ -81,7 +83,8 @@ const shadowLibrary = {
           "从句尾倒练 in the left-hand corner，往前加 at the bottom 和 race car image。",
           "Start with “in the left-hand corner” and build backwards through “at the bottom” to “race car image”."
         ],
-        "star": true
+        "star": true,
+        "clipMp3": "6f32f4718d973d77132c.mp3"
       },
       {
         "s": 23.472,
@@ -105,7 +108,8 @@ const shadowLibrary = {
           "反复听 distinctive features 和 a box type or a soft one。",
           "Repeat “distinctive features” and “a box type or a soft one”."
         ],
-        "star": true
+        "star": true,
+        "clipMp3": "6d5d0400f076599a52f4.mp3"
       },
       {
         "s": 38.212,
@@ -129,7 +133,8 @@ const shadowLibrary = {
           "先抓 two pockets 和 long straps，再补 at the front、and are made。",
           "Catch “two pockets” and “long straps”, then add “at the front” and “and are made”."
         ],
-        "star": true
+        "star": true,
+        "clipMp3": "365dc5d255f18e1bdd5d.mp3"
       },
       {
         "s": 53.692,
@@ -153,7 +158,8 @@ const shadowLibrary = {
           "听出 notebook 以后把 were in it 接完。",
           "After “notebook”, finish the phrase with “were in it”."
         ],
-        "star": true
+        "star": true,
+        "clipMp3": "a5d174251740956ea828.mp3"
       },
       {
         "s": 62.912,
@@ -177,7 +183,8 @@ const shadowLibrary = {
           "第 7 份在表达歉意后停住，漏了整个 9 词问题。练完歉意紧跟问句，不停顿。",
           "Take 7 missed the nine-word follow-up. Practise continuing straight from the apology into the question."
         ],
-        "star": true
+        "star": true,
+        "clipMp3": "04fd8c8aa9f65dd8c305.mp3"
       },
       {
         "s": 72.492,
@@ -202,7 +209,8 @@ const shadowLibrary = {
           "两笔金额都带 pounds，接着把 not worth much itself 说完。",
           "Say “pounds” after both amounts, then finish “not worth much itself”."
         ],
-        "star": true
+        "star": true,
+        "clipMp3": "8d74855eca2978bb423f.mp3"
       },
       {
         "s": 98.932,
@@ -226,7 +234,8 @@ const shadowLibrary = {
           "跟住 as soon as we have any information on them，避免顺口补 possible。",
           "Continue “as soon as we have any information on them” and listen for the full condition."
         ],
-        "star": true
+        "star": true,
+        "clipMp3": "686bfa22e051299e3147.mp3"
       }
     ]
   },
@@ -1640,7 +1649,8 @@ const shadowLibrary = {
             "Write the whole phone number, then check that it ends in three twos."
           ],
           "star": true,
-          "code": "07958847222"
+          "code": "07958847222",
+          "clipMp3": "b04b148237a98b9da2fb.mp3"
         },
         {
           "s": 131.02,
@@ -1662,7 +1672,8 @@ const shadowLibrary = {
             "先跟读 work on Wednesdays，再听回电请求。把 before 连同时间写下。",
             "Separate the work day from the requested callback. Keep before with the time."
           ],
-          "star": false
+          "star": false,
+          "clipMp3": "f8019e5a0f9ea125e0e2.mp3"
         },
         {
           "s": 149.42,
@@ -1684,7 +1695,8 @@ const shadowLibrary = {
             "用 arrive、leave、recover 给三个日期分工，再根据最后一次更正写下 22 November。",
             "Label the dates arrive, leave and recover. Apply the final month correction to get 22 November."
           ],
-          "star": true
+          "star": true,
+          "clipMp3": "17b14b4e019e7c779565.mp3"
         },
         {
           "s": 252.56,
@@ -1706,7 +1718,8 @@ const shadowLibrary = {
             "听到 Egypt 先记作候选。最晚一次由 most recently 标出，交卷时只留 India。",
             "Hold Egypt as a candidate. Most recently identifies the single answer, India."
           ],
-          "star": true
+          "star": true,
+          "clipMp3": "036f2718f1b9bcb1226f.mp3"
         },
         {
           "s": 284.76,
@@ -1728,7 +1741,8 @@ const shadowLibrary = {
             "跟读时把 terribly slow 连在一起，再用 so 把评价接到 gave up。",
             "Keep terribly slow together, then link the consequence gave up with so."
           ],
-          "star": false
+          "star": false,
+          "clipMp3": "8d79640ca7d5714ac291.mp3"
         },
         {
           "s": 304.38,
@@ -1750,7 +1764,8 @@ const shadowLibrary = {
             "逐字核对 speedtech.com。double E 写成两个 e，tech 的末尾保留 ch。",
             "Check speedtech.com letter by letter. Write both e’s in double E and keep ch at the end of tech."
           ],
-          "star": false
+          "star": false,
+          "clipMp3": "2841782f813a46c694fc.mp3"
         }
       ]
     },
@@ -1798,7 +1813,8 @@ const shadowLibrary = {
             "用 either … or … 把两项活动分开，听见 talk 再记下讲者 specialist。",
             "Follow either … or … to separate the activities. After talk, listen for specialist."
           ],
-          "star": false
+          "star": false,
+          "clipMp3": "957a832a6ba41b4ee6a4.mp3"
         },
         {
           "s": 93.02,
@@ -1820,7 +1836,8 @@ const shadowLibrary = {
             "听 tour to 和 with 后各跟哪个名词，再影子跟读整句。",
             "Listen for the noun after tour to and the person after with, then shadow the whole sentence."
           ],
-          "star": false
+          "star": false,
+          "clipMp3": "c1eac9a9d3a57c65cbb2.mp3"
         },
         {
           "s": 107.82,
@@ -1842,7 +1859,8 @@ const shadowLibrary = {
             "题面写 Evening，录音说 after lunch, in the afternoon。用两边都有的 coach 定位，再把 watch an opera 跟完整。",
             "The prompt says evening while the speaker says afternoon. Anchor on coach, then follow the phrase watch an opera."
           ],
-          "star": true
+          "star": true,
+          "clipMp3": "5d1dbdbfa2abd6a66455.mp3"
         },
         {
           "s": 129.66,
@@ -1864,7 +1882,8 @@ const shadowLibrary = {
             "把 complimentary massage 当作一个意群，第二遍再跟 relax and unwind。",
             "Shadow complimentary massage as one chunk, then add relax and unwind."
           ],
-          "star": false
+          "star": false,
+          "clipMp3": "43c888b47f41174f3b01.mp3"
         },
         {
           "s": 146.16,
@@ -1886,7 +1905,8 @@ const shadowLibrary = {
             "先听活动，再跟 ride a donkey。留意 donkey 是单数，views 是复数。",
             "Catch the activity, then shadow ride a donkey. Notice singular donkey and plural views."
           ],
-          "star": false
+          "star": false,
+          "clipMp3": "911d7ad1be64bac0d6aa.mp3"
         },
         {
           "s": 160.36,
@@ -1908,7 +1928,8 @@ const shadowLibrary = {
             "把 restaurant、hill 和 lamb 分别标成场所、位置和菜名。最后一句用来复述。",
             "Separate the venue, location and dish: restaurant, hill and lamb. Retell the last sentence."
           ],
-          "star": false
+          "star": false,
+          "clipMp3": "a0fe37b2832bde342fab.mp3"
         }
       ]
     }

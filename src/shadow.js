@@ -194,7 +194,22 @@ const Shadow=(()=>{
       </div></section>`;
     loader();
     const player=$("audio"),mine=$("mine");
-    player.src=$("src").href=loadAudio(track,builtin);
+    const fullAudio=loadAudio(track,builtin);
+    $("src").href=fullAudio;
+    let clipAudio=builtin&&!fullAudio.startsWith("blob:")&&/^[a-f0-9]{20}\.mp3$/.test(c.clipMp3||"")
+      ? "audio/shadow-clips/"+c.clipMp3 : "";
+    let clipStart=c.s,clipEnd=c.e;
+    function setAudio(src){
+      const isClip=Boolean(clipAudio)&&src===clipAudio;
+      clipStart=isClip?0:c.s;
+      clipEnd=isClip?c.e-c.s:c.e;
+      if(player.getAttribute("src")!==src){
+        player.preload=isClip?"auto":"none";
+        player.setAttribute("aria-label",isClip?l("当前片段音频","Current clip audio"):l("整篇原音","Full recording"));
+        player.src=src;
+      }
+    }
+    setAudio(clipAudio||fullAudio);
     const status=s=>$("status").textContent=s;
     const showHistory=()=>{$("history").textContent=saved.history?.length?l("最近跟读 · 词序匹配率　","Recent word matches　")+saved.history.slice(-8).map(h=>h.pct+"%").join("  →  "):"";};
     showHistory();
@@ -241,34 +256,52 @@ const Shadow=(()=>{
     }
     function finish(){
       if(!clipped)return;
-      if(loop){player.currentTime=c.s;player.play().catch(failed);return;}
+      if(loop){player.currentTime=clipStart;playMedia();return;}
       halt();$("progress").value=1;
       if(rec?.state==="recording")tail=setTimeout(endRecording,1500);
     }
+    function fallBackToFull(){
+      if(!clipAudio||player.getAttribute("src")!==clipAudio)return false;
+      const resumeClip=clipped;
+      clipped=false;
+      clipAudio="";
+      setAudio(fullAudio);
+      if(resumeClip)play();
+      return true;
+    }
     function failed(error){
       if(!isHere()||error?.name==="AbortError")return;
+      if(fallBackToFull())return;
       halt();endRecording();
-      status(l("无法播放，请先点整篇播放器载入音轨，再试一次。","Press play on the full track to load the audio, then retry."));
+      status(l("暂时无法播放。请重试，或保存 MP3 后离线播放。","Audio is temporarily unavailable. Try again, or save the MP3 for offline playback."));
+    }
+    function playMedia(){
+      const src=player.src;
+      player.play().catch(error=>{if(src===player.src)failed(error);});
     }
     function play(){
-      mine.pause();clearInterval(tickId);player.playbackRate=1;
-      player.currentTime=c.s;clipped=true;$("play").textContent=l("停止播放","Stop clip");
-      player.play().catch(failed);
+      mine.pause();clearInterval(tickId);
+      setAudio(clipAudio||fullAudio);
+      player.playbackRate=1;
+      player.currentTime=clipStart;clipped=true;$("play").textContent=l("停止播放","Stop clip");
+      playMedia();
       tickId=setInterval(()=>{
         if(player.seeking||!clipped)return;
-        $("progress").value=Math.max(0,Math.min(1,(player.currentTime-c.s)/(c.e-c.s)));
-        if(player.currentTime>=c.e||player.ended)finish();
+        $("progress").value=Math.max(0,Math.min(1,(player.currentTime-clipStart)/(clipEnd-clipStart)));
+        if(player.currentTime>=clipEnd||player.ended)finish();
       },20);
     }
+    player.onerror=()=>{if(isHere()&&!fallBackToFull()&&clipped)failed(player.error);};
     player.onended=finish;
-    player.onpause=()=>{if(clipped&&!player.ended&&!player.seeking){halt();endRecording();}};
+    player.onpause=()=>{if(clipped&&player.paused&&!player.ended&&!player.seeking){halt();endRecording();}};
     $("play").onclick=()=>{if(clipped)halt();else play();};
     $("loop").onclick=()=>{setLoop(!loop);if(loop&&!clipped)play();};
     if($("playall"))$("playall").onclick=()=>{
       halt();
+      setAudio(fullAudio);
       player.currentTime=0;
       player.playbackRate=1;
-      player.play().catch(failed);
+      playMedia();
     };
     mine.onplay=()=>haltOriginal();
     function haltOriginal(){clearInterval(tickId);clipped=false;player.pause();setLoop(false);$("play").textContent="▶　"+letgo;}
@@ -440,6 +473,7 @@ const Shadow=(()=>{
       window.removeEventListener("pageshow",resume);
       if(native)document.removeEventListener("ielts-shadow-transcript",receiveTranscript);
       halt();endRecording();
+      player.removeAttribute("src");player.load();
       if(blobUrl)URL.revokeObjectURL(blobUrl);
     };
     isBusy=()=>busy||$("rec").disabled;
