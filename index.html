@@ -2264,7 +2264,7 @@ html:lang(en) .timer{flex-wrap:wrap}
 .sh-empty h2{margin:.6em 0 .4em;font-size:clamp(21px,4vw,30px)}
 .sh-cap{font-size:12px;letter-spacing:.12em;font-weight:700;color:#3055d2}
 .sh-toolbar,.sh-buttons,.sh-whole,.sh-strip,.sh-numbers{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.sh-toolbar select,.sh-grid input,.sh-transcript textarea{box-sizing:border-box;max-width:100%;font:inherit;min-width:0;border:1px solid #c8d6e9;background:#fff;border-radius:9px;padding:10px;color:var(--sh-ink)}
+.sh-toolbar select,.sh-transcript textarea{box-sizing:border-box;max-width:100%;font:inherit;min-width:0;border:1px solid #c8d6e9;background:#fff;border-radius:9px;padding:10px;color:var(--sh-ink)}
 .sh-toolbar select:first-child{flex:1 1 270px;font-weight:650}
 .sh-import{position:relative;display:inline-flex;align-items:center;color:var(--blue,#2845e8);font-weight:600;padding:8px 0;cursor:pointer}
 .sh-import:focus-within{outline:2px solid currentColor}
@@ -2287,21 +2287,25 @@ html:lang(en) .timer{flex-wrap:wrap}
 .sh-whole{margin:18px 0 10px;padding:12px 14px;background:var(--sh-soft);border-radius:12px;font-size:14px}
 .sh-whole audio{flex:1 1 320px;height:40px;width:0;min-width:0;max-width:100%}
 .sh-whole a{color:var(--blue,#2845e8);text-decoration:none;font-weight:650}
-.sh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.sh-grid label,.sh-transcript,.sh-grid b{font-weight:600;font-size:14px}
-.sh-grid input,.sh-transcript textarea{display:block;width:100%;font-weight:400;font-size:16px;margin-top:6px;line-height:1.5}
-.sh-transcript{display:block;margin:16px 0}
+.sh-check-modes{margin-top:16px}
+.sh-check-modes button{min-height:44px}
+.sh-transcript{display:block;margin:16px 0;font-weight:600;font-size:14px}
+.sh-transcript textarea{display:block;width:100%;font-weight:400;font-size:16px;margin-top:6px;line-height:1.5}
 .sh-transcript textarea{min-height:90px;resize:vertical}
 .shadow-lab .fine{font-size:14px;color:#53607b;margin:12px 0;line-height:1.65}
 .sh-quote{font-size:20px;line-height:1.55}
-#sh-review{margin:18px 0;padding:16px 20px;background:var(--sh-soft);border-radius:14px}
+.sh-result{margin:18px 0;padding:16px 20px;background:var(--sh-soft);border-radius:14px}
 #sh-review mark{background:#ffe3a2;color:#5e3300;padding:2px 4px;border-radius:4px}
-#sh-review h3{margin:0}
-#sh-review .sh-grid p{margin:3px 0}
-#sh-review .sh-grid b{color:#345aae}
+.sh-result h3{margin:0}
+.sh-keyword-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-top:12px}
+.sh-keyword-groups b{font-size:14px;color:#345aae}
+.sh-keyword-groups ul{list-style:none;padding:0;margin:5px 0 0;display:flex;flex-wrap:wrap;gap:5px}
+.sh-keyword-groups li{font-size:14px;background:white;border-radius:6px;padding:3px 7px}
+.sh-keyword-groups .sh-hit{background:#e3f1fe;color:#23477b}
+.sh-keyword-groups .sh-miss{background:#fff0d3;color:#704311}
 .shadow-lab [hidden]{display:none!important}
 @media(max-width:700px){
-.sh-grid{grid-template-columns:1fr;gap:9px}.sh-strip{align-items:stretch}.sh-numbers{justify-content:flex-start}.sh-strip button{min-width:38px;padding:6px 8px}
+.sh-strip{align-items:stretch}.sh-numbers{justify-content:flex-start}.sh-strip button{min-width:38px;padding:6px 8px}
 .sh-whole{justify-content:space-between}.sh-whole audio{flex-basis:100%;width:100%;order:3}
 .sh-buttons{gap:8px}.sh-buttons button{flex:1 1 auto;padding:9px 10px}
 .sh-toolbar select:first-child{flex-basis:100%;font-size:15px}.sh-toolbar{justify-content:space-between}
@@ -2362,8 +2366,6 @@ html:lang(en) .timer{flex-wrap:wrap}
 .shr-gaps li small {color: #4b5c76; display: block; font-size: .84rem}
 .shr-gaps li span {color: #912d20; font-size: .88rem}
 .shr-sr {position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%)}
-.sh-notes {margin: 10px 0}
-.sh-notes summary {padding: 9px 0; cursor: pointer}
 @media (max-width: 560px) {
   .shr-takes {grid-template-columns: repeat(4, minmax(0, 1fr))}
   .shr-priority {grid-template-columns: minmax(0, 1fr)}
@@ -15515,6 +15517,94 @@ const shadowLibrary = {
 
 </script>
 <script>
+// Clip order matches shadowLibrary. Each row lists numbers, adjectives and nouns.
+// An equals sign flags a number that must match the full digit sequence.
+const shadowKeywords = {
+  "66914f170595d7d8": [
+    ["=432", "", ""],
+    ["=3218892", "", "phone number"],
+    ["", "brown|small|blue|left-hand", "carton|race car|image|bottom|corner"],
+    ["", "distinctive|soft", "features|box type|pockets"],
+    ["2", "soft|long", "rack|pockets|front|straps|nylon"],
+    ["", "", "jacket|leather|notebook"],
+    ["", "sorry", ""],
+    ["100|345", "frustrating", "travel bag|leather jacket|notebook|contact"],
+    ["", "", "moment|information"]
+  ],
+  "a6e65e21c1220001": [
+    ["=07958847222", "", "contact phone number"],
+    ["12", "", "Wednesdays|Thursday"],
+    ["24|22|23", "next", "date|UK|time|October|month|November"],
+    ["", "last|foreign", "trip|Egypt|May|India"],
+    ["", "slow", "call"],
+    ["", "", "address|Carter|Speedtech"]
+  ],
+  "a6e65e21c1220002": [
+    ["2", "lively|popular|energetic|young", "dinner|options|dance session|people|talk|specialist"],
+    ["", "private|knowledgeable|fantastic|local", "morning|tour|museum|guide|opportunity|culture"],
+    ["1", "renowned|delightful|cultural", "morning|visit|studio|glass|array|ornaments|lunch|afternoon|coach trip|opera|experience"],
+    ["", "leisurely|complimentary", "option|walk|massage|service|hotel"],
+    ["", "exciting|breathtaking", "Sunday afternoon|hill|trip|opportunity|donkey|views"],
+    ["", "grilled|must-try", "Sunday evening|barbecue dinner|restaurant|top|hill|speciality|lamb|dish"]
+  ],
+  "6b13c6a9a0f5b474": [
+    ["", "", "name|Paul Smithers"],
+    ["", "whole|exhausted", "evening|paperwork|train|home"],
+    ["15|14", "", "July"],
+    ["", "exact", "letter|brain|cup of coffee|buffet car"],
+    ["", "", "buffet car|coach"],
+    ["", "brown|small|blue|left-hand", "carton|race car|image|bottom|corner"],
+    ["2", "soft|long", "rack|pockets|front|straps|nylon"],
+    ["", "", "jacket|leather|notebook"],
+    ["", "", "space|stuff|door"],
+    ["100|345", "frustrating", "travel bag|leather jacket|notebook|contact"],
+    ["21", "", "Kierke Street|Canterbury"],
+    ["=432|=3218892", "", "postcode|phone number"]
+  ],
+  "6db3a24a7b5435ba": [
+    ["=316", "good", "morning|room number"],
+    ["", "registered|available|full-time", "student|service|students"],
+    ["9|3", "basic", "payment|hour|skills|days|training"],
+    ["", "", "security guards|supermarket|pay"],
+    ["25", "standard", "salary|hour"],
+    ["", "", "requirement|job|uniform"],
+    ["9|5|3", "", "working time|days|week"],
+    ["", "", "vacancy|van|position|furniture company"],
+    ["", "", "working time|weekends|night work"],
+    ["", "good|variable|fixed", "hours|payment"],
+    ["", "reliable|unnecessary|unwanted", "driver|driving skills|damage|possibilities|accidents"],
+    ["", "fixed|familiar|personal", "weekends|salary|keyboarding skills|limit|transport"]
+  ],
+  "dfeef32d27584c2d": [
+    ["=03786439251", "", "telephone number"],
+    ["", "", "Robert|surname|Ridyard"],
+    ["=175", "", ""],
+    ["25|=1975", "", "date of birth|February"],
+    ["", "lower", "part|back"],
+    ["", "last", "trouble|year|June|July|holiday|beginning"],
+    ["3", "", "Monday|days"],
+    ["", "heavier", "office|box|floor"],
+    ["1", "hot", "heat|back|water bottle"],
+    ["", "", "painkillers"],
+    ["1", "", "ice|difference"],
+    ["", "best", "advice|exercise|way|problem"]
+  ],
+  "c7026e89f25e0e1d": [
+    ["", "sure|suitable|nice|lovely", "locations|Star|bay|cliff top|Winchester|countryside"],
+    ["", "fine|sure", "Winchester|Star|Royal|steps|ramps|problem"],
+    ["", "", "Royal|Winchester|ground floor|dining room|Star|cover|weather"],
+    ["2", "set|good|fine", "birthday meal|Royal|choice|menu|lunchtime|food|quality"],
+    ["1", "separate", "variety|room|Royal|Winchester|Star|dining room|guests|area"],
+    ["2", "cheaper|good|standard", "price|difference|Star|Winchester|reduction|Royal|rates"],
+    ["", "whole", "amount|deposit|booking"],
+    ["", "easy", "invitations|program|computer"],
+    ["", "great", "replies|transport|people|station"],
+    ["", "", "Dad|presents"]
+  ]
+};
+
+</script>
+<script>
 "use strict";
 
 const yaquanHistoryData = [
@@ -15624,6 +15714,111 @@ const ShadowProgress = (() => {
   }
 
   return { decode, encode, count, spans, repeated };
+})();
+
+</script>
+<script>
+"use strict";
+
+const ShadowKeywords = (() => {
+  const units = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
+  const ordinals = "zeroth first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth".split(" ");
+  const tens = "twenty thirty forty fifty sixty seventy eighty ninety".split(" ");
+  const tensOrd = "twentieth thirtieth fortieth fiftieth sixtieth seventieth eightieth ninetieth".split(" ");
+  const values = new Map([
+    ...units.flatMap((name, i) => [[name, i], [ordinals[i], i]]),
+    ...tens.flatMap((name, i) => [[name, 20 + 10 * i], [tensOrd[i], 20 + 10 * i]]),
+    ["oh", 0], ["o", 0], ["a", 1], ["hundred", 100], ["hundredth", 100], ["thousand", 1000], ["thousandth", 1000]
+  ]);
+  const either = list => "(?:" + list.join("|") + ")";
+  const gap = "[ \\t-]+";
+  const digit = either(units.slice(0, 10));
+  const underHundred = either([
+    either(tens) + "(?:" + gap + either([...units.slice(1, 10), ...ordinals.slice(1, 10)]) + ")?",
+    ...tensOrd, ...units, ...ordinals
+  ]);
+  const hundreds = either([
+    either(["a", ...units.slice(1, 10)]) + gap + "hundred(?:th)?(?:" + gap + "(?:and" + gap + ")?" + underHundred + ")?",
+    underHundred
+  ]);
+  const thousands = either([hundreds, "a"]) + gap +
+    "thousand(?:th)?(?:" + gap + "(?:and" + gap + ")?" + hundreds + ")?";
+  const numeric = new RegExp([
+    "\\b(?:double|triple)" + gap + "(?:" + digit + "|oh|o|[0-9])\\b",
+    "\\d+(?:\\.\\d+)?(?:(?:st|nd|rd|th)(?![a-z]))?",
+    "\\b" + either([thousands, hundreds, "oh", "o"]) + "\\b"
+  ].join("|"), "g");
+
+  function numberText(phrase) {
+    if (/^\d/.test(phrase)) return phrase.replace(/(?:st|nd|rd|th)$/, "");
+    const parts = phrase.split(/[ \t-]+/);
+    if (parts[0] === "double" || parts[0] === "triple")
+      return String(values.get(parts[1]) ?? parts[1]).repeat(parts[0] === "double" ? 2 : 3);
+    let total = 0, block = 0;
+    for (const part of parts) {
+      const value = values.get(part) || 0;
+      if (value === 1000) {
+        total += block * value;
+        block = 0;
+      } else block = value === 100 ? block * value : block + value;
+    }
+    return String(total + block);
+  }
+
+  function numbers(input) {
+    const text = input.normalize("NFKC").toLowerCase().replace(/[‐‑–—]/g, "-");
+    const singles = new Set(), runs = new Set();
+    let current = "", end = 0;
+    for (const match of text.matchAll(numeric)) {
+      if (/[^ \t()-]/.test(text.slice(end, match.index))) {
+        if (current) runs.add(current);
+        current = "";
+      }
+      const value = numberText(match[0]);
+      singles.add(value);
+      current += value;
+      end = match.index + match[0].length;
+    }
+    if (current) runs.add(current);
+    return { singles, runs };
+  }
+
+  const split = value => value.split(/\s*[|/·;；，\n]\s*/).filter(Boolean);
+  const hasPhrase = (haystack, phrase) => !!phrase && haystack.includes(" " + phrase + " ");
+  const phrase = (input, words) => words(input.normalize("NFKC").replace(/([a-z])['’]s\b/gi, "$1")).join(" ");
+
+  function targets(track, index, words) {
+    const clip = track.clips[index];
+    const deck = typeof shadowLibrary === "undefined" ? [] : [shadowLibrary.track, ...(shadowLibrary.additionalTracks || [])];
+    const original = deck.find(source => source.id === track.id);
+    const curated = typeof shadowKeywords === "undefined" ? null : shadowKeywords[track.id]?.[index];
+    if (curated && clip.ref === original?.clips[index]?.ref) return curated.map(split);
+
+    const reference = " " + phrase(clip.ref, words) + " ";
+    const lexicals = [clip.focus[0], clip.focus[2]].map(category => split(category)
+      .map(target => target.trim())
+      .filter(target => hasPhrase(reference, phrase(target, words))));
+    const referenceNumbers = numbers(clip.ref);
+    const code = typeof clip.code === "string" ? clip.code.replace(/\D/g, "") : "";
+    const figures = code && referenceNumbers.runs.has(code) ? ["=" + code] :
+      [...numbers(clip.focus[1]).singles].filter(value => referenceNumbers.singles.has(value));
+    return [figures, ...lexicals];
+  }
+
+  function check(targets, notes, words) {
+    const seen = numbers(notes);
+    const entered = " " + phrase(notes, words) + " ";
+    return targets.map((group, index) => group.map(target => {
+      const exact = index === 0 && target.startsWith("=");
+      const label = exact ? target.slice(1) : target;
+      const hit = index === 0
+        ? (exact ? seen.runs : seen.singles).has(label)
+        : hasPhrase(entered, phrase(label, words));
+      return { label, hit };
+    }));
+  }
+
+  return { targets, check };
 })();
 
 </script>
@@ -18541,7 +18736,7 @@ function clickStudy(a,v){
     case "view":modes[tab]=v;return render(true);
     case "listenReview":{
       const t=shadowLibrary.additionalTracks.find(item=>item.id===v);
-      if(t){ShadowReview.open(new URLSearchParams({view:"practice",track:t.id,clip:t.errors[0].clip}));return navigate("shadow");}
+      if(t){ShadowReview.open(new URLSearchParams({view:"practice",track:t.id,clip:t.errors[0].clip,check:"keywords"}));return navigate("shadow");}
       return;
     }
     case "openReadingReview":
@@ -20731,7 +20926,8 @@ const Shadow=(()=>{
     let {index,filter}=nav;
     const remount=()=>mount(root,en,local,options);
     const $=id=>root.querySelector("#sh-"+id);
-    const labels=[l("形容词","Adjectives"),l("数字与字母","Numbers & letters"),l("名词","Nouns")];
+    const labels=[l("形容词","Adjectives"),l("数字","Numbers"),l("名词","Nouns")];
+    const keywordLabels=[labels[1],labels[0],labels[2]];
     const button=(id,name,cl="outline")=>`<button type="button" class="${cl}" id="sh-${id}">${name}</button>`;
     const file=`<label class="sh-import">${l("导入本机练习包","Load a local pack")}<input id="sh-import" type="file" accept=".json,application/json"></label>`;
     function loader(){
@@ -20776,6 +20972,10 @@ const Shadow=(()=>{
     if(!available().includes(index))index=available().find(i=>clips[i].star)??available()[0];
     Object.assign(nav,{index,filter});
     const c=clips[index], saved=read(index), nums=available();
+    const keywordTargets=ShadowKeywords.targets(track,index,words);
+    const keywordTotal=keywordTargets.flat().length;
+    const keywordNotes=row=>row.keywordNotes??row.notes?.filter(Boolean).join("\n")??"";
+    let checkMode=nav.checkMode==="keywords"?"keywords":"shadow";
     const seq=n=>String(n+1).padStart(2,"0");
     const count=n=>String(n).padStart(2,"0");
     const opts=(arr,v)=>arr.map(([x,s])=>`<option value="${x}" ${String(v)===String(x)?"selected":""}>${esc(s)}</option>`).join("");
@@ -20787,17 +20987,19 @@ const Shadow=(()=>{
       const date=t.date||(builtin&&typeof shadowLibrary!=="undefined"?shadowLibrary.reports.find(r=>r.track===t.id)?.date:"");
       return [i,[date,titleFor(t.title,t.name)].filter(Boolean).join(" · ")];
     });
-    const shareURL=options.clipURL?.(track,index);
+    const shareURL=options.clipURL?.(track,index,checkMode);
     const originalLinks=options.originalLinks?.(track);
     const nativeHint=builtin?
       l("在 App 内跟读并录音。将转写送回本段后，可以先改稿，再点「核对跟读」记录覆盖率。","Record in the app and send the transcript back to this clip. Edit it, then choose Check shadowing to log coverage."):
       l("在 App 内跟读并录音。可在下方输入或粘贴本段文字稿，再点「核对跟读」记录覆盖率。","Record in the app. Type or paste this clip’s transcript below, then choose Check shadowing to log coverage.");
-    const columns=labels.map((label,k)=>`<label>${label}<input id="sh-note${k}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="220" value="${esc(saved.notes?.[k]||"")}"></label>`).join("");
     root.innerHTML=`<section class="panel sh-desk">
       <div class="sh-toolbar">
         ${builtin&&sourcePack.tracks.length===1?`<strong>${esc(trackName)}</strong>`:`<select aria-label="${l("选择篇目","Recording")}" id="sh-title">${opts(trackOptions,trackId)}</select>`}
         <select aria-label="${l("筛选片段","Filter clips")}" id="sh-filter">${opts(filters,filter)}</select>
         ${local||builtin?"":file}
+      </div>
+      <div class="sh-buttons sh-check-modes" role="group" aria-label="${l("核对方式","Checking mode")}">
+        ${["keywords","shadow"].map(value=>`<button type="button" data-check-mode="${value}" aria-pressed="${checkMode===value}" class="${checkMode===value?"primary":"outline"}">${value==="keywords"?l("点听核对","Check listening notes"):l("Shadow 跟读核对","Check shadowing")}</button>`).join("")}
       </div>
       <div class="sh-screen">
         <div><div class="sh-cap">${c.star&&markStars?"★　":""}${l("片段","CLIP")} ${seq(index)} / ${count(clips.length)}　 ${esc(clipName)}</div>
@@ -20809,14 +21011,22 @@ const Shadow=(()=>{
       <div class="sh-strip">${button("prev","‹","outline")}<div class="sh-numbers">${nums.map(i=>`<button type="button" data-clip="${i}" class="${index===i?"primary":"outline"}" aria-pressed="${i===index}" ${builtin?'aria-label="'+esc(seq(i)+" "+titleFor(clips[i].title,clips[i].q))+'"':""}>${clips[i].star&&markStars?"★ ":""}${seq(i)}${read(i).history?.length?" ✓":""}</button>`).join("")}</div>${button("next","›","outline")}</div>
       <div class="sh-whole">${builtin?button("playall",original?l("从头连播 9 段","Play all nine"):l("从头播放整篇原音","Play full recording from the start"),"link"):`<b>${l("整篇原音","Full recording")}</b>`}<audio id="sh-audio" preload="none" controls></audio><a id="sh-src" download="${esc(track.mp3||track.name+".mp3")}">${l("保存 MP3","Save MP3")}</a>${shareURL?`<a id="sh-link" href="${esc(shareURL)}">${l("本段链接","Link to this clip")}</a>`:""}</div>
       ${originalLinks?`<div class="sh-buttons">${originalLinks}</div>`:""}
-      <p class="fine" id="sh-status" role="status">${native?nativeHint:l("戴耳机，先点听记词。跟读时只听原音，落后半拍，录音会在片段结束约 1.5 秒后停止。","Use headphones. Note keywords first. Shadow half a beat behind. Recording stops 1.5 seconds after the clip.")}</p>
-      ${builtin?`<details class="sh-notes"><summary>${l("点听分类笔记","Keyword notes")}</summary><div class="sh-grid">${columns}</div></details>`:`<div class="sh-grid">${columns}</div>`}
+      <p class="fine" id="sh-status" role="status"></p>
+      <div id="sh-keyword-work" hidden>
+        <label class="sh-transcript">${l("我的点听笔记","My listening notes")}
+          <textarea rows="3" id="sh-keyword-notes" lang="en" spellcheck="false" autocapitalize="off" maxlength="1500" aria-describedby="sh-keyword-help">${esc(keywordNotes(saved))}</textarea></label>
+        <p class="fine" id="sh-keyword-help">${l("数字、形容词和名词写在一起，顺序不限。用逗号或换行隔开不同的号码。同一个号码可以分组写。","Note numbers, adjectives and nouns together in any order. Separate different numbers with commas or newlines. You can group the digits of a single number.")}</p>
+        <div class="sh-buttons">${button("key-check",l("核对关键词","Check keywords"),"primary")+button("key-reveal",l("查看目标词","Show target words"))+button("key-log",l("导出点听笔记","Export listening notes"),"link")}</div>
+        <p class="fine" id="sh-keyword-status" role="status"></p>
+        <div id="sh-keyword-review" class="sh-result" tabindex="-1" hidden></div>
+        <div id="sh-keyword-history" class="fine"></div>
+      </div>
       <div id="sh-take" hidden><div class="sh-whole"><b>${l("我的跟读","My recording")}</b><audio controls id="sh-mine"></audio><a id="sh-save">${l("保存录音","Save take")}</a></div></div>
       <div id="sh-work">
       <label class="sh-transcript">${l("我的跟读文字稿","My transcript")}<textarea rows="3" id="sh-text" spellcheck="false" ${native?"":'maxlength="1500"'} placeholder="${native&&builtin?l("在此编辑 App 送回的转写，也可直接输入","Edit the transcript from the app, or type here"):self?l("录完后在本机自动转写，可手动修订","Transcribed locally after recording. Edit as needed."):l("在此粘贴或输入你的跟读文字稿","Paste or type what you said")}">${esc(saved.text||"")}</textarea></label>
       ${native?`<div id="sh-replacement" hidden><p>${l("本段已有草稿。要用下面的录音转写替换它吗？","This clip already has a draft. Replace it with the transcript below?")}</p><blockquote id="sh-candidate" lang="en"></blockquote><div class="sh-buttons">${button("keep",l("保留现有草稿","Keep current draft"))+button("replace",l("使用新转写","Use new transcript"))}</div></div>`:""}
-      <div class="sh-buttons">${button("check",l("核对跟读","Check shadowing"),"primary") + button("reveal",l("查看参考与点听重点","Reveal transcript and cues"))+button("log",l("导出复盘","Export review"),"link")}</div>
-      <div id="sh-review" hidden></div>
+      <div class="sh-buttons">${button("check",l("核对跟读","Check shadowing"),"primary") + button("reveal",l("查看整段原文","Reveal full transcript"))+button("log",l("导出复盘","Export review"),"link")}</div>
+      <div id="sh-review" class="sh-result" hidden></div>
       <div id="sh-history" class="fine"></div>
       ${note}<p class="fine">${native?l("录音可在 App 的录音记录中回放。专名、字母和数字建议对照原音复核。","Replay saved takes in the app. Check names, letters and numbers against the original audio."):self?l("使用本机 Whisper。时间为近似值，专名、字母、数字请用原音复核。","Local Whisper. Timings are estimates. Verify names, letters and numbers against the source."):l("录音只保留到下一次录制或离开本段，请及时保存。Mac 本机版支持自动转写。","Download your take before recording again or leaving. Automatic transcription is available in the Mac local edition.")}</p>
       </div></section>`;
@@ -20841,14 +21051,29 @@ const Shadow=(()=>{
     }
     setAudio(clipAudio||fullAudio);
     const status=s=>$("status").textContent=s;
+    const keywordStatus=s=>$("keyword-status").textContent=s;
     const showHistory=()=>{$("history").textContent=saved.history?.length?l("最近跟读 · 词序匹配率　","Recent word matches　")+saved.history.slice(-8).map(h=>h.pct+"%").join("  →  "):"";};
-    showHistory();
-    function persist(){
-      saved.notes=labels.map((_,k)=>$("note"+k).value);
-      saved.text=$("text").value;
-      try{localStorage.setItem(key(index),JSON.stringify(saved));}catch{$("notice").textContent=l("此浏览器未能保存，请导出复盘。","Local save unavailable. Export your review.");}
+    function showKeywordHistory(){
+      const result=saved.keywordResult;
+      $("keyword-history").textContent=Number.isInteger(result?.hits)&&result.total===keywordTotal&&keywordTotal>0?
+        l("上次点听核对","Last listening check")+" · "+result.hits+"/"+result.total:"";
     }
-    root.querySelectorAll('input[type="text"],.sh-grid input,textarea').forEach(x=>x.oninput=persist);
+    showHistory();
+    showKeywordHistory();
+    function persist(){
+      saved.keywordNotes=$("keyword-notes").value;
+      saved.text=$("text").value;
+      try{localStorage.setItem(key(index),JSON.stringify(saved));}catch{
+        const message=l("此浏览器未能保存，请导出本次练习。","Local save unavailable. Export your practice.");
+        if(checkMode==="keywords")keywordStatus(message);
+        else $("notice").textContent=message;
+      }
+    }
+    $("text").oninput=persist;
+    $("keyword-notes").oninput=()=>{
+      $("keyword-review").hidden=true;
+      keywordStatus("");persist();
+    };
     function select(i){persist();nav.index=i;remount();}
     if($("title"))$("title").onchange=e=>{persist();nav.trackId=Number(e.target.value);nav.index=builtin?0:-1;nav.filter="all";remount();};
     $("filter").onchange=e=>{nav.filter=e.target.value;select(index);};
@@ -20948,6 +21173,27 @@ const Shadow=(()=>{
     };
     current=()=>isHere()?clipContext:null;
 
+    function setCheckMode(next, update=true){
+      checkMode=nav.checkMode=next;
+      const keywords=next==="keywords";
+      for(const control of root.querySelectorAll("[data-check-mode]")){
+        const selected=control.dataset.checkMode===next;
+        control.className=selected?"primary":"outline";
+        control.setAttribute("aria-pressed",String(selected));
+      }
+      $("rec").hidden=keywords;
+      $("take").hidden=keywords||!blobUrl;
+      $("work").hidden=keywords;
+      $("keyword-work").hidden=!keywords;
+      status(keywords?
+        l("重听本段，把听到的关键词记在下面。","Replay the clip and note the keywords below."):
+        native?nativeHint:l("戴耳机跟读整段，落后原声半拍。录音会在片段结束约 1.5 秒后停止。","Use headphones and follow the whole clip half a beat behind. Recording stops 1.5 seconds after the clip."));
+      if(link)link.href=options.clipURL(track,index,checkMode);
+      if(update)options.onSelect?.();
+    }
+    root.querySelectorAll("[data-check-mode]").forEach(control=>{control.onclick=()=>setCheckMode(control.dataset.checkMode);});
+    setCheckMode(checkMode,false);
+
     function showCandidate(){
       $("candidate").textContent=saved.nativeCandidate||"";
       $("replacement").hidden=!saved.nativeCandidate;
@@ -20959,6 +21205,7 @@ const Shadow=(()=>{
       asr=null;
       $("review").hidden=true;
       showCandidate();persist();
+      if(checkMode!=="shadow")setCheckMode("shadow");
       status(l("转写已存入本段草稿。编辑后点「核对跟读」即可记录覆盖率。","Transcript saved to this clip’s draft. Edit it, then choose Check shadowing to log coverage."));
     }
     function receiveTranscript(event){
@@ -20966,6 +21213,7 @@ const Shadow=(()=>{
       const incoming=event.detail.text.trim(),draft=$("text").value.trim();
       if(!incoming)return;
       if(!draft){applyTranscript(incoming);return;}
+      if(checkMode!=="shadow")setCheckMode("shadow");
       if(draft===incoming){
         delete saved.nativeCandidate;
         showCandidate();persist();
@@ -20992,6 +21240,36 @@ const Shadow=(()=>{
       $("rec").classList.toggle("sh-recording",on);
       $("rec").textContent=on?l("停止录音","Stop recording"):startRec;
     }
+    function keywordReview(score){
+      const notes=$("keyword-notes").value.trim();
+      const result=$("keyword-review");
+      if(score&&!notes){
+        keywordStatus(l("先记下听到的内容，再核对。","Enter what you heard, then check."));
+        $("keyword-notes").focus();
+        return;
+      }
+      if(!score&&result.dataset.view==="targets"&&!result.hidden){result.hidden=true;return;}
+      const checked=ShadowKeywords.check(keywordTargets,notes,words);
+      const hits=checked.flat().filter(item=>item.hit).length;
+      if(score&&keywordTotal){
+        saved.keywordResult={hits,total:keywordTotal};
+        keywordStatus("");persist();showKeywordHistory();
+      }
+      const title=score?`${l("关键词命中","Keywords matched")}　${hits} / ${keywordTotal}`:l("本段目标词","Target words in this clip");
+      const groups=checked.map((items,k)=>{
+        if(!items.length)return "";
+        const list=items.map(({label,hit})=>score?
+          `<li class="${hit?"sh-hit":"sh-miss"}"><span aria-hidden="true">${hit?"✓":"−"}</span> <span lang="en">${esc(label)}</span><span class="shr-sr"> ${hit?l("已记","Matched"):l("漏记或拼写不符","Missing or spelled differently")}</span></li>`:
+          `<li lang="en">${esc(label)}</li>`).join("");
+        return `<div><b>${keywordLabels[k]}${score?" · "+items.filter(item=>item.hit).length+"/"+items.length:""}</b><ul>${list}</ul></div>`;
+      }).join("");
+      result.innerHTML=keywordTotal?`<h3>${title}</h3><div class="sh-keyword-groups">${groups}</div>`:
+        `<p>${l("这一段没有设置关键词。可继续听下一段。","This clip has no keyword targets. Try the next clip.")}</p>`;
+      result.dataset.view=score?"score":"targets";
+      result.hidden=false;
+      result.focus();
+    }
+
     function review(score=false){
       const text=$("text").value.trim();
       $("review").hidden=false;
@@ -21024,9 +21302,11 @@ const Shadow=(()=>{
         if(options.onAttempt&&options.onAttempt(track,index,c,r,code))
           status(l("本次覆盖率已记录。可在日期复盘中查看。","Coverage saved. Find this attempt in the dated review."));
       }
-      html+=`<p class="sh-quote">${esc(c.ref)}</p><div class="sh-grid">${c.focus.map((f,k)=>`<div><b>${labels[k]}</b><p>${esc(f||"—")}</p></div>`).join("")}</div><p>${esc(c.tip[en?1:0])}</p>`;
+      html+=`<p class="sh-quote" lang="en">${esc(c.ref)}</p><p>${esc(c.tip[en?1:0])}</p>`;
       $("review").innerHTML=html;
     }
+    $("key-check").onclick=()=>keywordReview(true);
+    $("key-reveal").onclick=()=>keywordReview(false);
     $("check").onclick=()=>{if(!$("text").value.trim()){status(l("请先录音转写或输入跟读稿。","Record and transcribe, or enter a transcript first."));$("text").focus();return;}review(true);};
     $("reveal").onclick=()=>{if($("review").hidden)review();else $("review").hidden=true;};
     async function process(blob,token){
@@ -21078,17 +21358,27 @@ const Shadow=(()=>{
       }catch{stopMic();lock(false);status(l("未能使用麦克风。请检查浏览器的录音权限。","Microphone unavailable. Check the browser permission."));}
       finally{if(active)$("rec").disabled=false;}
     };
-    $("log").onclick=()=>{
+    function exportReview(forKeywords){
       const lines=[];
       clips.forEach((clip,i)=>{
         const row=read(i);
-        lines.push(seq(i)+"   "+time(clip.s)+"   "+clip.q,clip.ref,clip.tip[en?1:0]);
-        labels.forEach((v,k)=>lines.push(v+"    "+(row.notes?.[k]||"—")+"    →    "+(clip.focus[k]||"—")));
-        for(const h of row.history||[])lines.push(h.at+"   "+h.pct+"%",h.text,l("可能漏读","Possible omissions")+"    "+h.missed,l("节奏","Timing")+"    "+h.lag.join(" / "));
+        const heading=seq(i)+"   "+time(clip.s)+"   "+clip.q;
+        if(forKeywords){
+          const notes=keywordNotes(row);
+          if(!notes.trim())return;
+          lines.push(heading,notes);
+          if(row.keywordResult)lines.push(l("上次核对","Last check")+"    "+row.keywordResult.hits+"/"+row.keywordResult.total);
+        }else{
+          lines.push(heading,clip.ref,clip.tip[en?1:0]);
+          for(const h of row.history||[])lines.push(h.at+"   "+h.pct+"%",h.text,l("可能漏读","Possible omissions")+"    "+h.missed,l("节奏","Timing")+"    "+h.lag.join(" / "));
+        }
         lines.push("");
       });
-      const a=document.createElement("a");a.download=track.name+"-review.txt";a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
-    };
+      if(!lines.length){keywordStatus(l("这一篇还没有点听笔记。","There are no listening notes for this recording yet."));return;}
+      const a=document.createElement("a");a.download=track.name+(forKeywords?"-listening-notes.txt":"-review.txt");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+    }
+    $("key-log").onclick=()=>exportReview(true);
+    $("log").onclick=()=>exportReview(false);
     const leave=()=>{
       present=false;
       if(native){document.removeEventListener("ielts-shadow-transcript",receiveTranscript);haltOriginal();}
@@ -21121,7 +21411,7 @@ const Shadow=(()=>{
 
 const ShadowReview = (() => {
   const { track, reports } = shadowLibrary;
-  const navigation = { trackId: 0, index: 0, filter: "all" };
+  const navigation = { trackId: 0, index: 0, filter: "all", checkMode: "shadow" };
   const additionalTracks = shadowLibrary.additionalTracks || [];
   const builtIn = { tracks: [track, ...additionalTracks] };
   const tracksById = new Map(builtIn.tracks.map(source => [source.id, source]));
@@ -21152,11 +21442,12 @@ const ShadowReview = (() => {
     })).sort((a, b) => b.date.localeCompare(a.date) || b.at - a.at);
   }
 
-  function practiceParams(params, source, index) {
+  function practiceParams(params, source, index, checkMode) {
     params.set("view", "practice");
     if (source === track) params.delete("track");
     else params.set("track", source.id);
     params.set("clip", String(index + 1));
+    if (checkMode === "keywords") params.set("check", "keywords");
   }
 
   function pageURL(params) {
@@ -21166,9 +21457,9 @@ const ShadowReview = (() => {
     return base.href;
   }
 
-  function clipURL(source, index) {
+  function clipURL(source, index, checkMode) {
     const params = new URLSearchParams({lang: localise("zh", "en"), tab: "shadow"});
-    practiceParams(params, source, index);
+    practiceParams(params, source, index, checkMode);
     return pageURL(params);
   }
 
@@ -21182,8 +21473,8 @@ const ShadowReview = (() => {
     }
   }
 
-  function practiceLinks(indices, text = localise("练这段", "Practise"), source = track) {
-    return indices.map(index => `<a class="link" href="${safe(clipURL(source, index))}" data-shadow-track="${safe(source.id)}" data-shadow-clip="${index}">${safe(text)}${indices.length > 1 ? " " + (index + 1) : ""}</a>`).join(" ");
+  function practiceLinks(indices, text = localise("练这段", "Practise"), source = track, checkMode = "shadow") {
+    return indices.map(index => `<a class="link" href="${safe(clipURL(source, index, checkMode))}" data-shadow-track="${safe(source.id)}" data-shadow-clip="${index}" data-shadow-check="${checkMode}">${safe(text)}${indices.length > 1 ? " " + (index + 1) : ""}</a>`).join(" ");
   }
 
   function clipIndices(row) {
@@ -21331,7 +21622,7 @@ const ShadowReview = (() => {
         if (!source.clips[index]) return "";
         const given = error.given ? `<span lang="en">${safe(error.given)}</span>` : localise("未填写", "No answer");
         return `<p><b>Q${safe(error.question)}</b> · ${localise("你的答案", "Your answer")}　${given}　·　${localise("正确答案", "Correct answer")}　<b lang="en">${safe(error.answer)}</b></p>
-          ${practiceLinks([index], localise("精听第 " + error.question + " 题", "Practise question " + error.question), source)}`;
+          ${practiceLinks([index], localise("精听第 " + error.question + " 题", "Practise question " + error.question), source, "keywords")}`;
       }).join("");
       return `<article class="shr-segment" data-shadow-paper="${safe(source.id)}"><div class="shr-line"><h3>${safe(label(source.title))}</h3>
         ${score ? `<strong>${localise("听力答题", "Listening score")} ${safe(score.correct)}/${safe(score.total)}</strong>` : ""}</div>
@@ -21379,6 +21670,7 @@ const ShadowReview = (() => {
       navigation.trackId = builtIn.tracks.indexOf(source);
       navigation.index = Number.isInteger(clip) && clip >= 1 && clip <= source.clips.length ? clip - 1 : 0;
       navigation.filter = "all";
+      navigation.checkMode = params.get("check") === "keywords" ? "keywords" : "shadow";
     }
   }
 
@@ -21387,7 +21679,8 @@ const ShadowReview = (() => {
     params.delete("date");
     params.delete("clip");
     params.delete("track");
-    if (mode === "practice") practiceParams(params, builtIn.tracks[navigation.trackId], navigation.index);
+    params.delete("check");
+    if (mode === "practice") practiceParams(params, builtIn.tracks[navigation.trackId], navigation.index, navigation.checkMode);
     if (mode === "review") {
       const date = visibleDate(reviewDates(attempts()));
       if (date) params.set("date", date);
@@ -21435,6 +21728,7 @@ const ShadowReview = (() => {
         navigation.trackId = builtIn.tracks.indexOf(tracksById.get(button.dataset.shadowTrack) || track);
         navigation.index = Number(button.dataset.shadowClip);
         navigation.filter = "all";
+        navigation.checkMode = button.dataset.shadowCheck === "keywords" ? "keywords" : "shadow";
         draw();
         root.scrollIntoView({ block: "start" });
         root.querySelector("#sh-play")?.focus({ preventScroll: true });
@@ -21520,7 +21814,7 @@ const YaquanHistory=(()=>{
     return `<a class="link" href="${safe(item.resultUrl||"https://www.yaquan.site/"+route)}" target="_blank" rel="noopener noreferrer">${safe(label)} ↗</a>`;
   }
   function listeningLink(track,clip,label){
-    const href=url({tab:"shadow",view:"practice",track:track.id,clip});
+    const href=url({tab:"shadow",view:"practice",track:track.id,clip,check:"keywords"});
     return `<a class="link" href="${safe(href)}">${safe(label)}</a>`;
   }
   function scoreText(score){
@@ -21767,7 +22061,7 @@ function render(reset = false) {
     return;
   }
   if (tab==="shadow") {
-    $("#main").innerHTML=intro(localise("点听与影子跟读","Listening and shadowing"),localise("第一遍只听原音，第二遍跟读，最后核对漏词。","Listen first. Shadow on the second pass, then check the gaps."),OralRecorder.button())+digitLinks()+Place.links()+'<div id="shadow"></div>';
+    $("#main").innerHTML=intro(localise("点听与影子跟读","Listening and shadowing"),localise("点听核对关键词，影子跟读核对整段。","Check keywords from focused listening or compare a full shadowing transcript."),OralRecorder.button())+digitLinks()+Place.links()+'<div id="shadow"></div>';
     ShadowReview.mount($("#shadow"));
     if(reset)window.scrollTo({top:0,behavior:"instant"});
     return;

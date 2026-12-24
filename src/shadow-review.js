@@ -2,7 +2,7 @@
 
 const ShadowReview = (() => {
   const { track, reports } = shadowLibrary;
-  const navigation = { trackId: 0, index: 0, filter: "all" };
+  const navigation = { trackId: 0, index: 0, filter: "all", checkMode: "shadow" };
   const additionalTracks = shadowLibrary.additionalTracks || [];
   const builtIn = { tracks: [track, ...additionalTracks] };
   const tracksById = new Map(builtIn.tracks.map(source => [source.id, source]));
@@ -33,11 +33,12 @@ const ShadowReview = (() => {
     })).sort((a, b) => b.date.localeCompare(a.date) || b.at - a.at);
   }
 
-  function practiceParams(params, source, index) {
+  function practiceParams(params, source, index, checkMode) {
     params.set("view", "practice");
     if (source === track) params.delete("track");
     else params.set("track", source.id);
     params.set("clip", String(index + 1));
+    if (checkMode === "keywords") params.set("check", "keywords");
   }
 
   function pageURL(params) {
@@ -47,9 +48,9 @@ const ShadowReview = (() => {
     return base.href;
   }
 
-  function clipURL(source, index) {
+  function clipURL(source, index, checkMode) {
     const params = new URLSearchParams({lang: localise("zh", "en"), tab: "shadow"});
-    practiceParams(params, source, index);
+    practiceParams(params, source, index, checkMode);
     return pageURL(params);
   }
 
@@ -63,8 +64,8 @@ const ShadowReview = (() => {
     }
   }
 
-  function practiceLinks(indices, text = localise("练这段", "Practise"), source = track) {
-    return indices.map(index => `<a class="link" href="${safe(clipURL(source, index))}" data-shadow-track="${safe(source.id)}" data-shadow-clip="${index}">${safe(text)}${indices.length > 1 ? " " + (index + 1) : ""}</a>`).join(" ");
+  function practiceLinks(indices, text = localise("练这段", "Practise"), source = track, checkMode = "shadow") {
+    return indices.map(index => `<a class="link" href="${safe(clipURL(source, index, checkMode))}" data-shadow-track="${safe(source.id)}" data-shadow-clip="${index}" data-shadow-check="${checkMode}">${safe(text)}${indices.length > 1 ? " " + (index + 1) : ""}</a>`).join(" ");
   }
 
   function clipIndices(row) {
@@ -212,7 +213,7 @@ const ShadowReview = (() => {
         if (!source.clips[index]) return "";
         const given = error.given ? `<span lang="en">${safe(error.given)}</span>` : localise("未填写", "No answer");
         return `<p><b>Q${safe(error.question)}</b> · ${localise("你的答案", "Your answer")}　${given}　·　${localise("正确答案", "Correct answer")}　<b lang="en">${safe(error.answer)}</b></p>
-          ${practiceLinks([index], localise("精听第 " + error.question + " 题", "Practise question " + error.question), source)}`;
+          ${practiceLinks([index], localise("精听第 " + error.question + " 题", "Practise question " + error.question), source, "keywords")}`;
       }).join("");
       return `<article class="shr-segment" data-shadow-paper="${safe(source.id)}"><div class="shr-line"><h3>${safe(label(source.title))}</h3>
         ${score ? `<strong>${localise("听力答题", "Listening score")} ${safe(score.correct)}/${safe(score.total)}</strong>` : ""}</div>
@@ -260,6 +261,7 @@ const ShadowReview = (() => {
       navigation.trackId = builtIn.tracks.indexOf(source);
       navigation.index = Number.isInteger(clip) && clip >= 1 && clip <= source.clips.length ? clip - 1 : 0;
       navigation.filter = "all";
+      navigation.checkMode = params.get("check") === "keywords" ? "keywords" : "shadow";
     }
   }
 
@@ -268,7 +270,8 @@ const ShadowReview = (() => {
     params.delete("date");
     params.delete("clip");
     params.delete("track");
-    if (mode === "practice") practiceParams(params, builtIn.tracks[navigation.trackId], navigation.index);
+    params.delete("check");
+    if (mode === "practice") practiceParams(params, builtIn.tracks[navigation.trackId], navigation.index, navigation.checkMode);
     if (mode === "review") {
       const date = visibleDate(reviewDates(attempts()));
       if (date) params.set("date", date);
@@ -316,6 +319,7 @@ const ShadowReview = (() => {
         navigation.trackId = builtIn.tracks.indexOf(tracksById.get(button.dataset.shadowTrack) || track);
         navigation.index = Number(button.dataset.shadowClip);
         navigation.filter = "all";
+        navigation.checkMode = button.dataset.shadowCheck === "keywords" ? "keywords" : "shadow";
         draw();
         root.scrollIntoView({ block: "start" });
         root.querySelector("#sh-play")?.focus({ preventScroll: true });

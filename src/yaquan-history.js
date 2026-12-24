@@ -52,7 +52,7 @@ const YaquanHistory=(()=>{
     return `<a class="link" href="${safe(item.resultUrl||"https://www.yaquan.site/"+route)}" target="_blank" rel="noopener noreferrer">${safe(label)} ↗</a>`;
   }
   function listeningLink(track,clip,label){
-    const href=url({tab:"shadow",view:"practice",track:track.id,clip});
+    const href=url({tab:"shadow",view:"practice",track:track.id,clip,check:"keywords"});
     return `<a class="link" href="${safe(href)}">${safe(label)}</a>`;
   }
   function scoreText(score){
