@@ -39,7 +39,7 @@ const OralContext=(()=>{
     if(encoded!==sent){sent=encoded;bridge.postMessage({...ctx,action:"context"});}
   }
   function pause(){
-    Place.pauseReference();
+    if(typeof Place!=="undefined")Place.pauseReference();
     if(tab==="shadow")Shadow.current()?.pause();
     if(exampleAudio)exampleAudio.pause();
     document.querySelectorAll("audio,video").forEach(el=>{

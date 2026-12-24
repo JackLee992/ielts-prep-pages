@@ -15,7 +15,7 @@ const setMode = (items,mode) => `<div class="sectionTabs">${items.map(([k,t])=>a
 const pageSize = 14;
 function updateStudy() {
   last = lastAttempts(withReview(db.study));
-  focusData = focusSets(all,last);
+  if(tab==="start")focusData = focusSets(all,last);
   queues = [];
 }
 function addStudy(label,entries,id=uid(),date=today()){
@@ -36,7 +36,15 @@ function weakRow(label,keys,max){
   const n=due(keys,last).length;
   return offer(label,keys,`<span>${tr(label)}</span>${bar(n,max)}<small>${n ? n+tr(" 项"):tr("已完成")}</small><span class="train">${tr("练习 ")}${icon("next",15)}</span>`,"weakRow");
 }
+function listeningSummaryLinks(){
+  if(typeof Towns!=="undefined")return [Towns.link(),CalendarPractice.homeLink(),DateReview.homeLink()];
+  const count=kind=>due(dashboardDrills[kind].map((_,i)=>kind+":"+(i+1)),last).length;
+  return [localise("地名拼写 · 待练 ","Place names · To review ")+count("k"),
+    localise("时间听写 · 待练 "+count("i")+" 题","Time dictation · "+count("i")+" to review"),
+    localise("日期听写 · 待练 "+count("e")+" 题","Date dictation · "+count("e")+" to review")];
+}
 function overview(){
+  const [townLink,timeLink,dateLink]=listeningSummaryLinks();
   const {a,groups,pools}=focusData, day=nextDay(), target=focusFix();
   const w = groups[1], oral = groups[2], write = groups[3];
   const rate60=a.byVoice["60"];
@@ -64,24 +72,33 @@ function overview(){
     box(tr("口语 · 课堂纠错"),
       result(safe(target.id)+"　"+safe(tr(priority.title)),safe(target.raw))+
       showRows(oral.slice(0,3))+
-      Place.links()+sideLinks(action("startFix",tr("先改一句，再练两题 ")+icon("next",16),target.id)+action("oralPlan",localise("第 ","Day ")+day[0]+tr(" 天计划"))),tabLink("oral",tr("查看全部 ")+icon("next",16)),"wave")+
+      placeLinks()+sideLinks(action("startFix",tr("先改一句，再练两题 ")+icon("next",16),target.id)+action("oralPlan",localise("第 ","Day ")+day[0]+tr(" 天计划"))),tabLink("oral",tr("查看全部 ")+icon("next",16)),"wave")+
     box(tr("听力 · 数字和单词"),
       result(rate60.m?`${tr("60 组合漏写 ")}${rate60.m} / ${rate60.n}${tr(" 次")}`:safe(a.name),`${safe(a.name)}${localise("，",", ")}${a.items.length-a.correct}${tr(" 题未写对。101 项复练有 11 项连续错漏、8 项回错。")}`)+
-      showRows(drows)+sideLinks(YaquanHistory.link(undefined,{subject:"listening"})+offer(tr("数字错题"),pools[0],tr("数字错题复练"))+offer(tr("错词巩固"),pools[1],tr("错词听写"))+tabLink("words",tr("11 项音频"))+tabLink("towns",Towns.link())+action("openTimeReview",CalendarPractice.homeLink())+action("openDateReview",DateReview.homeLink())+tabLink("shadow",localise("听力原音与跟读记录","Listening audio and shadowing records"))+shadowLibrary.additionalTracks.filter(t=>t.date&&t.errors?.length).map(t=>action("listenReview",localise(t.title[0],t.title[1])+" · Q"+t.errors[0].question,t.id)).join("")+archiveLink("listen",tr("套题复盘"))),tabLink("words",tr("逐词批改 ")+icon("next",16)),"phones")+
+      showRows(drows)+sideLinks(yaquanLink(undefined,{subject:"listening"})+offer(tr("数字错题"),pools[0],tr("数字错题复练"))+offer(tr("错词巩固"),pools[1],tr("错词听写"))+tabLink("words",tr("11 项音频"))+tabLink("towns",townLink)+action("openTimeReview",timeLink)+action("openDateReview",dateLink)+tabLink("shadow",localise("听力原音与跟读记录","Listening audio and shadowing records"))+shadowLibrary.additionalTracks.filter(t=>t.date&&t.errors?.length).map(t=>action("listenReview",localise(t.title[0],t.title[1])+" · Q"+t.errors[0].question,t.id)).join("")+archiveLink("listen",tr("套题复盘"))),tabLink("words",tr("逐词批改 ")+icon("next",16)),"phones")+
     box(tr("写作 · 拼写和搭配"),
       result(tr("44 篇原稿 · 33 个反复拼错的目标"),tr("exercise、because、definitely 各有 4 张纠错卡。"))+
       showRows(write)+sideLinks(action("fullWriting",localise("321 项完整听写","All 321 items"))+offer(tr("写作全量听写"),allCards,tr("听写 10 项"))+action("writingMethod",localise("Task 2 课堂讲义","Task 2 handouts"))+action("writingMethod",localise("Task 1 书信讲义","Task 1 letters"),"letters")+archiveLink("write",tr("原稿与范文"))),tabLink("writing",tr("写作训练 ")+icon("next",16)),"list")+
     box(localise("阅读 · 同义替换背诵","Reading · Paraphrase recall"),
       result(localise("1,301 组表达 · 144 个主题","1,301 expression pairs · 144 topics"),localise("先回忆另一种说法，再用两句英文核对语义和用法。","Recall the other expression, then compare its meaning and use in the two sentences."))+
       showRows([["同义改写",readings],[tr("固定翻法"),translation.map((_,i)=>"l:"+i)],[tr("反向与未给"),rKeys]])+
-      sideLinks(YaquanHistory.link(undefined,{subject:"reading"})+action("openReadingReview",localise("最新阅读错题复盘","Latest reading error review"))+action("openRecall",localise("进入背诵与到期复习","Open flashcards and reviews"))+action("related",tr("从历史错题重做"),"read")+archiveLink("read",tr("原文与作答"))),tabLink("reading",tr("阅读题库 ")+icon("next",16)),"bars")+
+      sideLinks(yaquanLink(undefined,{subject:"reading"})+action("openReadingReview",localise("最新阅读错题复盘","Latest reading error review"))+action("openRecall",localise("进入背诵与到期复习","Open flashcards and reviews"))+action("related",tr("从历史错题重做"),"read")+archiveLink("read",tr("原文与作答"))),tabLink("reading",tr("阅读题库 ")+icon("next",16)),"bars")+
     `</div><p class="fine">${tr("单词按每词最近一次作答合并，未复测的沿用首轮。数字取最新有录音的轮次，不同错因可能重叠。条形长度表示组内待练题量。阅读题量来自练习库，个人错题分开记录。")}</p>`+
     box(tr("今日口语任务"),dayLine(day)+`<p class="fine">${tr("先说再看范例。把首答和重答的文字稿留在题目下，回看自己修正了哪一句。")}</p>`,action("oralPlan",tr("30 天计划 ")+icon("next",16)),"target")+
     studyHistory(true);
 }
+function placeLinks(){
+    return sideLinks(action("placeLesson",PlaceLesson.title(PlaceLesson.latest),PlaceLesson.latest.date)+action("classShadow",localise("课堂纠错跟读","Shadow class corrections"))+atlasLink(false,"link")+categoryChartLink("link")+action("place",icon("phones",17)+localise("Place · 15 段跟读","Place · 15 answers"),"answers")+
+      action("place",localise("90 项听写","90 dictations"),"words")+
+      action("place",localise("超市加练 · 英美表达","Grocery shopping · UK & US"),"shop"));
+  }
+function yaquanLink(value=localise("鸭圈练习档案","Yaquan practice archive"),options={}){
+  const params=new URLSearchParams({lang:localise("zh","en"),tab:"history",view:"yaquan",...options});
+  return `<a class="link" href="?${safe(params)}">${safe(value)}</a>`;
+}
 function digitLinks(){
   return `<div class="sectionTabs">${[["home",tr("数字听写")],["errors",tr("错题复听")],["words",tr("单词听写")],["towns",tr("地名拼写")],["calendar",localise("时间与日期","Times and dates")],["shadow",localise("点听与跟读","Shadowing")]].map(([k,t])=>tabLink(k,t,k===tab?"sel":"")).join("")}
-  ${YaquanHistory.link(undefined,{subject:"listening"})}${archiveLink("listen",tr("听力整卷复盘"))}</div>`;
+  ${yaquanLink(undefined,{subject:"listening"})}${archiveLink("listen",tr("听力整卷复盘"))}</div>`;
 }
 function openLocal(href,name){
   const a=document.createElement("a");a.download=name;a.href=href;
@@ -108,9 +125,9 @@ function studyHistory(short=false){
   const s=short?sessions.slice(0,4):sessions;
   const rows=s.map(r=>{
     if(PlaceLesson.lessons.includes(r))return action("placeLesson",`<small>${r.date}</small><span>${PlaceLesson.title(r)}</span><b>${PlaceLesson.count(r)} ${localise("条批注","notes")}</b>`,r.date,"resultRow");
-    if(ShadowReview.isSession(r)){
+    if(ShadowProgress.isSession(r)){
       const attempt=ShadowProgress.decode(r.entries[0]);
-      return action("session",`<small>${safe(r.date)}</small><span>${safe(r.label)} · ${localise("跟读","Shadowing")}</span><b>${ShadowReview.rate(attempt.hits,attempt.total)}</b>${icon("next",16)}`,r.id,"resultRow");
+      return action("session",`<small>${safe(r.date)}</small><span>${safe(r.label)} · ${localise("跟读","Shadowing")}</span><b>${ShadowProgress.rate(attempt.hits,attempt.total)}</b>${icon("next",16)}`,r.id,"resultRow");
     }
     const self=r.entries.some(e=>!promptFor(e.key));
     return action("session",`<small>${safe(r.date)}</small><span>${safe(displayLabel(r.label))}</span><b>${self?tr("完成"):tr("答对")} ${r.entries.filter(passed).length} / ${r.entries.length}</b>${icon("next",16)}`,r.id,"resultRow");
@@ -142,7 +159,7 @@ function entryText(e){
   if(e.key.startsWith("h:")){
     const attempt=ShadowProgress.decode(e);
     const gaps=ShadowProgress.spans(attempt.words,i=>attempt.marks[i]==="0").map(span=>span.text);
-    return [attempt.title,localise("覆盖率","Coverage")+" "+ShadowReview.rate(attempt.hits,attempt.total)+
+    return [attempt.title,localise("覆盖率","Coverage")+" "+ShadowProgress.rate(attempt.hits,attempt.total)+
       ` (${e.value})`,localise("未匹配","Unmatched")+"　"+(gaps.join(" / ")||"—"),
       attempt.code===null?"":localise("整串核对","Exact code match")+"　"+(attempt.code?localise("正确","Correct"):localise("待复练","Practise again"))].filter(Boolean).join("\n");
   }
@@ -156,12 +173,13 @@ function entryText(e){
 }
 function showSession(id){
   const r=withReview(db.study).find(t=>t.id===id), keys=r.entries.map(e=>e.key).filter(k=>!k.startsWith("p:"));
-  const shadow=ShadowReview.isSession(r);
+  const shadow=ShadowProgress.isSession(r);
   const spelling=r.entries.every(e=>/^[kya]:/.test(e.key));
   const score=spelling||r.entries.every(e=>e.key.startsWith("e:"))?" · "+r.entries.filter(passed).length+"/"+r.entries.length+
     (r.entries.every(e=>/^[ay]:/.test(e.key))?" · "+Towns.letterScore(r.entries):""):"";
-  popup(safe(displayLabel(r.label)),`<p>${r.date}${score}</p>`+Towns.blindSummary(r)+CalendarPractice.summary(r)+DateReview.summary(r)+Towns.soundReport(r.entries)+r.entries.map(e=>`<p class="entry ${passed(e)?"":"retry"}">${safe(entryText(e))}</p>`).join(""),
-    (DateReview.history.includes(r)?action("openDateReview",localise("日期复盘","Date review")):CalendarPractice.history.includes(r)?action("openTimeReview",localise("时间复盘","Time review"),r.date):Towns.history.includes(r)?tabLink("towns",tr("地名拼写")):[wordReview,wordRetest].includes(r)?tabLink("words",tr("逐词对照")):action("eraseSession",tr("删除记录"),id,"link bad"))+
+  const reports=typeof Towns==="undefined"?"":Towns.blindSummary(r)+CalendarPractice.summary(r)+DateReview.summary(r)+Towns.soundReport(r.entries);
+  popup(safe(displayLabel(r.label)),`<p>${r.date}${score}</p>`+reports+r.entries.map(e=>`<p class="entry ${passed(e)?"":"retry"}">${safe(entryText(e))}</p>`).join(""),
+    (typeof DateReview!=="undefined"&&DateReview.history.includes(r)?action("openDateReview",localise("日期复盘","Date review")):typeof CalendarPractice!=="undefined"&&CalendarPractice.history.includes(r)?action("openTimeReview",localise("时间复盘","Time review"),r.date):typeof Towns!=="undefined"&&Towns.history.includes(r)?tabLink("towns",tr("地名拼写")):[wordReview,wordRetest].includes(r)?tabLink("words",tr("逐词对照")):action("eraseSession",tr("删除记录"),id,"link bad"))+
     (keys[0]?.startsWith("rd:")?action("readingReviewQuestion",localise("重做这题","Retry question"),keys[0],"primary"):keys[0]?.startsWith("z:")?action("place",localise("回到这题","Open this exercise"),keys[0],"primary"):shadow?tabLink("shadow",localise("继续跟读","Continue shadowing"),"primary"):keys.length?offer(tr("再次练习"),keys,tr("再练这一组"),"primary"):""),"wide");
 }
 function library(items,filters={},placeholder=tr("搜索题目或关键词"),tools=""){
@@ -201,7 +219,7 @@ function playerPanel(pack,desc){
     <audio controls preload="metadata" aria-label="${packLabel(pack)}" src="${getSound(pack)}"></audio>
     ${action("audioSave",icon("save",16)+tr("下载音频"),pack.id)}</div>`;
 }
-function mediaPack(id){return [...wordPacks,...townData.tracks,...calendarData.tracks,writingPack,writingAll,...seed.packs].find(p=>p.id===id);}
+function mediaPack(id){return [...wordPacks,...(typeof townData==="undefined"?[]:townData.tracks),...(typeof calendarData==="undefined"?[]:calendarData.tracks),writingPack,writingAll,...seed.packs].find(p=>p.id===id);}
 const spellingTips={86:"respon 末尾别漏 n",538:"双写 m",573:"双写 n",718:"双写 p",302:"只写一个 t",368:"只写一个 n",648:"main / ten / ance",278:"prize 奖品，price 价格",692:"lecturer 讲师，lecture 讲座",776:"vacation 假期，vocation 职业"};
 function wordPage(){
   const mode=modes.words, total=wordTotal(last);

@@ -122,9 +122,9 @@ function refresh() {
   );
 }
 function render(reset = false) {
-  Place.dispose();
-  ClassShadow.dispose();
-  Shadow.dispose();
+  if(typeof Place!=="undefined")Place.dispose();
+  if(typeof ClassShadow!=="undefined")ClassShadow.dispose();
+  if(typeof Shadow!=="undefined")Shadow.dispose();
   refresh();
   $("#tip").hidden = true;
   $("#nav").innerHTML =
@@ -154,7 +154,7 @@ function render(reset = false) {
     return;
   }
   if (tab==="shadow") {
-    $("#main").innerHTML=intro(localise("点听与影子跟读","Listening and shadowing"),localise("完整点听核对整篇关键词，影子跟读对照所选片段的文字稿。","Check keywords from the full recording or compare your shadowing transcript against a selected clip."),OralRecorder.button())+digitLinks()+Place.links()+'<div id="shadow"></div>';
+    $("#main").innerHTML=intro(localise("点听与影子跟读","Listening and shadowing"),localise("完整点听核对整篇关键词，影子跟读对照所选片段的文字稿。","Check keywords from the full recording or compare your shadowing transcript against a selected clip."),OralRecorder.button())+digitLinks()+placeLinks()+'<div id="shadow"></div>';
     ShadowReview.mount($("#shadow"));
     if(reset)window.scrollTo({top:0,behavior:"instant"});
     return;
@@ -199,7 +199,7 @@ function render(reset = false) {
         )) +
     "</div></div>" +
     (tab === "home" ? digitLinks() + dashboard() : tab === "errors" ? digitLinks() + mistakes() :
-      '<div class="sectionTabs">'+YaquanHistory.link()+'</div>'+studyHistory()+historyPage());
+      '<div class="sectionTabs">'+yaquanLink()+'</div>'+studyHistory()+historyPage());
   draw();
   updatePlayButtons();
   if (reset) window.scrollTo({ top: 0, behavior: "instant" });

@@ -10,11 +10,7 @@ const Place = (() => {
   let mode="answers", chapter=0, n=1, group="all", draft="", revealed=false, transcript=false;
   let player, clip, timer;
   const key = ()=>mode==="words" ? wordKey(n) : chapterKey(chapter);
-  function links(){
-    return sideLinks(action("placeLesson",PlaceLesson.title(PlaceLesson.latest),PlaceLesson.latest.date)+action("classShadow",localise("课堂纠错跟读","Shadow class corrections"))+atlasLink(false,"link")+categoryChartLink("link")+action("place",icon("phones",17)+localise("Place · 15 段跟读","Place · 15 answers"),"answers")+
-      action("place",localise("90 项听写","90 dictations"),"words")+
-      action("place",localise("超市加练 · 英美表达","Grocery shopping · UK & US"),"shop"));
-  }
+  function links(){return placeLinks();}
   function chooseChapter(i){
     chapter=i;
     mode=i>=12?"shop":"answers";

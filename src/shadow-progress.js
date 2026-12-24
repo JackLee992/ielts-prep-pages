@@ -71,5 +71,7 @@ const ShadowProgress = (() => {
       b.end - b.index - (a.end - a.index));
   }
 
-  return { decode, encode, count, spans, repeated };
+  const isSession = record => record.entries[0]?.key.startsWith("h:");
+  const rate = (hits, total) => (100 * hits / total).toFixed(1) + "%";
+  return { decode, encode, count, spans, repeated, isSession, rate };
 })();

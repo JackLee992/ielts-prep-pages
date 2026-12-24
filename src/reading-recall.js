@@ -2,7 +2,10 @@
 const ReadingRecall = (() => {
   const intervals = [1, 3, 7, 14, 30];
   const relations = { synonym: "同义改写", context: "限定语境对应", contrast: "辨析对照", correction: "纠错示范" };
-  const topics = new Map(reading.map(t => [String(t.section_index), t.section]));
+  const topics = new Map();
+  function indexTopics(){
+    if(!topics.size)for(const item of reading)topics.set(String(item.section_index),item.section);
+  }
   const state = { topic: "", relation: "", direction: "forward" };
   const dayNumber = date => Math.floor(Date.parse(date + "T00:00:00Z") / 86400000);
   const isoDay = n => new Date(n * 86400000).toISOString().slice(0, 10);
@@ -18,6 +21,7 @@ const ReadingRecall = (() => {
     return { item: reading[Number(m[1]) - 1], reverse: !!m[2] };
   }
   function open(params) {
+    indexTopics();
     state.topic = topics.has(params.get("topic")) ? params.get("topic") : "";
     state.relation = Object.hasOwn(relations, params.get("relation")) ? params.get("relation") : "";
     state.direction = params.get("direction") === "reverse" ? "reverse" : "forward";
@@ -81,6 +85,7 @@ const ReadingRecall = (() => {
     return `<div><label for="${id}">${label}</label>${choices(id, options, value, label)}</div>`;
   }
   function page() {
+    indexTopics();
     const l = localise, ledger = schedule(db.study), s = groups(ledger, state, today());
     const total = s.fresh.length + s.again.length + s.due.length + s.later.length;
     const size = Math.min(10, s.again.length + s.due.length + s.fresh.length);

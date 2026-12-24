@@ -4,10 +4,12 @@ const languageKey = "ielts-interface-language";
 let english = false;
 const localise = (zh,en) => english ? en : zh;
 const tr = value => english && Object.hasOwn(englishText,value) ? englishText[value] : value;
-const reverseLabels = new Map(Object.entries(englishText).filter(([k,v])=>k && v).map(([k,v])=>[v,k]));
+let reverseLabels;
 function canonicalLabel(label){
   const day=/^Speaking plan · Day (\d+)$/.exec(label);
   if(day)return "口语计划 · 第 "+day[1]+" 天";
+  if(typeof englishText==="undefined")return label;
+  reverseLabels??=new Map(Object.entries(englishText).filter(([k,v])=>k && v).map(([k,v])=>[v,k]));
   return reverseLabels.get(label)??label;
 }
 function displayLabel(label){
@@ -50,6 +52,7 @@ function switchLanguage(){
   const expanded=root=>Array.from(root.querySelectorAll("details"),x=>x.open);
   const restore=(root,flags)=>root.querySelectorAll("details").forEach((d,i)=>{if(i<flags.length)d.open=flags[i];});
   const mainDetails=expanded($("#main")), drillDetails=expanded(modal);
+  const readingY=$("#rdPassage")?.scrollTop;
   const mainY=window.scrollY, bodyY=$(".modalbody")?.scrollTop;
   const segment=$("#segment")?.dataset.n;
   const playing=$$("main audio").map(a=>({time:a.currentTime,active:!a.paused}));
@@ -68,6 +71,7 @@ function switchLanguage(){
   showSync();
   render();
   restore($("#main"),mainDetails);
+  if(readingY)$("#rdPassage").scrollTop=readingY;
   $$("main audio").forEach((a,i)=>{
     if(playing[i]?.time)a.currentTime=playing[i].time;
     if(playing[i]?.active)a.play().catch(()=>{});
@@ -105,6 +109,9 @@ function openLesson(){
     if(dest==="history"&&modes.history==="yaquan")YaquanHistory.open(url.searchParams);
   }
   render();
+  if(tab==="reading"&&modes.reading==="review"&&(url.hash==="#rdCauses"||url.searchParams.has("item"))){
+    $(url.hash==="#rdCauses"?"#rdCauses":"#rdCard")?.scrollIntoView({block:"start"});
+  }
   const question=url.searchParams.get("question");
   const correction=url.searchParams.get("correction");
   if(tab==="oral" && questionByKey.has(question))startQueue(tr("口语题库"),[question],1,true);

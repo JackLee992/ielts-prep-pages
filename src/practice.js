@@ -1,21 +1,5 @@
 "use strict";
 // Keep the recorded answers immutable. Only subsequent attempts affect the review queue.
-const words = wordData.items;
-const retryWords = words.filter(w => w.retry).sort((a, b) => a.retry - b.retry);
-const finalWords = retryWords.filter(w=>w.third).sort((a,b)=>a.third-b.third);
-const recentWords = retryWords.filter(w=>w.fourth).sort((a,b)=>a.fourth-b.fourth);
-const stubbornWords = recentWords.filter(w=>w.persistent).sort((a,b)=>a.persistent-b.persistent);
-const wordPacks = [
-  { id: "nouns", name: "机经名词", mp3: wordData.audio[0], items: words },
-  { id: "retry", name: "错词复练", mp3: wordData.audio[1], items: retryWords.map(w =>
-    ({ ...w, start: w.at, stop: w.at + (w.stop - w.start) })) },
-  { id:"final",name:"错词巩固",mp3:wordData.audio[2],items:finalWords.map(w=>
-    ({...w,start:w.thirdStart,stop:w.thirdStop})) },
-  { id:"recent",name:"错词复习",mp3:wordData.audio[3],items:recentWords.map(w=>
-    ({...w,start:w.fourthStart,stop:w.fourthStop})) },
-  { id:"stubborn",name:"顽固错词",mp3:wordData.audio[4],items:stubbornWords.map(w=>
-    ({...w,start:w.persistentStart,stop:w.persistentStop})) },
-];
 const feedbackById = new Map(speaking.feedback.map(f => [f.id, f]));
 const skills = [
   ["选词与词语搭配", "人作主语用 spend，物作主语用 cost。换主语再说一遍。", "9103", "9213"],
@@ -27,18 +11,44 @@ const skills = [
   ["时态与时间线", "用 used to、one day 和 since then 串起过去、转折和现在。", "5119", "5225"],
   ["比较与程度", "先用 as … as 表示相似，再用 much more 说明差异。", "5101", "9227"],
 ];
-const speakingQuestions = Object.values(speaking.topics).flatMap(t =>
+const indexQuestions = () => Object.values(speaking.topics).flatMap(t =>
   (t.qa || [[t.q]]).map(([q], i) => ({ t, q, i, key: "s:" + t.k + ":" + i })));
-const questionByKey = new Map(speakingQuestions.map(q => [q.key, q]));
+let speakingQuestions = indexQuestions();
+let questionByKey = new Map(speakingQuestions.map(q => [q.key, q]));
 const digitKey = (a, t) => "d:" + a.pack.id + ":" + a.r.id + ":" + t.i;
 const wordKey = w => "w:" + w.n;
-const wordReview = {id:"review-1217",date:wordData.date,label:"错词复练 · 第一遍",
-  entries:retryWords.map(w=>({key:wordKey(w),value:w.second,note:w.tip||""}))};
-const wordRetest = {id:"retest-1217",date:wordData.date,label:"错词复练 · 第二遍",
-  entries:retryWords.map(w=>({key:wordKey(w),value:w.latest,
-    note:w.change+(w.rawLatest!==w.latest?" · 原位置写了 "+w.rawLatest+"，与相邻项换序":"")+(w.latestTip?" · "+w.latestTip:"")}))};
+let words,retryWords,finalWords,recentWords,stubbornWords,wordPacks=[],wordReview,wordRetest;
+function indexWords(){
+  words = wordData.items;
+  retryWords = words.filter(w => w.retry).sort((a, b) => a.retry - b.retry);
+  finalWords = retryWords.filter(w=>w.third).sort((a,b)=>a.third-b.third);
+  recentWords = retryWords.filter(w=>w.fourth).sort((a,b)=>a.fourth-b.fourth);
+  stubbornWords = recentWords.filter(w=>w.persistent).sort((a,b)=>a.persistent-b.persistent);
+  wordPacks = [
+    { id: "nouns", name: "机经名词", mp3: wordData.audio[0], items: words },
+    { id: "retry", name: "错词复练", mp3: wordData.audio[1], items: retryWords.map(w =>
+      ({ ...w, start: w.at, stop: w.at + (w.stop - w.start) })) },
+    { id:"final",name:"错词巩固",mp3:wordData.audio[2],items:finalWords.map(w=>
+      ({...w,start:w.thirdStart,stop:w.thirdStop})) },
+    { id:"recent",name:"错词复习",mp3:wordData.audio[3],items:recentWords.map(w=>
+      ({...w,start:w.fourthStart,stop:w.fourthStop})) },
+    { id:"stubborn",name:"顽固错词",mp3:wordData.audio[4],items:stubbornWords.map(w=>
+      ({...w,start:w.persistentStart,stop:w.persistentStop})) },
+  ];
+  wordReview = {id:"review-1217",date:wordData.date,label:"错词复练 · 第一遍",
+    entries:retryWords.map(w=>({key:wordKey(w),value:w.second,note:w.tip||""}))};
+  wordRetest = {id:"retest-1217",date:wordData.date,label:"错词复练 · 第二遍",
+    entries:retryWords.map(w=>({key:wordKey(w),value:w.latest,
+      note:w.change+(w.rawLatest!==w.latest?" · 原位置写了 "+w.rawLatest+"，与相邻项换序":"")+(w.latestTip?" · "+w.latestTip:"")}))};
+}
+if(typeof wordData!=="undefined")indexWords();
 // Merge dated source passes with personal drills, keeping the original order within each day.
-const withReview = study => [wordReview,wordRetest,...Towns.history,...CalendarPractice.history,...DateReview.history,...study]
+const projectedHistory = isWord => typeof dashboardSessions==="undefined" ? [] :
+  dashboardSessions.filter(r=>r.entries[0].key.startsWith("w:")===isWord);
+const withReview = study => [
+  ...(wordReview?[wordReview,wordRetest]:projectedHistory(true)),
+  ...(typeof Towns==="undefined"?projectedHistory(false):[...Towns.history,...CalendarPractice.history,...DateReview.history]),
+  ...study]
   .sort((a,b)=>a.date.localeCompare(b.date));
 function wordTotal(latest){
   return words.filter(w=>{
@@ -49,9 +59,17 @@ function wordTotal(latest){
 const fixKey = f => "f:" + f.id;
 const isFix = f => skills.some(([group]) => f.group === group);
 const digitPacks = new Map(seed.packs.map(p => [p.id, p]));
-const writingTargets = new Map(writingAll.items.map((t,index)=>[t.id,{...t,index,full:true}]));
+const indexWriting = () => new Map(writingAll.items.map((t,index)=>[t.id,{...t,index,full:true}]));
+let writingTargets = indexWriting();
 function promptFor(key) {
   const [kind, id, , i] = key.split(":");
+  // Modules loaded later still have exact ID bounds for restoring a mixed backup.
+  if (kind==="w" && !words) return +id<=drillCounts.w;
+  if (["k","y","a","i","e"].includes(kind) && typeof Towns==="undefined"){
+    if (typeof dashboardDrills==="undefined") return +id<=drillCounts[kind];
+    const item=dashboardDrills[kind][+id-1];
+    return typeof item==="string"?{a:item,spelling:true}:item;
+  }
   if (kind === "i" || kind === "e") return CalendarPractice.prompt(kind,id);
   if (kind === "u") return writingTargets.get(+id);
   if (kind === "v") return writing.cues[id];
@@ -64,7 +82,7 @@ function promptFor(key) {
 function accepted(item, value) {
   const s = value.trim().replace(/\s+/g, " ").toLowerCase();
   if (!s) return false;
-  if (item.calendar) return CalendarPractice.accepted(item,s);
+  if (item.calendar) return CalendarScore.accepted(item,s);
   if (item.topic || item.spelling) return s===item.a.toLowerCase();
   if (item.full) return normalWriting(s) === normalWriting(item.a);
   if (item.writing) {
@@ -90,7 +108,7 @@ function passed(entry) {
 }
 function validateStudy(list) {
   check(Array.isArray(list), tr("练习备份格式有误。"));
-  const ids = new Set(withReview([]).map(s=>s.id));
+  const ids = new Set(typeof builtinSessions==="undefined"?withReview([]).map(s=>s.id):builtinSessions);
   return list.map(s => {
     check(s && typeof s.id === "string" && /^[a-z0-9-]{5,50}$/.test(s.id) && !ids.has(s.id) &&
       typeof s.date === "string" && /^\d{4}-\d\d-\d\d$/.test(s.date) &&
@@ -107,7 +125,7 @@ function validateStudy(list) {
       const day = /^p:([1-9]|[12]\d|30)$/.test(key);
       const place = /^z:(?:place:(?:[1-9]|1[0-5])|lex:(?:[1-9]|[1-8]\d|90))$/.test(key);
       if(place)check(s.entries.length===1,tr("练习记录无效或重复。"));
-      const self = day || place || (key.startsWith("rd:") && ReadingReview.resolve(key)) || (key.startsWith("q:") && WritingWorkshop.resolve(key)) || (/^l:\d{1,2}$/.test(key) && translation[key.slice(2)]) || (/^t:\d{1,2}:\d$/.test(key) && teacher.stems[key.split(":")[1]] && teacher.tasks[key.split(":")[2]]) || (/^g:[1-9]\d{0,3}$/.test(key) && locationsBank.clues[key.slice(2)-1]) || (/^c:[1-9]\d?$/.test(key) && locationsBank.cases[key.slice(2)-1]) || (key.startsWith("b:") && ReadingRecall.resolve(key)) || (/^x:\d{1,2}$/.test(key) && writing.tasks[key.slice(2)]) || questionByKey.has(key) || (key.startsWith("f:") && feedbackById.has(key.slice(2)));
+      const self = day || place || (key.startsWith("rd:") && (typeof ReadingReview!=="undefined"?ReadingReview.resolve(key):reviewIDs.has(key))) || (key.startsWith("q:") && WritingWorkshop.resolve(key)) || (/^l:\d{1,2}$/.test(key) && translation[key.slice(2)]) || (/^t:\d{1,2}:\d$/.test(key) && teacher.stems[key.split(":")[1]] && teacher.tasks[key.split(":")[2]]) || (/^g:[1-9]\d{0,3}$/.test(key) && locationsBank.clues[key.slice(2)-1]) || (/^c:[1-9]\d?$/.test(key) && locationsBank.cases[key.slice(2)-1]) || (key.startsWith("b:") && ReadingRecall.resolve(key)) || (/^x:\d{1,2}$/.test(key) && writing.tasks[key.slice(2)]) || questionByKey.has(key) || (key.startsWith("f:") && feedbackById.has(key.slice(2)));
       const typed = /^(?:d:set[01]:[a-z0-9-]{5,50}:(?:0|[1-9]\d?)|[wkyaie]:[1-9]\d{0,2}|u:[1-9]\d{0,2}|[rvj]:\d{1,3})$/.test(key);
       check(self ? ["ok", "again"].includes(value) : typed && promptFor(key), tr("不存在的练习题或自评结果。"));
       return { key, value, note };

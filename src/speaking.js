@@ -72,7 +72,7 @@ function oralPage(){
     const recent=PlaceLesson.items;
     html+=library([...recent,...speaking.feedback.filter(f=>!recent.includes(f))].map(f=>{
       const key=fixKey(f),route=speaking.routes[f.route];
-      return {key,status:statusOf(key),group:f.group,route:route?.title,search:[f.id,f.raw,f.fix,tutorFeedback[f.id],f.group,tr(f.group),route?.title,tr(route?.title)].join(" "),
+      return {key,status:statusOf(key),group:f.group,route:route?.title,search:[f.id,f.raw,f.fix,typeof tutorFeedback!=="undefined"?tutorFeedback[f.id]:"",f.group,tr(f.group),route?.title,tr(route?.title)].join(" "),
         draw:()=>rowItem(key,f.id+" · "+tr(f.group),safe(f.raw),route?safe(tr(route.title))+" · "+safe(tr(route.task)):"",route?action("startFix",tr("换题练习"),f.id):"")};
     }),{group:[tr("全部课堂反馈"),opts.map(n=>[n,tr(n)+" · "+speaking.feedback.filter(f=>f.group===n).length])],route:[tr("练习场景"),uniqOpts(speaking.routes.map(r=>r.title))],status:statusChoices},tr("搜课堂原句、订正或编号"))+
     `<p class="fine">${feedbackTotals()}</p>`;

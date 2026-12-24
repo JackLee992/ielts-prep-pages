@@ -115,7 +115,7 @@ function readingPage(){
     <div class="rowTools">${action("locate",tr("按题组练"),t.ref)}${[["original",tr("查原文")],["solutions",tr("查答案")]].map(([k,n])=>/^https:\/\//.test(t[k])?`<a href="${safe(t[k])}" target="_blank" rel="noopener noreferrer">${n} ↗</a>`:"").join("")}</div></div>`
   })),{book:[tr("全部册号"),uniqOpts(locationsBank.index.map(t=>t.book))]},tr("搜索套题或阅读主题"))+`<p class="fine">${tr("原题与参考答案链接来自工作簿，需要联网。")}</p>`;
   return h+box(tr("12 次历史作答 · 149 次失分"),`<p>${tr("剑雅 18–21 中平台成绩不高于 6.5 的 8 套卷，含重复作答。建议从第 20 册 Test 3 第三部分开始，重选后指出原文证据。")}</p>
-    <div class="labels">${Object.entries(archive.read.groups).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<span>${tr(k).replace("。","")}　${n}</span>`).join("")}</div>`+
+    <div class="labels">${Object.entries(typeof archive==="undefined"?archiveGroups:archive.read.groups).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<span>${tr(k).replace("。","")}　${n}</span>`).join("")}</div>`+
     sideLinks(archiveLink("read#r2003s3",tr("20 Test 3 原文"))+action("locate",tr("本篇定位词"),"C20 T3 P3")+archiveLink("read",tr("历次原答与解析"))));
 }
 let practiceTopic=0;
@@ -201,7 +201,7 @@ function literacyCard(key){
   return main+`<p class="fine">${tr("顺句翻译后复核三项。片段没有明示的信息留待回原文核对。")}</p><div class="checks">${readChecks.map(x=>`<label><input type="checkbox" value="${x}">${tr(x)}</label>`).join("")}</div>`;
 }
 function literacyAction(a,v){
-  if(["readingReviewQuestion","rdCauseQuestion","rdCauseSlice","rdCauseLegend","rdReveal","rdRetry"].includes(a))return ReadingReview.handle(a,v);
+  if(["readingReviewQuestion","rdCauseQuestion","rdCauseSlice","rdCauseLegend","rdReveal","rdRetry","rdParagraph","rdExpand","rdHeading"].includes(a))return ReadingReview.handle(a,v);
   if(a==="writingCase")return WritingWorkshop.visit(v);
   if(a==="writingMethod"){modes.writing=v==="letters"?"letters":"workshop";navigate("writing");}
   if(a==="related"){modes.reading="history";navigate("reading");}

@@ -83,7 +83,7 @@ function queueSync(ms){
 }
 function syncRefresh(){
   if(!cloud.needRender)return;
-  if(modal.open||Shadow.isBusy()||$("main input:focus, main textarea:focus, main select:focus")||
+  if(modal.open||(typeof Shadow!=="undefined"&&Shadow.isBusy())||$("main input:focus, main textarea:focus, main select:focus")||
       $$("main audio").some(a=>!a.paused)||!audio.paused)return;
   cloud.needRender=false;
   render();

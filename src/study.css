@@ -358,3 +358,66 @@ details[open] summary{margin-bottom:9px}
 }
 @media(max-width:650px){.rrFilters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rrFilters>div:last-child{grid-column:1/-1}.rrStats{grid-template-columns:repeat(2,minmax(0,1fr))}.rrActions button{min-height:44px}}
 @media(max-width:650px){.rrNav .sectionTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.rrNav .sectionTabs button{flex:none;white-space:nowrap}}
+
+/* Reading retries keep the source and the unmarked question open together. */
+.rrDesk{padding:1rem 1.35rem}
+.rrBar,.rrSteps,.rrCardTitle,.rrTextHead,.rrTaskHeader{display:flex;align-items:center;gap:.65rem}
+.rrBar,.rrCardTitle,.rrTextHead{justify-content:space-between;flex-wrap:wrap}
+.rrBar .rrFilters{flex:1;grid-template-columns:minmax(7rem,1fr) minmax(12rem,2fr);max-width:42rem}
+.rrSteps button{min-height:40px}
+.rrCardTitle{border-top:1px solid var(--line);margin-top:1rem;padding:.9rem 0}
+.rrCardTitle span{font-size:.9rem;color:var(--muted)}
+.rrWorkspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1rem,2vw,2rem);align-items:start}
+.rrReading{border:1px solid #d4deef;border-radius:12px;min-width:0;background:#f8faff;position:sticky;top:12px}
+.rrTextHead,.rrJumpList{padding:.65rem 1rem 0}
+.rrJumpList{display:flex;flex-wrap:wrap;gap:.32rem;padding-bottom:.65rem;border-bottom:1px solid #dde5f4}
+.rrJumpList .rrJump{font-size:.9rem;min-height:2.1rem;min-width:2.1rem;flex:auto;background:white;color:#274488;border:1px solid var(--line);font-weight:620;border-radius:7px}
+.rrJumpList .rrJump:hover,.rrJumpList .rrJump:focus-visible{background:#e6edff;color:#132aab}
+.rrScroll{height:clamp(18rem,58vh,46rem);overflow:auto;border-radius:0 0 12px 12px;scrollbar-gutter:stable;overflow-anchor:none;padding:.6rem .55rem .8rem}
+.rrSection{display:grid;grid-template-columns:1.8rem minmax(0,1fr);gap:.3rem;padding:.65rem .6rem;border-radius:8px}
+.rrSection>b{color:#354b8d;line-height:1.9}
+.rrSection p,.rrByline{font:1.13rem/1.68 Georgia,"Times New Roman",serif;color:#16233e;overflow-wrap:break-word}
+.rrSection p+p{margin-top:.7rem}
+.rrByline{padding:.6rem .8rem;font-style:italic}
+.rrEvidence{background:#e4edff;box-shadow:inset 3px 0 var(--blue)}
+.rrTask{min-width:0;padding:.3rem 0 .8rem}
+.rrTaskHeader{font-weight:620;color:#364765;margin-bottom:.85rem}
+.rrTaskHeader>b{border-radius:6px;padding:.15rem .55rem;background:#e9efff;color:#243dae}
+.rrTask .rrRule{margin-bottom:.75rem;color:#3d4c69;line-height:1.55}
+.rrPrompt,.rrNotes .rrPrompt{font-size:1.1rem;line-height:1.52;font-weight:600;padding:.6rem .8rem;border-left:3px solid var(--blue);background:#eef3ff;border-radius:0 8px 8px 0;margin:.55rem 0 1rem}
+.rrNotes p{margin:.3rem 0;line-height:1.55}
+.rrNotes b{font-size:.9rem;color:#344da4;margin-right:.3rem}
+.rrNotes strong{display:block;margin:.7rem 0 .4rem}
+.rrTask .rrMore{margin:.75rem 0 .9rem}
+.rrMore summary{font-size:.9rem;color:var(--blue);cursor:pointer}
+#rdPracticeForm>label{display:block;margin-bottom:.35rem;font-weight:600}
+#rdPracticeForm :is(select,input[type=text]){width:100%;font-size:1rem;min-height:46px;border:1px solid #aebdda;border-radius:9px;background:white;padding:.55rem .7rem}
+.rrHeadings{display:grid;gap:.35rem;margin-bottom:1rem}
+.rrHeadings button{display:grid;grid-template-columns:1.4rem 1fr;text-align:left;line-height:1.4;align-items:start;padding:.55rem;border:1px solid var(--line);min-height:44px;font-weight:400}
+.rrHeadings b{color:#28418d}
+.rrHeadings button[aria-pressed=true]{background:#e8efff;border-color:var(--blue)}
+.rrTask .resourceLinks{border-top:1px solid #e3e9f3;padding-top:.8rem}
+.rrDesk>.fine{margin-bottom:0}
+#rdCard{scroll-margin-top:.55rem}
+#rdCard.rrExpanded .rrWorkspace{grid-template-columns:minmax(0,1fr)}
+.rrExpanded .rrScroll{height:calc(100svh - 12rem);min-height:14rem}
+.rrExpanded .rrReading{position:static}
+.rrExpanded .rrSection{max-width:49rem;margin-inline:auto}
+@media(max-width:780px){
+  .rrWorkspace{grid-template-columns:minmax(0,1fr);gap:.7rem}
+  .rrReading{position:static}
+  .rrScroll{height:34svh;min-height:11rem;padding:.3rem}
+  .rrTextHead,.rrJumpList{padding:.45rem .55rem 0}
+  .rrJumpList{padding:.1rem .4rem .5rem;gap:.18rem;margin-top:.35rem}
+  .rrJumpList .rrJump{min-width:1.48rem;min-height:2.2rem;padding-inline:.1rem;flex:1 1 1.48rem}
+  .rrSection{padding:.4rem;grid-template-columns:1.25rem minmax(0,1fr)}
+  .rrSection p,.rrByline{font-size:1.06rem;line-height:1.59}
+  .rrTaskHeader{margin:.15rem 0 .4rem}
+  .rrTask .rrRule{margin-bottom:.35rem}
+  .rrBar .rrFilters{flex-basis:100%;grid-template-columns:minmax(0,1fr)}
+  .rrBar .rrFilters>div{min-width:0}
+  .rrDesk{padding:.8rem}
+  .rrCardTitle{margin-top:.6rem;padding:.65rem 0}
+  .rrCardTitle h3{font-size:1.02rem}
+  .rrDesk .rrSteps{justify-content:space-between;width:100%}
+}
