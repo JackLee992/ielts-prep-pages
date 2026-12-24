@@ -2351,6 +2351,11 @@ html:lang(en) .timer{flex-wrap:wrap}
 .shr-panel summary {padding: 10px 0; cursor: pointer}
 .shr-segment {border-top: 1px solid #dfe8f5; padding: 10px 0}
 .shr-segment p {margin: 7px 0}
+.shr-compare{margin:8px 0 14px;overflow-x:auto}
+.shr-compare table{width:100%;min-width:560px;border-collapse:collapse;font-size:.94rem}
+.shr-compare th,.shr-compare td{padding:8px 10px;text-align:start;vertical-align:top;border-bottom:1px solid #dfe8f5}
+.shr-compare thead{background:#f1f5fd}
+.shr-compare tbody td:nth-child(2),.shr-compare tbody td:nth-child(3),.shr-compare tbody td:nth-child(4){white-space:nowrap}
 .shr-segment time,.shr-record time {color: #4b5c76; font-variant-numeric: tabular-nums}
 .shr-missed {background: #ffe4de; color: #912d20}
 .shr-unsure {background: #fff0b9; color: #63450b}
@@ -15511,6 +15516,71 @@ const shadowLibrary = {
           "clipMp3": "13998fdf9dcc2c58c477.mp3"
         }
       ]
+    },
+    {
+      "id": "10f960bbc239400f",
+      "name": "Ohope holiday park accommodation",
+      "title": ["Ohope 度假园住宿", "Ohope holiday park accommodation"],
+      "mp3": "listen-20261224-ohope.mp3",
+      "duration": 315.518685,
+      "date": "2026-12-24",
+      "clips": [],
+      "reviewNote": [
+        "Q3 两遍都填了 shower，和原文一致。分享页的答案栏显示「shower；18」，18 是 Q5 的折扣，汇总仍为 6/10 和 7/10。",
+        "Both answers to Q3 were shower, as in the recording. The shared answer cell also shows 18, the discount in Q5. The reported totals are 6/10 and 7/10."
+      ],
+      "questions": [
+        {"answer": "microwave"},
+        {"answer": "reception", "tag": ["地点定位", "Location cue"],
+          "tip": ["先找 Standard 的地点栏。听到 near 后记 reception。handy 描述便利性，trip 出现在随后代订行程的说明里。", "Look at the location column for Standard. Write reception after near. Handy describes convenience, and trip comes in the follow-up about bookings."]},
+        {"answer": "shower"},
+        {"answer": "lake", "tag": ["地标与辨音", "Landmark and sound"],
+          "tip": ["opposite 对应题干的 facing，空格填写后面的地标 lake。回听时对比 lake /leɪk/ 和 light /laɪt/ 的元音、尾音。", "Opposite matches facing in the question. Write the landmark lake, then replay the vowel and final consonant in lake /leɪk/ and light /laɪt/."]},
+        {"answer": "18"},
+        {"answer": "tennis", "tag": ["拼写", "Spelling"],
+          "tip": ["听见球场和球拍后确认运动名称，默写 tennis，注意双 n 和后面的 i。", "The court and rackets confirm the sport. Write tennis with double n followed by i."]},
+        {"answer": "fishing", "tag": ["用途定位", "Purpose cue"],
+          "tip": ["equipment 先提示器材，后面的 go fishing 给出用途。第二遍已经补回。", "Equipment cues the gear. The following go fishing gives its purpose. You recovered this on the second attempt."]},
+        {"answer": "farm"},
+        {"answer": "forest"},
+        {"answer": "Arataki"}
+      ],
+      "attempts": [
+        {"shareId": "117842a3-c4c7-4fb3-b04f-840fd431ac82", "correct": 6,
+          "answers": ["microwave", "hander", "shower", "light", "18", "tiniss", "", "farm", "forest", "Arataki"]},
+        {"shareId": "041721ba-6931-46e0-b185-2b2e46bc48b6", "correct": 7,
+          "answers": ["microwave", "trip", "shower", "oppsite", "18", "tiness", "fishing", "farm", "forest", "Arataki"]}
+      ]
+    },
+    {
+      "id": "582e41d39a118a3b",
+      "name": "London relocation services",
+      "title": ["伦敦搬家服务", "London relocation services"],
+      "mp3": "listen-20261224-london.mp3",
+      "duration": 332,
+      "date": "2026-12-24",
+      "clips": [],
+      "questions": [
+        {"answer": "Fordyce", "tag": ["空格范围", "Answer boundary"],
+          "tip": ["题干已给 Park，空格只填 Fordyce。听见门牌号 118 后，等对方逐字母拼街名。", "Park is printed after the gap. Write Fordyce once the caller spells the street name after 118."]},
+        {"answer": "07840051963", "tag": ["电话号码漏位", "Missing phone digits"],
+          "tip": ["第一遍漏写第 9、10 位 96，最后的 3 已记下。可按 0784 / 0051 / 963 分组，写完核对共 11 位。", "The first attempt missed digits 9 and 10, 96, while keeping the final 3. Practise 0784 / 0051 / 963 and check for 11 digits."]},
+        {"answer": "nurse"},
+        {"answer": "primary"},
+        {"answer": "south", "tag": ["人物与地点对应", "Person and location"],
+          "tip": ["East London 是丈夫上班的地方。题干问想住哪里，等听到对方推荐 south 并得到同意再填。", "East London is where the husband works. The form asks where the family would like to live. Write south once she agrees to that suggestion."]},
+        {"answer": "station"},
+        {"answer": "park"},
+        {"answer": "house"},
+        {"answer": "3"},
+        {"answer": "office"}
+      ],
+      "attempts": [
+        {"shareId": "e68f8332-4efd-4819-a534-a052a9ec3cfb", "correct": 7,
+          "answers": ["118 Fordyce", "078400513", "nurse", "primary", "east", "station", "park", "house", "3", "office"]},
+        {"shareId": "6526e283-ea13-47ba-87bf-2db665bcb905", "correct": 8,
+          "answers": ["118 Fordyce", "07840051963", "nurse", "primary", "east", "station", "park", "house", "3", "office"]}
+      ]
     }
   ]
 };
@@ -15579,6 +15649,26 @@ const shadowFullKeywords = {
     "steps|ramps|problem|kids|play areas|ground floor|dining room|cover|weather|birthday meal|choice|menu|lunchtime|" +
     "food|quality|variety|room|guests|area|thing|price|difference|reduction|rates|consideration|work|finances|amount|" +
     "deposit|booking|invitations|program|computer|replies|transport|station|presents"
+  ],
+  "10f960bbc239400f": [
+    "1|35|55|5|15|10|18|20|30",
+    "wooden|different|available|basic|great|good|main|communal|small|standard|handy|equipped|inclusive|private|" +
+    "popular|possible|longer|own|fantastic|short|late|sure|guided|native|natural",
+    "Ohope|couple|weeks|summer holidays|friends|holiday park|cabins|types|cabin|type|pool|spot|living area|room|beds|" +
+    "cooking|kitchen|fridge|microwave|things|cost|dollars|night|reception|trip|facilities|television|shower|lake|spa|" +
+    "discount|period|nights|percent|thought|children|kind|activities|trampoline|kids|tennis|court|rackets|boat|water|" +
+    "afternoon|equipment|fishing|stuff|charge|area|Saturday|Sunday|farm|drive|thing|note|tour|family|evening|guide|" +
+    "forest|birds|chance|habitat|daughter|wife|minutes|lunch break|details|reservation|name|Arataki"
+  ],
+  "582e41d39a118a3b": [
+    "118|=149|=07840051963|2|3",
+    "good|personal|full|current|new|qualified|possible|secondary|primary|preferred|quieter|lovely|great|keen|" +
+    "active|amazing|hard|able|ideal|sure|other|essential|handy|big",
+    "London Relocation Services|Daniel|morning|family|London|year|details|name|Anna Woods|Northern Ireland|Belfast|" +
+    "address|Fordyce|Ballysillan|postcode|contact phone number|mobile number|information|families|search|work|husband|" +
+    "job|teaching assistant|nurse|children|son|school|level|requirements|property|location|centre|East London|areas|" +
+    "south|day|station|buses|preferences|sport|example|park|swimming|sort|mind|friends|flat|house|size|bedrooms|" +
+    "guest room|note|office|home|budget"
   ]
 };
 
@@ -15586,7 +15676,24 @@ const shadowFullKeywords = {
 <script>
 "use strict";
 
+function listeningShareURL(shareId){
+  return "https://www.yaquan.site/listening-result?shareId="+encodeURIComponent(shareId);
+}
+
+function listeningAttemptRows(track,attempt){
+  const normal=value=>value.trim().toLowerCase();
+  return track.questions.map((item,i)=>{
+    const given=attempt.answers[i]??"";
+    return {...item, question:i+1, given, correct:normal(item.answer)===normal(given)};
+  });
+}
+
 const yaquanHistoryData = [
+  ...shadowLibrary.additionalTracks.flatMap(track=>(track.attempts??[]).map((attempt,index)=>({
+    subject:"listening",date:track.date,paper:attempt.shareId,track:track.id,pass:index+1,
+    resultUrl:listeningShareURL(attempt.shareId),score:{correct:attempt.correct,total:track.questions.length},
+    errors:listeningAttemptRows(track,attempt).filter(row=>!row.correct)
+  }))),
   {subject:"reading", date:"2026-12-23", review:"A"},
   {subject:"listening", date:"2026-12-22", paper:"21601a5f-7472-4c73-a18a-aede42b0aaec", track:"a6e65e21c1220001"},
   {subject:"listening", date:"2026-12-22", paper:"0cba89ae-45a2-4b1d-bc72-ee3928dd6408", track:"a6e65e21c1220002"},
@@ -15618,6 +15725,8 @@ const yaquanHistoryData = [
 <script type="application/octet-stream" id="sound-shadow-6db3a24a7b5435ba"></script>
 <script type="application/octet-stream" id="sound-shadow-dfeef32d27584c2d"></script>
 <script type="application/octet-stream" id="sound-shadow-c7026e89f25e0e1d"></script>
+<script type="application/octet-stream" id="sound-shadow-10f960bbc239400f"></script>
+<script type="application/octet-stream" id="sound-shadow-582e41d39a118a3b"></script>
 <script>
 "use strict";
 
@@ -20936,6 +21045,7 @@ const Shadow=(()=>{
       loader();return;
     }
     const track=sourcePack.tracks[trackId], clips=track.clips;
+    if(!clips.length)checkMode=nav.checkMode="keywords";
     const original=typeof shadowLibrary!=="undefined"&&track.id===shadowLibrary.track.id;
     const otherBuiltin=typeof shadowLibrary!=="undefined"&&shadowLibrary.additionalTracks?.some(t=>t.id===track.id);
     const legacyKey=(i,id=track.id)=>"ielts.shadow.v1."+id+"."+i;
@@ -20950,7 +21060,7 @@ const Shadow=(()=>{
       return matches?[i]:[];
     });
     if(!available().length)filter="all";
-    if(!available().includes(index))index=available().find(i=>clips[i].star)??available()[0];
+    if(!available().includes(index))index=available().find(i=>clips[i].star)??available()[0]??0;
     Object.assign(nav,{index,filter});
     const c=clips[index], saved=read(index), nums=available();
     const fullNotes=read("full-keywords"), keywordWords=text=>words(text,2000);
@@ -20973,7 +21083,7 @@ const Shadow=(()=>{
     const letgo=()=>checkMode==="keywords"?l("播放整篇原音","Play full recording"):l("重听本段","Play clip");
     const startRec=l("跟读并录音","Record shadowing");
     const titleFor=(pair,fallback)=>Array.isArray(pair)&&typeof pair[en?1:0]==="string"&&pair[en?1:0]||fallback;
-    const clipName=titleFor(c.title,c.q),trackName=titleFor(track.title,track.name);
+    const clipName=titleFor(c?.title,c?.q),trackName=titleFor(track.title,track.name);
     const trackOptions=sourcePack.tracks.map((t,i)=>{
       const date=t.date||(builtin&&typeof shadowLibrary!=="undefined"?shadowLibrary.reports.find(r=>r.track===t.id)?.date:"");
       return [i,[date,titleFor(t.title,t.name)].filter(Boolean).join(" · ")];
@@ -20989,9 +21099,9 @@ const Shadow=(()=>{
         <select aria-label="${l("筛选片段","Filter clips")}" id="sh-filter">${opts(filters,filter)}</select>
         ${local||builtin?"":file}
       </div>
-      <div class="sh-buttons sh-check-modes" role="group" aria-label="${l("核对方式","Checking mode")}">
+      ${c?`<div class="sh-buttons sh-check-modes" role="group" aria-label="${l("核对方式","Checking mode")}">
         ${["keywords","shadow"].map(value=>`<button type="button" data-check-mode="${value}" aria-pressed="${checkMode===value}" class="${checkMode===value?"primary":"outline"}">${value==="keywords"?l("完整点听","Full listening"):l("Shadow 跟读核对","Check shadowing")}</button>`).join("")}
-      </div>
+      </div>`:""}
       <div class="sh-screen">
         <div><div class="sh-cap" id="sh-media-title"></div>
           <div class="sh-time" id="sh-media-time"></div>
@@ -21027,13 +21137,13 @@ const Shadow=(()=>{
     const fullAudio=loadAudio(track,builtin);
     $("src").href=fullAudio;
     const clipDirectory=document.documentElement.hasAttribute("data-sites")?"api/shadow-clips/":"audio/shadow-clips/";
-    let clipAudio=builtin&&!fullAudio.startsWith("blob:")&&/^[a-f0-9]{20}\.mp3$/.test(c.clipMp3||"")
+    let clipAudio=builtin&&!fullAudio.startsWith("blob:")&&/^[a-f0-9]{20}\.mp3$/.test(c?.clipMp3||"")
       ? clipDirectory+c.clipMp3 : "";
-    let clipStart=c.s,clipEnd=c.e,usingClip=false,loop=false;
+    let clipStart,clipEnd,usingClip=false,loop=false;
     function setAudio(src){
       usingClip=Boolean(clipAudio)&&src===clipAudio;
-      clipStart=usingClip?0:c.s;
-      clipEnd=usingClip?c.e-c.s:c.e;
+      clipStart=usingClip?0:c?.s??0;
+      clipEnd=usingClip?c.e-c.s:c?.e??track.duration;
       if(player.getAttribute("src")!==src){
         player.preload=usingClip?"auto":"none";
         player.setAttribute("aria-label",usingClip?l("当前片段音频","Current clip audio"):l("整篇原音","Full recording"));
@@ -21186,7 +21296,7 @@ const Shadow=(()=>{
       play:()=>{if(isHere()){if(checkMode==="keywords")setCheckMode("shadow");setLoop(false);play();}},
       pause:()=>{if(isHere())haltOriginal();}
     };
-    current=()=>isHere()?clipContext:null;
+    current=()=>isHere()&&c?clipContext:null;
 
     function setCheckMode(next, update=true){
       const switched=checkMode!==next;
@@ -21251,7 +21361,7 @@ const Shadow=(()=>{
       status(l("转写已存入本段草稿。编辑后点「核对跟读」即可记录覆盖率。","Transcript saved to this clip’s draft. Edit it, then choose Check shadowing to log coverage."));
     }
     function receiveTranscript(event){
-      if(!isHere()||event.detail?.key!==clipContext.key||typeof event.detail.text!=="string")return;
+      if(!c||!isHere()||event.detail?.key!==clipContext.key||typeof event.detail.text!=="string")return;
       const incoming=event.detail.text.trim(),draft=$("text").value.trim();
       if(!incoming)return;
       if(!draft){applyTranscript(incoming);return;}
@@ -21373,6 +21483,7 @@ const Shadow=(()=>{
       }catch{if(active&&token===serial)status(l("未获得有效的转写。可保存录音、手动输入或重新录制。","No transcript was available. Save the take, type it in or try again."));}
     }
     $("rec").onclick=async()=>{
+      if(!c)return;
       if(native){mine.pause();OralRecorder.open(OralContext.get());return;}
       if(busy){halt();endRecording();return;}
       if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status(l("此环境不支持录音，请使用本机启动器或 HTTPS 浏览器。","Use the local launcher or an HTTPS browser to record."));return;}
@@ -21643,16 +21754,45 @@ const ShadowReview = (() => {
     const whole=full?practiceLinks([0],localise("站内完整点听","Full listening practice"),full,"keywords"):"";
     const links = [
       [source.resultUrl, localise("鸭圈原题与作答", "Original questions and answers on Yaquan")],
-      [source.practiceUrl, localise("鸭圈原题练习", "Take the original test on Yaquan")]
+      [source.practiceUrl, localise("鸭圈原题练习", "Take the original test on Yaquan")],
+      ...(source.attempts||[]).map((attempt,i)=>[listeningShareURL(attempt.shareId),
+        localise("鸭圈第 "+(i+1)+" 遍作答","Attempt "+(i+1)+" on Yaquan")])
     ];
     const external=links.filter(([url]) => /^https?:\/\//i.test(url || "")).map(([url, text]) =>
       `<a class="link" href="${safe(url)}" target="_blank" rel="noopener noreferrer">${text} ↗</a>`).join(" ");
     return [whole,external].filter(Boolean).join(" ");
   }
 
+  function retakeReview(source){
+    const passes=source.attempts.map(attempt=>listeningAttemptRows(source,attempt));
+    const missed=passes[0].filter((_,i)=>passes.some(rows=>!rows[i].correct));
+    const persistent=missed.filter((item)=>passes.every(rows=>!rows[item.question-1].correct));
+    const recovered=missed.filter(item=>!item.correct&&passes.at(-1)[item.question-1].correct);
+    const ids=items=>items.map(item=>"Q"+item.question).join(", ")||"—";
+    const rows=missed.map(item=>{
+      const values=passes.map(pass=>{
+        const row=pass[item.question-1];
+        return `<td><span class="${row.correct?"":"shr-missed"}" lang="en">${safe(row.given||localise("未填写","Blank"))}</span></td>`;
+      }).join("");
+      return `<tr><th scope="row">Q${item.question}</th>${values}<td><strong lang="en">${safe(item.answer)}</strong></td>
+        <td>${item.tip?safe(label(item.tip)):""}</td></tr>`;
+    }).join("");
+    return `<p class="fine">${localise("两遍都错","Missed both times")} ${ids(persistent)} · ${localise("第二遍补回","Recovered on the second attempt")} ${ids(recovered)}</p>
+      <div class="shr-compare"><table>
+        <caption class="shr-sr">${localise("两遍错题与回听提示","Missed questions and replay cues")}</caption>
+        <thead><tr><th scope="col">${localise("题号","Question")}</th>
+          ${passes.map((_,i)=>`<th scope="col">${localise("第 "+(i+1)+" 遍","Attempt "+(i+1))}</th>`).join("")}
+          <th scope="col">${localise("正确答案","Answer")}</th><th scope="col">${localise("回听要点","Replay cue")}</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+      ${source.reviewNote?`<p class="fine">${safe(label(source.reviewNote))}</p>`:""}`;
+  }
+
   function listeningResults(date) {
     return additionalTracks.filter(source => source.date === date).map(source => {
       const score = source.score;
+      const scores=source.attempts?source.attempts.map(attempt=>attempt.correct+"/"+source.questions.length).join(" → "):
+        score?score.correct+"/"+score.total:"";
       const errors = (source.errors || []).map(error => {
         const index = error.clip - 1;
         if (!source.clips[index]) return "";
@@ -21661,9 +21801,11 @@ const ShadowReview = (() => {
           ${practiceLinks([index], localise("复听第 " + error.question + " 题片段", "Replay question " + error.question), source)}`;
       }).join("");
       return `<article class="shr-segment" data-shadow-paper="${safe(source.id)}"><div class="shr-line"><h3>${safe(label(source.title))}</h3>
-        ${score ? `<strong>${localise("听力答题", "Listening score")} ${safe(score.correct)}/${safe(score.total)}</strong>` : ""}</div>
-        <p><time datetime="${safe(date)}">${safe(date)}</time> · ${clock(source.duration)} · ${source.clips.length} ${localise("段", "clips")}</p>
-        <div class="sh-buttons">${originalLinks(source)} ${practiceLinks([0], localise("完整点听", "Full listening"), source,"keywords")}</div>${errors}</article>`;
+        ${scores?`<strong>${localise("听力答题", "Listening score")} ${safe(scores)}</strong>`:""}</div>
+        <p><time datetime="${safe(date)}">${safe(date)}</time> · ${clock(source.duration)} ·
+          ${source.clips.length?source.clips.length+" "+localise("段", "clips"):localise("整篇原音","Full recording")}</p>
+        <div class="sh-buttons">${originalLinks(source)} ${practiceLinks([0], localise("完整点听", "Full listening"), source,"keywords")}</div>
+        ${source.attempts?retakeReview(source):errors}</article>`;
     }).join("");
   }
 
@@ -21706,7 +21848,7 @@ const ShadowReview = (() => {
       navigation.trackId = builtIn.tracks.indexOf(source);
       navigation.index = Number.isInteger(clip) && clip >= 1 && clip <= source.clips.length ? clip - 1 : 0;
       navigation.filter = "all";
-      navigation.checkMode = params.get("check") === "keywords" ? "keywords" : "shadow";
+      navigation.checkMode = params.get("check") === "keywords" || !source.clips.length ? "keywords" : "shadow";
     }
   }
 
@@ -21877,7 +22019,8 @@ const YaquanHistory=(()=>{
       : item.reading.length
         ? `<a class="link" href="${safe(url({tab:"reading",view:"review",day:item.date,item:item.reading[0].id}))}">${l("站内错题复练","Redo missed questions")}</a>`
         : "";
-    const facts=[kind,scoreText(item.score),seconds?(item.subject==="reading"?l("用时 ","Time "):l("原音 ","Audio "))+seconds:""];
+    const facts=[kind,item.pass?l("第 "+item.pass+" 遍","Attempt "+item.pass):"",
+      scoreText(item.score),seconds?(item.subject==="reading"?l("用时 ","Time "):l("原音 ","Audio "))+seconds:""];
     return `<article class="panel module yaquanCard" data-paper="${safe(item.paper)}">
       <h3 lang="${name===item.title[1]?"en":"zh"}">${safe(name)}</h3>
       <p class="fine">${safe(facts.filter(Boolean).join(" · "))}</p>

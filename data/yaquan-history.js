@@ -1,6 +1,23 @@
 "use strict";
 
+function listeningShareURL(shareId){
+  return "https://www.yaquan.site/listening-result?shareId="+encodeURIComponent(shareId);
+}
+
+function listeningAttemptRows(track,attempt){
+  const normal=value=>value.trim().toLowerCase();
+  return track.questions.map((item,i)=>{
+    const given=attempt.answers[i]??"";
+    return {...item, question:i+1, given, correct:normal(item.answer)===normal(given)};
+  });
+}
+
 const yaquanHistoryData = [
+  ...shadowLibrary.additionalTracks.flatMap(track=>(track.attempts??[]).map((attempt,index)=>({
+    subject:"listening",date:track.date,paper:attempt.shareId,track:track.id,pass:index+1,
+    resultUrl:listeningShareURL(attempt.shareId),score:{correct:attempt.correct,total:track.questions.length},
+    errors:listeningAttemptRows(track,attempt).filter(row=>!row.correct)
+  }))),
   {subject:"reading", date:"2026-12-23", review:"A"},
   {subject:"listening", date:"2026-12-22", paper:"21601a5f-7472-4c73-a18a-aede42b0aaec", track:"a6e65e21c1220001"},
   {subject:"listening", date:"2026-12-22", paper:"0cba89ae-45a2-4b1d-bc72-ee3928dd6408", track:"a6e65e21c1220002"},

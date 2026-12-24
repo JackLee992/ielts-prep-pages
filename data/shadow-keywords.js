@@ -60,5 +60,25 @@ const shadowFullKeywords = {
     "steps|ramps|problem|kids|play areas|ground floor|dining room|cover|weather|birthday meal|choice|menu|lunchtime|" +
     "food|quality|variety|room|guests|area|thing|price|difference|reduction|rates|consideration|work|finances|amount|" +
     "deposit|booking|invitations|program|computer|replies|transport|station|presents"
+  ],
+  "10f960bbc239400f": [
+    "1|35|55|5|15|10|18|20|30",
+    "wooden|different|available|basic|great|good|main|communal|small|standard|handy|equipped|inclusive|private|" +
+    "popular|possible|longer|own|fantastic|short|late|sure|guided|native|natural",
+    "Ohope|couple|weeks|summer holidays|friends|holiday park|cabins|types|cabin|type|pool|spot|living area|room|beds|" +
+    "cooking|kitchen|fridge|microwave|things|cost|dollars|night|reception|trip|facilities|television|shower|lake|spa|" +
+    "discount|period|nights|percent|thought|children|kind|activities|trampoline|kids|tennis|court|rackets|boat|water|" +
+    "afternoon|equipment|fishing|stuff|charge|area|Saturday|Sunday|farm|drive|thing|note|tour|family|evening|guide|" +
+    "forest|birds|chance|habitat|daughter|wife|minutes|lunch break|details|reservation|name|Arataki"
+  ],
+  "582e41d39a118a3b": [
+    "118|=149|=07840051963|2|3",
+    "good|personal|full|current|new|qualified|possible|secondary|primary|preferred|quieter|lovely|great|keen|" +
+    "active|amazing|hard|able|ideal|sure|other|essential|handy|big",
+    "London Relocation Services|Daniel|morning|family|London|year|details|name|Anna Woods|Northern Ireland|Belfast|" +
+    "address|Fordyce|Ballysillan|postcode|contact phone number|mobile number|information|families|search|work|husband|" +
+    "job|teaching assistant|nurse|children|son|school|level|requirements|property|location|centre|East London|areas|" +
+    "south|day|station|buses|preferences|sport|example|park|swimming|sort|mind|friends|flat|house|size|bedrooms|" +
+    "guest room|note|office|home|budget"
   ]
 };

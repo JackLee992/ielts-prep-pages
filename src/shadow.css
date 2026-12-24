@@ -90,6 +90,11 @@
 .shr-panel summary {padding: 10px 0; cursor: pointer}
 .shr-segment {border-top: 1px solid #dfe8f5; padding: 10px 0}
 .shr-segment p {margin: 7px 0}
+.shr-compare{margin:8px 0 14px;overflow-x:auto}
+.shr-compare table{width:100%;min-width:560px;border-collapse:collapse;font-size:.94rem}
+.shr-compare th,.shr-compare td{padding:8px 10px;text-align:start;vertical-align:top;border-bottom:1px solid #dfe8f5}
+.shr-compare thead{background:#f1f5fd}
+.shr-compare tbody td:nth-child(2),.shr-compare tbody td:nth-child(3),.shr-compare tbody td:nth-child(4){white-space:nowrap}
 .shr-segment time,.shr-record time {color: #4b5c76; font-variant-numeric: tabular-nums}
 .shr-missed {background: #ffe4de; color: #912d20}
 .shr-unsure {background: #fff0b9; color: #63450b}

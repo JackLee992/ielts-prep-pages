@@ -138,6 +138,7 @@ const Shadow=(()=>{
       loader();return;
     }
     const track=sourcePack.tracks[trackId], clips=track.clips;
+    if(!clips.length)checkMode=nav.checkMode="keywords";
     const original=typeof shadowLibrary!=="undefined"&&track.id===shadowLibrary.track.id;
     const otherBuiltin=typeof shadowLibrary!=="undefined"&&shadowLibrary.additionalTracks?.some(t=>t.id===track.id);
     const legacyKey=(i,id=track.id)=>"ielts.shadow.v1."+id+"."+i;
@@ -152,7 +153,7 @@ const Shadow=(()=>{
       return matches?[i]:[];
     });
     if(!available().length)filter="all";
-    if(!available().includes(index))index=available().find(i=>clips[i].star)??available()[0];
+    if(!available().includes(index))index=available().find(i=>clips[i].star)??available()[0]??0;
     Object.assign(nav,{index,filter});
     const c=clips[index], saved=read(index), nums=available();
     const fullNotes=read("full-keywords"), keywordWords=text=>words(text,2000);
@@ -175,7 +176,7 @@ const Shadow=(()=>{
     const letgo=()=>checkMode==="keywords"?l("播放整篇原音","Play full recording"):l("重听本段","Play clip");
     const startRec=l("跟读并录音","Record shadowing");
     const titleFor=(pair,fallback)=>Array.isArray(pair)&&typeof pair[en?1:0]==="string"&&pair[en?1:0]||fallback;
-    const clipName=titleFor(c.title,c.q),trackName=titleFor(track.title,track.name);
+    const clipName=titleFor(c?.title,c?.q),trackName=titleFor(track.title,track.name);
     const trackOptions=sourcePack.tracks.map((t,i)=>{
       const date=t.date||(builtin&&typeof shadowLibrary!=="undefined"?shadowLibrary.reports.find(r=>r.track===t.id)?.date:"");
       return [i,[date,titleFor(t.title,t.name)].filter(Boolean).join(" · ")];
@@ -191,9 +192,9 @@ const Shadow=(()=>{
         <select aria-label="${l("筛选片段","Filter clips")}" id="sh-filter">${opts(filters,filter)}</select>
         ${local||builtin?"":file}
       </div>
-      <div class="sh-buttons sh-check-modes" role="group" aria-label="${l("核对方式","Checking mode")}">
+      ${c?`<div class="sh-buttons sh-check-modes" role="group" aria-label="${l("核对方式","Checking mode")}">
         ${["keywords","shadow"].map(value=>`<button type="button" data-check-mode="${value}" aria-pressed="${checkMode===value}" class="${checkMode===value?"primary":"outline"}">${value==="keywords"?l("完整点听","Full listening"):l("Shadow 跟读核对","Check shadowing")}</button>`).join("")}
-      </div>
+      </div>`:""}
       <div class="sh-screen">
         <div><div class="sh-cap" id="sh-media-title"></div>
           <div class="sh-time" id="sh-media-time"></div>
@@ -229,13 +230,13 @@ const Shadow=(()=>{
     const fullAudio=loadAudio(track,builtin);
     $("src").href=fullAudio;
     const clipDirectory=document.documentElement.hasAttribute("data-sites")?"api/shadow-clips/":"audio/shadow-clips/";
-    let clipAudio=builtin&&!fullAudio.startsWith("blob:")&&/^[a-f0-9]{20}\.mp3$/.test(c.clipMp3||"")
+    let clipAudio=builtin&&!fullAudio.startsWith("blob:")&&/^[a-f0-9]{20}\.mp3$/.test(c?.clipMp3||"")
       ? clipDirectory+c.clipMp3 : "";
-    let clipStart=c.s,clipEnd=c.e,usingClip=false,loop=false;
+    let clipStart,clipEnd,usingClip=false,loop=false;
     function setAudio(src){
       usingClip=Boolean(clipAudio)&&src===clipAudio;
-      clipStart=usingClip?0:c.s;
-      clipEnd=usingClip?c.e-c.s:c.e;
+      clipStart=usingClip?0:c?.s??0;
+      clipEnd=usingClip?c.e-c.s:c?.e??track.duration;
       if(player.getAttribute("src")!==src){
         player.preload=usingClip?"auto":"none";
         player.setAttribute("aria-label",usingClip?l("当前片段音频","Current clip audio"):l("整篇原音","Full recording"));
@@ -388,7 +389,7 @@ const Shadow=(()=>{
       play:()=>{if(isHere()){if(checkMode==="keywords")setCheckMode("shadow");setLoop(false);play();}},
       pause:()=>{if(isHere())haltOriginal();}
     };
-    current=()=>isHere()?clipContext:null;
+    current=()=>isHere()&&c?clipContext:null;
 
     function setCheckMode(next, update=true){
       const switched=checkMode!==next;
@@ -453,7 +454,7 @@ const Shadow=(()=>{
       status(l("转写已存入本段草稿。编辑后点「核对跟读」即可记录覆盖率。","Transcript saved to this clip’s draft. Edit it, then choose Check shadowing to log coverage."));
     }
     function receiveTranscript(event){
-      if(!isHere()||event.detail?.key!==clipContext.key||typeof event.detail.text!=="string")return;
+      if(!c||!isHere()||event.detail?.key!==clipContext.key||typeof event.detail.text!=="string")return;
       const incoming=event.detail.text.trim(),draft=$("text").value.trim();
       if(!incoming)return;
       if(!draft){applyTranscript(incoming);return;}
@@ -575,6 +576,7 @@ const Shadow=(()=>{
       }catch{if(active&&token===serial)status(l("未获得有效的转写。可保存录音、手动输入或重新录制。","No transcript was available. Save the take, type it in or try again."));}
     }
     $("rec").onclick=async()=>{
+      if(!c)return;
       if(native){mine.pause();OralRecorder.open(OralContext.get());return;}
       if(busy){halt();endRecording();return;}
       if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status(l("此环境不支持录音，请使用本机启动器或 HTTPS 浏览器。","Use the local launcher or an HTTPS browser to record."));return;}

@@ -3107,6 +3107,71 @@ const shadowLibrary = {
           "clipMp3": "13998fdf9dcc2c58c477.mp3"
         }
       ]
+    },
+    {
+      "id": "10f960bbc239400f",
+      "name": "Ohope holiday park accommodation",
+      "title": ["Ohope 度假园住宿", "Ohope holiday park accommodation"],
+      "mp3": "listen-20261224-ohope.mp3",
+      "duration": 315.518685,
+      "date": "2026-12-24",
+      "clips": [],
+      "reviewNote": [
+        "Q3 两遍都填了 shower，和原文一致。分享页的答案栏显示「shower；18」，18 是 Q5 的折扣，汇总仍为 6/10 和 7/10。",
+        "Both answers to Q3 were shower, as in the recording. The shared answer cell also shows 18, the discount in Q5. The reported totals are 6/10 and 7/10."
+      ],
+      "questions": [
+        {"answer": "microwave"},
+        {"answer": "reception", "tag": ["地点定位", "Location cue"],
+          "tip": ["先找 Standard 的地点栏。听到 near 后记 reception。handy 描述便利性，trip 出现在随后代订行程的说明里。", "Look at the location column for Standard. Write reception after near. Handy describes convenience, and trip comes in the follow-up about bookings."]},
+        {"answer": "shower"},
+        {"answer": "lake", "tag": ["地标与辨音", "Landmark and sound"],
+          "tip": ["opposite 对应题干的 facing，空格填写后面的地标 lake。回听时对比 lake /leɪk/ 和 light /laɪt/ 的元音、尾音。", "Opposite matches facing in the question. Write the landmark lake, then replay the vowel and final consonant in lake /leɪk/ and light /laɪt/."]},
+        {"answer": "18"},
+        {"answer": "tennis", "tag": ["拼写", "Spelling"],
+          "tip": ["听见球场和球拍后确认运动名称，默写 tennis，注意双 n 和后面的 i。", "The court and rackets confirm the sport. Write tennis with double n followed by i."]},
+        {"answer": "fishing", "tag": ["用途定位", "Purpose cue"],
+          "tip": ["equipment 先提示器材，后面的 go fishing 给出用途。第二遍已经补回。", "Equipment cues the gear. The following go fishing gives its purpose. You recovered this on the second attempt."]},
+        {"answer": "farm"},
+        {"answer": "forest"},
+        {"answer": "Arataki"}
+      ],
+      "attempts": [
+        {"shareId": "117842a3-c4c7-4fb3-b04f-840fd431ac82", "correct": 6,
+          "answers": ["microwave", "hander", "shower", "light", "18", "tiniss", "", "farm", "forest", "Arataki"]},
+        {"shareId": "041721ba-6931-46e0-b185-2b2e46bc48b6", "correct": 7,
+          "answers": ["microwave", "trip", "shower", "oppsite", "18", "tiness", "fishing", "farm", "forest", "Arataki"]}
+      ]
+    },
+    {
+      "id": "582e41d39a118a3b",
+      "name": "London relocation services",
+      "title": ["伦敦搬家服务", "London relocation services"],
+      "mp3": "listen-20261224-london.mp3",
+      "duration": 332,
+      "date": "2026-12-24",
+      "clips": [],
+      "questions": [
+        {"answer": "Fordyce", "tag": ["空格范围", "Answer boundary"],
+          "tip": ["题干已给 Park，空格只填 Fordyce。听见门牌号 118 后，等对方逐字母拼街名。", "Park is printed after the gap. Write Fordyce once the caller spells the street name after 118."]},
+        {"answer": "07840051963", "tag": ["电话号码漏位", "Missing phone digits"],
+          "tip": ["第一遍漏写第 9、10 位 96，最后的 3 已记下。可按 0784 / 0051 / 963 分组，写完核对共 11 位。", "The first attempt missed digits 9 and 10, 96, while keeping the final 3. Practise 0784 / 0051 / 963 and check for 11 digits."]},
+        {"answer": "nurse"},
+        {"answer": "primary"},
+        {"answer": "south", "tag": ["人物与地点对应", "Person and location"],
+          "tip": ["East London 是丈夫上班的地方。题干问想住哪里，等听到对方推荐 south 并得到同意再填。", "East London is where the husband works. The form asks where the family would like to live. Write south once she agrees to that suggestion."]},
+        {"answer": "station"},
+        {"answer": "park"},
+        {"answer": "house"},
+        {"answer": "3"},
+        {"answer": "office"}
+      ],
+      "attempts": [
+        {"shareId": "e68f8332-4efd-4819-a534-a052a9ec3cfb", "correct": 7,
+          "answers": ["118 Fordyce", "078400513", "nurse", "primary", "east", "station", "park", "house", "3", "office"]},
+        {"shareId": "6526e283-ea13-47ba-87bf-2db665bcb905", "correct": 8,
+          "answers": ["118 Fordyce", "07840051963", "nurse", "primary", "east", "station", "park", "house", "3", "office"]}
+      ]
     }
   ]
 };

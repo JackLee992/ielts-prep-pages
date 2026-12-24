@@ -198,16 +198,45 @@ const ShadowReview = (() => {
     const whole=full?practiceLinks([0],localise("站内完整点听","Full listening practice"),full,"keywords"):"";
     const links = [
       [source.resultUrl, localise("鸭圈原题与作答", "Original questions and answers on Yaquan")],
-      [source.practiceUrl, localise("鸭圈原题练习", "Take the original test on Yaquan")]
+      [source.practiceUrl, localise("鸭圈原题练习", "Take the original test on Yaquan")],
+      ...(source.attempts||[]).map((attempt,i)=>[listeningShareURL(attempt.shareId),
+        localise("鸭圈第 "+(i+1)+" 遍作答","Attempt "+(i+1)+" on Yaquan")])
     ];
     const external=links.filter(([url]) => /^https?:\/\//i.test(url || "")).map(([url, text]) =>
       `<a class="link" href="${safe(url)}" target="_blank" rel="noopener noreferrer">${text} ↗</a>`).join(" ");
     return [whole,external].filter(Boolean).join(" ");
   }
 
+  function retakeReview(source){
+    const passes=source.attempts.map(attempt=>listeningAttemptRows(source,attempt));
+    const missed=passes[0].filter((_,i)=>passes.some(rows=>!rows[i].correct));
+    const persistent=missed.filter((item)=>passes.every(rows=>!rows[item.question-1].correct));
+    const recovered=missed.filter(item=>!item.correct&&passes.at(-1)[item.question-1].correct);
+    const ids=items=>items.map(item=>"Q"+item.question).join(", ")||"—";
+    const rows=missed.map(item=>{
+      const values=passes.map(pass=>{
+        const row=pass[item.question-1];
+        return `<td><span class="${row.correct?"":"shr-missed"}" lang="en">${safe(row.given||localise("未填写","Blank"))}</span></td>`;
+      }).join("");
+      return `<tr><th scope="row">Q${item.question}</th>${values}<td><strong lang="en">${safe(item.answer)}</strong></td>
+        <td>${item.tip?safe(label(item.tip)):""}</td></tr>`;
+    }).join("");
+    return `<p class="fine">${localise("两遍都错","Missed both times")} ${ids(persistent)} · ${localise("第二遍补回","Recovered on the second attempt")} ${ids(recovered)}</p>
+      <div class="shr-compare"><table>
+        <caption class="shr-sr">${localise("两遍错题与回听提示","Missed questions and replay cues")}</caption>
+        <thead><tr><th scope="col">${localise("题号","Question")}</th>
+          ${passes.map((_,i)=>`<th scope="col">${localise("第 "+(i+1)+" 遍","Attempt "+(i+1))}</th>`).join("")}
+          <th scope="col">${localise("正确答案","Answer")}</th><th scope="col">${localise("回听要点","Replay cue")}</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+      ${source.reviewNote?`<p class="fine">${safe(label(source.reviewNote))}</p>`:""}`;
+  }
+
   function listeningResults(date) {
     return additionalTracks.filter(source => source.date === date).map(source => {
       const score = source.score;
+      const scores=source.attempts?source.attempts.map(attempt=>attempt.correct+"/"+source.questions.length).join(" → "):
+        score?score.correct+"/"+score.total:"";
       const errors = (source.errors || []).map(error => {
         const index = error.clip - 1;
         if (!source.clips[index]) return "";
@@ -216,9 +245,11 @@ const ShadowReview = (() => {
           ${practiceLinks([index], localise("复听第 " + error.question + " 题片段", "Replay question " + error.question), source)}`;
       }).join("");
       return `<article class="shr-segment" data-shadow-paper="${safe(source.id)}"><div class="shr-line"><h3>${safe(label(source.title))}</h3>
-        ${score ? `<strong>${localise("听力答题", "Listening score")} ${safe(score.correct)}/${safe(score.total)}</strong>` : ""}</div>
-        <p><time datetime="${safe(date)}">${safe(date)}</time> · ${clock(source.duration)} · ${source.clips.length} ${localise("段", "clips")}</p>
-        <div class="sh-buttons">${originalLinks(source)} ${practiceLinks([0], localise("完整点听", "Full listening"), source,"keywords")}</div>${errors}</article>`;
+        ${scores?`<strong>${localise("听力答题", "Listening score")} ${safe(scores)}</strong>`:""}</div>
+        <p><time datetime="${safe(date)}">${safe(date)}</time> · ${clock(source.duration)} ·
+          ${source.clips.length?source.clips.length+" "+localise("段", "clips"):localise("整篇原音","Full recording")}</p>
+        <div class="sh-buttons">${originalLinks(source)} ${practiceLinks([0], localise("完整点听", "Full listening"), source,"keywords")}</div>
+        ${source.attempts?retakeReview(source):errors}</article>`;
     }).join("");
   }
 
@@ -261,7 +292,7 @@ const ShadowReview = (() => {
       navigation.trackId = builtIn.tracks.indexOf(source);
       navigation.index = Number.isInteger(clip) && clip >= 1 && clip <= source.clips.length ? clip - 1 : 0;
       navigation.filter = "all";
-      navigation.checkMode = params.get("check") === "keywords" ? "keywords" : "shadow";
+      navigation.checkMode = params.get("check") === "keywords" || !source.clips.length ? "keywords" : "shadow";
     }
   }
 

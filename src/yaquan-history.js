@@ -79,7 +79,8 @@ const YaquanHistory=(()=>{
       : item.reading.length
         ? `<a class="link" href="${safe(url({tab:"reading",view:"review",day:item.date,item:item.reading[0].id}))}">${l("站内错题复练","Redo missed questions")}</a>`
         : "";
-    const facts=[kind,scoreText(item.score),seconds?(item.subject==="reading"?l("用时 ","Time "):l("原音 ","Audio "))+seconds:""];
+    const facts=[kind,item.pass?l("第 "+item.pass+" 遍","Attempt "+item.pass):"",
+      scoreText(item.score),seconds?(item.subject==="reading"?l("用时 ","Time "):l("原音 ","Audio "))+seconds:""];
     return `<article class="panel module yaquanCard" data-paper="${safe(item.paper)}">
       <h3 lang="${name===item.title[1]?"en":"zh"}">${safe(name)}</h3>
       <p class="fine">${safe(facts.filter(Boolean).join(" · "))}</p>
