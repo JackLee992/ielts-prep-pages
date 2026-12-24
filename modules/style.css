@@ -2182,7 +2182,7 @@ details[open] summary{margin-bottom:9px}
 #rdPracticeForm>label{display:block;margin-bottom:.35rem;font-weight:600}
 #rdPracticeForm :is(select,input[type=text]){width:100%;font-size:1rem;min-height:46px;border:1px solid #aebdda;border-radius:9px;background:white;padding:.55rem .7rem}
 .rrHeadings{display:grid;gap:.35rem;margin-bottom:1rem}
-.rrHeadings button{display:grid;grid-template-columns:1.4rem 1fr;text-align:left;line-height:1.4;align-items:start;padding:.55rem;border:1px solid var(--line);min-height:44px;font-weight:400}
+.rrHeadings button{display:grid;grid-template-columns:1.4rem minmax(0,1fr);min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:left;line-height:1.4;align-items:start;padding:.55rem;border:1px solid var(--line);min-height:44px;font-weight:400}
 .rrHeadings b{color:#28418d}
 .rrHeadings button[aria-pressed=true]{background:#e8efff;border-color:var(--blue)}
 .rrTask .resourceLinks{border-top:1px solid #e3e9f3;padding-top:.8rem}
