@@ -65,24 +65,20 @@ const ShadowKeywords = (() => {
 
   const split = value => value.split(/\s*[|/·;；，\n]\s*/).filter(Boolean);
   const hasPhrase = (haystack, phrase) => !!phrase && haystack.includes(" " + phrase + " ");
-  const phrase = (input, words) => words(input.normalize("NFKC").replace(/([a-z])['’]s\b/gi, "$1")).join(" ");
+  const phrase = (input, words) => words(input.normalize("NFKC").toLowerCase()
+    .replace(/([a-z])['’]s\b/g, "$1")
+    .replace(/\bcentres?\b/g, word => word.replace("centre", "center"))
+    .replace(/\bkilometres?\b/g, word => word.replace("metre", "meter"))
+    .replace(/\btravellers?\b/g, word => word.replace("traveller", "traveler"))
+    .replace(/\bprogrammes?\b/g, word => word.replace("programme", "program"))).join(" ");
 
-  function targets(track, index, words) {
-    const clip = track.clips[index];
-    const deck = typeof shadowLibrary === "undefined" ? [] : [shadowLibrary.track, ...(shadowLibrary.additionalTracks || [])];
-    const original = deck.find(source => source.id === track.id);
-    const curated = typeof shadowKeywords === "undefined" ? null : shadowKeywords[track.id]?.[index];
-    if (curated && clip.ref === original?.clips[index]?.ref) return curated.map(split);
-
-    const reference = " " + phrase(clip.ref, words) + " ";
-    const lexicals = [clip.focus[0], clip.focus[2]].map(category => split(category)
-      .map(target => target.trim())
-      .filter(target => hasPhrase(reference, phrase(target, words))));
-    const referenceNumbers = numbers(clip.ref);
-    const code = typeof clip.code === "string" ? clip.code.replace(/\D/g, "") : "";
-    const figures = code && referenceNumbers.runs.has(code) ? ["=" + code] :
-      [...numbers(clip.focus[1]).singles].filter(value => referenceNumbers.singles.has(value));
-    return [figures, ...lexicals];
+  function full(track) {
+    if (typeof shadowLibrary === "undefined" || typeof shadowFullKeywords === "undefined") return null;
+    const original = shadowLibrary.additionalTracks?.find(source => source.id === track.id);
+    if (!original || !(track === original ||
+      Math.abs(track.duration - original.duration) < .1 && track.clips.length === original.clips.length &&
+      track.clips.every((clip, i) => clip.ref === original.clips[i].ref))) return null;
+    return shadowFullKeywords[original.id]?.map(split) ?? null;
   }
 
   function check(targets, notes, words) {
@@ -98,5 +94,5 @@ const ShadowKeywords = (() => {
     }));
   }
 
-  return { targets, check };
+  return { full, check };
 })();

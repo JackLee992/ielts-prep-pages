@@ -154,7 +154,7 @@ function render(reset = false) {
     return;
   }
   if (tab==="shadow") {
-    $("#main").innerHTML=intro(localise("点听与影子跟读","Listening and shadowing"),localise("点听核对关键词，影子跟读核对整段。","Check keywords from focused listening or compare a full shadowing transcript."),OralRecorder.button())+digitLinks()+Place.links()+'<div id="shadow"></div>';
+    $("#main").innerHTML=intro(localise("点听与影子跟读","Listening and shadowing"),localise("完整点听核对整篇关键词，影子跟读对照所选片段的文字稿。","Check keywords from the full recording or compare your shadowing transcript against a selected clip."),OralRecorder.button())+digitLinks()+Place.links()+'<div id="shadow"></div>';
     ShadowReview.mount($("#shadow"));
     if(reset)window.scrollTo({top:0,behavior:"instant"});
     return;

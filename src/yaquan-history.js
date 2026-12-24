@@ -52,7 +52,7 @@ const YaquanHistory=(()=>{
     return `<a class="link" href="${safe(item.resultUrl||"https://www.yaquan.site/"+route)}" target="_blank" rel="noopener noreferrer">${safe(label)} ↗</a>`;
   }
   function listeningLink(track,clip,label){
-    const href=url({tab:"shadow",view:"practice",track:track.id,clip,check:"keywords"});
+    const href=url({tab:"shadow",view:"practice",track:track.id,...(clip?{clip}:{check:"keywords"})});
     return `<a class="link" href="${safe(href)}">${safe(label)}</a>`;
   }
   function scoreText(score){
@@ -67,7 +67,7 @@ const YaquanHistory=(()=>{
       return `<li><b>Q${safe(error.question)}</b>${error.tag?" · "+safe(l(...error.tag)):""}　
         <span lang="en">${safe(error.given||l("未填写","Blank"))}</span> → <b lang="en">${safe(error.answer)}</b>
         ${tip?`<p class="fine">${safe(l(...tip))}</p>`:""}
-        ${clip?listeningLink(item.track,error.clip,l("点听这题","Replay this question")):""}</li>`;
+        ${clip?listeningLink(item.track,error.clip,l("复听这题","Replay this question")):""}</li>`;
     }).join("");
   }
   function card(item){
@@ -75,7 +75,7 @@ const YaquanHistory=(()=>{
     const seconds=item.duration==null?"":Math.floor(item.duration/60)+":"+String(Math.floor(item.duration%60)).padStart(2,"0");
     const notes=errorRows(item);
     const internal=item.track
-      ? listeningLink(item.track,1,l("站内整篇与点听","Full recording and clips"))
+      ? listeningLink(item.track,0,l("站内完整点听","Full listening practice"))
       : item.reading.length
         ? `<a class="link" href="${safe(url({tab:"reading",view:"review",day:item.date,item:item.reading[0].id}))}">${l("站内错题复练","Redo missed questions")}</a>`
         : "";

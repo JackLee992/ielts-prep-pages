@@ -411,7 +411,7 @@ function clickStudy(a,v){
     case "view":modes[tab]=v;return render(true);
     case "listenReview":{
       const t=shadowLibrary.additionalTracks.find(item=>item.id===v);
-      if(t){ShadowReview.open(new URLSearchParams({view:"practice",track:t.id,clip:t.errors[0].clip,check:"keywords"}));return navigate("shadow");}
+      if(t){ShadowReview.open(new URLSearchParams({view:"practice",track:t.id,clip:t.errors[0].clip}));return navigate("shadow");}
       return;
     }
     case "openReadingReview":

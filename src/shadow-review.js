@@ -37,8 +37,8 @@ const ShadowReview = (() => {
     params.set("view", "practice");
     if (source === track) params.delete("track");
     else params.set("track", source.id);
-    params.set("clip", String(index + 1));
     if (checkMode === "keywords") params.set("check", "keywords");
+    else params.set("clip", String(index + 1));
   }
 
   function pageURL(params) {
@@ -195,7 +195,7 @@ const ShadowReview = (() => {
 
   function originalLinks(source) {
     const full=tracksById.get(source.fullTrack);
-    const whole=full?practiceLinks([0],localise("站内完整原音","Full original recording"),full):"";
+    const whole=full?practiceLinks([0],localise("站内完整点听","Full listening practice"),full,"keywords"):"";
     const links = [
       [source.resultUrl, localise("鸭圈原题与作答", "Original questions and answers on Yaquan")],
       [source.practiceUrl, localise("鸭圈原题练习", "Take the original test on Yaquan")]
@@ -213,12 +213,12 @@ const ShadowReview = (() => {
         if (!source.clips[index]) return "";
         const given = error.given ? `<span lang="en">${safe(error.given)}</span>` : localise("未填写", "No answer");
         return `<p><b>Q${safe(error.question)}</b> · ${localise("你的答案", "Your answer")}　${given}　·　${localise("正确答案", "Correct answer")}　<b lang="en">${safe(error.answer)}</b></p>
-          ${practiceLinks([index], localise("精听第 " + error.question + " 题", "Practise question " + error.question), source, "keywords")}`;
+          ${practiceLinks([index], localise("复听第 " + error.question + " 题片段", "Replay question " + error.question), source)}`;
       }).join("");
       return `<article class="shr-segment" data-shadow-paper="${safe(source.id)}"><div class="shr-line"><h3>${safe(label(source.title))}</h3>
         ${score ? `<strong>${localise("听力答题", "Listening score")} ${safe(score.correct)}/${safe(score.total)}</strong>` : ""}</div>
         <p><time datetime="${safe(date)}">${safe(date)}</time> · ${clock(source.duration)} · ${source.clips.length} ${localise("段", "clips")}</p>
-        <div class="sh-buttons">${originalLinks(source)} ${practiceLinks([0], localise("打开原速练习", "Open recording"), source)}</div>${errors}</article>`;
+        <div class="sh-buttons">${originalLinks(source)} ${practiceLinks([0], localise("完整点听", "Full listening"), source,"keywords")}</div>${errors}</article>`;
     }).join("");
   }
 

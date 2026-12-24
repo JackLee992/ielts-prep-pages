@@ -1,85 +1,64 @@
-// Clip order matches shadowLibrary. Each row lists numbers, adjectives and nouns.
-// An equals sign flags a number that must match the full digit sequence.
-const shadowKeywords = {
-  "66914f170595d7d8": [
-    ["=432", "", ""],
-    ["=3218892", "", "phone number"],
-    ["", "brown|small|blue|left-hand", "carton|race car|image|bottom|corner"],
-    ["", "distinctive|soft", "features|box type|pockets"],
-    ["2", "soft|long", "rack|pockets|front|straps|nylon"],
-    ["", "", "jacket|leather|notebook"],
-    ["", "sorry", ""],
-    ["100|345", "frustrating", "travel bag|leather jacket|notebook|contact"],
-    ["", "", "moment|information"]
-  ],
+// Targets from each full dialogue, excluding the exam directions.
+const shadowFullKeywords = {
   "a6e65e21c1220001": [
-    ["=07958847222", "", "contact phone number"],
-    ["12", "", "Wednesdays|Thursday"],
-    ["24|22|23", "next", "date|UK|time|October|month|November"],
-    ["", "last|foreign", "trip|Egypt|May|India"],
-    ["", "slow", "call"],
-    ["", "", "address|Carter|Speedtech"]
+    "=07958847222|12|3|4|7|14|24|22|23|25|26|6",
+    "down|next|short|nice|special|allergic|ill|happy|foreign|last|keen|slow|sorry|promotional|great",
+    "Bakewell Travel|name|Sarah Carter|price|plane tickets|Dubai|computers|details|travel plans|contact phone number|" +
+    "morning|Wednesdays|Thursday|tickets|adults|children|age|date|UK|time|October|month|November|return tickets|Tuesday|" +
+    "holiday|wedding|travellers|requirements|assistance|mobility|sort|thing|son|cheese|questions|part|market research|" +
+    "minutes|visits|months|trip|Egypt|May|India|IT training|Bangalore|vacation|business|internet|website|look|feedback|" +
+    "customers|call|offers|address|Speedtech"
   ],
   "a6e65e21c1220002": [
-    ["2", "lively|popular|energetic|young", "dinner|options|dance session|people|talk|specialist"],
-    ["", "private|knowledgeable|fantastic|local", "morning|tour|museum|guide|opportunity|culture"],
-    ["1", "renowned|delightful|cultural", "morning|visit|studio|glass|array|ornaments|lunch|afternoon|coach trip|opera|experience"],
-    ["", "leisurely|complimentary", "option|walk|massage|service|hotel"],
-    ["", "exciting|breathtaking", "Sunday afternoon|hill|trip|opportunity|donkey|views"],
-    ["", "grilled|must-try", "Sunday evening|barbecue dinner|restaurant|top|hill|speciality|lamb|dish"]
+    "280|1|2",
+    "interested|great|reputable|well-appointed|private|delightful|lovely|unique|perfect|fantastic|breathtaking|" +
+    "romantic|lively|popular|energetic|young|better|sure|following|knowledgeable|local|interesting|renowned|" +
+    "cultural|nice|leisurely|complimentary|exciting|grilled|must-try|delicious|convinced|welcome|confident|amazing",
+    "weekend break|Velleya|options|holiday package|person|accommodation|meals|range|activities|hotel|clients|room|" +
+    "bathroom|TV|amenities|view|garden|features|beach|kilometre|place|sun|package|holiday|Friday dinner|rooftop terrace|" +
+    "sunset|dinner|dance session|people|talk|specialist|energy|day|Saturday morning|tour|museum|guide|opportunity|" +
+    "culture|afternoon|visit|studio|glass|array|ornaments|hour|trip|lunch|coach trip|opera|experience|addition|morning|" +
+    "option|walk|massage|service|wife|choice|Sunday afternoon|hill|donkey|views|adventure|Sunday evening|" +
+    "barbecue dinner|restaurant|top|speciality|lamb|dish|assistance|time|booking process"
   ],
   "6b13c6a9a0f5b474": [
-    ["", "", "name|Paul Smithers"],
-    ["", "whole|exhausted", "evening|paperwork|train|home"],
-    ["15|14", "", "July"],
-    ["", "exact", "letter|brain|cup of coffee|buffet car"],
-    ["", "", "buffet car|coach"],
-    ["", "brown|small|blue|left-hand", "carton|race car|image|bottom|corner"],
-    ["2", "soft|long", "rack|pockets|front|straps|nylon"],
-    ["", "", "jacket|leather|notebook"],
-    ["", "", "space|stuff|door"],
-    ["100|345", "frustrating", "travel bag|leather jacket|notebook|contact"],
-    ["21", "", "Kierke Street|Canterbury"],
-    ["=432|=3218892", "", "postcode|phone number"]
+    "15|14|2|100|345|21|=432|=3218892",
+    "good|whole|exhausted|different|unique|smoking|non-smoking|exact|brown|small|blue|left-hand|distinctive|soft|" +
+    "long|sorry|lost|frustrating|personal|quiet|beautiful",
+    "morning|madam|travel bag|train|details|name|Paul Smithers|evening|day|paperwork|home|July|bag|number|coach|" +
+    "letters|functions|example|passengers|letter|brain|cup of coffee|buffet car|minute|colour|carton|race car|image|" +
+    "bottom|corner|style|kind|features|box type|pockets|rack|front|straps|nylon|things|jacket|leather|notebook|" +
+    "table|coffee|space|stuff|door|item|leather jacket|contact|information|problem|Kierke Street|Canterbury|" +
+    "cousin|street|park|aunt|uncle|week|postcode|phone number|moment"
   ],
   "6db3a24a7b5435ba": [
-    ["=316", "good", "morning|room number"],
-    ["", "registered|available|full-time", "student|service|students"],
-    ["9|3", "basic", "payment|hour|skills|days|training"],
-    ["", "", "security guards|supermarket|pay"],
-    ["25", "standard", "salary|hour"],
-    ["", "", "requirement|job|uniform"],
-    ["9|5|3", "", "working time|days|week"],
-    ["", "", "vacancy|van|position|furniture company"],
-    ["", "", "working time|weekends|night work"],
-    ["", "good|variable|fixed", "hours|payment"],
-    ["", "reliable|unnecessary|unwanted", "driver|driving skills|damage|possibilities|accidents"],
-    ["", "fixed|familiar|personal", "weekends|salary|keyboarding skills|limit|transport"]
+    "=316|9|3|2|25|5",
+    "good|part-time|available|registered|full-time|disabled|fine|basic|free|standard|higher|special|required|" +
+    "nice|exact|okay|possible|late|variable|fixed|reliable|unnecessary|unwanted|perfect|horrible|impossible|" +
+    "last|lovely|familiar|personal|great|wonderful",
+    "morning|room number|student job centre|part-time job|moment|student|service|students|degree|studies|student card|" +
+    "positions|job|social workers|workplace|house|hours|day|payment|hour|skills|days|training|pay|year|study|courses|" +
+    "daytime|class|time|security guards|supermarket|salary|qualities|requirement|uniform|working hours|working time|" +
+    "week|fun|arrangements|weekdays|vacancy|van|position|furniture company|weekends|night work|thing|restrictions|" +
+    "driver|driving skills|case|damage|possibilities|accidents|driver's licence|option|data entry clerk|school|place|" +
+    "keyboarding skills|limit|transport|problem|bicycle|form"
   ],
   "dfeef32d27584c2d": [
-    ["=03786439251", "", "telephone number"],
-    ["", "", "Robert|surname|Ridyard"],
-    ["=175", "", ""],
-    ["25|=1975", "", "date of birth|February"],
-    ["", "lower", "part|back"],
-    ["", "last", "trouble|year|June|July|holiday|beginning"],
-    ["3", "", "Monday|days"],
-    ["", "heavier", "office|box|floor"],
-    ["1", "hot", "heat|back|water bottle"],
-    ["", "", "painkillers"],
-    ["1", "", "ice|difference"],
-    ["", "best", "advice|exercise|way|problem"]
+    "=03786439251|27|=175|25|=1975|3|1|20|24",
+    "fine|lower|last|bad|heavier|hot|well|useful|able|better|good|best|worried|open",
+    "Medical Help Direct|problem|back|middle|night|doctor|advice|telephone number|first name|Robert|surname|Ridyard|" +
+    "address|Station Road|Moortown|postcode|date of birth|February|details|Craven|surgery|Moortown Health Centre|" +
+    "part|problems|trouble|year|June|July|holiday|beginning|time|Monday|days|car|afternoon|pain|bed|stomach|abdomen|" +
+    "example|idea|office|box|floor|heat|water bottle|thing|painkillers|medication|ice|difference|skin|towel|minutes|" +
+    "back pain|exercise|way|sort|lines|hours"
   ],
   "c7026e89f25e0e1d": [
-    ["", "sure|suitable|nice|lovely", "locations|Star|bay|cliff top|Winchester|countryside"],
-    ["", "fine|sure", "Winchester|Star|Royal|steps|ramps|problem"],
-    ["", "", "Royal|Winchester|ground floor|dining room|Star|cover|weather"],
-    ["2", "set|good|fine", "birthday meal|Royal|choice|menu|lunchtime|food|quality"],
-    ["1", "separate", "variety|room|Royal|Winchester|Star|dining room|guests|area"],
-    ["2", "cheaper|good|standard", "price|difference|Star|Winchester|reduction|Royal|rates"],
-    ["", "whole", "amount|deposit|booking"],
-    ["", "easy", "invitations|program|computer"],
-    ["", "great", "replies|transport|people|station"],
-    ["", "", "Dad|presents"]
+    "80|3|2|1",
+    "long|possible|good|okay|sure|suitable|nice|lovely|easy|fine|true|set|own|separate|same|cheaper|standard|whole|great",
+    "Rob|Margaret|arrangements|Dad|birthday party|rest|family|people|journey|progress|venue|hotels|party|Royal|Star|" +
+    "Winchester|decision|internet|telephone booking|locations|bay|cliff top|countryside|valley|Mum|wheelchair|places|" +
+    "steps|ramps|problem|kids|play areas|ground floor|dining room|cover|weather|birthday meal|choice|menu|lunchtime|" +
+    "food|quality|variety|room|guests|area|thing|price|difference|reduction|rates|consideration|work|finances|amount|" +
+    "deposit|booking|invitations|program|computer|replies|transport|station|presents"
   ]
 };
