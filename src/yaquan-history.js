@@ -18,6 +18,7 @@ const YaquanHistory=(()=>{
       paper:record.paper||review?.paperId,
       title:record.title||track?.title||[review?.title,review?.title],
       resultUrl:record.resultUrl||review?.resultUrl,
+      alternateResultUrl:review?.alternateResultUrl,
       score:record.score||track?.score||review,
       duration:record.duration||track?.duration||review?.seconds,
       errors:record.errors||track?.errors||[]
@@ -49,7 +50,9 @@ const YaquanHistory=(()=>{
       ?"listening-result?paperId="+id+"&isDiagnosing=true&useStream=true"
       :"result?paperId="+id;
     const label=item.subject==="listening"?l("鸭圈原音与作答","Audio and answers on Yaquan"):l("鸭圈原文与作答","Passage and answers on Yaquan");
-    return `<a class="link" href="${safe(item.resultUrl||"https://www.yaquan.site/"+route)}" target="_blank" rel="noopener noreferrer">${safe(label)} ↗</a>`;
+    const link=(href,title)=>`<a class="link" href="${safe(href)}" target="_blank" rel="noopener noreferrer">${safe(title)} ↗</a>`;
+    const source=link(item.resultUrl||"https://www.yaquan.site/"+route,label);
+    return source+(item.alternateResultUrl?link(item.alternateResultUrl,l("同次作答的另一条分享","Second link to the same attempt")):"");
   }
   function listeningLink(track,clip,label){
     const href=url({tab:"shadow",view:"practice",track:track.id,...(clip?{clip}:{check:"keywords"})});
@@ -86,7 +89,7 @@ const YaquanHistory=(()=>{
       <p class="fine">${safe(facts.filter(Boolean).join(" · "))}</p>
       <div class="rowTools">${internal}${originalLink(item)}</div>
       ${notes?`<details><summary>${l("已核对的错题","Reviewed errors")} · ${item.errors.length}</summary><ul>${notes}</ul></details>`:""}
-      ${item.reading.length?`<p class="fine">${l("错题","Missed questions")} ${item.reading.map(q=>q.id.slice(1)).join("、")}</p>`:""}
+      ${item.reading.length?`<p class="fine">${l("错题","Missed questions")} ${item.reading.map(q=>q.number||q.id.slice(1)).join("、")}</p>`:""}
       </article>`;
   }
   function matching(){

@@ -181,4 +181,72 @@ const readingReviewData = [{
       check:["回指 they 时先读上一句主语，它指 1940 年代硬塑料玩偶。把外形相似和耐用程度分开检查。","Find the subject in the previous sentence to resolve they. It refers to the 1940s hard plastic dolls. Separate appearance from durability."],
       why:["K 段把硬塑料玩偶列为更耐用的一方。题干把合成材料玩偶放在前面，并说它更耐用，关系相反，所以选 FALSE。","K makes the hard plastic dolls more durable. The statement makes the composition dolls last longer. That reverses the relationship, so the answer is FALSE."]}
   ]
+}, {
+  day:"2026-12-24",
+  note:[
+    "两个分享链接的成绩、用时和作答一致，本站计作一次练习。Q21–22 按鸭圈作为一组计分。",
+    "Both shares show the same score, time and answers, so they count as one attempt. Yaquan scores Q21–22 as one group."
+  ],
+  papers:{
+    B:{
+      title:"Birds migration",correct:8,total:12,seconds:1204,
+      resultUrl:"https://www.yaquan.site/result?shareId=aab53c01-82dd-4a89-beb8-7f10337f3248",
+      alternateResultUrl:"https://www.yaquan.site/result?shareId=39049567-3398-40d2-bc12-3f291994c2a5"
+    }
+  },
+  types:{
+    heading:{label:["段落标题","Matching headings"],correct:5,total:7},
+    multi:{label:["双选","Choose two"],correct:0,total:1},
+    fill:{label:["填空","Gap fill"],correct:3,total:4}
+  },
+  priorities:[
+    ["先重做 Q16 和 Q19。读主题句后，用自己的话写一句段意，再回看例子能否支持这句概括。","Redo Q16 and Q19 first. Use the topic sentence to summarise each paragraph in your own words, then check whether the examples support your summary."],
+    ["双选题给两个候选选项分别找证据。把「整体感知能力」和「视力」分开核对。","Find separate evidence for each choice. Check overall sensory perception and eyesight as distinct claims."],
+    ["填空先圈中心词，再判断空格补的是什么。核对原文和题干的单复数，把能直接抄的修饰语抄准。","In a gap fill, underline the head noun and decide what the gap adds. Compare singular and plural in the passage and question, then copy the modifier accurately."]
+  ],
+  items:[
+    {
+      id:"B16",type:"heading",paragraph:"C",original:"I",answer:"B",cause:"scope",
+      cue:["先圈段首的「疑问」，再看例子是否都在解释为何飞过更近的合适地点。","Start with the puzzle in the opening, then check what the examples say about passing nearer suitable places."],
+      evidence:"Some birds travel beyond areas that already seem to offer enough food and good weather. The writer gives examples of birds that continue much farther and leaves the reason open.",
+      prompt:"Which heading best captures the main idea of Paragraph C?",
+      choices:[["B","The puzzle of passing over nearer feeding grounds"],["D","Physical adaptations for long flights"],["I","A comparison of short and long migrations"]],
+      pair:["pass over apparently suitable places","bypass nearer feeding grounds"],
+      meaning:["有些鸟会飞过本来已经合适的地点／继续飞向更远的越冬地／原因仍不清楚。","Some birds pass places that would seem suitable / and continue to more distant wintering grounds / for reasons that remain unclear."],
+      check:["把 further than 译成「比……更远」。这里比较的是实际飞行距离与满足生存所需的距离。","Read further than as a comparison between the distance travelled and the distance needed to meet the birds’ needs."],
+      why:["B 概括了近处适合生存，鸟却继续远飞的疑问。I 需要整段分别讨论短途和长途迁徙。文中的距离比较是在说明鸟飞过了原本可以停下的地方。","B captures the puzzle of passing suitable places. I would require a discussion of both short- and long-distance migrations. The distance comparison here illustrates how far beyond suitable habitat the birds go."]
+    },
+    {
+      id:"B19",type:"heading",paragraph:"F",original:"C",answer:"A",cause:"scope",
+      cue:["先用主题句回答「何时出发」，再把天气、风和凤头麦鸡的例子归到这条主线。","Use the topic sentence to identify when to leave, then connect the weather, wind and lapwing example to that idea."],
+      evidence:"Arriving safely depends in part on choosing when to leave. Birds can detect atmospheric changes and use favourable winds. Lapwings depart when a cold spell starts and return ahead of a thaw.",
+      prompt:"Which heading best captures the main idea of Paragraph F?",
+      choices:[["A","Choosing the right time to migrate"],["C","How weather changes the route taken"],["H","Reaching a destination despite difficult winds"]],
+      pair:["choose when to set off","time the migration"],
+      meaning:["要安全抵达／出发时机很重要／鸟用气压、冷暖变化和风来判断什么时候动身。","To arrive safely / timing the departure matters / and birds use pressure, temperature changes and wind to decide when to leave."],
+      check:["when、at the onset of 和 ahead of 都指时间。把离开与返回各自的时间信号标出来。","When, at the onset of and ahead of all refer to time. Mark the separate cues for departure and return."],
+      why:["A 能概括段首和后面的例子。C 把天气的作用概括为路线选择。文中凤头麦鸡的出发与返回都用天气事件标记时机。","A covers the opening and the examples. C focuses on route choice. The lapwing example uses weather events to mark the timing of departure and return."]
+    },
+    {
+      id:"B21",number:"21–22",type:"multi",paragraph:"C / E",original:"A, D",answer:"A, C",cause:"missing",
+      cue:["给两个选项分别找原文证据。核对 D 的比较属性是不是单独的视力。","Find separate proof for each choice. Check whether the comparison in D specifically concerns eyesight."],
+      evidence:"Paragraph C describes birds continuing past suitable habitats. Paragraph E explains that travelling at night reduces the danger of losing water and discusses several kinds of sensory cue.",
+      prompt:"Choose TWO statements supported by the passage.",
+      choices:[["A","Birds may fly farther than they need to."],["C","Night flight can reduce birds’ need for water."],["D","Birds have sharper eyesight than people."]],
+      pair:["a lower risk of dehydration on night flights","less water needed on night flights"],
+      meaning:["有些鸟飞过了本可利用的栖息地／夜间飞行能降低脱水风险／原文还提到鸟的整体感知能力较强。","Some birds fly past habitats they could use / night travel reduces the risk of dehydration / and the passage describes birds’ broader sensory powers."],
+      check:["把比较的属性拆开。sensory perception 指整体感知，eyesight 专指视力。核对夜间飞行和脱水风险的关系。","Identify the exact quality being compared. Sensory perception covers several senses, and eyesight refers specifically to vision. Verify how night flights affect dehydration."],
+      why:["A 已选对，C 段写鸟飞过了更近的合适地点。漏选的 C 对应夜飞降低脱水风险。D 把整体感知缩成了视力比较，原文没有单独给出这项比较。","A was already correct. Paragraph C describes birds passing suitable areas. The missing choice C follows from the lower dehydration risk during night flight. D makes a specific eyesight comparison that the passage does not establish."]
+    },
+    {
+      id:"B26",type:"fill",paragraph:"F",original:"weather",answer:"visible",cause:"locate",
+      cue:["先圈 signs，问空格要修饰什么。回原文找表示「肉眼可察觉」的词。","Underline signs and identify what the gap describes. Locate the word for what can be seen."],
+      evidence:"Birds can detect small changes in air pressure and may respond to changing weather before any visible indication appears.",
+      prompt:"Birds can detect changes in the weather without any ______ signs. Write one word from the evidence.",
+      pair:["before an observable sign appears","without visible signs"],
+      meaning:["鸟已经感知到天气变化／在出现任何可见迹象之前。","Birds detect the change in weather / before any visible signs appear."],
+      check:["signs 是复数中心词。原文用单数 sign，题干用复数 signs，修饰它的 visible 保持原形。","Signs is the plural head noun. The source has singular sign, and the question uses plural signs. The adjective visible stays the same."],
+      why:["weather 已经说明鸟感知的是天气。空格要补的是迹象的特点，即能被看见的 visible。","Weather is what the birds detect. The gap describes the signs, so the required word is visible."]
+    }
+  ]
 }];

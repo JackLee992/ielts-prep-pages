@@ -313,6 +313,11 @@ details[open] summary{margin-bottom:9px}
 .rrAnswer{border-top:1px solid var(--line);margin-top:1rem;padding-top:.5rem;line-height:1.65}
 .rrAnswer[hidden]{display:none}
 .rrAnswer h3{color:#243b83;margin:.35rem 0}
+#rdPracticeForm :is(select,input[type=text]){max-width:100%;min-width:0}
+.rrChoices{border:1px solid var(--line);border-radius:10px;min-inline-size:0;margin:.6rem 0;padding:.45rem .7rem}
+.rrChoices label{display:flex;gap:.65rem;align-items:center;min-height:44px;cursor:pointer}
+.rrChoices input{flex:none;inline-size:18px;block-size:18px}
+.rrChoices .fine:empty{display:none}
 #rdCauses,#rdCard{scroll-margin-top:5rem}
 .rrCauseTable{table-layout:fixed;white-space:normal;font-size:.9rem}
 .rrCauseTable :is(th,td){padding:.65rem .45rem;vertical-align:top;overflow-wrap:anywhere}

@@ -2114,6 +2114,11 @@ details[open] summary{margin-bottom:9px}
 .rrAnswer{border-top:1px solid var(--line);margin-top:1rem;padding-top:.5rem;line-height:1.65}
 .rrAnswer[hidden]{display:none}
 .rrAnswer h3{color:#243b83;margin:.35rem 0}
+#rdPracticeForm :is(select,input[type=text]){max-width:100%;min-width:0}
+.rrChoices{border:1px solid var(--line);border-radius:10px;min-inline-size:0;margin:.6rem 0;padding:.45rem .7rem}
+.rrChoices label{display:flex;gap:.65rem;align-items:center;min-height:44px;cursor:pointer}
+.rrChoices input{flex:none;inline-size:18px;block-size:18px}
+.rrChoices .fine:empty{display:none}
 #rdCauses,#rdCard{scroll-margin-top:5rem}
 .rrCauseTable{table-layout:fixed;white-space:normal;font-size:.9rem}
 .rrCauseTable :is(th,td){padding:.65rem .45rem;vertical-align:top;overflow-wrap:anywhere}
@@ -8080,6 +8085,74 @@ const readingReviewData = [{
       meaning:["20 世纪 40 年代的硬塑料玩偶／外形类似合成材料玩偶／耐用程度更高。","Hard plastic dolls from the 1940s / resembled composition dolls / and were much more durable."],
       check:["回指 they 时先读上一句主语，它指 1940 年代硬塑料玩偶。把外形相似和耐用程度分开检查。","Find the subject in the previous sentence to resolve they. It refers to the 1940s hard plastic dolls. Separate appearance from durability."],
       why:["K 段把硬塑料玩偶列为更耐用的一方。题干把合成材料玩偶放在前面，并说它更耐用，关系相反，所以选 FALSE。","K makes the hard plastic dolls more durable. The statement makes the composition dolls last longer. That reverses the relationship, so the answer is FALSE."]}
+  ]
+}, {
+  day:"2026-12-24",
+  note:[
+    "两个分享链接的成绩、用时和作答一致，本站计作一次练习。Q21–22 按鸭圈作为一组计分。",
+    "Both shares show the same score, time and answers, so they count as one attempt. Yaquan scores Q21–22 as one group."
+  ],
+  papers:{
+    B:{
+      title:"Birds migration",correct:8,total:12,seconds:1204,
+      resultUrl:"https://www.yaquan.site/result?shareId=aab53c01-82dd-4a89-beb8-7f10337f3248",
+      alternateResultUrl:"https://www.yaquan.site/result?shareId=39049567-3398-40d2-bc12-3f291994c2a5"
+    }
+  },
+  types:{
+    heading:{label:["段落标题","Matching headings"],correct:5,total:7},
+    multi:{label:["双选","Choose two"],correct:0,total:1},
+    fill:{label:["填空","Gap fill"],correct:3,total:4}
+  },
+  priorities:[
+    ["先重做 Q16 和 Q19。读主题句后，用自己的话写一句段意，再回看例子能否支持这句概括。","Redo Q16 and Q19 first. Use the topic sentence to summarise each paragraph in your own words, then check whether the examples support your summary."],
+    ["双选题给两个候选选项分别找证据。把「整体感知能力」和「视力」分开核对。","Find separate evidence for each choice. Check overall sensory perception and eyesight as distinct claims."],
+    ["填空先圈中心词，再判断空格补的是什么。核对原文和题干的单复数，把能直接抄的修饰语抄准。","In a gap fill, underline the head noun and decide what the gap adds. Compare singular and plural in the passage and question, then copy the modifier accurately."]
+  ],
+  items:[
+    {
+      id:"B16",type:"heading",paragraph:"C",original:"I",answer:"B",cause:"scope",
+      cue:["先圈段首的「疑问」，再看例子是否都在解释为何飞过更近的合适地点。","Start with the puzzle in the opening, then check what the examples say about passing nearer suitable places."],
+      evidence:"Some birds travel beyond areas that already seem to offer enough food and good weather. The writer gives examples of birds that continue much farther and leaves the reason open.",
+      prompt:"Which heading best captures the main idea of Paragraph C?",
+      choices:[["B","The puzzle of passing over nearer feeding grounds"],["D","Physical adaptations for long flights"],["I","A comparison of short and long migrations"]],
+      pair:["pass over apparently suitable places","bypass nearer feeding grounds"],
+      meaning:["有些鸟会飞过本来已经合适的地点／继续飞向更远的越冬地／原因仍不清楚。","Some birds pass places that would seem suitable / and continue to more distant wintering grounds / for reasons that remain unclear."],
+      check:["把 further than 译成「比……更远」。这里比较的是实际飞行距离与满足生存所需的距离。","Read further than as a comparison between the distance travelled and the distance needed to meet the birds’ needs."],
+      why:["B 概括了近处适合生存，鸟却继续远飞的疑问。I 需要整段分别讨论短途和长途迁徙。文中的距离比较是在说明鸟飞过了原本可以停下的地方。","B captures the puzzle of passing suitable places. I would require a discussion of both short- and long-distance migrations. The distance comparison here illustrates how far beyond suitable habitat the birds go."]
+    },
+    {
+      id:"B19",type:"heading",paragraph:"F",original:"C",answer:"A",cause:"scope",
+      cue:["先用主题句回答「何时出发」，再把天气、风和凤头麦鸡的例子归到这条主线。","Use the topic sentence to identify when to leave, then connect the weather, wind and lapwing example to that idea."],
+      evidence:"Arriving safely depends in part on choosing when to leave. Birds can detect atmospheric changes and use favourable winds. Lapwings depart when a cold spell starts and return ahead of a thaw.",
+      prompt:"Which heading best captures the main idea of Paragraph F?",
+      choices:[["A","Choosing the right time to migrate"],["C","How weather changes the route taken"],["H","Reaching a destination despite difficult winds"]],
+      pair:["choose when to set off","time the migration"],
+      meaning:["要安全抵达／出发时机很重要／鸟用气压、冷暖变化和风来判断什么时候动身。","To arrive safely / timing the departure matters / and birds use pressure, temperature changes and wind to decide when to leave."],
+      check:["when、at the onset of 和 ahead of 都指时间。把离开与返回各自的时间信号标出来。","When, at the onset of and ahead of all refer to time. Mark the separate cues for departure and return."],
+      why:["A 能概括段首和后面的例子。C 把天气的作用概括为路线选择。文中凤头麦鸡的出发与返回都用天气事件标记时机。","A covers the opening and the examples. C focuses on route choice. The lapwing example uses weather events to mark the timing of departure and return."]
+    },
+    {
+      id:"B21",number:"21–22",type:"multi",paragraph:"C / E",original:"A, D",answer:"A, C",cause:"missing",
+      cue:["给两个选项分别找原文证据。核对 D 的比较属性是不是单独的视力。","Find separate proof for each choice. Check whether the comparison in D specifically concerns eyesight."],
+      evidence:"Paragraph C describes birds continuing past suitable habitats. Paragraph E explains that travelling at night reduces the danger of losing water and discusses several kinds of sensory cue.",
+      prompt:"Choose TWO statements supported by the passage.",
+      choices:[["A","Birds may fly farther than they need to."],["C","Night flight can reduce birds’ need for water."],["D","Birds have sharper eyesight than people."]],
+      pair:["a lower risk of dehydration on night flights","less water needed on night flights"],
+      meaning:["有些鸟飞过了本可利用的栖息地／夜间飞行能降低脱水风险／原文还提到鸟的整体感知能力较强。","Some birds fly past habitats they could use / night travel reduces the risk of dehydration / and the passage describes birds’ broader sensory powers."],
+      check:["把比较的属性拆开。sensory perception 指整体感知，eyesight 专指视力。核对夜间飞行和脱水风险的关系。","Identify the exact quality being compared. Sensory perception covers several senses, and eyesight refers specifically to vision. Verify how night flights affect dehydration."],
+      why:["A 已选对，C 段写鸟飞过了更近的合适地点。漏选的 C 对应夜飞降低脱水风险。D 把整体感知缩成了视力比较，原文没有单独给出这项比较。","A was already correct. Paragraph C describes birds passing suitable areas. The missing choice C follows from the lower dehydration risk during night flight. D makes a specific eyesight comparison that the passage does not establish."]
+    },
+    {
+      id:"B26",type:"fill",paragraph:"F",original:"weather",answer:"visible",cause:"locate",
+      cue:["先圈 signs，问空格要修饰什么。回原文找表示「肉眼可察觉」的词。","Underline signs and identify what the gap describes. Locate the word for what can be seen."],
+      evidence:"Birds can detect small changes in air pressure and may respond to changing weather before any visible indication appears.",
+      prompt:"Birds can detect changes in the weather without any ______ signs. Write one word from the evidence.",
+      pair:["before an observable sign appears","without visible signs"],
+      meaning:["鸟已经感知到天气变化／在出现任何可见迹象之前。","Birds detect the change in weather / before any visible signs appear."],
+      check:["signs 是复数中心词。原文用单数 sign，题干用复数 signs，修饰它的 visible 保持原形。","Signs is the plural head noun. The source has singular sign, and the question uses plural signs. The adjective visible stays the same."],
+      why:["weather 已经说明鸟感知的是天气。空格要补的是迹象的特点，即能被看见的 visible。","Weather is what the birds detect. The gap describes the signs, so the required word is visible."]
+    }
   ]
 }];
 
@@ -15694,6 +15767,7 @@ const yaquanHistoryData = [
     resultUrl:listeningShareURL(attempt.shareId),score:{correct:attempt.correct,total:track.questions.length},
     errors:listeningAttemptRows(track,attempt).filter(row=>!row.correct)
   }))),
+  {subject:"reading", date:"2026-12-24", review:"B", paper:"aab53c01-82dd-4a89-beb8-7f10337f3248"},
   {subject:"reading", date:"2026-12-23", review:"A"},
   {subject:"listening", date:"2026-12-22", paper:"21601a5f-7472-4c73-a18a-aede42b0aaec", track:"a6e65e21c1220001"},
   {subject:"listening", date:"2026-12-22", paper:"0cba89ae-45a2-4b1d-bc72-ee3928dd6408", track:"a6e65e21c1220002"},
@@ -20149,7 +20223,7 @@ const ReadingReview=(()=>{
   let active=reviews[0],current=active.items[0],filter="all",draft="",revealed=false,attempt=null;
   let causeScope="day",causeFilter="all";
   const paperFor=(item,session=active)=>session.papers[item.id[0]];
-  const name=(item,session=active)=>paperFor(item,session).title+" · Q"+item.id.slice(1);
+  const name=(item,session=active)=>paperFor(item,session).title+" · Q"+(item.number||item.id.slice(1));
   const keyFor=(item,session=active)=>"rd:"+session.day+":"+item.id;
   const byKey=new Map(reviews.flatMap(session=>session.items.map(item=>[keyFor(item,session),{item,session}])));
   const labelled=pair=>safe(l(...pair));
@@ -20164,10 +20238,16 @@ const ReadingReview=(()=>{
     item.type==="judge"?(paperFor(item).judgement==="yesNo"?["YES","NO","NOT GIVEN"]:["TRUE","FALSE","NOT GIVEN"]):[];
   const rows=()=>active.items.filter(item=>filter==="all"||item.type===filter);
   const normal=value=>String(value).trim().replace(/\s+/g," ").toLowerCase();
-  const grade=(item,value)=>normal(value)===normal(item.answer);
+  const letters=value=>normal(value).split(/[\s,，/]+/).filter(Boolean).sort();
+  const grade=(item,value)=>item.type==="multi"?letters(value).join(",")===letters(item.answer).join(","):
+    normal(value)===normal(item.answer);
   const duration=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
   const originalLabel=()=>l("鸭圈原文与作答","Original passage and answers on Yaquan");
-  const originalLink=(paper,label)=>`<a class="link" href="${safe(paper.resultUrl||"https://www.yaquan.site/result?paperId="+encodeURIComponent(paper.paperId))}" target="_blank" rel="noopener noreferrer">${safe(label)} ↗</a>`;
+  function originalLink(paper,label){
+    const link=(url,text)=>`<a class="link" href="${safe(url)}" target="_blank" rel="noopener noreferrer">${safe(text)} ↗</a>`;
+    const first=link(paper.resultUrl||"https://www.yaquan.site/result?paperId="+encodeURIComponent(paper.paperId),label);
+    return first+(paper.alternateResultUrl?link(paper.alternateResultUrl,l("同次作答的另一条分享","Second link to the same attempt")):"");
+  }
   function resolve(key){return byKey.get(key)?.item;}
   function select(item){
     current=item;draft="";revealed=false;attempt=null;
@@ -20214,12 +20294,18 @@ const ReadingReview=(()=>{
       <p>${l("仅订正拼写项，原测可得 ","Correcting the spelling items alone would give ")}${possible}/${total} (${(100*possible/total).toFixed(1)}%)${l("。",".")}</p></details>`:""}`,"","bars");
   }
   function answerField(item){
-    const values=options(item),label=l("你的答案","Your answer");
-    const input=values.length?
-      `<select id="rdAnswer" required><option value="">${l("选择答案","Choose an answer")}</option>${values.map(v=>`<option value="${v}"${draft===v?" selected":""}>${v}</option>`).join("")}</select>`:
+    const values=item.choices||options(item).map(v=>[v,v]),label=l("你的答案","Your answer");
+    const multi=item.type==="multi";
+    const selected=multi?new Set(letters(draft)):null;
+    const input=multi?`<fieldset id="rdAnswer" class="rrChoices" tabindex="-1">
+      <legend>${l("选出两项","Choose two answers")}</legend>
+      ${values.map(([v,text])=>`<label lang="en"><input type="checkbox" name="rdChoice" value="${v}"${selected.has(v.toLowerCase())?" checked":""}><span>${v}. ${safe(text)}</span></label>`).join("")}
+      <p id="rdChoiceFeedback" class="fine" role="status"></p>
+      </fieldset>`:values.length?
+      `<select id="rdAnswer" required><option value="">${l("选择答案","Choose an answer")}</option>${values.map(([v,text])=>`<option value="${v}"${draft===v?" selected":""}>${safe(v===text?v:v+". "+text)}</option>`).join("")}</select>`:
       `<input type="text" id="rdAnswer" lang="en" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" required value="${safe(draft)}">`;
     const spelling=item.type==="fill"?`<p class="fine">${l("填空按原题答案所列的拼写与分词核对。","Gap fills are checked against the spelling and word boundaries in the source key.")}</p>`:"";
-    return `<form id="rdPracticeForm"><label for="rdAnswer">${label}</label>${input}${spelling}<div class="rrActions">
+    return `<form id="rdPracticeForm">${multi?"":`<label for="rdAnswer">${label}</label>`}${input}${spelling}<div class="rrActions">
       <button type="submit" class="primary">${l("核对并记录","Check and record")}</button>
       ${action("rdReveal",l("直接看诊断","Show diagnosis"))}</div></form>`;
   }
@@ -20229,7 +20315,7 @@ const ReadingReview=(()=>{
     const answer=attempt?`<p>${l("本次作答","Your redo")}　<b lang="en">${safe(attempt.value)}</b></p>`:"";
     return `<section id="rdDiagnosis" class="rrAnswer"><h3 id="rdResult" tabindex="-1">${result}</h3>${answer}${saved}
       <p>${l("原测作答","Original answer")}　<span lang="en">${safe(item.original)}</span>　→　${l("原题答案","Answer key")}　<b lang="en">${safe(item.answer)}</b></p>
-      <p class="fine">${l("原文定位","Source paragraph")}　${item.paragraph}</p>
+      <p class="fine">${l("原文定位","Source paragraph")}　${safe(item.paragraph)}</p>
       <p>${labelled(item.why)}</p>
       <p><b>${l("同义替换或判断线索","Paraphrase or evidence cue")}</b><br><span lang="en">${safe(item.pair.join(" ↔ "))}</span></p>
       <p><b>${l("固定翻译 · 按意群顺读","Fixed translation · follow the chunks")}</b><br>${labelled(item.meaning)}</p>
@@ -20250,11 +20336,11 @@ const ReadingReview=(()=>{
     const buttons=[i>0?action("readingReviewQuestion",l("上一题","Previous"),keyFor(available[i-1]),"outline"):"",
       i<available.length-1?action("readingReviewQuestion",l("下一题","Next"),keyFor(available[i+1]),"outline"):""].join("");
     return box(l("遮答案重做","Redo with the answer hidden"),
-      `<p>${l("下面的题干和证据均为简短改写。先按意群翻译，再用替换、时间、动作对象或数量作答。","These short prompts and evidence notes are practice adaptations. Read in chunks, then compare wording, time, actor or quantity.")}</p>
+      `<p>${l("下面的题干、选项和证据均为简短改写。先按意群翻译，再用替换、时间、动作对象或数量作答。","These short questions, options and evidence notes are practice adaptations. Read in chunks, then compare wording, time, actor or quantity.")}</p>
       <div class="rrFilters">${pick("rdType",l("题型","Question type"),optionsForKind,filter)}
       ${pick("rdItem",l("错题","Missed item"),available.map(q=>[q.id,name(q)]),current.id)}</div>
       <article id="rdCard" data-item="${current.id}"><h3 id="rdQuestionTitle" tabindex="-1" lang="en">${safe(name(current))}</h3>
-      ${originalLink(paper,originalLabel())}
+      <div class="resourceLinks">${originalLink(paper,originalLabel())}</div>
       <p class="fine">${l("证据卡 · 改写","Evidence card · adapted")}</p><p lang="en">${safe(current.evidence)}</p>
       <p class="prompt" lang="en">${safe(current.prompt)}</p>
       ${revealed?diagnosis(current):answerField(current)}
@@ -20366,11 +20452,22 @@ const ReadingReview=(()=>{
     }else if(node.id==="rdItem")choose("rd:"+active.day+":"+node.value);
     else if(node.id==="rdAnswer")draft=node.value;
   }
+  const checkedChoices=form=>[...form.querySelectorAll('[name="rdChoice"]:checked')].map(input=>input.value);
   function submit(form){
     if(revealed||form.id!=="rdPracticeForm")return;
     const input=form.querySelector("#rdAnswer");
-    const value=input.value.trim();
-    if(!value){input.value="";input.reportValidity();return;}
+    let value;
+    if(current.type==="multi"){
+      const selected=checkedChoices(form);
+      if(selected.length!==2){
+        form.querySelector("#rdChoiceFeedback").textContent=l("请选两项后提交。","Select two answers before submitting.");
+        return;
+      }
+      value=selected.join(", ");
+    }else{
+      value=input.value.trim();
+      if(!value){input.value="";input.reportValidity();return;}
+    }
     draft=value;
     const correct=grade(current,value);
     const saved=addStudy("Reading review · "+name(current),[{key:keyFor(current),value:correct?"ok":"again",note:value}]);
@@ -20394,7 +20491,14 @@ const ReadingReview=(()=>{
   document.addEventListener("submit",e=>{
     if(e.target.id==="rdPracticeForm"){e.preventDefault();submit(e.target);}
   });
-  document.addEventListener("input",e=>{if(e.target.id==="rdAnswer")draft=e.target.value;});
+  document.addEventListener("input",e=>{
+    const input=e.target;
+    if(input.id==="rdAnswer")draft=input.value;
+    if(input.name==="rdChoice"&&input.form?.id==="rdPracticeForm"){
+      draft=checkedChoices(input.form).join(", ");
+      input.form.querySelector("#rdChoiceFeedback").textContent="";
+    }
+  });
   return {open,share,resolve,grade,entryText,handle,change,page,caption};
 })();
 
@@ -21958,6 +22062,7 @@ const YaquanHistory=(()=>{
       paper:record.paper||review?.paperId,
       title:record.title||track?.title||[review?.title,review?.title],
       resultUrl:record.resultUrl||review?.resultUrl,
+      alternateResultUrl:review?.alternateResultUrl,
       score:record.score||track?.score||review,
       duration:record.duration||track?.duration||review?.seconds,
       errors:record.errors||track?.errors||[]
@@ -21989,7 +22094,9 @@ const YaquanHistory=(()=>{
       ?"listening-result?paperId="+id+"&isDiagnosing=true&useStream=true"
       :"result?paperId="+id;
     const label=item.subject==="listening"?l("鸭圈原音与作答","Audio and answers on Yaquan"):l("鸭圈原文与作答","Passage and answers on Yaquan");
-    return `<a class="link" href="${safe(item.resultUrl||"https://www.yaquan.site/"+route)}" target="_blank" rel="noopener noreferrer">${safe(label)} ↗</a>`;
+    const link=(href,title)=>`<a class="link" href="${safe(href)}" target="_blank" rel="noopener noreferrer">${safe(title)} ↗</a>`;
+    const source=link(item.resultUrl||"https://www.yaquan.site/"+route,label);
+    return source+(item.alternateResultUrl?link(item.alternateResultUrl,l("同次作答的另一条分享","Second link to the same attempt")):"");
   }
   function listeningLink(track,clip,label){
     const href=url({tab:"shadow",view:"practice",track:track.id,...(clip?{clip}:{check:"keywords"})});
@@ -22026,7 +22133,7 @@ const YaquanHistory=(()=>{
       <p class="fine">${safe(facts.filter(Boolean).join(" · "))}</p>
       <div class="rowTools">${internal}${originalLink(item)}</div>
       ${notes?`<details><summary>${l("已核对的错题","Reviewed errors")} · ${item.errors.length}</summary><ul>${notes}</ul></details>`:""}
-      ${item.reading.length?`<p class="fine">${l("错题","Missed questions")} ${item.reading.map(q=>q.id.slice(1)).join("、")}</p>`:""}
+      ${item.reading.length?`<p class="fine">${l("错题","Missed questions")} ${item.reading.map(q=>q.number||q.id.slice(1)).join("、")}</p>`:""}
       </article>`;
   }
   function matching(){

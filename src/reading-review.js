@@ -9,7 +9,7 @@ const ReadingReview=(()=>{
   let active=reviews[0],current=active.items[0],filter="all",draft="",revealed=false,attempt=null;
   let causeScope="day",causeFilter="all";
   const paperFor=(item,session=active)=>session.papers[item.id[0]];
-  const name=(item,session=active)=>paperFor(item,session).title+" · Q"+item.id.slice(1);
+  const name=(item,session=active)=>paperFor(item,session).title+" · Q"+(item.number||item.id.slice(1));
   const keyFor=(item,session=active)=>"rd:"+session.day+":"+item.id;
   const byKey=new Map(reviews.flatMap(session=>session.items.map(item=>[keyFor(item,session),{item,session}])));
   const labelled=pair=>safe(l(...pair));
@@ -24,10 +24,16 @@ const ReadingReview=(()=>{
     item.type==="judge"?(paperFor(item).judgement==="yesNo"?["YES","NO","NOT GIVEN"]:["TRUE","FALSE","NOT GIVEN"]):[];
   const rows=()=>active.items.filter(item=>filter==="all"||item.type===filter);
   const normal=value=>String(value).trim().replace(/\s+/g," ").toLowerCase();
-  const grade=(item,value)=>normal(value)===normal(item.answer);
+  const letters=value=>normal(value).split(/[\s,，/]+/).filter(Boolean).sort();
+  const grade=(item,value)=>item.type==="multi"?letters(value).join(",")===letters(item.answer).join(","):
+    normal(value)===normal(item.answer);
   const duration=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
   const originalLabel=()=>l("鸭圈原文与作答","Original passage and answers on Yaquan");
-  const originalLink=(paper,label)=>`<a class="link" href="${safe(paper.resultUrl||"https://www.yaquan.site/result?paperId="+encodeURIComponent(paper.paperId))}" target="_blank" rel="noopener noreferrer">${safe(label)} ↗</a>`;
+  function originalLink(paper,label){
+    const link=(url,text)=>`<a class="link" href="${safe(url)}" target="_blank" rel="noopener noreferrer">${safe(text)} ↗</a>`;
+    const first=link(paper.resultUrl||"https://www.yaquan.site/result?paperId="+encodeURIComponent(paper.paperId),label);
+    return first+(paper.alternateResultUrl?link(paper.alternateResultUrl,l("同次作答的另一条分享","Second link to the same attempt")):"");
+  }
   function resolve(key){return byKey.get(key)?.item;}
   function select(item){
     current=item;draft="";revealed=false;attempt=null;
@@ -74,12 +80,18 @@ const ReadingReview=(()=>{
       <p>${l("仅订正拼写项，原测可得 ","Correcting the spelling items alone would give ")}${possible}/${total} (${(100*possible/total).toFixed(1)}%)${l("。",".")}</p></details>`:""}`,"","bars");
   }
   function answerField(item){
-    const values=options(item),label=l("你的答案","Your answer");
-    const input=values.length?
-      `<select id="rdAnswer" required><option value="">${l("选择答案","Choose an answer")}</option>${values.map(v=>`<option value="${v}"${draft===v?" selected":""}>${v}</option>`).join("")}</select>`:
+    const values=item.choices||options(item).map(v=>[v,v]),label=l("你的答案","Your answer");
+    const multi=item.type==="multi";
+    const selected=multi?new Set(letters(draft)):null;
+    const input=multi?`<fieldset id="rdAnswer" class="rrChoices" tabindex="-1">
+      <legend>${l("选出两项","Choose two answers")}</legend>
+      ${values.map(([v,text])=>`<label lang="en"><input type="checkbox" name="rdChoice" value="${v}"${selected.has(v.toLowerCase())?" checked":""}><span>${v}. ${safe(text)}</span></label>`).join("")}
+      <p id="rdChoiceFeedback" class="fine" role="status"></p>
+      </fieldset>`:values.length?
+      `<select id="rdAnswer" required><option value="">${l("选择答案","Choose an answer")}</option>${values.map(([v,text])=>`<option value="${v}"${draft===v?" selected":""}>${safe(v===text?v:v+". "+text)}</option>`).join("")}</select>`:
       `<input type="text" id="rdAnswer" lang="en" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" required value="${safe(draft)}">`;
     const spelling=item.type==="fill"?`<p class="fine">${l("填空按原题答案所列的拼写与分词核对。","Gap fills are checked against the spelling and word boundaries in the source key.")}</p>`:"";
-    return `<form id="rdPracticeForm"><label for="rdAnswer">${label}</label>${input}${spelling}<div class="rrActions">
+    return `<form id="rdPracticeForm">${multi?"":`<label for="rdAnswer">${label}</label>`}${input}${spelling}<div class="rrActions">
       <button type="submit" class="primary">${l("核对并记录","Check and record")}</button>
       ${action("rdReveal",l("直接看诊断","Show diagnosis"))}</div></form>`;
   }
@@ -89,7 +101,7 @@ const ReadingReview=(()=>{
     const answer=attempt?`<p>${l("本次作答","Your redo")}　<b lang="en">${safe(attempt.value)}</b></p>`:"";
     return `<section id="rdDiagnosis" class="rrAnswer"><h3 id="rdResult" tabindex="-1">${result}</h3>${answer}${saved}
       <p>${l("原测作答","Original answer")}　<span lang="en">${safe(item.original)}</span>　→　${l("原题答案","Answer key")}　<b lang="en">${safe(item.answer)}</b></p>
-      <p class="fine">${l("原文定位","Source paragraph")}　${item.paragraph}</p>
+      <p class="fine">${l("原文定位","Source paragraph")}　${safe(item.paragraph)}</p>
       <p>${labelled(item.why)}</p>
       <p><b>${l("同义替换或判断线索","Paraphrase or evidence cue")}</b><br><span lang="en">${safe(item.pair.join(" ↔ "))}</span></p>
       <p><b>${l("固定翻译 · 按意群顺读","Fixed translation · follow the chunks")}</b><br>${labelled(item.meaning)}</p>
@@ -110,11 +122,11 @@ const ReadingReview=(()=>{
     const buttons=[i>0?action("readingReviewQuestion",l("上一题","Previous"),keyFor(available[i-1]),"outline"):"",
       i<available.length-1?action("readingReviewQuestion",l("下一题","Next"),keyFor(available[i+1]),"outline"):""].join("");
     return box(l("遮答案重做","Redo with the answer hidden"),
-      `<p>${l("下面的题干和证据均为简短改写。先按意群翻译，再用替换、时间、动作对象或数量作答。","These short prompts and evidence notes are practice adaptations. Read in chunks, then compare wording, time, actor or quantity.")}</p>
+      `<p>${l("下面的题干、选项和证据均为简短改写。先按意群翻译，再用替换、时间、动作对象或数量作答。","These short questions, options and evidence notes are practice adaptations. Read in chunks, then compare wording, time, actor or quantity.")}</p>
       <div class="rrFilters">${pick("rdType",l("题型","Question type"),optionsForKind,filter)}
       ${pick("rdItem",l("错题","Missed item"),available.map(q=>[q.id,name(q)]),current.id)}</div>
       <article id="rdCard" data-item="${current.id}"><h3 id="rdQuestionTitle" tabindex="-1" lang="en">${safe(name(current))}</h3>
-      ${originalLink(paper,originalLabel())}
+      <div class="resourceLinks">${originalLink(paper,originalLabel())}</div>
       <p class="fine">${l("证据卡 · 改写","Evidence card · adapted")}</p><p lang="en">${safe(current.evidence)}</p>
       <p class="prompt" lang="en">${safe(current.prompt)}</p>
       ${revealed?diagnosis(current):answerField(current)}
@@ -226,11 +238,22 @@ const ReadingReview=(()=>{
     }else if(node.id==="rdItem")choose("rd:"+active.day+":"+node.value);
     else if(node.id==="rdAnswer")draft=node.value;
   }
+  const checkedChoices=form=>[...form.querySelectorAll('[name="rdChoice"]:checked')].map(input=>input.value);
   function submit(form){
     if(revealed||form.id!=="rdPracticeForm")return;
     const input=form.querySelector("#rdAnswer");
-    const value=input.value.trim();
-    if(!value){input.value="";input.reportValidity();return;}
+    let value;
+    if(current.type==="multi"){
+      const selected=checkedChoices(form);
+      if(selected.length!==2){
+        form.querySelector("#rdChoiceFeedback").textContent=l("请选两项后提交。","Select two answers before submitting.");
+        return;
+      }
+      value=selected.join(", ");
+    }else{
+      value=input.value.trim();
+      if(!value){input.value="";input.reportValidity();return;}
+    }
     draft=value;
     const correct=grade(current,value);
     const saved=addStudy("Reading review · "+name(current),[{key:keyFor(current),value:correct?"ok":"again",note:value}]);
@@ -254,6 +277,13 @@ const ReadingReview=(()=>{
   document.addEventListener("submit",e=>{
     if(e.target.id==="rdPracticeForm"){e.preventDefault();submit(e.target);}
   });
-  document.addEventListener("input",e=>{if(e.target.id==="rdAnswer")draft=e.target.value;});
+  document.addEventListener("input",e=>{
+    const input=e.target;
+    if(input.id==="rdAnswer")draft=input.value;
+    if(input.name==="rdChoice"&&input.form?.id==="rdPracticeForm"){
+      draft=checkedChoices(input.form).join(", ");
+      input.form.querySelector("#rdChoiceFeedback").textContent="";
+    }
+  });
   return {open,share,resolve,grade,entryText,handle,change,page,caption};
 })();

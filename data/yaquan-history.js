@@ -18,6 +18,7 @@ const yaquanHistoryData = [
     resultUrl:listeningShareURL(attempt.shareId),score:{correct:attempt.correct,total:track.questions.length},
     errors:listeningAttemptRows(track,attempt).filter(row=>!row.correct)
   }))),
+  {subject:"reading", date:"2026-12-24", review:"B", paper:"aab53c01-82dd-4a89-beb8-7f10337f3248"},
   {subject:"reading", date:"2026-12-23", review:"A"},
   {subject:"listening", date:"2026-12-22", paper:"21601a5f-7472-4c73-a18a-aede42b0aaec", track:"a6e65e21c1220001"},
   {subject:"listening", date:"2026-12-22", paper:"0cba89ae-45a2-4b1d-bc72-ee3928dd6408", track:"a6e65e21c1220002"},
