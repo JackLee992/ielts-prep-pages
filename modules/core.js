@@ -3722,7 +3722,7 @@ const statusChoices=["练习状态",[["todo","未练"],["ok","已完成"],["agai
 const statusOf=k=>last.get(k)?.value===undefined?"todo":passed(last.get(k))?"ok":"again";
 function playerPanel(pack,desc){
   return `<div class="audioBar"><div><b>${icon("phones",20)}${packLabel(pack)} · ${pack.items.length}${tr(" 项")}</b><small>${desc}</small></div>
-    <audio controls preload="metadata" aria-label="${packLabel(pack)}" src="${getSound(pack)}"></audio>
+    <audio controls preload="none" aria-label="${packLabel(pack)}" src="${getSound(pack)}"></audio>
     ${action("audioSave",icon("save",16)+tr("下载音频"),pack.id)}</div>`;
 }
 function mediaPack(id){return [...wordPacks,...(typeof townData==="undefined"?[]:townData.tracks),...(typeof calendarData==="undefined"?[]:calendarData.tracks),writingPack,writingAll,...seed.packs].find(p=>p.id===id);}
