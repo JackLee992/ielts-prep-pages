@@ -103,8 +103,8 @@ const Shadow=(()=>{
     let {index,filter}=nav;
     const remount=()=>mount(root,en,local,options);
     const $=id=>root.querySelector("#sh-"+id);
-    const labels=[l("形容词","Adjectives"),l("数字","Numbers"),l("名词","Nouns")];
-    const keywordLabels=[labels[1],labels[0],labels[2]];
+    const keywordLabels=[l("数字","Numbers"),l("形容词","Adjectives"),l("名词","Nouns")];
+    const clipLabels=[keywordLabels[1],l("数字与字母","Numbers & letters"),keywordLabels[2]];
     const button=(id,name,cl="outline")=>`<button type="button" class="${cl}" id="sh-${id}">${name}</button>`;
     const file=`<label class="sh-import">${l("导入本机练习包","Load a local pack")}<input id="sh-import" type="file" accept=".json,application/json"></label>`;
     function loader(){
@@ -140,7 +140,7 @@ const Shadow=(()=>{
     const read=i=>{try{return JSON.parse(localStorage.getItem(key(i))??(allowLegacy?localStorage.getItem(legacyKey(i)):null))||{};}catch{return {};}};
     const markStars=!builtin||clips.some(c=>c.star)&&clips.some(c=>!c.star);
     const missed=new Set((builtin?track.errors||[]:[]).map(error=>error.clip-1));
-    const filters=[["all",l("全部","All")],...(missed.size?[["missed",l("错题片段","Missed questions")]]:[]),...(markStars?[["star",l("重点复听","Focus")]]:[]),...labels.map((s,i)=>[String(i),s])];
+    const filters=[["all",l("全部","All")],...(missed.size?[["missed",l("错题片段","Missed questions")]]:[]),...(markStars?[["star",l("重点复听","Focus")]]:[]),...clipLabels.map((s,i)=>[String(i),s])];
     const available=()=>clips.flatMap((clip,i)=>{
       const matches=filter==="all"||filter==="star"&&clip.star||filter==="missed"&&missed.has(i)||clip.focus[Number(filter)];
       return matches?[i]:[];
